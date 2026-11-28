@@ -1,0 +1,36 @@
+{
+  "filters": { "status": ["LIVE"] },
+  "resultSet": { "count": 2 },
+  "matches": [
+    {
+      "area": { "id": 2072, "name": "England", "code": "ENG" },
+      "competition": { "id": 2021, "name": "Premier League", "code": "PL", "type": "LEAGUE", "emblem": "https://crests.football-data.org/PL.png" },
+      "season": { "id": 2400, "startDate": "2026-08-15", "endDate": "2027-05-23" },
+      "id": 540001,
+      "utcDate": "2026-11-28T15:00:00Z",
+      "status": "IN_PLAY",
+      "minute": "67",
+      "matchday": 13,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": { "id": 64, "name": "Liverpool FC", "shortName": "Liverpool", "tla": "LIV", "crest": "https://crests.football-data.org/64.png" },
+      "awayTeam": { "id": 65, "name": "Manchester City FC", "shortName": "Man City", "tla": "MCI", "crest": "https://crests.football-data.org/65.png" },
+      "score": { "winner": null, "duration": "REGULAR", "fullTime": { "home": 2, "away": 1 }, "halfTime": { "home": 1, "away": 0 } },
+      "goals": [
+        { "minute": 27, "injuryTime": null, "type": "REGULAR", "team": { "id": 64, "name": "Liverpool FC" }, "scorer": { "id": 3754, "name": "Mohamed Salah" }, "assist": { "id": 8302, "name": "Andrew Robertson" } }
+      ]
+    },
+    {
+      "area": { "id": 2224, "name": "Spain", "code": "ESP" },
+      "competition": { "id": 2014, "name": "Primera Division", "code": "PD", "type": "LEAGUE", "emblem": null },
+      "season": { "id": 2401, "startDate": "2026-08-16", "endDate": "2027-05-24" },
+      "id": 540002,
+      "utcDate": "2026-11-28T17:30:00Z",
+      "status": "PAUSED",
+      "minute": "45",
+      "matchday": 14,
+      "homeTeam": { "id": 86, "name": "Real Madrid CF", "shortName": "Real Madrid", "tla": "RMA", "crest": null },
+      "awayTeam": { "id": 81, "name": "FC Barcelona", "shortName": "Barça", "tla": "FCB", "crest": null },
+      "score": { "winner": null, "duration": "REGULAR", "fullTime": { "home": 0, "away": 0 }, "halfTime": { "home": 0, "away": 0 } }
+    }
+  ]
+}
