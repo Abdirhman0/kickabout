@@ -16,7 +16,8 @@
     "db:migrate": "pnpm --filter @pw/db migrate",
     "db:reset": "pnpm --filter @pw/db reset",
     "db:seed": "pnpm --filter @pw/db seed",
-    "probe:providers": "pnpm --filter @pw/providers probe"
+    "probe:providers": "pnpm --filter @pw/providers probe",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

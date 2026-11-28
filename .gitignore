@@ -17,3 +17,4 @@ __pycache__/
 apps/web/public/cesium/
 apps/web/public/stadiums/*.glb
 *.tsbuildinfo
+.claude/
