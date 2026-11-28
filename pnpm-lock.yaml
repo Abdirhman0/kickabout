@@ -188,6 +188,9 @@ importers:
       drizzle-orm:
         specifier: ^0.45.0
         version: 0.45.4(postgres@3.4.9)
+      fastify:
+        specifier: ^5.6.0
+        version: 5.12.8
       ioredis:
         specifier: ^5.8.0
         version: 5.11.1
@@ -262,6 +265,9 @@ importers:
       '@pw/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@pw/providers':
+        specifier: workspace:*
+        version: link:../../packages/providers
       '@pw/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime

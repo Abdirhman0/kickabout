@@ -7,7 +7,7 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "build:historical": "tsx scripts/build-historical.ts"
   },
   "dependencies": {
@@ -18,7 +18,8 @@
     "bullmq": "^6.7.10",
     "drizzle-orm": "^0.45.0",
     "ioredis": "^5.8.0",
-    "ulid": "^3.0.2"
+    "ulid": "^3.0.2",
+    "fastify": "^5.6.0"
   },
   "devDependencies": {
     "@pw/config": "workspace:*",

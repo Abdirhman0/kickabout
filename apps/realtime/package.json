@@ -7,7 +7,7 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
     "@pw/contracts": "workspace:*",
@@ -16,7 +16,8 @@
     "drizzle-orm": "^0.45.0",
     "ioredis": "^5.8.0",
     "ws": "^8.18.0",
-    "fastify": "^5.6.0"
+    "fastify": "^5.6.0",
+    "@pw/providers": "workspace:*"
   },
   "devDependencies": {
     "@pw/config": "workspace:*",

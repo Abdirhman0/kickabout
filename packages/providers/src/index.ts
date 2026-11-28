@@ -14,6 +14,9 @@ export * from "./budget/token-bucket.ts";
 export * from "./budget/client.ts";
 export * from "./adapters/apifootball.ts";
 export * from "./adapters/footballdata.ts";
+export * from "./historical.ts";
+export * from "./devstatus.ts";
+export * from "./replay-runs.ts";
 export { fetchMedia, type FetchLike, type ProviderName } from "./http/hosts.ts";
 
 /**
