@@ -1,0 +1,9 @@
+{
+  "title": "الملفات",
+  "pages": {
+    "PlayerPage": "لاعب",
+    "TeamPage": "فريق",
+    "LeaguePage": "دوري",
+    "CountryPage": "دولة"
+  }
+}

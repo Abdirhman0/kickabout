@@ -1,0 +1,9 @@
+{
+  "title": "Profiller",
+  "pages": {
+    "PlayerPage": "Oyuncu",
+    "TeamPage": "Takım",
+    "LeaguePage": "Lig",
+    "CountryPage": "Ülke"
+  }
+}

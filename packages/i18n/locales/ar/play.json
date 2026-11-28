@@ -1,0 +1,12 @@
+{
+  "title": "العب",
+  "pages": {
+    "PlayHomePage": "فريقي",
+    "NearbyTeamsPage": "فرق قريبة",
+    "AmTeamPage": "الفريق",
+    "AmMatchPage": "المباراة",
+    "OpenSlotsPage": "مطلوب لاعبون",
+    "PitchesPage": "الملاعب",
+    "PitchPage": "الملعب"
+  }
+}

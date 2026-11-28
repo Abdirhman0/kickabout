@@ -1,0 +1,12 @@
+{
+  "title": "Oyna",
+  "pages": {
+    "PlayHomePage": "Takımım",
+    "NearbyTeamsPage": "Yakındaki takımlar",
+    "AmTeamPage": "Takım",
+    "AmMatchPage": "Maç",
+    "OpenSlotsPage": "Oyuncu aranıyor",
+    "PitchesPage": "Sahalar",
+    "PitchPage": "Saha"
+  }
+}

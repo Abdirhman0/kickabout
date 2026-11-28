@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "@pw/design-tokens/tokens.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@source "../../../packages/ui/src";
+
+/* Map design tokens into Tailwind's theme: bg-bg-1, text-text-hi, border-line, bg-turf … */
+@theme inline {
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-line: var(--line);
+  --color-text-hi: var(--text-hi);
+  --color-text-md: var(--text-md);
+  --color-text-lo: var(--text-lo);
+  --color-turf: var(--turf);
+  --color-turf-deep: var(--turf-deep);
+  --color-live: var(--live);
+  --color-goal: var(--goal);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-graph-country: var(--graph-country);
+  --color-graph-league: var(--graph-league);
+  --color-graph-club: var(--graph-club);
+  --color-graph-player: var(--graph-player);
+  --color-graph-coach: var(--graph-coach);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-pw: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  background: var(--bg-0);
+  color: var(--text-hi);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+html[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+body {
+  margin: 0;
+  background: var(--bg-0);
+  min-height: 100vh;
+}
+:focus-visible {
+  outline: 2px solid var(--turf);
+  outline-offset: 2px;
+}
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Pitch-markings motif: thin chalk-line divider for Play headers */
+.chalk-divider {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.chalk-divider::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background: var(--bg-0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+  }
+}
+::selection {
+  background: var(--turf-deep);
+  color: var(--text-hi);
+}

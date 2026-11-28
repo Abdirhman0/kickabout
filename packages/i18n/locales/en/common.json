@@ -1,0 +1,61 @@
+{
+  "appName": "PitchWorld",
+  "greeting": "Hello, {{name}}",
+  "nav": { "live": "Live", "following": "Following", "explore": "Explore", "play": "Play" },
+  "search": { "button": "Search", "placeholder": "Search teams, players, leagues, pitches…", "empty": "No results" },
+  "account": {
+    "menu": "Account",
+    "login": "Log in",
+    "register": "Create account",
+    "logout": "Log out",
+    "settings": "Settings",
+    "ownerConsole": "Owner Console",
+    "devPanel": "Dev Panel"
+  },
+  "locale": { "label": "Language", "en": "English", "tr": "Türkçe", "ar": "العربية" },
+  "state": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "empty": "Nothing here yet",
+    "lastUpdated": "Last updated {{time}}",
+    "offline": "Offline — showing last known data"
+  },
+  "replay": { "badge": "REPLAY" },
+  "notFound": { "title": "Page not found", "back": "Go to Live" },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display name",
+    "submitLogin": "Log in",
+    "submitRegister": "Create account",
+    "haveAccount": "Already have an account?",
+    "noAccount": "No account yet?",
+    "consent": "I am 18 or older and accept the privacy notice",
+    "privacyNotice": "We store your email, display name and an approximate home area only. You can export or delete your data at any time.",
+    "invalid": "Email or password is incorrect",
+    "taken": "This email is already registered",
+    "consentRequired": "Please accept the privacy notice",
+    "loginRequired": "Log in to continue"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "save": "Save",
+    "saved": "Saved",
+    "export": "Export my data",
+    "delete": "Delete account",
+    "deleteConfirm": "This permanently deletes your personal data. Continue?",
+    "globe": "Show the 3D globe on Live",
+    "replayNotifications": "Notify me about goals in replays"
+  },
+  "actions": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "send": "Send",
+    "save": "Save"
+  }
+}

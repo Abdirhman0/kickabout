@@ -1,0 +1,29 @@
+{
+  "name": "@pw/notify-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@pw/contracts": "workspace:*",
+    "@pw/db": "workspace:*",
+    "@pw/i18n": "workspace:*",
+    "@pw/runtime": "workspace:*",
+    "drizzle-orm": "^0.45.0",
+    "ioredis": "^5.8.0",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@pw/config": "workspace:*",
+    "@types/node": "^22.18.0",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.4"
+  }
+}

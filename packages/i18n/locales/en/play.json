@@ -1,0 +1,12 @@
+{
+  "title": "Play",
+  "pages": {
+    "PlayHomePage": "My team",
+    "NearbyTeamsPage": "Nearby teams",
+    "AmTeamPage": "Team",
+    "AmMatchPage": "Match",
+    "OpenSlotsPage": "Need players",
+    "PitchesPage": "Pitches",
+    "PitchPage": "Pitch"
+  }
+}

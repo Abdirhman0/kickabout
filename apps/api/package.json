@@ -1,0 +1,33 @@
+{
+  "name": "@pw/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "@node-rs/argon2": "^2.0.2",
+    "@pw/contracts": "workspace:*",
+    "@pw/db": "workspace:*",
+    "@pw/i18n": "workspace:*",
+    "@pw/runtime": "workspace:*",
+    "bullmq": "^6.7.10",
+    "drizzle-orm": "^0.45.0",
+    "fastify": "^5.6.0",
+    "ioredis": "^5.8.0",
+    "meilisearch": "^0.63.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@pw/config": "workspace:*",
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.4"
+  }
+}

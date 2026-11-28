@@ -1,0 +1,27 @@
+{
+  "name": "@pw/graph-builder",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:graph": "tsx src/cli.ts all",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@pw/contracts": "workspace:*",
+    "@pw/db": "workspace:*",
+    "@pw/runtime": "workspace:*",
+    "drizzle-orm": "^0.45.0",
+    "graphology": "^0.26.0",
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "graphology-types": "^0.24.8"
+  },
+  "devDependencies": {
+    "@pw/config": "workspace:*",
+    "@types/node": "^22.18.0",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.4"
+  }
+}

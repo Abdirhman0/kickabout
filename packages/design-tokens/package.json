@@ -1,0 +1,15 @@
+{
+  "name": "@pw/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/tokens.ts", "./tokens.css": "./src/tokens.css", "./tokens.json": "./tokens.json" },
+  "scripts": {
+    "build": "tsx scripts/generate.ts && tsx scripts/contrast-check.ts",
+    "generate": "tsx scripts/generate.ts",
+    "contrast": "tsx scripts/contrast-check.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": { "@pw/config": "workspace:*", "tsx": "^4.20.0", "vitest": "^3.2.4", "@types/node": "^22.18.0" }
+}

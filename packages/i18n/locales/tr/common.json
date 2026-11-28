@@ -1,0 +1,61 @@
+{
+  "appName": "PitchWorld",
+  "greeting": "Merhaba, {{name}}",
+  "nav": { "live": "Canlı", "following": "Takip", "explore": "Keşfet", "play": "Oyna" },
+  "search": { "button": "Ara", "placeholder": "Takım, oyuncu, lig, saha ara…", "empty": "Sonuç yok" },
+  "account": {
+    "menu": "Hesap",
+    "login": "Giriş yap",
+    "register": "Hesap oluştur",
+    "logout": "Çıkış yap",
+    "settings": "Ayarlar",
+    "ownerConsole": "Saha Sahibi Paneli",
+    "devPanel": "Geliştirici Paneli"
+  },
+  "locale": { "label": "Dil", "en": "English", "tr": "Türkçe", "ar": "العربية" },
+  "state": {
+    "loading": "Yükleniyor…",
+    "error": "Bir şeyler ters gitti",
+    "retry": "Tekrar dene",
+    "empty": "Henüz bir şey yok",
+    "lastUpdated": "Son güncelleme {{time}}",
+    "offline": "Çevrimdışı — son bilinen veriler gösteriliyor"
+  },
+  "replay": { "badge": "TEKRAR" },
+  "notFound": { "title": "Sayfa bulunamadı", "back": "Canlı sekmesine git" },
+  "auth": {
+    "email": "E-posta",
+    "password": "Şifre",
+    "displayName": "Görünen ad",
+    "submitLogin": "Giriş yap",
+    "submitRegister": "Hesap oluştur",
+    "haveAccount": "Zaten hesabın var mı?",
+    "noAccount": "Hesabın yok mu?",
+    "consent": "18 yaşından büyüğüm ve gizlilik bildirimini kabul ediyorum",
+    "privacyNotice": "Yalnızca e-postanı, görünen adını ve yaklaşık bölgeni saklarız. Verilerini istediğin zaman dışa aktarabilir veya silebilirsin.",
+    "invalid": "E-posta veya şifre hatalı",
+    "taken": "Bu e-posta zaten kayıtlı",
+    "consentRequired": "Lütfen gizlilik bildirimini kabul et",
+    "loginRequired": "Devam etmek için giriş yap"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "profile": "Profil",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "export": "Verilerimi dışa aktar",
+    "delete": "Hesabı sil",
+    "deleteConfirm": "Bu işlem kişisel verilerini kalıcı olarak siler. Devam edilsin mi?",
+    "globe": "Canlı sekmesinde 3B küreyi göster",
+    "replayNotifications": "Tekrarlardaki goller için bildirim gönder"
+  },
+  "actions": {
+    "close": "Kapat",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "back": "Geri",
+    "next": "İleri",
+    "send": "Gönder",
+    "save": "Kaydet"
+  }
+}

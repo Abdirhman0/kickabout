@@ -1,0 +1,9 @@
+{
+  "title": "Profiles",
+  "pages": {
+    "PlayerPage": "Player",
+    "TeamPage": "Team",
+    "LeaguePage": "League",
+    "CountryPage": "Country"
+  }
+}
