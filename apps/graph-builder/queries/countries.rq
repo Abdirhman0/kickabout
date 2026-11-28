@@ -1,0 +1,7 @@
+# FIFA member associations (P463 member of Q253414 FIFA) and their country (P17).
+SELECT ?country ?iso2 ?label ?coord ?assoc WHERE {
+  ?assoc wdt:P463 wd:Q253414 ; wdt:P17 ?country .
+  OPTIONAL { ?country wdt:P297 ?iso2 }
+  OPTIONAL { ?country wdt:P625 ?coord }
+  OPTIONAL { ?country rdfs:label ?label FILTER(LANG(?label)="en") }
+}

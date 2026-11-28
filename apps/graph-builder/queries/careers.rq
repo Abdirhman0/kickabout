@@ -1,0 +1,13 @@
+# Career stints (P54 member of sports team + P580/P582/P1350/P1351 qualifiers) of football players
+# (P106 Q937857) at a batch of clubs. Batches come from clubs.rq of one country.
+SELECT ?player ?club ?start ?end ?apps ?goals ?sitelinks ?label ?mul WHERE {
+  VALUES ?club { {{CLUBS}} }
+  ?player p:P54 ?st . ?st ps:P54 ?club .
+  ?player wdt:P106 wd:Q937857 ; wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?st pq:P1350 ?apps }
+  OPTIONAL { ?st pq:P1351 ?goals }
+  OPTIONAL { ?player rdfs:label ?label FILTER(LANG(?label)="en") }
+  OPTIONAL { ?player rdfs:label ?mul FILTER(LANG(?mul)="mul") }
+}

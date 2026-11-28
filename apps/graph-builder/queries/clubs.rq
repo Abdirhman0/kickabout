@@ -1,0 +1,13 @@
+# Association football clubs (P31 Q476028) of one country (P17) with >= 1 sitelink,
+# league membership statements (P118 + P580/P582 qualifiers), founding (P571), aliases.
+SELECT ?club ?label ?mul ?labelTr ?alias ?short ?league ?lstart ?lend ?founded ?sitelinks WHERE {
+  ?club wdt:P31 wd:Q476028 ; wdt:P17 wd:{{COUNTRY}} ; wikibase:sitelinks ?sitelinks .
+  FILTER(?sitelinks >= 1)
+  OPTIONAL { ?club rdfs:label ?label FILTER(LANG(?label)="en") }
+  OPTIONAL { ?club rdfs:label ?mul FILTER(LANG(?mul)="mul") }
+  OPTIONAL { ?club rdfs:label ?labelTr FILTER(LANG(?labelTr)="tr") }
+  OPTIONAL { ?club skos:altLabel ?alias FILTER(LANG(?alias)="en") }
+  OPTIONAL { ?club wdt:P1813 ?short }
+  OPTIONAL { ?club p:P118 ?ls . ?ls ps:P118 ?league . OPTIONAL { ?ls pq:P580 ?lstart } OPTIONAL { ?ls pq:P582 ?lend } }
+  OPTIONAL { ?club wdt:P571 ?founded }
+}

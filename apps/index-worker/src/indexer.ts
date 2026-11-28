@@ -1,0 +1,79 @@
+// Index maintenance: full rebuild (zero-downtime swap) + incremental upserts/deletes driven by events.
+import type { Meilisearch } from "meilisearch";
+import { SEARCH_TYPES, type SearchDoc, type SearchType } from "@pw/contracts";
+import { BUILDERS, type Sql, countryUuid, playerDocs, uidOf } from "./docs.ts";
+import { ensureIndex, indexName, indexSettings } from "./meili.ts";
+
+type Log = (msg: string, extra?: Record<string, unknown>) => void;
+
+async function addAll(client: Meilisearch, uid: string, docs: SearchDoc[]) {
+  for (let i = 0; i < docs.length; i += 10_000) await client.index(uid).addDocuments(docs.slice(i, i + 10_000)).waitTask({ timeout: 600_000 });
+}
+
+/** Reads every indexable table, fills `<uid>_tmp`, then swaps it with the live index (no empty-index window). */
+export async function rebuild(sql: Sql, client: Meilisearch, opts: { uid?: string; log?: Log } = {}) {
+  const uid = opts.uid ?? indexName();
+  const tmp = `${uid}_tmp`;
+  const t0 = Date.now();
+  await client.deleteIndexIfExists(tmp);
+  await ensureIndex(client, uid); // the swap target must exist
+  await ensureIndex(client, tmp, indexSettings());
+  const counts: Record<string, number> = {};
+  for (const type of SEARCH_TYPES) {
+    if (type === "player") {
+      let n = 0;
+      const pending: Promise<unknown>[] = [];
+      await playerDocs(sql, undefined, async (docs) => {
+        n += docs.length;
+        pending.push(client.index(tmp).addDocuments(docs).waitTask({ timeout: 600_000 }));
+      });
+      await Promise.all(pending);
+      counts[type] = n;
+      continue;
+    }
+    const docs = await BUILDERS[type](sql);
+    await addAll(client, tmp, docs);
+    counts[type] = docs.length;
+  }
+  await client.swapIndexes([{ indexes: [uid, tmp], rename: false }]).waitTask();
+  await client.deleteIndexIfExists(tmp);
+  opts.log?.("index rebuilt", { uid, counts, ms: Date.now() - t0 });
+  return counts;
+}
+
+/** Normalises event entity types ("club" → team, "amTeam" → am_team …). */
+export function toSearchType(t: string): SearchType | null {
+  const m: Record<string, SearchType> = { club: "team", team: "team", player: "player", coach: "coach", league: "league", country: "country",
+    fixture: "fixture", moment: "moment", sim_moment: "moment", pitch: "pitch", am_team: "am_team", amTeam: "am_team" };
+  return m[t] ?? null;
+}
+
+/** Rebuilds one document from Postgres; deletes it when the row no longer qualifies (deleted, not live …). */
+export async function syncEntity(sql: Sql, client: Meilisearch, type: SearchType, id: string, uid = indexName()) {
+  const dbId = type === "country" ? await countryUuid(sql, id) : id;
+  if (!dbId) return { upserted: 0, deleted: 0 };
+  const docs = await BUILDERS[type](sql, dbId);
+  if (docs.length) {
+    await client.index(uid).addDocuments(docs).waitTask();
+    return { upserted: docs.length, deleted: 0 };
+  }
+  await client.index(uid).deleteDocument(uidOf(type, dbId)).waitTask();
+  return { upserted: 0, deleted: 1 };
+}
+
+export async function deleteEntity(client: Meilisearch, type: SearchType, id: string, uid = indexName()) {
+  await client.index(uid).deleteDocument(uidOf(type, id)).waitTask();
+}
+
+/** ev:fixture: (re)index the fixture while live, and refresh isLive on both teams (canonical ids). */
+export async function syncFixture(sql: Sql, client: Meilisearch, fixtureId: string, uid = indexName()) {
+  await syncEntity(sql, client, "fixture", fixtureId, uid);
+  const teams = await sql<{ id: string }[]>`
+    select coalesce(w.id, t.id) as id from fixtures f
+    join teams t on t.id in (f.home_team_id, f.away_team_id)
+    left join entity_xref x on x.entity_id = t.id and x.provider = 'wikidata' and x.entity_type = 'team'
+    left join teams w on w.wikidata_qid = x.provider_id
+    where f.id = ${fixtureId}`;
+  for (const t of teams) await syncEntity(sql, client, "team", t.id, uid);
+  return teams.length;
+}

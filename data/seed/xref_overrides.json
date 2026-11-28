@@ -1,0 +1,4 @@
+{
+  "$comment": "Manual provider -> Wikidata team links (PLAN 8.3). wikidataQid null forces 'no match'. Applied by `pnpm --filter @pw/graph-builder match`.",
+  "overrides": []
+}
