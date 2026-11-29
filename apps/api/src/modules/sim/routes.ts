@@ -55,14 +55,26 @@ export function simQueue(deps: Deps): Queue<SimJob> {
 export default async function simRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   const { db } = deps;
 
-  const listMoments = async (where: ReturnType<typeof and> | undefined, limit: number): Promise<SimMoment[]> => {
+  const listMoments = async (
+    where: ReturnType<typeof and> | undefined,
+    limit: number,
+  ): Promise<SimMoment[]> => {
     const rows = await db
-      .select({ m: simMoments, s: { provider: simSources.provider, title: simSources.title }, c: { id: simClips.id, status: simClips.status } })
+      .select({
+        m: simMoments,
+        s: { provider: simSources.provider, title: simSources.title },
+        c: { id: simClips.id, status: simClips.status },
+      })
       .from(simMoments)
       .innerJoin(simSources, eq(simSources.id, simMoments.sourceId))
       .leftJoin(simClips, eq(simClips.momentId, simMoments.id))
       .where(where)
-      .orderBy(asc(simSources.provider), sql`${simSources.matchDate} desc nulls last`, asc(simSources.title), asc(simMoments.sort))
+      .orderBy(
+        asc(simSources.provider),
+        sql`${simSources.matchDate} desc nulls last`,
+        asc(simSources.title),
+        asc(simMoments.sort),
+      )
       .limit(limit);
     return rows.map(({ m, s, c }) => ({
       id: m.id,
@@ -133,7 +145,11 @@ export default async function simRoutes(app: FastifyInstance, deps: Deps): Promi
     if (row.status === "ready") return { clipId: row.id, status: "ready" };
 
     // jobId = clipId: BullMQ ignores duplicates while the job exists, so repeated clicks never double-build.
-    await simQueue(deps).add("build", { momentId: id }, { jobId: row.id, attempts: 1, removeOnComplete: true, removeOnFail: true });
+    await simQueue(deps).add(
+      "build",
+      { momentId: id },
+      { jobId: row.id, attempts: 1, removeOnComplete: true, removeOnFail: true },
+    );
     return { clipId: row.id, status: row.status };
   });
 
@@ -141,8 +157,17 @@ export default async function simRoutes(app: FastifyInstance, deps: Deps): Promi
     const { id } = params(req, IdParam);
     const [c] = await db.select().from(simClips).where(eq(simClips.id, id));
     if (!c) throw err("NOT_FOUND", "Clip not found");
-    const url = c.status === "ready" && c.objectKey ? await storage.presign(c.objectKey, CLIP_URL_TTL_S) : null;
-    return { id: c.id, momentId: c.momentId, status: c.status, url, error: c.error ?? null, fps: c.fps, frameCount: c.frameCount ?? null };
+    const url =
+      c.status === "ready" && c.objectKey ? await storage.presign(c.objectKey, CLIP_URL_TTL_S) : null;
+    return {
+      id: c.id,
+      momentId: c.momentId,
+      status: c.status,
+      url,
+      error: c.error ?? null,
+      fps: c.fps,
+      frameCount: c.frameCount ?? null,
+    };
   });
 
   app.addHook("onClose", async () => {

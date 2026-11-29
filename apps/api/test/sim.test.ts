@@ -13,6 +13,10 @@ let sourceId: string;
 let momentIds: string[] = [];
 
 beforeAll(async () => {
+  // A db index in REDIS_URL (e.g. redis://localhost:6379/3 from a workstream .env) wins over the harness'
+  // `redisDb` option in ioredis, which would point this file at the dev db (where a live sim-worker consumes
+  // the queue and flushdb wipes dev streams). Strip it so the harness really uses db 24.
+  if (process.env.REDIS_URL) process.env.REDIS_URL = process.env.REDIS_URL.replace(/\/\d+$/, "");
   h = await createHarness({ redisDb: 24 });
   queue = new Queue(QUEUES.sim, { connection: h.redis });
   await queue.obliterate({ force: true });
@@ -44,9 +48,36 @@ beforeAll(async () => {
   const ms = await h.db
     .insert(simMoments)
     .values([
-      { sourceId, kind: "goal", period: 1, tStartMs: 10_000, tEndMs: 26_000, label: "1' Player 9", teamSide: "home", sort: 0 },
-      { sourceId, kind: "shot", period: 2, tStartMs: 90_000, tEndMs: 106_000, label: "50' Player 4", teamSide: "away", sort: 1 },
-      { sourceId, kind: "shot", period: 2, tStartMs: 190_000, tEndMs: 206_000, label: "52' Player 5", teamSide: "away", sort: 2 },
+      {
+        sourceId,
+        kind: "goal",
+        period: 1,
+        tStartMs: 10_000,
+        tEndMs: 26_000,
+        label: "1' Player 9",
+        teamSide: "home",
+        sort: 0,
+      },
+      {
+        sourceId,
+        kind: "shot",
+        period: 2,
+        tStartMs: 90_000,
+        tEndMs: 106_000,
+        label: "50' Player 4",
+        teamSide: "away",
+        sort: 1,
+      },
+      {
+        sourceId,
+        kind: "shot",
+        period: 2,
+        tStartMs: 190_000,
+        tEndMs: 206_000,
+        label: "52' Player 5",
+        teamSide: "away",
+        sort: 2,
+      },
     ])
     .returning({ id: simMoments.id });
   momentIds = ms.map((m) => m.id);
@@ -66,7 +97,10 @@ describe("sim routes", () => {
     const list = all.json() as { provider: string; momentCount: number; matchDate: string | null }[];
     expect(list).toHaveLength(2);
     expect(list.find((s) => s.provider === "metrica")?.momentCount).toBe(3);
-    expect(list.find((s) => s.provider === "statsbomb")).toMatchObject({ momentCount: 0, matchDate: "2022-12-18" });
+    expect(list.find((s) => s.provider === "statsbomb")).toMatchObject({
+      momentCount: 0,
+      matchDate: "2022-12-18",
+    });
     const only = (await c.get("/api/sim/sources?provider=statsbomb")).json() as unknown[];
     expect(only).toHaveLength(1);
     expect((await c.get("/api/sim/sources?provider=nope")).json().error.code).toBe("VALIDATION");
@@ -81,7 +115,9 @@ describe("sim routes", () => {
     expect(ms[0]).toMatchObject({ kind: "goal", provider: "metrica", clip: null });
     const goals = (await c.get("/api/sim/moments?kind=goal")).json() as unknown[];
     expect(goals).toHaveLength(1);
-    expect((await c.get("/api/sim/sources/00000000-0000-0000-0000-000000000000/moments")).statusCode).toBe(404);
+    expect((await c.get("/api/sim/sources/00000000-0000-0000-0000-000000000000/moments")).statusCode).toBe(
+      404,
+    );
     expect((await c.get("/api/sim/sources/not-a-uuid/moments")).statusCode).toBe(400);
   });
 
@@ -105,7 +141,10 @@ describe("sim routes", () => {
     const clip = await c.get(`/api/sim/clips/${b1.clipId}`);
     expect(clip.json()).toMatchObject({ id: b1.clipId, momentId: id, status: "queued", url: null });
 
-    const listed = (await c.get(`/api/sim/sources/${sourceId}/moments`)).json() as { id: string; clip: unknown }[];
+    const listed = (await c.get(`/api/sim/sources/${sourceId}/moments`)).json() as {
+      id: string;
+      clip: unknown;
+    }[];
     expect(listed.find((m) => m.id === id)?.clip).toEqual({ id: b1.clipId, status: "queued" });
   });
 
@@ -114,7 +153,10 @@ describe("sim routes", () => {
     const id = momentIds[1]!;
     const key = `sim/clips/${id}.json.gz`;
     await storage.put(key, Buffer.from("{}"), "application/json");
-    const [row] = await h.db.insert(simClips).values({ momentId: id, status: "ready", objectKey: key, frameCount: 476 }).returning();
+    const [row] = await h.db
+      .insert(simClips)
+      .values({ momentId: id, status: "ready", objectKey: key, frameCount: 476 })
+      .returning();
     const before = await queue.count();
     const t = performance.now();
     const r = await c.post(`/api/sim/moments/${id}/build`);
@@ -122,7 +164,11 @@ describe("sim routes", () => {
     expect(r.json()).toEqual({ clipId: row!.id, status: "ready" });
     expect(ms).toBeLessThan(1000);
     expect(await queue.count()).toBe(before);
-    const g = (await c.get(`/api/sim/clips/${row!.id}`)).json() as { status: string; url: string; frameCount: number };
+    const g = (await c.get(`/api/sim/clips/${row!.id}`)).json() as {
+      status: string;
+      url: string;
+      frameCount: number;
+    };
     expect(g.status).toBe("ready");
     expect(g.frameCount).toBe(476);
     expect(g.url).toContain(key);
@@ -134,7 +180,10 @@ describe("sim routes", () => {
   it("failed clip is re-queued on build", async () => {
     const { c } = await registerUser(h.app);
     const id = momentIds[2]!;
-    const [row] = await h.db.insert(simClips).values({ momentId: id, status: "failed", error: "boom" }).returning();
+    const [row] = await h.db
+      .insert(simClips)
+      .values({ momentId: id, status: "failed", error: "boom" })
+      .returning();
     const r = await c.post(`/api/sim/moments/${id}/build`);
     expect(r.json()).toEqual({ clipId: row!.id, status: "queued" });
     const [after] = await h.db.select().from(simClips).where(eq(simClips.id, row!.id));

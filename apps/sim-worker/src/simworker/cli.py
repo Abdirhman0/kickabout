@@ -17,7 +17,7 @@ from .providers.base import SourceRecord
 PROVIDERS = {"skillcorner": skillcorner, "metrica": metrica, "statsbomb": statsbomb, "pff": pff}
 
 
-def cmd_catalog(providers: list[str]) -> int:
+def cmd_catalog(providers: list[str], emit_all: bool = False) -> int:
     s = load_settings()
     log = logging.getLogger("simworker.catalog")
     log.info("DATA_DIR=%s", s.data_dir)
@@ -35,7 +35,7 @@ def cmd_catalog(providers: list[str]) -> int:
         records.extend(got)
     conn = db.connect(s.database_url)
     try:
-        res = db.write_catalog(conn, records)
+        res = db.write_catalog(conn, records, emit_all=emit_all)
     finally:
         conn.close()
     print(
@@ -68,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("catalog", help="download open datasets (cached) and write sim_sources + sim_moments")
     c.add_argument("--providers", default="skillcorner,metrica,statsbomb,pff")
+    c.add_argument("--emit-all", action="store_true", help="re-emit ev:entity for every moment (search re-index)")
     b = sub.add_parser("build", help="build one clip synchronously (debugging)")
     b.add_argument("moment_id")
     sub.add_parser("worker", help="run the BullMQ consumer + health server")
@@ -77,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         unknown = [n for n in names if n not in PROVIDERS]
         if unknown:
             p.error(f"unknown providers: {unknown}")
-        return cmd_catalog(names)
+        return cmd_catalog(names, a.emit_all)
     if a.cmd == "build":
         return cmd_build(a.moment_id)
     return cmd_worker()

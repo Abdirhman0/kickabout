@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, Tag } from "lucide-react";
 import { cx } from "../primitives.tsx";
-import { PITCH, fitPitch, formatClock, sampleAt, textOn, type DecodedClip, type PitchTransform } from "./decode.ts";
+import {
+  PITCH,
+  fitPitch,
+  formatClock,
+  sampleAt,
+  textOn,
+  type DecodedClip,
+  type PitchTransform,
+} from "./decode.ts";
 
 export type ReplayLabels = {
   play: string;
@@ -291,7 +299,10 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
     apply();
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(apply) : null;
     ro?.observe(wrap);
-    const mq = typeof matchMedia === "function" ? matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`) : null;
+    const mq =
+      typeof matchMedia === "function"
+        ? matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+        : null;
     mq?.addEventListener?.("change", apply);
     return () => {
       ro?.disconnect();
@@ -385,12 +396,19 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
       <div className="flex items-center gap-4 text-[13px] text-text-md">
         {(["home", "away"] as const).map((side) => (
           <span key={side} className="inline-flex items-center gap-2">
-            <span aria-hidden className="inline-block size-3 rounded-full border border-line" style={{ backgroundColor: doc.teams[side].color }} />
+            <span
+              aria-hidden
+              className="inline-block size-3 rounded-full border border-line"
+              style={{ backgroundColor: doc.teams[side].color }}
+            />
             {doc.teams[side].name}
           </span>
         ))}
         {clip.freeze && (
-          <span className="ms-auto inline-flex items-center h-5 px-1.5 rounded-sm border border-line text-text-md text-[12px]" data-testid="freeze-label">
+          <span
+            className="ms-auto inline-flex items-center h-5 px-1.5 rounded-sm border border-line text-text-md text-[12px]"
+            data-testid="freeze-label"
+          >
             {labels.freezeFrame}
           </span>
         )}
@@ -406,13 +424,31 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
       </div>
       {!clip.freeze && (
         <div className="flex flex-wrap items-center gap-2" dir="ltr">
-          <button type="button" className={btn} onClick={toggle} aria-label={playing ? labels.pause : labels.play} aria-pressed={playing}>
+          <button
+            type="button"
+            className={btn}
+            onClick={toggle}
+            aria-label={playing ? labels.pause : labels.play}
+            aria-pressed={playing}
+          >
             {playing ? <Pause size={16} strokeWidth={1.5} /> : <Play size={16} strokeWidth={1.5} />}
           </button>
-          <button type="button" className={btn} onClick={() => step(-1)} aria-label={labels.stepBack} disabled={uiFrame <= 0}>
+          <button
+            type="button"
+            className={btn}
+            onClick={() => step(-1)}
+            aria-label={labels.stepBack}
+            disabled={uiFrame <= 0}
+          >
             <ChevronLeft size={16} strokeWidth={1.5} />
           </button>
-          <button type="button" className={btn} onClick={() => step(1)} aria-label={labels.stepForward} disabled={uiFrame >= last}>
+          <button
+            type="button"
+            className={btn}
+            onClick={() => step(1)}
+            aria-label={labels.stepForward}
+            disabled={uiFrame >= last}
+          >
             <ChevronRight size={16} strokeWidth={1.5} />
           </button>
           <div className="relative flex-1 min-w-40 h-8 flex items-center">
@@ -435,7 +471,10 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
                 key={i}
                 aria-hidden
                 title={labels.markers[m.type] ?? m.label}
-                className={cx("absolute top-0 h-2 w-0.5 pointer-events-none", m.type === "goal" ? "bg-goal" : "bg-text-md")}
+                className={cx(
+                  "absolute top-0 h-2 w-0.5 pointer-events-none",
+                  m.type === "goal" ? "bg-goal" : "bg-text-md",
+                )}
                 style={{ insetInlineStart: `calc(${(last ? m.f / last : 0) * 100}% - 1px)` }}
               />
             ))}
@@ -451,13 +490,22 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
                 role="radio"
                 aria-checked={speed === s}
                 onClick={() => setSpeed(s)}
-                className={cx(btn, "rounded-none first:rounded-s-sm last:rounded-e-sm -ms-px first:ms-0 font-mono", speed === s && "border-turf text-turf")}
+                className={cx(
+                  btn,
+                  "rounded-none first:rounded-s-sm last:rounded-e-sm -ms-px first:ms-0 font-mono",
+                  speed === s && "border-turf text-turf",
+                )}
               >
                 {s}×
               </button>
             ))}
           </div>
-          <button type="button" className={cx(btn, names && "border-turf text-turf")} onClick={() => setNames((v) => !v)} aria-pressed={names}>
+          <button
+            type="button"
+            className={cx(btn, names && "border-turf text-turf")}
+            onClick={() => setNames((v) => !v)}
+            aria-pressed={names}
+          >
             <Tag size={16} strokeWidth={1.5} />
             <span className="ms-1">{labels.names}</span>
           </button>
@@ -465,7 +513,12 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
       )}
       {clip.freeze && (
         <div className="flex items-center gap-2">
-          <button type="button" className={cx(btn, names && "border-turf text-turf")} onClick={() => setNames((v) => !v)} aria-pressed={names}>
+          <button
+            type="button"
+            className={cx(btn, names && "border-turf text-turf")}
+            onClick={() => setNames((v) => !v)}
+            aria-pressed={names}
+          >
             <Tag size={16} strokeWidth={1.5} />
             <span className="ms-1">{labels.names}</span>
           </button>

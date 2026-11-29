@@ -186,3 +186,15 @@ def test_helpers() -> None:
     assert len(u) == 26 and u.isalnum()
     env = envelope("entity.upserted", "id1", {"type": "moment", "id": "id1"})
     assert env["source"] == "historic" and env["seq"] == 0 and env["occurredAt"].endswith("Z")
+
+
+def test_build_trims_untracked_lead_in() -> None:
+    tr = synthetic_track()
+    tr.pos[: 20 * 10] = np.nan  # nothing tracked before 20 s
+    a, b = window_for_event(30_000)
+    doc = build_from_track(tr, MomentSpec("m2", "goal", 1, a, b, "x"), "t")
+    assert doc["t0Ms"] == 20_000
+    assert doc["frameCount"] == (35_000 - 20_000) // 40 + 1
+    assert doc["markers"][0]["f"] == 10_000 // 40
+    frames = decode_frames(doc["frames"], len(doc["entities"]))
+    assert np.isfinite(frames[0, 1:, 0]).any()

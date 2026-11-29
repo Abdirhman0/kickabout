@@ -41,7 +41,9 @@ function Segmented<T extends string>({
               className={cx(
                 "h-7 px-2 rounded-sm border text-[13px] transition-colors duration-[120ms]",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turf",
-                on ? "border-turf text-turf" : "border-line text-text-md hover:text-text-hi hover:border-text-lo",
+                on
+                  ? "border-turf text-turf"
+                  : "border-line text-text-md hover:text-text-hi hover:border-text-lo",
               )}
             >
               {render(o)}
@@ -58,7 +60,11 @@ export function MomentsPage() {
   const { t } = useTranslation("sim");
   const [provider, setProvider] = useState<SimProvider | undefined>();
   const [kind, setKind] = useState<SimMomentKind | undefined>();
-  const sources = useQuery({ queryKey: simKeys.sources, queryFn: () => get<SimSource[]>("/sim/sources"), staleTime: 60_000 });
+  const sources = useQuery({
+    queryKey: simKeys.sources,
+    queryFn: () => get<SimSource[]>("/sim/sources"),
+    staleTime: 60_000,
+  });
   const moments = useQuery({
     queryKey: simKeys.moments({ provider, kind }),
     queryFn: () => get<SimMoment[]>(`/sim/moments${qs({ provider, kind, limit: 500 })}`),
@@ -70,7 +76,9 @@ export function MomentsPage() {
     <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 py-6 flex flex-col gap-5">
       <header className="flex flex-col gap-1">
         <div className="flex items-center gap-3">
-          <h1 className="font-display uppercase tracking-[0.04em] text-[24px] leading-[1.1] text-text-hi">{t("pages.MomentsPage")}</h1>
+          <h1 className="font-display uppercase tracking-[0.04em] text-[24px] leading-[1.1] text-text-hi">
+            {t("pages.MomentsPage")}
+          </h1>
           <Chip tone="info">{t("openData")}</Chip>
         </div>
         <p className="text-[14px] text-text-md">{t("subtitle")}</p>
@@ -83,12 +91,22 @@ export function MomentsPage() {
           onChange={setProvider}
           render={(v) => (v ? t(`provider.${v}`) : t("filters.all"))}
         />
-        <Segmented label={t("filters.kind")} value={kind} options={KINDS} onChange={setKind} render={(v) => (v ? t(`kind.${v}`) : t("filters.all"))} />
+        <Segmented
+          label={t("filters.kind")}
+          value={kind}
+          options={KINDS}
+          onChange={setKind}
+          render={(v) => (v ? t(`kind.${v}`) : t("filters.all"))}
+        />
       </div>
       {sources.isPending || moments.isPending ? (
         <LoadingState label={t("common:state.loading")} />
       ) : sources.isError || moments.isError ? (
-        <ErrorState text={t("common:state.error")} retryLabel={t("common:state.retry")} onRetry={() => void Promise.all([sources.refetch(), moments.refetch()])} />
+        <ErrorState
+          text={t("common:state.error")}
+          retryLabel={t("common:state.retry")}
+          onRetry={() => void Promise.all([sources.refetch(), moments.refetch()])}
+        />
       ) : !sources.data.length ? (
         <EmptyState text={t("emptyCatalog")} />
       ) : !moments.data.length ? (

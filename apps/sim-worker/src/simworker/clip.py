@@ -205,6 +205,15 @@ def build_from_track(track: Track, moment: MomentSpec, title: str) -> dict[str, 
     ents = [track.entities[i] for i in keep]
     mask = np.array([e.get("k") == "p" for e in ents], dtype=bool)
     rs = smooth(rs, mask, SMOOTH_WINDOW)
+    # Trim leading/trailing frames with no player at all (broadcast tracking gaps, e.g. replays on TV).
+    any_player = np.isfinite(rs[:, mask, 0]).any(axis=1) if mask.any() else np.ones(rs.shape[0], dtype=bool)
+    live = np.nonzero(any_player)[0]
+    if live.size == 0:
+        raise ValueError(f"no player positions for moment {moment.id}")
+    first, last = int(live[0]), int(live[-1])
+    rs = rs[first : last + 1]
+    grid = grid[first : last + 1]
+    t0 = int(grid[0])
     ev_f = round((moment.event_ms - t0) * OUT_FPS / 1000)
     ev_f = max(0, min(int(grid.shape[0]) - 1, ev_f))
     marker: Marker = {"f": ev_f, "type": moment.kind, "label": marker_label(moment)}

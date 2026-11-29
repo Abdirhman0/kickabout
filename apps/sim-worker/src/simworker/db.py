@@ -48,8 +48,13 @@ def _link_fixture(cur: psycopg.Cursor[dict[str, Any]], rec: SourceRecord) -> str
     return str(row["id"]) if row else None
 
 
-def write_catalog(conn: psycopg.Connection[dict[str, Any]], records: list[SourceRecord]) -> CatalogResult:
-    """Upsert sources and moments; one ev:entity outbox row per new or changed moment (same transaction)."""
+def write_catalog(
+    conn: psycopg.Connection[dict[str, Any]], records: list[SourceRecord], *, emit_all: bool = False
+) -> CatalogResult:
+    """Upsert sources and moments; one ev:entity outbox row per new or changed moment (same transaction).
+
+    `emit_all` re-emits ev:entity for unchanged moments too (search re-index).
+    """
     res = CatalogResult()
     with conn.transaction(), conn.cursor() as cur:
         for rec in records:
@@ -114,13 +119,14 @@ def write_catalog(conn: psycopg.Connection[dict[str, Any]], records: list[Source
                         and existing["team_side"] == m.team_side
                         and existing["t_end_ms"] == m.t_end_ms
                     )
-                    if unchanged:
+                    if unchanged and not emit_all:
                         res.moments_total += 1
                         continue
-                    cur.execute(
-                        "update sim_moments set label = %s, sort = %s, team_side = %s, t_end_ms = %s where id = %s",
-                        (m.label, m.sort, m.team_side, m.t_end_ms, moment_id),
-                    )
+                    if not unchanged:
+                        cur.execute(
+                            "update sim_moments set label = %s, sort = %s, team_side = %s, t_end_ms = %s where id = %s",
+                            (m.label, m.sort, m.team_side, m.t_end_ms, moment_id),
+                        )
                 res.moments_total += 1
                 env = envelope(TYPE_ENTITY_UPSERTED, moment_id, {"type": "moment", "id": moment_id})
                 cur.execute(

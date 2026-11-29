@@ -63,7 +63,8 @@ export function decodeClip(doc: ClipDocument): DecodedClip {
   if (doc.v !== 1) throw new Error(`unsupported clip version ${String(doc.v)}`);
   const entityCount = doc.entities.length;
   const positions = decodeFrames(doc.frames);
-  if (entityCount === 0 || positions.length % (entityCount * 2) !== 0) throw new Error("frames do not match entities");
+  if (entityCount === 0 || positions.length % (entityCount * 2) !== 0)
+    throw new Error("frames do not match entities");
   const frameCount = positions.length / (entityCount * 2);
   const fps = doc.fps > 0 ? doc.fps : 25;
   return {
@@ -102,7 +103,11 @@ export async function fetchClip(url: string, init?: RequestInit): Promise<Decode
  * Interpolated positions at fractional frame `t` into `out` (entityCount × 2).
  * When one bracketing sample is missing the other one is used; both missing → NaN.
  */
-export function sampleAt(clip: DecodedClip, t: number, out: Float32Array = new Float32Array(clip.entityCount * 2)): Float32Array {
+export function sampleAt(
+  clip: DecodedClip,
+  t: number,
+  out: Float32Array = new Float32Array(clip.entityCount * 2),
+): Float32Array {
   const last = clip.frameCount - 1;
   const tc = Math.max(0, Math.min(last, t));
   const f0 = Math.floor(tc);
@@ -166,7 +171,12 @@ export const PITCH = {
   goalDepth: 1.5,
 } as const;
 
-export type PitchTransform = { scale: number; ox: number; oy: number; toPx: (x: number, y: number) => [number, number] };
+export type PitchTransform = {
+  scale: number;
+  ox: number;
+  oy: number;
+  toPx: (x: number, y: number) => [number, number];
+};
 
 /** Fit a 105 × 68 pitch (+ margin metres) into w × h CSS px; y up in metres → y down on canvas. */
 export function fitPitch(w: number, h: number, marginM = 3): PitchTransform {

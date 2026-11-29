@@ -1,7 +1,17 @@
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { ClipDocument } from "@pw/contracts";
-import { MISSING, decodeClip, decodeFrames, encodeFrames, fitPitch, formatClock, parseClipBytes, sampleAt, textOn } from "./decode.ts";
+import {
+  MISSING,
+  decodeClip,
+  decodeFrames,
+  encodeFrames,
+  fitPitch,
+  formatClock,
+  parseClipBytes,
+  sampleAt,
+  textOn,
+} from "./decode.ts";
 
 /** 3 frames × 2 entities (ball, one player). */
 function doc(frames: number[], extra: Partial<ClipDocument> = {}): ClipDocument {
@@ -35,7 +45,11 @@ describe("replay decoder", () => {
   it("round-trips encode → decode within 5 cm", () => {
     const src = [1.234, -4.56, Number.NaN, Number.NaN, 52.5, -34, 0.04, 0.06];
     const out = decodeFrames(encodeFrames(src));
-    src.forEach((s, i) => (Number.isNaN(s) ? expect(Number.isNaN(out[i])).toBe(true) : expect(Math.abs(out[i]! - s)).toBeLessThanOrEqual(0.05)));
+    src.forEach((s, i) =>
+      Number.isNaN(s)
+        ? expect(Number.isNaN(out[i])).toBe(true)
+        : expect(Math.abs(out[i]! - s)).toBeLessThanOrEqual(0.05),
+    );
   });
 
   it("decodeClip derives frame count, duration and freeze mode", () => {

@@ -11,7 +11,11 @@ import { MomentGroups, simKeys } from "./MomentList.tsx";
  */
 export function ReplayTab({ simSourceId }: { simSourceId: string }) {
   const { t } = useTranslation("sim");
-  const sources = useQuery({ queryKey: simKeys.sources, queryFn: () => get<SimSource[]>("/sim/sources"), staleTime: 60_000 });
+  const sources = useQuery({
+    queryKey: simKeys.sources,
+    queryFn: () => get<SimSource[]>("/sim/sources"),
+    staleTime: 60_000,
+  });
   const moments = useQuery({
     queryKey: ["sim", "source-moments", simSourceId],
     queryFn: () => get<SimMoment[]>(`/sim/sources/${simSourceId}/moments`),
@@ -19,7 +23,13 @@ export function ReplayTab({ simSourceId }: { simSourceId: string }) {
   });
   if (sources.isPending || moments.isPending) return <LoadingState label={t("common:state.loading")} />;
   if (sources.isError || moments.isError)
-    return <ErrorState text={t("common:state.error")} retryLabel={t("common:state.retry")} onRetry={() => void moments.refetch()} />;
+    return (
+      <ErrorState
+        text={t("common:state.error")}
+        retryLabel={t("common:state.retry")}
+        onRetry={() => void moments.refetch()}
+      />
+    );
   const source = sources.data.filter((s) => s.id === simSourceId);
   if (!source.length || !moments.data.length) return <EmptyState text={t("tab.empty")} />;
   return <MomentGroups sources={source} moments={moments.data} />;

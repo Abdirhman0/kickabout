@@ -11,7 +11,13 @@ export const simKeys = {
   moments: (f: Record<string, string | undefined>) => ["sim", "moments", f] as const,
 };
 
-const KIND_TONE = { goal: "goal", shot: "default", chance: "info", highlight: "info", freeze_frame: "default" } as const;
+const KIND_TONE = {
+  goal: "goal",
+  shot: "default",
+  chance: "info",
+  highlight: "info",
+  freeze_frame: "default",
+} as const;
 
 export function useReplayLabels(): ReplayLabels {
   const { t } = useTranslation("sim");
@@ -38,13 +44,28 @@ export function useReplayLabels(): ReplayLabels {
   );
 }
 
-function LoadButton({ moment, state, onLoad }: { moment: SimMoment; state: LoadState | undefined; onLoad: () => void }) {
+function LoadButton({
+  moment,
+  state,
+  onLoad,
+}: {
+  moment: SimMoment;
+  state: LoadState | undefined;
+  onLoad: () => void;
+}) {
   const { t } = useTranslation("sim");
   const s = state ?? { status: "idle" as const };
   if (s.status === "queued" || s.status === "processing" || s.status === "fetching") {
     return (
-      <span className="inline-flex items-center gap-2 h-7 text-[13px] text-warn" role="status" aria-live="polite">
-        <span aria-hidden className="inline-block size-1.5 rounded-full bg-warn animate-pulse motion-reduce:animate-none" />
+      <span
+        className="inline-flex items-center gap-2 h-7 text-[13px] text-warn"
+        role="status"
+        aria-live="polite"
+      >
+        <span
+          aria-hidden
+          className="inline-block size-1.5 rounded-full bg-warn animate-pulse motion-reduce:animate-none"
+        />
         {t(`build.${s.status}`)}
       </span>
     );
@@ -68,15 +89,28 @@ function LoadButton({ moment, state, onLoad }: { moment: SimMoment; state: LoadS
   );
 }
 
-export function MomentCard({ moment, state, onLoad }: { moment: SimMoment; state: LoadState | undefined; onLoad: () => void }) {
+export function MomentCard({
+  moment,
+  state,
+  onLoad,
+}: {
+  moment: SimMoment;
+  state: LoadState | undefined;
+  onLoad: () => void;
+}) {
   const { t } = useTranslation("sim");
   return (
-    <li className="flex items-center gap-3 border-b border-line last:border-b-0 py-2 min-h-11" data-testid="moment-card">
+    <li
+      className="flex items-center gap-3 border-b border-line last:border-b-0 py-2 min-h-11"
+      data-testid="moment-card"
+    >
       <Chip tone={KIND_TONE[moment.kind]} className="shrink-0">
         {t(`kind.${moment.kind}`)}
       </Chip>
       <div className="min-w-0 flex-1">
-        <p className="text-[14px] text-text-hi truncate">{moment.label}</p>
+        <p className="text-[14px] text-text-hi truncate">
+          <bdi>{moment.label}</bdi>
+        </p>
         <p className="text-[12px] text-text-lo">
           {t("moment.half", { n: moment.period })}
           {moment.teamSide !== "none" && <> · {t(`side.${moment.teamSide}`)}</>}
@@ -103,9 +137,11 @@ export function ReplayDialog({ open, onClose }: { open: OpenReplay | null; onClo
             <>
               <div className="flex items-start gap-3 mb-3">
                 <div className="min-w-0 flex-1">
-                  <Dialog.Title className="font-display uppercase tracking-[0.04em] text-[20px] text-text-hi truncate">{open.moment.sourceTitle}</Dialog.Title>
+                  <Dialog.Title className="font-display uppercase tracking-[0.04em] text-[20px] text-text-hi truncate">
+                    <bdi>{open.moment.sourceTitle}</bdi>
+                  </Dialog.Title>
                   <p className="text-[13px] text-text-md">
-                    {t(`kind.${open.moment.kind}`)} · {open.moment.label}
+                    {t(`kind.${open.moment.kind}`)} · <bdi>{open.moment.label}</bdi>
                   </p>
                 </div>
                 <Dialog.Close asChild>
@@ -133,24 +169,46 @@ export function MomentGroups({ sources, moments }: { sources: SimSource[]; momen
     for (const mo of moments) m.set(mo.sourceId, [...(m.get(mo.sourceId) ?? []), mo]);
     return m;
   }, [moments]);
-  const fmt = useMemo(() => new Intl.DateTimeFormat(i18n.language === "ar" ? "ar-KW-u-nu-latn" : i18n.language, { dateStyle: "medium" }), [i18n.language]);
+  const fmt = useMemo(
+    () =>
+      new Intl.DateTimeFormat(i18n.language === "ar" ? "ar-KW-u-nu-latn" : i18n.language, {
+        dateStyle: "medium",
+      }),
+    [i18n.language],
+  );
   const visible = sources.filter((s) => bySource.has(s.id));
   return (
     <>
       <div className="flex flex-col gap-4">
         {visible.map((s) => (
-          <section key={s.id} className="bg-bg-1 border border-line rounded-md" aria-labelledby={`src-${s.id}`}>
+          <section
+            key={s.id}
+            className="bg-bg-1 border border-line rounded-md"
+            aria-labelledby={`src-${s.id}`}
+          >
             <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 border-b border-line">
-              <h2 id={`src-${s.id}`} className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi">
-                {s.title}
+              <h2
+                id={`src-${s.id}`}
+                className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi"
+              >
+                <bdi>{s.title}</bdi>
               </h2>
               <span className="text-[12px] text-text-md">{t(`provider.${s.provider}`)}</span>
-              <span className="text-[12px] text-text-lo">{s.matchDate ? fmt.format(new Date(`${s.matchDate}T12:00:00Z`)) : t("moment.undated")}</span>
-              <span className="ms-auto text-[12px] text-text-lo">{t("moment.momentCount", { count: bySource.get(s.id)?.length ?? 0 })}</span>
+              <span className="text-[12px] text-text-lo">
+                {s.matchDate ? fmt.format(new Date(`${s.matchDate}T12:00:00Z`)) : t("moment.undated")}
+              </span>
+              <span className="ms-auto text-[12px] text-text-lo">
+                {t("moment.momentCount", { count: bySource.get(s.id)?.length ?? 0 })}
+              </span>
             </header>
             <ul className={cx("px-4")}>
               {(bySource.get(s.id) ?? []).map((m) => (
-                <MomentCard key={m.id} moment={m} state={loader.states[m.id]} onLoad={() => void loader.load(m)} />
+                <MomentCard
+                  key={m.id}
+                  moment={m}
+                  state={loader.states[m.id]}
+                  onLoad={() => void loader.load(m)}
+                />
               ))}
             </ul>
             <p className="px-4 py-2 border-t border-line text-[12px] text-text-lo">
