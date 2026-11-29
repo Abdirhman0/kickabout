@@ -130,7 +130,7 @@ services:
   web:
     profiles: ["apps"]
     build: { context: .., dockerfile: infra/web.Dockerfile }
-    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:80/healthz"], interval: 5s, timeout: 3s, retries: 30 }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/healthz"], interval: 5s, timeout: 3s, retries: 30 }
 
   caddy:
     profiles: ["apps"]

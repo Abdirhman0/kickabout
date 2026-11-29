@@ -8,3 +8,5 @@ data/raw
 playwright-report
 test-results
 .env
+.claude
+e2e
