@@ -4,6 +4,7 @@ import auth from "./auth/routes.ts";
 import live from "./live/routes.ts";
 import dev from "./dev/routes.ts";
 import reference from "./reference/routes.ts";
+import discover from "./discover/routes.ts";
 import search from "./search/routes.ts";
 import graph from "./graph/routes.ts";
 import sim from "./sim/routes.ts";
@@ -15,5 +16,5 @@ export type Module = (app: FastifyInstance, deps: Deps) => Promise<void>;
 export type Job = { name: string; everyMs: number; run: (deps: Deps) => Promise<void> };
 
 /** Each workstream owns its module folder; this list is the only shared touch point. */
-export const modules: Module[] = [auth, live, dev, reference, search, graph, sim, play, owner];
+export const modules: Module[] = [auth, live, dev, reference, search, graph, discover, sim, play, owner];
 export const jobs: Job[] = [...playJobs];

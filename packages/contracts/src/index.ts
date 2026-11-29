@@ -8,6 +8,7 @@ export * from "./notify.ts";
 export * from "./reference.ts";
 export * from "./graph.ts";
 export * from "./search.ts";
+export * from "./discover.ts";
 export * from "./sim.ts";
 export * from "./play.ts";
 export * from "./owner.ts";
