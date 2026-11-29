@@ -160,9 +160,22 @@ export async function runLayout(opts: { log: Log; iterations?: number; databaseU
   const g = layoutWorld(nodes, edges, opts.iterations ?? 300, opts.log);
   const { nodesBin, edgesBin, meta } = encodeWorld(nodes, edges, g, threshold);
   const metaJson = JSON.stringify(meta);
-  await storage.put(GRAPH_KEYS.nodes, nodesBin, "application/octet-stream", { CacheControl: "public, max-age=300" });
-  await storage.put(GRAPH_KEYS.edges, edgesBin, "application/octet-stream", { CacheControl: "public, max-age=300" });
-  await storage.put(GRAPH_KEYS.meta, metaJson, "application/json", { CacheControl: "public, max-age=300" });
+  // MinIO occasionally resets connections under load: retry each upload (the layout itself took minutes)
+  const put = async (key: string, body: Buffer | string, type: string) => {
+    for (let a = 1; ; a++) {
+      try {
+        return await storage.put(key, body, type, { CacheControl: "public, max-age=300" });
+      } catch (e) {
+        if (a >= 5) throw e;
+        opts.log("upload retry", { key, attempt: a, error: (e as Error).message });
+        await new Promise((r) => setTimeout(r, 2000 * a));
+      }
+    }
+  };
+  // meta last: the manifest only advertises a version once its binaries are in place
+  await put(GRAPH_KEYS.nodes, nodesBin, "application/octet-stream");
+  await put(GRAPH_KEYS.edges, edgesBin, "application/octet-stream");
+  await put(GRAPH_KEYS.meta, metaJson, "application/json");
   const counts = Object.fromEntries(NODE_TYPES.map((t) => [t, nodes.filter((x) => x.type === t).length]));
   opts.log("graph exported", { version: meta.version, nodes: meta.nodeCount, edges: meta.edgeCount, threshold, counts, bytes: { nodes: nodesBin.length, edges: edgesBin.length, meta: metaJson.length }, ms: Date.now() - t0 });
   return meta;

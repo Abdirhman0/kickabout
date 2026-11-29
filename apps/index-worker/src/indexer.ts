@@ -22,12 +22,12 @@ export async function rebuild(sql: Sql, client: Meilisearch, opts: { uid?: strin
   for (const type of SEARCH_TYPES) {
     if (type === "player") {
       let n = 0;
-      const pending: Promise<unknown>[] = [];
+      // one batch at a time: enqueuing all batches lets Meilisearch auto-batch them into one huge indexing
+      // job, which OOM-killed the 2 GB Docker VM (and Postgres/MinIO with it) at ~217 k players
       await playerDocs(sql, undefined, async (docs) => {
         n += docs.length;
-        pending.push(client.index(tmp).addDocuments(docs).waitTask({ timeout: 600_000 }));
+        await client.index(tmp).addDocuments(docs).waitTask({ timeout: 600_000 });
       });
-      await Promise.all(pending);
       counts[type] = n;
       continue;
     }
@@ -36,7 +36,7 @@ export async function rebuild(sql: Sql, client: Meilisearch, opts: { uid?: strin
     counts[type] = docs.length;
   }
   // Meilisearch 1.15 rejects the client-side `rename` field (added in later servers), so it is omitted
-  await client.swapIndexes([{ indexes: [uid, tmp] } as unknown as IndexSwap]).waitTask();
+  await client.swapIndexes([{ indexes: [uid, tmp] } as unknown as IndexSwap]).waitTask({ timeout: 120_000 });
   await client.deleteIndexIfExists(tmp);
   opts.log?.("index rebuilt", { uid, counts, ms: Date.now() - t0 });
   return counts;
@@ -55,15 +55,15 @@ export async function syncEntity(sql: Sql, client: Meilisearch, type: SearchType
   if (!dbId) return { upserted: 0, deleted: 0 };
   const docs = await BUILDERS[type](sql, dbId);
   if (docs.length) {
-    await client.index(uid).addDocuments(docs).waitTask();
+    await client.index(uid).addDocuments(docs).waitTask({ timeout: 120_000 });
     return { upserted: docs.length, deleted: 0 };
   }
-  await client.index(uid).deleteDocument(uidOf(type, dbId)).waitTask();
+  await client.index(uid).deleteDocument(uidOf(type, dbId)).waitTask({ timeout: 120_000 });
   return { upserted: 0, deleted: 1 };
 }
 
 export async function deleteEntity(client: Meilisearch, type: SearchType, id: string, uid = indexName()) {
-  await client.index(uid).deleteDocument(uidOf(type, id)).waitTask();
+  await client.index(uid).deleteDocument(uidOf(type, id)).waitTask({ timeout: 120_000 });
 }
 
 /** ev:fixture: (re)index the fixture while live, and refresh isLive on both teams (canonical ids). */

@@ -39,7 +39,7 @@ export async function ensureIndex(client: Meilisearch, uid = indexName(), settin
   try {
     await client.getIndex(uid);
   } catch {
-    await client.createIndex(uid, { primaryKey: "uid" }).waitTask();
+    await client.createIndex(uid, { primaryKey: "uid" }).waitTask({ timeout: 120_000 });
   }
-  await client.index(uid).updateSettings(settings).waitTask();
+  await client.index(uid).updateSettings(settings).waitTask({ timeout: 120_000 });
 }
