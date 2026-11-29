@@ -1,32 +1,33 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Button, ErrorState, LoadingState, Panel } from "@pw/ui";
+import { Eye, EyeSlash, Heart, MapPinArea, SignIn, UsersThree } from "@phosphor-icons/react";
+import { LOCALES } from "@pw/i18n";
+import {
+  Avatar,
+  BrandMark,
+  Button,
+  buttonClass,
+  Card,
+  Dialog,
+  EmptyState,
+  ErrorState,
+  Field,
+  IconButton,
+  Input,
+  LanguageSwitcher,
+  LoadingState,
+  SectionTitle,
+  ThemeToggle,
+  toast,
+  Toggle,
+} from "@pw/ui";
 import { ApiError, API_BASE, del } from "../../lib/api.ts";
 import { useAuthActions, useMe } from "../../lib/auth.ts";
-
-const input =
-  "w-full h-9 px-3 rounded-sm bg-bg-2 border border-line text-text-hi text-[14px] outline-none focus:border-turf placeholder:text-text-lo";
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="flex flex-col gap-1.5 text-[13px] text-text-md">
-      {label}
-      {children}
-    </label>
-  );
-}
-
-function AuthFrame({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="p-6 flex justify-center">
-      <Panel className="w-full max-w-[400px] p-6 flex flex-col gap-4">
-        <h1 className="font-display uppercase tracking-[0.04em] text-[24px]">{title}</h1>
-        {children}
-      </Panel>
-    </div>
-  );
-}
+import { useFirstRun } from "../../lib/firstRun.ts";
+import { useTheme } from "../../lib/theme.ts";
+import { Page, useDocumentTitle } from "../../shell/Page.tsx";
+import { useLocaleChange } from "../../shell/TopBar.tsx";
 
 function errorText(t: (k: string) => string, e: unknown): string | null {
   if (!e) return null;
@@ -38,6 +39,49 @@ function errorText(t: (k: string) => string, e: unknown): string | null {
   return t("state.error");
 }
 
+function AuthFrame({ title, lead, children, footer }: { title: string; lead: string; children: ReactNode; footer: ReactNode }) {
+  useDocumentTitle(title);
+  return (
+    <div className="flex min-h-full justify-center px-4 py-10 desk:py-16">
+      <div className="w-full max-w-[440px]">
+        <BrandMark size={48} className="mb-6" />
+        <h1 className="text-3xl font-semibold tracking-[-0.015em] text-ink">{title}</h1>
+        <p className="mt-2 mb-6 text-lg text-ink-muted">{lead}</p>
+        <Card className="p-5 desk:p-6">{children}</Card>
+        <p className="mt-5 text-base text-ink-muted">{footer}</p>
+      </div>
+    </div>
+  );
+}
+
+function PasswordInput({ value, onChange, autoComplete, minLength }: { value: string; onChange: (v: string) => void; autoComplete: string; minLength?: number }) {
+  const { t } = useTranslation();
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <Input
+        type={show ? "text" : "password"}
+        autoComplete={autoComplete}
+        required
+        minLength={minLength}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        name="password"
+        dir="ltr"
+        className="pe-12"
+      />
+      <IconButton
+        size="sm"
+        label={show ? t("auth.hidePassword") : t("auth.showPassword")}
+        icon={show ? <EyeSlash size={20} /> : <Eye size={20} />}
+        onClick={() => setShow(!show)}
+        aria-pressed={show}
+        className="absolute end-1 top-1/2 -translate-y-1/2"
+      />
+    </div>
+  );
+}
+
 export function LoginPage() {
   const { t } = useTranslation();
   const { login } = useAuthActions();
@@ -47,28 +91,37 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    login.mutate({ email, password }, { onSuccess: () => void navigate({ to: search.next ?? "/live" }) });
+    login.mutate({ email, password }, { onSuccess: () => void navigate({ to: search.next ?? "/play" }) });
   };
   return (
-    <AuthFrame title={t("account.login")}>
-      <form onSubmit={submit} className="flex flex-col gap-3" data-testid="login-form">
+    <AuthFrame
+      title={t("auth.loginTitle")}
+      lead={t("auth.loginText")}
+      footer={
+        <>
+          {t("auth.noAccount")}{" "}
+          <Link to="/auth/register" search={search.next ? { next: search.next } : {}} className="font-semibold text-brand underline-offset-4 hover:underline">
+            {t("account.register")}
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={submit} className="flex flex-col gap-4" data-testid="login-form">
         <Field label={t("auth.email")}>
-          <input className={input} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} name="email" dir="ltr" />
+          <Input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} name="email" dir="ltr" inputMode="email" />
         </Field>
         <Field label={t("auth.password")}>
-          <input className={input} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} name="password" dir="ltr" />
+          <PasswordInput value={password} onChange={setPassword} autoComplete="current-password" />
         </Field>
-        {login.error && <p className="text-live text-[13px]" role="alert">{errorText(t, login.error)}</p>}
-        <Button variant="primary" type="submit" disabled={login.isPending}>
+        {login.error && (
+          <p className="rounded-md bg-danger-soft px-3 py-2.5 text-sm text-danger" role="alert">
+            {errorText(t, login.error)}
+          </p>
+        )}
+        <Button variant="primary" type="submit" size="lg" block loading={login.isPending}>
           {t("auth.submitLogin")}
         </Button>
       </form>
-      <p className="text-[13px] text-text-md">
-        {t("auth.noAccount")}{" "}
-        <Link to="/auth/register" className="text-info hover:underline">
-          {t("account.register")}
-        </Link>
-      </p>
     </AuthFrame>
   );
 }
@@ -77,98 +130,262 @@ export function RegisterPage() {
   const { t, i18n } = useTranslation();
   const { register } = useAuthActions();
   const navigate = useNavigate();
+  const search = useSearch({ strict: false }) as { next?: string };
   const [f, setF] = useState({ email: "", password: "", displayName: "", consent: false });
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    register.mutate({ ...f, locale: i18n.language }, { onSuccess: () => void navigate({ to: "/play" }) });
+    register.mutate({ ...f, locale: i18n.language }, { onSuccess: () => void navigate({ to: search.next ?? "/play" }) });
   };
   return (
-    <AuthFrame title={t("account.register")}>
-      <form onSubmit={submit} className="flex flex-col gap-3" data-testid="register-form">
-        <Field label={t("auth.displayName")}>
-          <input className={input} required minLength={2} maxLength={40} value={f.displayName} onChange={(e) => setF({ ...f, displayName: e.target.value })} name="displayName" />
+    <AuthFrame
+      title={t("auth.registerTitle")}
+      lead={t("auth.registerText")}
+      footer={
+        <>
+          {t("auth.haveAccount")}{" "}
+          <Link to="/auth/login" search={search.next ? { next: search.next } : {}} className="font-semibold text-brand underline-offset-4 hover:underline">
+            {t("account.login")}
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={submit} className="flex flex-col gap-4" data-testid="register-form">
+        <Field label={t("auth.displayName")} hint={t("auth.displayNameHint")}>
+          <Input required minLength={2} maxLength={40} value={f.displayName} onChange={(e) => setF({ ...f, displayName: e.target.value })} name="displayName" autoComplete="nickname" />
         </Field>
         <Field label={t("auth.email")}>
-          <input className={input} type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} name="email" dir="ltr" />
+          <Input type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} name="email" dir="ltr" autoComplete="email" inputMode="email" />
         </Field>
-        <Field label={t("auth.password")}>
-          <input className={input} type="password" minLength={8} required value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} name="password" dir="ltr" autoComplete="new-password" />
+        <Field label={t("auth.password")} hint={t("auth.passwordHint")}>
+          <PasswordInput value={f.password} onChange={(password) => setF({ ...f, password })} autoComplete="new-password" minLength={8} />
         </Field>
-        <p className="text-[12px] text-text-lo">{t("auth.privacyNotice")}</p>
-        <label className="flex items-start gap-2 text-[13px] text-text-md">
-          <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-0.5 accent-[var(--turf)]" name="consent" />
+        <p className="text-sm text-ink-muted">{t("auth.privacyNotice")}</p>
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 text-base text-ink">
+          <input
+            type="checkbox"
+            checked={f.consent}
+            onChange={(e) => setF({ ...f, consent: e.target.checked })}
+            className="mt-1 size-5 shrink-0 accent-[var(--brand)]"
+            name="consent"
+          />
           {t("auth.consent")}
         </label>
-        {register.error && <p className="text-live text-[13px]" role="alert">{errorText(t, register.error)}</p>}
-        <Button variant="primary" type="submit" disabled={register.isPending || !f.consent}>
+        {register.error && (
+          <p className="rounded-md bg-danger-soft px-3 py-2.5 text-sm text-danger" role="alert">
+            {errorText(t, register.error)}
+          </p>
+        )}
+        <Button variant="primary" type="submit" size="lg" block loading={register.isPending} disabled={!f.consent}>
           {t("auth.submitRegister")}
         </Button>
       </form>
-      <p className="text-[13px] text-text-md">
-        {t("auth.haveAccount")}{" "}
-        <Link to="/auth/login" className="text-info hover:underline">
-          {t("account.login")}
-        </Link>
-      </p>
     </AuthFrame>
   );
 }
 
-export function SettingsPage() {
-  const { t } = useTranslation();
+function SettingsGroup({ id, title, text, children }: { id?: string; title: string; text?: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24">
+      <SectionTitle>{title}</SectionTitle>
+      {text && <p className="-mt-2 mb-3 text-sm text-ink-muted">{text}</p>}
+      <Card className="flex flex-col gap-2 p-4 desk:p-5">{children}</Card>
+    </section>
+  );
+}
+
+/** You: profile, groups (placeholder until Phase B), following, settings (appearance, language, area, alerts, data). */
+export function YouPage() {
+  const { t, i18n } = useTranslation();
   const { data: me, isLoading, error, refetch } = useMe();
   const { update, logout } = useAuthActions();
   const navigate = useNavigate();
+  const { pref, setPref } = useTheme();
+  const changeLocale = useLocaleChange();
+  const firstRun = useFirstRun();
   const [name, setName] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
-  if (isLoading) return <div className="p-6"><LoadingState label={t("state.loading")} /></div>;
-  if (error) return <div className="p-6"><ErrorState text={t("state.error")} retryLabel={t("state.retry")} onRetry={() => void refetch()} /></div>;
-  if (!me) {
-    return (
-      <div className="p-6">
-        <p className="text-text-md mb-3">{t("auth.loginRequired")}</p>
-        <Link to="/auth/login" search={{ next: "/settings" }} className="text-info hover:underline">{t("account.login")}</Link>
-      </div>
-    );
-  }
-  return (
-    <div className="p-6 max-w-[640px] flex flex-col gap-4">
-      <h1 className="font-display uppercase tracking-[0.04em] text-[24px]">{t("settings.title")}</h1>
-      <Panel className="p-4 flex flex-col gap-3">
-        <Field label={t("auth.displayName")}>
-          <input className={input} value={name ?? me.displayName} onChange={(e) => setName(e.target.value)} />
-        </Field>
-        <label className="flex items-center gap-2 text-[13px] text-text-md">
-          <input type="checkbox" checked={me.prefs.globe} onChange={(e) => update.mutate({ prefs: { globe: e.target.checked } })} className="accent-[var(--turf)]" />
-          {t("settings.globe")}
-        </label>
-        <label className="flex items-center gap-2 text-[13px] text-text-md">
-          <input type="checkbox" checked={me.prefs.replayNotifications} onChange={(e) => update.mutate({ prefs: { replayNotifications: e.target.checked } })} className="accent-[var(--turf)]" />
-          {t("settings.replayNotifications")}
-        </label>
-        <div>
-          <Button variant="primary" disabled={!name || update.isPending} onClick={() => name && update.mutate({ displayName: name })}>
-            {update.isSuccess ? t("settings.saved") : t("settings.save")}
+  useEffect(() => {
+    if (location.hash === "#settings") document.getElementById("settings")?.scrollIntoView();
+  }, [me]);
+
+  const area = me?.homeLabel ?? firstRun.home?.label ?? null;
+  const prefs = (
+    <>
+      <SettingsGroup id="settings" title={t("settings.appearance")} text={t("settings.appearanceText")}>
+        <ThemeToggle
+          value={pref}
+          onChange={setPref}
+          block
+          labels={{ group: t("theme.label"), system: t("theme.system"), light: t("theme.light"), dark: t("theme.dark") }}
+        />
+      </SettingsGroup>
+      <SettingsGroup title={t("settings.language")}>
+        <LanguageSwitcher
+          variant="list"
+          label={t("locale.label")}
+          value={i18n.language}
+          onChange={changeLocale}
+          options={LOCALES.map((l) => ({ code: l, label: t(`locale.${l}`) }))}
+        />
+      </SettingsGroup>
+      <SettingsGroup title={t("settings.area")} text={t("settings.areaText")}>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex flex-1 items-center gap-2 text-base text-ink">
+            <MapPinArea aria-hidden size={22} className="text-brand" />
+            {area ?? <span className="text-ink-muted">{t("settings.areaNone")}</span>}
+          </span>
+          <Button
+            size="sm"
+            onClick={() => void navigate({ to: "/welcome", search: { next: "/you", step: 1 } })}
+            data-testid="change-area"
+          >
+            {t("settings.areaChange")}
           </Button>
         </div>
-      </Panel>
-      <Panel className="p-4 flex gap-2">
-        <a className="inline-flex items-center h-9 px-3 rounded-sm bg-bg-2 border border-line text-[14px] hover:border-text-lo" href={`${API_BASE}/me/export`} download>
-          {t("settings.export")}
-        </a>
-        <Button
-          variant="danger"
-          onClick={async () => {
-            if (!window.confirm(t("settings.deleteConfirm"))) return;
-            await del("/me");
-            logout.reset();
-            await navigate({ to: "/live" });
-            window.location.reload();
-          }}
-        >
-          {t("settings.delete")}
-        </Button>
-      </Panel>
-    </div>
+      </SettingsGroup>
+    </>
+  );
+
+  if (isLoading) return <Page title={t("you.title")}><LoadingState label={t("state.loading")} /></Page>;
+  if (error) return <Page title={t("you.title")}><ErrorState text={t("state.error")} retryLabel={t("state.retry")} onRetry={() => void refetch()} /></Page>;
+
+  if (!me) {
+    return (
+      <Page title={t("you.title")}>
+        <div className="flex flex-col gap-8">
+          <Card className="p-6">
+            <EmptyState
+              className="py-0"
+              icon={<SignIn size={24} />}
+              title={t("you.guestTitle")}
+              text={t("you.guestText")}
+              action={
+                <div className="flex flex-wrap gap-2">
+                  <Link to="/auth/login" search={{ next: "/you" }} className={buttonClass({ variant: "primary" })} data-testid="you-login">
+                    {t("account.login")}
+                  </Link>
+                  <Link to="/auth/register" search={{ next: "/you" }} className={buttonClass({ variant: "secondary" })}>
+                    {t("account.register")}
+                  </Link>
+                </div>
+              }
+            />
+          </Card>
+          {prefs}
+        </div>
+      </Page>
+    );
+  }
+
+  const saveName = () => name && update.mutate({ displayName: name }, { onSuccess: () => toast.success(t("settings.saved")) });
+  return (
+    <Page title={t("you.title")}>
+      <div className="flex flex-col gap-8">
+        <Card className="flex flex-col gap-5 p-5 desk:flex-row desk:items-end desk:p-6">
+          <Avatar name={name || me.displayName} size={72} />
+          <Field label={t("auth.displayName")} className="flex-1" hint={t("auth.displayNameHint")}>
+            <Input value={name ?? me.displayName} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={40} />
+          </Field>
+          <Button variant="brand" disabled={!name || name === me.displayName} loading={update.isPending} onClick={saveName}>
+            {t("settings.save")}
+          </Button>
+        </Card>
+
+        <div className="grid gap-4 desk:grid-cols-2">
+          <section>
+            <SectionTitle>{t("you.groupsTitle")}</SectionTitle>
+            <Card className="h-[calc(100%-2.5rem)] p-5">
+              <EmptyState
+                className="py-0"
+                icon={<UsersThree size={24} weight="duotone" />}
+                text={t("you.groupsEmpty")}
+                action={
+                  <Link to="/play" className={buttonClass({ variant: "primary", size: "sm" })}>
+                    {t("you.groupsAction")}
+                  </Link>
+                }
+              />
+            </Card>
+          </section>
+          <section>
+            <SectionTitle>{t("you.followingTitle")}</SectionTitle>
+            <Card className="h-[calc(100%-2.5rem)] p-5">
+              <EmptyState
+                className="py-0"
+                icon={<Heart size={24} weight="duotone" />}
+                text={t("you.followingText")}
+                action={
+                  <Link to="/following" className={buttonClass({ variant: "secondary", size: "sm" })}>
+                    {t("you.followingAction")}
+                  </Link>
+                }
+              />
+            </Card>
+          </section>
+        </div>
+
+        {prefs}
+
+        <SettingsGroup title={t("settings.notifications")}>
+          <Toggle checked={me.prefs.goals} onChange={(v) => update.mutate({ prefs: { goals: v } })} label={t("settings.goals")} />
+          <Toggle checked={me.prefs.kickoff} onChange={(v) => update.mutate({ prefs: { kickoff: v } })} label={t("settings.kickoff")} />
+          <Toggle checked={me.prefs.playUpdates} onChange={(v) => update.mutate({ prefs: { playUpdates: v } })} label={t("settings.playUpdates")} />
+          <Toggle checked={me.prefs.replayNotifications} onChange={(v) => update.mutate({ prefs: { replayNotifications: v } })} label={t("settings.replayNotifications")} />
+          <Toggle checked={me.prefs.globe} onChange={(v) => update.mutate({ prefs: { globe: v } })} label={t("settings.globe")} />
+        </SettingsGroup>
+
+        <SettingsGroup title={t("settings.data")} text={t("settings.dataText")}>
+          <div className="flex flex-wrap gap-2">
+            <a className={buttonClass({ variant: "secondary" })} href={`${API_BASE}/me/export`} download>
+              {t("settings.export")}
+            </a>
+            <Button variant="danger" onClick={() => setConfirmDelete(true)} data-testid="delete-account">
+              {t("settings.delete")}
+            </Button>
+            <Button variant="ghost" className="ms-auto" onClick={() => logout.mutate()}>
+              {t("account.logout")}
+            </Button>
+          </div>
+        </SettingsGroup>
+      </div>
+
+      <Dialog
+        open={confirmDelete}
+        onOpenChange={setConfirmDelete}
+        title={t("settings.delete")}
+        description={t("settings.deleteConfirm")}
+        closeLabel={t("actions.close")}
+        size="sm"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
+              {t("actions.cancel")}
+            </Button>
+            <Button
+              variant="danger"
+              loading={deleting}
+              onClick={async () => {
+                setDeleting(true);
+                try {
+                  await del("/me");
+                  logout.reset();
+                  await navigate({ to: "/play" });
+                  window.location.reload();
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+            >
+              {t("settings.delete")}
+            </Button>
+          </>
+        }
+      />
+    </Page>
   );
 }
+
+/** v1 export name. */
+export const SettingsPage = YouPage;

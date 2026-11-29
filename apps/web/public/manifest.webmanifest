@@ -1,1 +1,14 @@
-{ "name": "PitchWorld", "short_name": "PitchWorld", "start_url": "/live", "display": "standalone", "background_color": "#0A0D0B", "theme_color": "#0A0D0B", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{
+  "name": "Kickabout",
+  "short_name": "Kickabout",
+  "description": "Find a game near you, play with your people, follow the matches.",
+  "start_url": "/play",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EA",
+  "theme_color": "#0F5B3A",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,134 +1,135 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import * as Dropdown from "@radix-ui/react-dropdown-menu";
-import { Search, User, Languages } from "lucide-react";
+import { Gear, MagnifyingGlass, Palette, SignIn, SignOut, Storefront, UserCircle, UserPlus, Wrench } from "@phosphor-icons/react";
 import { LOCALES } from "@pw/i18n";
-import { cx } from "@pw/ui";
+import { Avatar, LanguageSwitcher, Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger, Wordmark } from "@pw/ui";
 import { useAuthActions, useMe } from "../lib/auth.ts";
 import { useDevPanel, usePalette } from "../lib/stores.ts";
+import { DesktopTabs } from "./nav.tsx";
 
-const DEV_TOOLS = String(import.meta.env.VITE_DEV_TOOLS ?? "false") === "true";
+export const DEV_TOOLS = String(import.meta.env.VITE_DEV_TOOLS ?? "false") === "true";
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
-const tabs = [
-  { to: "/live", key: "nav.live" },
-  { to: "/following", key: "nav.following" },
-  { to: "/explore", key: "nav.explore" },
-  { to: "/play", key: "nav.play" },
-] as const;
+export function useLocaleChange() {
+  const { i18n } = useTranslation();
+  const { data: me } = useMe();
+  const { update } = useAuthActions();
+  return (l: string) => {
+    void i18n.changeLanguage(l);
+    if (me && me.locale !== l) update.mutate({ locale: l as "en" | "tr" | "ar" });
+  };
+}
 
-const menuItem =
-  "flex items-center h-8 px-2 rounded-sm text-[13px] text-text-md outline-none cursor-pointer data-[highlighted]:bg-bg-2 data-[highlighted]:text-text-hi";
+function AccountMenu() {
+  const { t } = useTranslation();
+  const { data: me } = useMe();
+  const { logout } = useAuthActions();
+  const setDev = useDevPanel((s) => s.setOpen);
+  const navigate = useNavigate();
+  return (
+    <Menu>
+      <MenuTrigger
+        data-testid="account-menu"
+        aria-label={t("account.menu")}
+        className="inline-flex h-11 items-center gap-2 rounded-full ps-1 pe-1 desk:pe-3 hover:bg-surface-2 data-[state=open]:bg-surface-2"
+      >
+        {me ? (
+          <Avatar name={me.displayName} size={36} />
+        ) : (
+          <span className="inline-flex size-9 items-center justify-center rounded-full bg-surface-2 text-ink-muted">
+            <UserCircle aria-hidden size={24} />
+          </span>
+        )}
+        <span className="max-w-[140px] truncate text-sm font-medium text-ink max-desk:sr-only">{me ? me.displayName : t("account.login")}</span>
+      </MenuTrigger>
+      <MenuContent>
+        {me ? (
+          <>
+            <MenuLabel>{t("account.signedInAs", { name: me.displayName })}</MenuLabel>
+            <MenuItem icon={<UserCircle size={20} />} onSelect={() => void navigate({ to: "/you" })} data-testid="menu-you">
+              {t("account.profile")}
+            </MenuItem>
+            <MenuItem icon={<Gear size={20} />} onSelect={() => void navigate({ to: "/you", hash: "settings" })} data-testid="menu-settings">
+              {t("account.settings")}
+            </MenuItem>
+            {(me.role === "owner" || me.role === "admin") && (
+              <MenuItem icon={<Storefront size={20} />} onSelect={() => void navigate({ to: "/owner" })} data-testid="menu-owner">
+                {t("account.ownerConsole")}
+              </MenuItem>
+            )}
+          </>
+        ) : (
+          <>
+            <MenuItem icon={<SignIn size={20} />} onSelect={() => void navigate({ to: "/auth/login" })} data-testid="menu-login">
+              {t("account.login")}
+            </MenuItem>
+            <MenuItem icon={<UserPlus size={20} />} onSelect={() => void navigate({ to: "/auth/register" })} data-testid="menu-register">
+              {t("account.register")}
+            </MenuItem>
+          </>
+        )}
+        {DEV_TOOLS && (
+          <>
+            <MenuSeparator />
+            <MenuItem icon={<Wrench size={20} />} onSelect={() => setDev(true)} data-testid="menu-dev">
+              {t("account.devPanel")}
+            </MenuItem>
+            <MenuItem icon={<Palette size={20} />} onSelect={() => void navigate({ to: "/dev/ui" })} data-testid="menu-uikit">
+              {t("account.uiKit")}
+            </MenuItem>
+          </>
+        )}
+        {me && (
+          <>
+            <MenuSeparator />
+            <MenuItem icon={<SignOut size={20} />} onSelect={() => logout.mutate()} data-testid="menu-logout">
+              {t("account.logout")}
+            </MenuItem>
+          </>
+        )}
+      </MenuContent>
+    </Menu>
+  );
+}
 
 export function TopBar() {
   const { t, i18n } = useTranslation();
-  const { data: me } = useMe();
-  const { logout, update } = useAuthActions();
   const openPalette = usePalette((s) => s.setOpen);
-  const setDev = useDevPanel((s) => s.setOpen);
-  const navigate = useNavigate();
-
-  const changeLocale = (l: string) => {
-    void i18n.changeLanguage(l);
-    if (me) update.mutate({ locale: l as "en" | "tr" | "ar" });
-  };
-
+  const changeLocale = useLocaleChange();
   return (
-    <header className="h-[52px] shrink-0 border-b border-line bg-bg-0 flex items-center gap-2 sm:gap-6 px-2 sm:px-4 min-w-0 max-w-full" role="banner">
-      <Link to="/live" className="shrink-0 font-display text-[20px] tracking-[0.04em] uppercase text-text-hi" aria-label="PitchWorld">
-        <span aria-hidden>P<span className="max-sm:hidden">itch</span></span>
-        <span aria-hidden className="text-turf">W<span className="max-sm:hidden">orld</span></span>
-      </Link>
-      <nav aria-label="Main" className="flex items-stretch h-full gap-0 sm:gap-1 min-w-0 overflow-x-auto [scrollbar-width:none]">
-        {tabs.map((tab) => (
-          <Link
-            key={tab.to}
-            to={tab.to}
-            className="relative shrink-0 flex items-center px-1.5 sm:px-3 font-display uppercase tracking-[0.04em] text-[14px] sm:text-[16px] text-text-md hover:text-text-hi"
-            activeProps={{ className: "!text-text-hi after:absolute after:inset-x-1.5 sm:after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-turf" }}
+    <header role="banner" className="relative z-30 shrink-0 border-b border-line bg-bg/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-14 desk:h-16 max-w-[1440px] items-center gap-3 desk:gap-6 px-4 desk:px-6">
+        <Link to="/" aria-label={t("appName")} data-testid="brand" className="shrink-0 rounded-md">
+          <Wordmark name={t("appName")} size={30} />
+        </Link>
+        <div className="max-desk:hidden">
+          <DesktopTabs />
+        </div>
+        <div className="ms-auto flex items-center gap-1 desk:gap-2">
+          <button
+            type="button"
+            onClick={() => openPalette(true)}
+            aria-label={t("search.button")}
+            aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
+            data-testid="search-button"
+            className="inline-flex h-11 items-center gap-2 rounded-full text-ink-muted hover:text-ink max-desk:w-11 max-desk:justify-center max-desk:hover:bg-surface-2 desk:min-w-[220px] desk:border desk:border-line desk:bg-surface desk:ps-3.5 desk:pe-2 desk:hover:border-line-strong"
           >
-            {t(tab.key)}
-          </Link>
-        ))}
-      </nav>
-      <div className="ms-auto flex items-center gap-1 sm:gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={() => openPalette(true)}
-          className="flex items-center gap-2 h-8 ps-2 pe-1.5 rounded-sm border border-line bg-bg-1 text-text-md text-[13px] hover:border-text-lo lg:min-w-[200px]"
-          aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
-          data-testid="search-button"
-        >
-          <Search size={16} strokeWidth={1.5} aria-hidden />
-          <span className="max-lg:sr-only">{t("search.button")}</span>
-          <kbd aria-hidden className="ms-auto font-mono text-[12px] text-text-md border border-line rounded-sm px-1 max-lg:hidden" dir="ltr">
-            {isMac ? "⌘ K" : "Ctrl K"}
-          </kbd>
-        </button>
-
-        <Dropdown.Root>
-          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" data-testid="locale-switcher">
-            <Languages size={16} strokeWidth={1.5} aria-hidden />
-            <span className="sr-only">{t("locale.label")} </span>
-            <span className="text-[13px] uppercase max-sm:sr-only">{i18n.language}</span>
-          </Dropdown.Trigger>
-          <Dropdown.Portal>
-            <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[160px] bg-bg-1 border border-line rounded-md p-1">
-              {LOCALES.map((l) => (
-                <Dropdown.Item key={l} className={cx(menuItem, i18n.language === l && "text-turf")} onSelect={() => changeLocale(l)} data-testid={`locale-${l}`}>
-                  {t(`locale.${l}`)}
-                </Dropdown.Item>
-              ))}
-            </Dropdown.Content>
-          </Dropdown.Portal>
-        </Dropdown.Root>
-
-        <Dropdown.Root>
-          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1.5 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" data-testid="account-menu">
-            <User size={16} strokeWidth={1.5} aria-hidden />
-            <span className="sr-only">{t("account.menu")} </span>
-            <span className="text-[13px] max-w-[120px] truncate max-md:sr-only">{me ? me.displayName : t("account.login")}</span>
-          </Dropdown.Trigger>
-          <Dropdown.Portal>
-            <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[200px] bg-bg-1 border border-line rounded-md p-1">
-              {me ? (
-                <>
-                  <Dropdown.Item className={menuItem} onSelect={() => void navigate({ to: "/settings" })}>
-                    {t("account.settings")}
-                  </Dropdown.Item>
-                  {(me.role === "owner" || me.role === "admin") && (
-                    <Dropdown.Item className={menuItem} onSelect={() => void navigate({ to: "/owner" })} data-testid="menu-owner">
-                      {t("account.ownerConsole")}
-                    </Dropdown.Item>
-                  )}
-                  {DEV_TOOLS && (
-                    <Dropdown.Item className={menuItem} onSelect={() => setDev(true)} data-testid="menu-dev">
-                      {t("account.devPanel")}
-                    </Dropdown.Item>
-                  )}
-                  <Dropdown.Separator className="h-px bg-line my-1" />
-                  <Dropdown.Item className={menuItem} onSelect={() => logout.mutate()}>
-                    {t("account.logout")}
-                  </Dropdown.Item>
-                </>
-              ) : (
-                <>
-                  <Dropdown.Item className={menuItem} onSelect={() => void navigate({ to: "/auth/login" })}>
-                    {t("account.login")}
-                  </Dropdown.Item>
-                  <Dropdown.Item className={menuItem} onSelect={() => void navigate({ to: "/auth/register" })}>
-                    {t("account.register")}
-                  </Dropdown.Item>
-                  {DEV_TOOLS && (
-                    <Dropdown.Item className={menuItem} onSelect={() => setDev(true)} data-testid="menu-dev">
-                      {t("account.devPanel")}
-                    </Dropdown.Item>
-                  )}
-                </>
-              )}
-            </Dropdown.Content>
-          </Dropdown.Portal>
-        </Dropdown.Root>
+            <MagnifyingGlass aria-hidden size={20} />
+            <span className="text-sm max-desk:sr-only">{t("search.button")}</span>
+            <kbd aria-hidden dir="ltr" className="ms-auto rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-ink-muted max-desk:hidden">
+              {isMac ? "⌘ K" : "Ctrl K"}
+            </kbd>
+          </button>
+          <div className="max-desk:hidden">
+            <LanguageSwitcher
+              label={t("locale.label")}
+              value={i18n.language}
+              onChange={changeLocale}
+              options={LOCALES.map((l) => ({ code: l, label: t(`locale.${l}`) }))}
+            />
+          </div>
+          <AccountMenu />
+        </div>
       </div>
     </header>
   );

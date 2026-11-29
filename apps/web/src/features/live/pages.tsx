@@ -55,8 +55,8 @@ export function useFollowedFixtureIds(
 export function LivePage() {
   const { t } = useTranslation("live");
   useLiveSync();
-  const search = useSearch({ from: "/live" });
-  const navigate = useNavigate({ from: "/live" });
+  const search = useSearch({ from: "/matches" });
+  const navigate = useNavigate({ from: "/matches" });
   const [view, setView] = useLiveView();
   const map = useLive((s) => s.fixtures);
   const loaded = useLive((s) => s.loaded);

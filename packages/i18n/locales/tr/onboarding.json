@@ -1,0 +1,38 @@
+{
+  "title": "Kickabout'a hoş geldin",
+  "steps": { "label": "Başlarken", "language": "Dil", "area": "Bölgen", "intent": "Planın" },
+  "language": { "title": "Dilini seç", "text": "İstediğin zaman Sen sekmesinden değiştirebilirsin." },
+  "area": {
+    "title": "Genelde nerede oynuyorsun?",
+    "text": "Yakınındaki maçları ve grupları göstermek için yaklaşık bir bölge saklarız — asla tam adresini değil.",
+    "useLocation": "Konumumu kullan",
+    "locating": "Konumun bulunuyor…",
+    "denied": "Konumunu alamadık. Haritadan bir nokta ya da popüler bir bölge seç.",
+    "mapLabel": "Harita. Bölgeni yerleştirmek için tıkla veya dokun.",
+    "mapHint": "İğneyi taşımak için haritaya dokun.",
+    "nameLabel": "Bu bölgeye bir ad ver",
+    "namePlaceholder": "ör. Kadıköy",
+    "nameHint": "Diğerleri iğneyi değil, bu adı görür.",
+    "quick": "Popüler bölgeler",
+    "myArea": "Bölgem",
+    "set": "Bölge seçildi: {{label}}"
+  },
+  "areas": {
+    "salmiya": "Salmiya",
+    "hawalli": "Hawalli",
+    "jabriya": "Jabriya",
+    "kuwaitCity": "Kuveyt Şehri",
+    "kadikoy": "Kadıköy",
+    "besiktas": "Beşiktaş",
+    "london": "Londra"
+  },
+  "intent": {
+    "title": "Ne yapmak istiyorsun?",
+    "text": "Kickabout'u senin için doğru ekranda açacağız.",
+    "play": { "title": "Oynamak", "text": "Yakınımdaki maçları, grupları ve oyuncuları bul" },
+    "follow": { "title": "Maç takibi", "text": "Sevdiğim liglerden canlı skorlar" },
+    "both": { "title": "İkisi de", "text": "Yakınımda oyna, büyük maçları takip et" }
+  },
+  "actions": { "continue": "Devam", "back": "Geri", "skip": "Şimdilik geç", "finish": "Başlayalım" },
+  "done": "Her şey hazır"
+}

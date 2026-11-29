@@ -28,7 +28,7 @@ test("RTL: Live match drawer docks at the inline end (left in Arabic) and mirror
   await login(page.request, ACCOUNTS.admin);
   const fx = await liveFixture(page);
 
-  await page.goto(`/live?view=list&fixture=${fx.id}`);
+  await page.goto(`/matches?view=list&fixture=${fx.id}`);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   const drawer = page.getByTestId("match-drawer");
   await expect(drawer).toBeVisible({ timeout: 30_000 });
@@ -44,7 +44,7 @@ test("RTL: Live match drawer docks at the inline end (left in Arabic) and mirror
   const close = (await drawer.getByTestId("drawer-close").boundingBox())!;
   expect(close.x).toBeLessThan(box.x + box.width / 2);
   // top bar: brand at the inline start (right), account menu at the inline end (left)
-  const brand = (await page.getByRole("link", { name: "PitchWorld" }).boundingBox())!;
+  const brand = (await page.getByTestId("brand").boundingBox())!;
   const account = (await page.getByTestId("account-menu").boundingBox())!;
   expect(brand.x).toBeGreaterThan(W / 2);
   expect(account.x).toBeLessThan(W / 2);

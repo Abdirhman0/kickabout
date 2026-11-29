@@ -1,0 +1,38 @@
+{
+  "title": "Welcome to Kickabout",
+  "steps": { "label": "Getting started", "language": "Language", "area": "Your area", "intent": "Your plan" },
+  "language": { "title": "Pick your language", "text": "You can change it any time under You." },
+  "area": {
+    "title": "Where do you usually play?",
+    "text": "We keep a rough area — never your exact address — to show games and groups nearby.",
+    "useLocation": "Use my location",
+    "locating": "Finding you…",
+    "denied": "We couldn't get your location. Pick a spot on the map or a popular area instead.",
+    "mapLabel": "Map. Click or tap to place your area.",
+    "mapHint": "Tap the map to move the pin.",
+    "nameLabel": "Name this area",
+    "namePlaceholder": "e.g. Salmiya",
+    "nameHint": "Others see this name, not the pin.",
+    "quick": "Popular areas",
+    "myArea": "My area",
+    "set": "Area set: {{label}}"
+  },
+  "areas": {
+    "salmiya": "Salmiya",
+    "hawalli": "Hawalli",
+    "jabriya": "Jabriya",
+    "kuwaitCity": "Kuwait City",
+    "kadikoy": "Kadıköy",
+    "besiktas": "Beşiktaş",
+    "london": "London"
+  },
+  "intent": {
+    "title": "What do you want to do?",
+    "text": "We'll open Kickabout on the right screen for you.",
+    "play": { "title": "Play", "text": "Find games, groups and people near me" },
+    "follow": { "title": "Follow matches", "text": "Live scores from the leagues I like" },
+    "both": { "title": "Both", "text": "Play near me and follow the big games" }
+  },
+  "actions": { "continue": "Continue", "back": "Back", "skip": "Skip for now", "finish": "Let's go" },
+  "done": "You're all set"
+}
