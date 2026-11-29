@@ -1,7 +1,17 @@
 {
-  "appName": "PitchWorld",
+  "appName": "Kickabout",
+  "tagline": "Play with your people",
   "greeting": "Hello, {{name}}",
-  "nav": { "live": "Live", "following": "Following", "explore": "Explore", "play": "Play" },
+  "nav": {
+    "label": "Main",
+    "play": "Play",
+    "matches": "Matches",
+    "discover": "Discover",
+    "you": "You",
+    "live": "Live",
+    "following": "Following",
+    "explore": "Explore"
+  },
   "search": { "button": "Search", "placeholder": "Search teams, players, leagues, pitches…", "empty": "No results" },
   "account": {
     "menu": "Account",
@@ -9,10 +19,15 @@
     "register": "Create account",
     "logout": "Log out",
     "settings": "Settings",
+    "profile": "Your profile",
     "ownerConsole": "Owner Console",
-    "devPanel": "Dev Panel"
+    "devPanel": "Dev Panel",
+    "uiKit": "UI kit",
+    "signedInAs": "Signed in as {{name}}",
+    "guest": "Guest"
   },
   "locale": { "label": "Language", "en": "English", "tr": "Türkçe", "ar": "العربية" },
+  "theme": { "label": "Theme", "system": "Auto", "light": "Light", "dark": "Dark" },
   "state": {
     "loading": "Loading…",
     "error": "Something went wrong",
@@ -22,15 +37,25 @@
     "offline": "Offline — showing last known data"
   },
   "replay": { "badge": "REPLAY" },
-  "notFound": { "title": "Page not found", "back": "Go to Live" },
+  "notFound": { "title": "Page not found", "text": "The link may be old, or the page has moved.", "back": "Go to Play" },
+  "skip": "Skip to content",
+  "toasts": "Notifications",
   "auth": {
     "email": "Email",
     "password": "Password",
     "displayName": "Display name",
+    "displayNameHint": "Shown to people in your games and groups.",
+    "passwordHint": "At least 8 characters.",
     "submitLogin": "Log in",
     "submitRegister": "Create account",
     "haveAccount": "Already have an account?",
     "noAccount": "No account yet?",
+    "loginTitle": "Welcome back",
+    "loginText": "Log in to see your games, groups and the teams you follow.",
+    "registerTitle": "Join Kickabout",
+    "registerText": "One account to join games, start groups and follow your teams.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "consent": "I am 18 or older and accept the privacy notice",
     "privacyNotice": "We store your email, display name and an approximate home area only. You can export or delete your data at any time.",
     "invalid": "Email or password is incorrect",
@@ -46,8 +71,56 @@
     "export": "Export my data",
     "delete": "Delete account",
     "deleteConfirm": "This permanently deletes your personal data. Continue?",
-    "globe": "Show the 3D globe on Live",
-    "replayNotifications": "Notify me about goals in replays"
+    "globe": "Show the 3D globe on Matches",
+    "replayNotifications": "Notify me about goals in replays",
+    "appearance": "Appearance",
+    "appearanceText": "Auto follows your phone or computer.",
+    "language": "Language",
+    "notifications": "Notifications",
+    "goals": "Goals from teams I follow",
+    "kickoff": "Kick-off reminders",
+    "playUpdates": "Updates about my games and groups",
+    "data": "Your data",
+    "dataText": "Download everything we store about you, or delete your account.",
+    "area": "Home area",
+    "areaText": "Used to show games and groups near you. Only a rough area is stored.",
+    "areaNone": "Not set yet",
+    "areaChange": "Change area",
+    "tour": "Show the welcome tour again"
+  },
+  "you": {
+    "title": "You",
+    "guestTitle": "You're browsing as a guest",
+    "guestText": "Log in to keep your games, groups and follows in one place.",
+    "groupsTitle": "Your groups",
+    "groupsEmpty": "Groups you join or start will show up here.",
+    "groupsAction": "Find games near you",
+    "followingTitle": "Following",
+    "followingText": "Teams and leagues you follow, with their next matches.",
+    "followingAction": "Open Following",
+    "teamAction": "Open my team"
+  },
+  "coach": {
+    "step": "{{n}} / {{total}}",
+    "play": { "title": "Your home", "text": "Games, groups and people near you live here." },
+    "matches": { "title": "Live football", "text": "Scores and fixtures from the leagues you like." },
+    "search": { "title": "Find anything", "text": "Search teams, players and pitches from any screen." }
+  },
+  "placeholder": {
+    "soon": "Coming in the next update",
+    "gamesNew": { "title": "Create a game", "text": "Pick a time and a place, then share the link. Until this arrives, book a slot at a listed pitch.", "action": "Browse pitches" },
+    "game": { "title": "Game", "text": "Game pages are on their way. Meanwhile, open slots near you are one tap away.", "action": "See open slots" },
+    "group": { "title": "Group", "text": "Group pages arrive with the next update. Your team page keeps working.", "action": "Open Play" },
+    "people": { "title": "People near you", "text": "See who's up for a game nearby. Until then, find teams near you.", "action": "Nearby teams" },
+    "connect": { "title": "How are they connected?", "text": "Pick two players and see the clubs and teammates that link them. Until then, explore the club graph.", "action": "Open the club graph" }
+  },
+  "discover": {
+    "title": "Discover",
+    "text": "Players, clubs and great moments from football history.",
+    "profiles": { "title": "Players & clubs", "text": "Search a player or a club for career paths and squads.", "action": "Search" },
+    "connect": { "title": "How are they connected?", "text": "Two players, the clubs that link them.", "action": "Try it" },
+    "moments": { "title": "Historic moments", "text": "Famous goals, replayed in 2D.", "action": "Watch" },
+    "graph": { "title": "Club graph", "text": "Every club, league and player on one map.", "action": "Open" }
   },
   "actions": {
     "close": "Close",
@@ -56,6 +129,10 @@
     "back": "Back",
     "next": "Next",
     "send": "Send",
-    "save": "Save"
+    "save": "Save",
+    "skip": "Skip",
+    "gotIt": "Got it",
+    "done": "Done",
+    "open": "Open"
   }
 }

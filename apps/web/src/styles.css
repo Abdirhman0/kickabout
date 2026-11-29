@@ -1,71 +1,145 @@
 @import "tailwindcss";
 @import "@pw/design-tokens/tokens.css";
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/600.css";
-@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/readex-pro/400.css";
+@import "@fontsource/readex-pro/500.css";
+@import "@fontsource/readex-pro/600.css";
+@import "@fontsource/big-shoulders-display/600.css";
+@import "@fontsource/big-shoulders-display/700.css";
+@import "@fontsource/big-shoulders-display/800.css";
 
 @source "../../../packages/ui/src";
 
-/* Map design tokens into Tailwind's theme: bg-bg-1, text-text-hi, border-line, bg-turf … */
+@theme {
+  /* phone layout (bottom tab bar) is <= 768 px */
+  --breakpoint-desk: 769px;
+}
+
+/* Kickabout tokens → Tailwind theme. Semantic names (bg-surface, text-ink, bg-action …) are the API;
+   the v1 names (bg-bg-1, text-text-hi, bg-turf …) stay as aliases for pages Phases B–F will rebuild. */
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-action: var(--action);
+  --color-action-strong: var(--action-strong);
+  --color-action-ink: var(--action-ink);
+  --color-action-soft: var(--action-soft);
+  --color-live: var(--live);
+  --color-live-ink: var(--live-ink);
+  --color-live-soft: var(--live-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-fill: var(--warning-fill);
+  --color-warning-fill-ink: var(--warning-fill-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+  --color-scrim: var(--scrim);
+  --color-pitch: var(--pitch);
+  --color-pitch-line: var(--pitch-line);
+
+  /* v1 aliases */
   --color-bg-0: var(--bg-0);
   --color-bg-1: var(--bg-1);
   --color-bg-2: var(--bg-2);
-  --color-line: var(--line);
   --color-text-hi: var(--text-hi);
   --color-text-md: var(--text-md);
   --color-text-lo: var(--text-lo);
   --color-turf: var(--turf);
   --color-turf-deep: var(--turf-deep);
-  --color-live: var(--live);
   --color-goal: var(--goal);
   --color-warn: var(--warn);
-  --color-info: var(--info);
   --color-graph-country: var(--graph-country);
   --color-graph-league: var(--graph-league);
   --color-graph-club: var(--graph-club);
   --color-graph-player: var(--graph-player);
   --color-graph-coach: var(--graph-coach);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-ui);
-  --font-mono: var(--font-mono);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --ease-pw: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-sans: var(--ff-ui);
+  --font-display: var(--ff-display);
+  --font-score: var(--ff-score);
+  --font-mono: var(--ff-mono);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+
+  --ease-pw: var(--motion-out);
+}
+
+@keyframes ka-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 html {
-  background: var(--bg-0);
-  color: var(--text-hi);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  line-height: 1.4;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-ui);
+  font-size: 100%; /* 16 px body */
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
-  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
 }
 html[lang="ar"] {
-  font-family: var(--font-arabic);
+  font-family: var(--ff-arabic);
 }
 body {
   margin: 0;
-  background: var(--bg-0);
-  min-height: 100vh;
+  background: var(--bg);
+  min-height: 100dvh;
+}
+h1,
+h2,
+h3 {
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 :focus-visible {
-  outline: 2px solid var(--turf);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+.font-score,
 .font-mono,
 .tabular {
   font-variant-numeric: tabular-nums;
 }
-/* Pitch-markings motif: thin chalk-line divider for Play headers */
+/* the score face has no Arabic glyphs — keep it Latin even in Arabic pages */
+.font-score {
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.01em;
+}
+/* v1 pitch-markings divider (still used by Play headers until Phase B) */
 .chalk-divider {
   position: relative;
   height: 1px;
@@ -81,7 +155,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 9999px;
   transform: translateX(-50%);
-  background: var(--bg-0);
+  background: var(--bg);
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -89,10 +163,10 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-property: opacity !important;
+    transition-property: opacity, color, background-color, border-color !important;
   }
 }
 ::selection {
-  background: var(--turf-deep);
-  color: var(--text-hi);
+  background: var(--brand-soft);
+  color: var(--ink);
 }

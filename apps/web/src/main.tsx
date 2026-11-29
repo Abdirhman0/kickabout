@@ -2,7 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
+import { KitProvider } from "@pw/ui";
 import { i18nReady } from "./lib/i18n.ts";
+import "./lib/theme.ts";
 import "./styles.css";
 import { router } from "./router.tsx";
 
@@ -16,7 +18,9 @@ await i18nReady;
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <KitProvider>
+        <RouterProvider router={router} />
+      </KitProvider>
     </QueryClientProvider>
   </StrictMode>,
 );

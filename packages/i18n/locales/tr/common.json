@@ -1,7 +1,17 @@
 {
-  "appName": "PitchWorld",
+  "appName": "Kickabout",
+  "tagline": "Ekibinle oyna",
   "greeting": "Merhaba, {{name}}",
-  "nav": { "live": "Canlı", "following": "Takip", "explore": "Keşfet", "play": "Oyna" },
+  "nav": {
+    "label": "Ana menü",
+    "play": "Oyna",
+    "matches": "Maçlar",
+    "discover": "Keşfet",
+    "you": "Sen",
+    "live": "Canlı",
+    "following": "Takip",
+    "explore": "Keşfet"
+  },
   "search": { "button": "Ara", "placeholder": "Takım, oyuncu, lig, saha ara…", "empty": "Sonuç yok" },
   "account": {
     "menu": "Hesap",
@@ -9,10 +19,15 @@
     "register": "Hesap oluştur",
     "logout": "Çıkış yap",
     "settings": "Ayarlar",
+    "profile": "Profilin",
     "ownerConsole": "Saha Sahibi Paneli",
-    "devPanel": "Geliştirici Paneli"
+    "devPanel": "Geliştirici Paneli",
+    "uiKit": "Arayüz kiti",
+    "signedInAs": "{{name}} olarak giriş yapıldı",
+    "guest": "Misafir"
   },
   "locale": { "label": "Dil", "en": "English", "tr": "Türkçe", "ar": "العربية" },
+  "theme": { "label": "Tema", "system": "Otomatik", "light": "Açık", "dark": "Koyu" },
   "state": {
     "loading": "Yükleniyor…",
     "error": "Bir şeyler ters gitti",
@@ -22,15 +37,25 @@
     "offline": "Çevrimdışı — son bilinen veriler gösteriliyor"
   },
   "replay": { "badge": "TEKRAR" },
-  "notFound": { "title": "Sayfa bulunamadı", "back": "Canlı sekmesine git" },
+  "notFound": { "title": "Sayfa bulunamadı", "text": "Bağlantı eski olabilir ya da sayfa taşınmış olabilir.", "back": "Oyna'ya git" },
+  "skip": "İçeriğe geç",
+  "toasts": "Bildirimler",
   "auth": {
     "email": "E-posta",
     "password": "Şifre",
     "displayName": "Görünen ad",
+    "displayNameHint": "Maçlarındaki ve gruplarındaki kişilere gösterilir.",
+    "passwordHint": "En az 8 karakter.",
     "submitLogin": "Giriş yap",
     "submitRegister": "Hesap oluştur",
     "haveAccount": "Zaten hesabın var mı?",
     "noAccount": "Hesabın yok mu?",
+    "loginTitle": "Tekrar hoş geldin",
+    "loginText": "Maçlarını, gruplarını ve takip ettiğin takımları görmek için giriş yap.",
+    "registerTitle": "Kickabout'a katıl",
+    "registerText": "Maçlara katılmak, grup kurmak ve takımlarını takip etmek için tek hesap.",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
     "consent": "18 yaşından büyüğüm ve gizlilik bildirimini kabul ediyorum",
     "privacyNotice": "Yalnızca e-postanı, görünen adını ve yaklaşık bölgeni saklarız. Verilerini istediğin zaman dışa aktarabilir veya silebilirsin.",
     "invalid": "E-posta veya şifre hatalı",
@@ -46,8 +71,56 @@
     "export": "Verilerimi dışa aktar",
     "delete": "Hesabı sil",
     "deleteConfirm": "Bu işlem kişisel verilerini kalıcı olarak siler. Devam edilsin mi?",
-    "globe": "Canlı sekmesinde 3B küreyi göster",
-    "replayNotifications": "Tekrarlardaki goller için bildirim gönder"
+    "globe": "Maçlar sekmesinde 3B küreyi göster",
+    "replayNotifications": "Tekrarlardaki goller için bildirim gönder",
+    "appearance": "Görünüm",
+    "appearanceText": "Otomatik, telefonunun veya bilgisayarının ayarını izler.",
+    "language": "Dil",
+    "notifications": "Bildirimler",
+    "goals": "Takip ettiğim takımların golleri",
+    "kickoff": "Başlama hatırlatmaları",
+    "playUpdates": "Maçlarım ve gruplarımla ilgili güncellemeler",
+    "data": "Verilerin",
+    "dataText": "Hakkında sakladığımız her şeyi indir ya da hesabını sil.",
+    "area": "Bölgen",
+    "areaText": "Yakınındaki maçları ve grupları göstermek için kullanılır. Yalnızca yaklaşık bölge saklanır.",
+    "areaNone": "Henüz seçilmedi",
+    "areaChange": "Bölgeyi değiştir",
+    "tour": "Karşılama turunu tekrar göster"
+  },
+  "you": {
+    "title": "Sen",
+    "guestTitle": "Misafir olarak geziniyorsun",
+    "guestText": "Maçlarını, gruplarını ve takiplerini tek yerde tutmak için giriş yap.",
+    "groupsTitle": "Grupların",
+    "groupsEmpty": "Katıldığın veya kurduğun gruplar burada görünür.",
+    "groupsAction": "Yakınındaki maçları bul",
+    "followingTitle": "Takip",
+    "followingText": "Takip ettiğin takımlar ve ligler, sıradaki maçlarıyla.",
+    "followingAction": "Takibi aç",
+    "teamAction": "Takımımı aç"
+  },
+  "coach": {
+    "step": "{{n}} / {{total}}",
+    "play": { "title": "Ana sayfan", "text": "Yakınındaki maçlar, gruplar ve oyuncular burada." },
+    "matches": { "title": "Canlı futbol", "text": "Sevdiğin liglerden skorlar ve fikstürler." },
+    "search": { "title": "Her şeyi bul", "text": "Takım, oyuncu ve sahaları her ekrandan ara." }
+  },
+  "placeholder": {
+    "soon": "Bir sonraki güncellemede geliyor",
+    "gamesNew": { "title": "Maç oluştur", "text": "Bir saat ve yer seç, sonra bağlantıyı paylaş. Bu gelene kadar listelenen bir sahada saat ayırt.", "action": "Sahalara göz at" },
+    "game": { "title": "Maç", "text": "Maç sayfaları yolda. Bu arada yakınındaki boş saatler bir dokunuş uzakta.", "action": "Boş saatleri gör" },
+    "group": { "title": "Grup", "text": "Grup sayfaları bir sonraki güncellemeyle geliyor. Takım sayfan çalışmaya devam ediyor.", "action": "Oyna'yı aç" },
+    "people": { "title": "Yakınındaki oyuncular", "text": "Yakında kimin maça hazır olduğunu gör. O zamana kadar yakınındaki takımları bul.", "action": "Yakındaki takımlar" },
+    "connect": { "title": "Nasıl bağlantılılar?", "text": "İki oyuncu seç, onları bağlayan kulüpleri ve takım arkadaşlarını gör. O zamana kadar kulüp grafiğini keşfet.", "action": "Kulüp grafiğini aç" }
+  },
+  "discover": {
+    "title": "Keşfet",
+    "text": "Futbol tarihinden oyuncular, kulüpler ve büyük anlar.",
+    "profiles": { "title": "Oyuncular ve kulüpler", "text": "Kariyer yolları ve kadrolar için bir oyuncu ya da kulüp ara.", "action": "Ara" },
+    "connect": { "title": "Nasıl bağlantılılar?", "text": "İki oyuncu ve onları bağlayan kulüpler.", "action": "Dene" },
+    "moments": { "title": "Tarihi anlar", "text": "Ünlü goller, 2B tekrar olarak.", "action": "İzle" },
+    "graph": { "title": "Kulüp grafiği", "text": "Tüm kulüpler, ligler ve oyuncular tek haritada.", "action": "Aç" }
   },
   "actions": {
     "close": "Kapat",
@@ -56,6 +129,10 @@
     "back": "Geri",
     "next": "İleri",
     "send": "Gönder",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "skip": "Geç",
+    "gotIt": "Anladım",
+    "done": "Tamam",
+    "open": "Aç"
   }
 }

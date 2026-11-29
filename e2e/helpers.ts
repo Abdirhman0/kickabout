@@ -37,12 +37,17 @@ export async function login(req: APIRequestContext, email: string): Promise<void
   throw new Error(`login ${email}: still rate-limited`);
 }
 
-/** Locale + optional live view preset before any app script runs. */
+/** First-run flags so specs land on the page they open (welcome flow + coach marks already done). */
+export const ONBOARDED: Record<string, string> = { "pw.onboarded": "1", "pw.coach.nav": "1" };
+
+/** Locale + optional live view preset before any app script runs (welcome flow marked done). */
 export async function presetLocale(ctx: BrowserContext | Page, locale: "en" | "tr" | "ar", extra: Record<string, string> = {}) {
   await ctx.addInitScript(
     ([l, e]) => {
       try {
         localStorage.setItem("pw.locale", l);
+        localStorage.setItem("pw.onboarded", "1");
+        localStorage.setItem("pw.coach.nav", "1");
         for (const [k, v] of Object.entries(e)) localStorage.setItem(k, v);
       } catch {
         /* ignore */

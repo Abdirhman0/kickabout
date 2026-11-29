@@ -134,8 +134,8 @@ export function resolveView(
 }
 
 export function useLiveView(): [LiveView, (v: LiveView) => void] {
-  const search = useSearch({ from: "/live" });
-  const navigate = useNavigate({ from: "/live" });
+  const search = useSearch({ from: "/matches" });
+  const navigate = useNavigate({ from: "/matches" });
   const { data: me } = useMe();
   const { update } = useAuthActions();
   const view = resolveView(search.view, safeStorage.get(VIEW_KEY), me?.prefs.globe);
