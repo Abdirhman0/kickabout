@@ -2,5 +2,63 @@
   "title": "Tarihi Anlar",
   "pages": {
     "MomentsPage": "Tarihi Anlar"
+  },
+  "subtitle": "Açık veri setlerinden 2B takip tekrarları; siz istediğinizde oluşturulur.",
+  "openData": "Açık veri",
+  "filters": {
+    "provider": "Sağlayıcı",
+    "kind": "An türü",
+    "all": "Tümü"
+  },
+  "provider": {
+    "skillcorner": "SkillCorner",
+    "metrica": "Metrica Sports",
+    "statsbomb": "StatsBomb 360",
+    "pff": "PFF FC"
+  },
+  "kind": {
+    "goal": "Gol",
+    "shot": "Şut",
+    "chance": "Pozisyon",
+    "highlight": "Öne çıkan",
+    "freeze_frame": "Donmuş kare"
+  },
+  "side": {
+    "home": "Ev sahibi",
+    "away": "Deplasman",
+    "none": "Nötr"
+  },
+  "moment": {
+    "half": "{{n}}. yarı",
+    "momentCount": "An sayısı: {{count}}",
+    "undated": "Tarihsiz örnek maç",
+    "licence": "Lisans"
+  },
+  "build": {
+    "load": "Tekrarı yükle",
+    "open": "Tekrarı aç",
+    "queued": "Sırada",
+    "processing": "Tekrar hazırlanıyor",
+    "fetching": "Klip yükleniyor",
+    "failed": "Tekrar oluşturulamadı",
+    "retry": "Tekrar dene"
+  },
+  "player": {
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "stepBack": "Bir kare geri",
+    "stepForward": "Bir kare ileri",
+    "speed": "Oynatma hızı",
+    "names": "İsimler",
+    "timeline": "Klip zaman çizelgesi",
+    "freezeFrame": "Donmuş kare (olay anı)",
+    "canvas": "2B tekrar sahası",
+    "close": "Tekrarı kapat",
+    "shortcuts": "Boşluk oynat veya duraklat · Ok tuşları kare kare · N isimler"
+  },
+  "empty": "Bu filtrelere uyan an yok",
+  "emptyCatalog": "Henüz tarihi an yok. Açık veri setlerini içe aktarmak için kataloğu çalıştırın.",
+  "tab": {
+    "empty": "Bu maç için 2B an yok"
   }
 }

@@ -1,3 +1,9 @@
 {
-  "title": "Notifications"
+  "title": "Notifications",
+  "goal": {
+    "title": "GOAL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "titleReplay": "REPLAY · GOAL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "body": "{{minute}}' {{scorer}}{{assist}}",
+    "unknownScorer": "Goal"
+  }
 }

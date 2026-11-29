@@ -1,3 +1,9 @@
 {
-  "title": "الإشعارات"
+  "title": "الإشعارات",
+  "goal": {
+    "title": "هدف · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "titleReplay": "إعادة · هدف · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "body": "{{minute}}' {{scorer}}{{assist}}",
+    "unknownScorer": "هدف"
+  }
 }

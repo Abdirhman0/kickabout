@@ -1,0 +1,142 @@
+{
+ "6": {
+  "name": "Anfield",
+  "city": "Liverpool",
+  "lat": 53.4308,
+  "lng": -2.9608,
+  "capacity": 54074
+ },
+ "29": {
+  "name": "Britannia Stadium",
+  "city": "Stoke-on-Trent",
+  "lat": 52.9884,
+  "lng": -2.1755,
+  "capacity": 27902
+ },
+ "45": {
+  "name": "Liberty Stadium",
+  "city": "Swansea",
+  "lat": 51.6428,
+  "lng": -3.9347,
+  "capacity": 20750
+ },
+ "153": {
+  "name": "Stade Raymond-Kopa",
+  "city": "Angers",
+  "lat": 47.4604,
+  "lng": -0.5307,
+  "capacity": 18752
+ },
+ "204": {
+  "name": "Stade Yves Allainmat - Le Moustoir",
+  "city": "Lorient",
+  "lat": 47.7489,
+  "lng": -3.3693,
+  "capacity": 18890
+ },
+ "211": {
+  "name": "Villa Park",
+  "city": "Birmingham",
+  "lat": 52.5092,
+  "lng": -1.8848,
+  "capacity": 42682
+ },
+ "345": {
+  "name": "San Mamés",
+  "city": "Bilbao",
+  "lat": 43.2641,
+  "lng": -2.9494,
+  "capacity": 53289
+ },
+ "377": {
+  "name": "BayArena",
+  "city": "Leverkusen",
+  "lat": 51.0383,
+  "lng": 7.0022,
+  "capacity": 30210
+ },
+ "380": {
+  "name": "Stadio Renato Dall'Ara",
+  "city": "Bologna",
+  "lat": 44.4924,
+  "lng": 11.3097,
+  "capacity": 38279
+ },
+ "387": {
+  "name": "Stadio Luigi Ferraris",
+  "city": "Genoa",
+  "lat": 44.4165,
+  "lng": 8.9525,
+  "capacity": 36599
+ },
+ "625": {
+  "name": "Estadio Vicente Calderón",
+  "city": "Madrid",
+  "lat": 40.4017,
+  "lng": -3.7206,
+  "capacity": 54907
+ },
+ "4175": {
+  "name": "Stade Louis II",
+  "city": "Monaco",
+  "lat": 43.7276,
+  "lng": 7.4156,
+  "capacity": 18523
+ },
+ "4591": {
+  "name": "St Mary's Stadium",
+  "city": "Southampton",
+  "lat": 50.9058,
+  "lng": -1.3911,
+  "capacity": 32384
+ },
+ "4640": {
+  "name": "Estadio de Vallecas",
+  "city": "Madrid",
+  "lat": 40.3919,
+  "lng": -3.6589,
+  "capacity": 14708
+ },
+ "4656": {
+  "name": "Estadio El Molinón",
+  "city": "Gijón",
+  "lat": 43.5361,
+  "lng": -5.6372,
+  "capacity": 29371
+ },
+ "4674": {
+  "name": "St James' Park",
+  "city": "Newcastle upon Tyne",
+  "lat": 54.9756,
+  "lng": -1.6217,
+  "capacity": 52305
+ },
+ "4715": {
+  "name": "Etihad Stadium",
+  "city": "Manchester",
+  "lat": 53.4831,
+  "lng": -2.2004,
+  "capacity": 55097
+ },
+ "4827": {
+  "name": "Stade Michel d'Ornano",
+  "city": "Caen",
+  "lat": 49.1797,
+  "lng": -0.3967,
+  "capacity": 20300
+ },
+ "29068": {
+  "name": "Stade Armand-Césari",
+  "city": "Bastia",
+  "lat": 42.6514,
+  "lng": 9.4429,
+  "capacity": 16480
+ },
+ "99148": {
+  "name": "White Hart Lane",
+  "city": "London",
+  "lat": 51.6033,
+  "lng": -0.0658,
+  "capacity": 36284
+ }
+}

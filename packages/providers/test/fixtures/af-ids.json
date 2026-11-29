@@ -1,0 +1,51 @@
+{
+  "get": "fixtures",
+  "parameters": { "ids": "1035001" },
+  "errors": [],
+  "results": 1,
+  "paging": { "current": 1, "total": 1 },
+  "response": [
+    {
+      "fixture": {
+        "id": 1035001,
+        "date": "2026-11-28T15:00:00+00:00",
+        "venue": { "id": 550, "name": "Anfield", "city": "Liverpool" },
+        "status": { "long": "First Half", "short": "1H", "elapsed": 31, "extra": null }
+      },
+      "league": { "id": 39, "name": "Premier League", "country": "England", "logo": "https://media.api-sports.io/football/leagues/39.png", "season": 2026, "round": "Regular Season - 13" },
+      "teams": {
+        "home": { "id": 40, "name": "Liverpool", "logo": "https://media.api-sports.io/football/teams/40.png", "winner": null },
+        "away": { "id": 50, "name": "Manchester City", "logo": "https://media.api-sports.io/football/teams/50.png", "winner": null }
+      },
+      "goals": { "home": 1, "away": 0 },
+      "events": [
+        { "time": { "elapsed": 12, "extra": null }, "team": { "id": 50, "name": "Manchester City", "logo": null }, "player": { "id": 617, "name": "R. Dias" }, "assist": { "id": null, "name": null }, "type": "Card", "detail": "Yellow Card", "comments": "Foul" },
+        { "time": { "elapsed": 27, "extra": null }, "team": { "id": 40, "name": "Liverpool", "logo": null }, "player": { "id": 306, "name": "M. Salah" }, "assist": { "id": 2489, "name": "A. Robertson" }, "type": "Goal", "detail": "Normal Goal", "comments": null },
+        { "time": { "elapsed": 29, "extra": null }, "team": { "id": 50, "name": "Manchester City", "logo": null }, "player": { "id": 1100, "name": "E. Haaland" }, "assist": { "id": null, "name": null }, "type": "Goal", "detail": "Missed Penalty", "comments": null }
+      ],
+      "lineups": [
+        {
+          "team": { "id": 40, "name": "Liverpool", "logo": null, "colors": { "player": { "primary": "c8102e", "number": "ffffff", "border": "c8102e" } } },
+          "coach": { "id": 4, "name": "A. Slot", "photo": null },
+          "formation": "4-3-3",
+          "startXI": [
+            { "player": { "id": 280, "name": "Alisson", "number": 1, "pos": "G", "grid": "1:1" } },
+            { "player": { "id": 306, "name": "M. Salah", "number": 11, "pos": "F", "grid": "4:3" } }
+          ],
+          "substitutes": [{ "player": { "id": 2489, "name": "A. Robertson", "number": 26, "pos": "D", "grid": null } }]
+        },
+        {
+          "team": { "id": 50, "name": "Manchester City", "logo": null, "colors": { "player": { "primary": "6cabdd", "number": "1c2c5b", "border": "6cabdd" } } },
+          "coach": { "id": 5, "name": "P. Guardiola", "photo": null },
+          "formation": "4-2-3-1",
+          "startXI": [{ "player": { "id": 617, "name": "R. Dias", "number": 3, "pos": "D", "grid": "2:2" } }],
+          "substitutes": []
+        }
+      ],
+      "statistics": [
+        { "team": { "id": 40, "name": "Liverpool", "logo": null }, "statistics": [{ "type": "Shots on Goal", "value": 3 }, { "type": "Shots off Goal", "value": 2 }, { "type": "Corner Kicks", "value": 4 }, { "type": "Ball Possession", "value": "48%" }, { "type": "Passes %", "value": "84%" }, { "type": "expected_goals", "value": "0.91" }] },
+        { "team": { "id": 50, "name": "Manchester City", "logo": null }, "statistics": [{ "type": "Shots on Goal", "value": 1 }, { "type": "Shots off Goal", "value": null }, { "type": "Corner Kicks", "value": 1 }, { "type": "Ball Possession", "value": "52%" }, { "type": "Passes %", "value": "88%" }, { "type": "expected_goals", "value": "0.40" }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+/* Play / Owner state textures (§11.8): requested = striped, block = hatched, recurring = dotted border.
+   Hard-edged 1px stripes — state encoding, not decorative gradients. */
+.slot-striped {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--warn) 22%, transparent) 0 2px, transparent 2px 7px);
+}
+.slot-hatched {
+  background-color: var(--bg-2);
+  background-image: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 6px);
+}
+.slot-dotted {
+  border-style: dotted !important;
+}
+.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--bg-0) 85%, transparent) !important;
+  color: var(--text-md) !important;
+  font-size: 11px;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--text-md) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--bg-1) !important;
+  border: 1px solid var(--line);
+  box-shadow: none !important;
+  border-radius: 4px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--line) !important;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.85);
+}

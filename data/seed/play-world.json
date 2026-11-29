@@ -1,0 +1,147 @@
+{
+  "$comment": "Fictional Play world (no real business or team names). Times are pitch-local wall clock: `day` = business-day offset from today in the pitch timezone, `time` = HH:MM. Field refs are `pitchKey/fieldIndex`.",
+  "teams": [
+    { "key": "SLF", "name": "Salmiya Lights FC", "area": "Salmiya", "format": "F5", "leader": "k01", "members": ["k02", "k03"], "bio": "Thursday-night five-a-side crew from the Salmiya corniche." },
+    { "key": "HWH", "name": "Hawalli Harbour", "area": "Hawalli", "format": "F5", "leader": "k04", "members": ["k05", "k06"], "bio": "Office league regulars. Always looking for a game after 9 pm." },
+    { "key": "JBN", "name": "Jabriya Nights", "area": "Jabriya", "format": "F7", "leader": "k07", "members": ["k08", "k09"], "bio": "Seven-a-side, late kickoffs only." },
+    { "key": "GRR", "name": "Gulf Road Rovers", "area": "Salmiya", "format": "F5", "leader": "k10", "members": ["k11", "k12"], "bio": "Friends from the Gulf Road running club." },
+    { "key": "SNY", "name": "Sincan Yıldızları", "area": "Sincan", "format": "F7", "leader": "a01", "members": ["a02", "a03"], "bio": "Hafta içi akşam maçları." },
+    { "key": "CNK", "name": "Çankaya Kartalları", "area": "Çankaya", "format": "F7", "leader": "a04", "members": ["a05", "a06"], "bio": "Kızılay çevresinde oynayan ofis takımı." },
+    { "key": "KZG", "name": "Kızılay Gece", "area": "Çankaya", "format": "F6", "leader": "a07", "members": ["a08", "a09"], "bio": "Gece yarısına kadar top peşinde." },
+    { "key": "OVR", "name": "Ova Rüzgarı", "area": "Sincan", "format": "F7", "leader": "a10", "members": ["a11", "a12"], "bio": "Sincan ovasının rüzgarı." },
+    { "key": "HMW", "name": "Hackney Marsh Wanderers", "area": "Hackney", "format": "F5", "leader": "l01", "members": ["l02", "l03"], "bio": "Five-a-side, all abilities welcome." },
+    { "key": "BXF", "name": "Brixton Floodlights", "area": "Brixton", "format": "F5", "leader": "l04", "members": ["l05", "l06"], "bio": "We play under the lights, rain or shine." },
+    { "key": "DLF", "name": "Dalston Five", "area": "Hackney", "format": "F5", "leader": "l07", "members": ["l08", "l09"], "bio": "Mixed team, friendly games only." },
+    { "key": "EAF", "name": "Electric Avenue FC", "area": "Brixton", "format": "F7", "leader": "l10", "members": ["l11", "l12"], "bio": "Sunday seven-a-side regulars." }
+  ],
+  "cities": {
+    "kuwait": { "timezone": "Asia/Kuwait", "currency": "KWD" },
+    "ankara": { "timezone": "Europe/Istanbul", "currency": "TRY" },
+    "london": { "timezone": "Europe/London", "currency": "GBP" }
+  },
+  "schedules": {
+    "kuwait-evening": [
+      { "weekdays": [0, 1, 2, 3, 4], "open": "16:00", "close": "19:00", "price": 10000, "peak": false },
+      { "weekdays": [0, 1, 2, 3, 4], "open": "19:00", "close": "02:00", "price": 14000, "peak": true },
+      { "weekdays": [5, 6], "open": "16:00", "close": "02:00", "price": 16000, "peak": true }
+    ],
+    "ankara-day": [
+      { "weekdays": [0, 1, 2, 3, 4, 5, 6], "open": "09:00", "close": "18:00", "price": 150000, "peak": false },
+      { "weekdays": [0, 1, 2, 3, 4, 5, 6], "open": "18:00", "close": "24:00", "price": 220000, "peak": true }
+    ],
+    "london-day": [
+      { "weekdays": [1, 2, 3, 4, 5], "open": "09:00", "close": "18:00", "price": 5500, "peak": false },
+      { "weekdays": [1, 2, 3, 4, 5], "open": "18:00", "close": "24:00", "price": 8000, "peak": true },
+      { "weekdays": [0, 6], "open": "09:00", "close": "24:00", "price": 7500, "peak": true }
+    ]
+  },
+  "pitches": [
+    {
+      "key": "kw-night", "city": "kuwait", "owner": "owner-kw", "name": "Night Turf Arena 3", "area": "Salmiya", "at": [29.3331, 48.0712],
+      "address": "Block 3, Street 12, Salmiya", "phone": "+965 2200 0103", "whatsapp": "+965 9900 0103",
+      "description": "Two floodlit five-a-side cages with fresh 4G turf, five minutes from the corniche.",
+      "payment": ["cash", "card_on_site", "mobile_wallet"], "amenities": ["parking", "lighting", "changing_rooms", "bibs", "ball_rental"],
+      "schedule": "kuwait-evening", "fields": [{ "name": "Cage A", "format": "F5" }, { "name": "Cage B", "format": "F5" }]
+    },
+    {
+      "key": "kw-breeze", "city": "kuwait", "owner": "owner-kw", "name": "Gulf Breeze Five", "area": "Hawalli", "at": [29.3442, 48.0335],
+      "address": "Tunis Street, Hawalli", "phone": "+965 2200 0207", "whatsapp": "+965 9900 0207",
+      "description": "Three pitches including an indoor seven-a-side hall with air conditioning.",
+      "payment": ["cash", "bank_transfer"], "amenities": ["parking", "showers", "changing_rooms", "cafe", "lighting", "indoor"],
+      "schedule": "kuwait-evening", "fields": [{ "name": "Pitch 1", "format": "F5" }, { "name": "Pitch 2", "format": "F5" }, { "name": "Hall", "format": "F7", "surface": "indoor_hard", "indoor": true }]
+    },
+    {
+      "key": "kw-sand", "city": "kuwait", "owner": null, "name": "Jabriya Sand Court", "area": "Jabriya", "at": [29.3215, 48.0249],
+      "address": "Block 1A, Jabriya", "phone": "+965 2200 0311", "whatsapp": "+965 9900 0311",
+      "description": "Community seven-a-side court. Bookings by phone.",
+      "payment": ["cash"], "amenities": ["lighting"], "schedule": null, "fields": [{ "name": "Court", "format": "F7" }]
+    },
+    {
+      "key": "an-sincan", "city": "ankara", "owner": "owner-ank", "name": "Sincan Gece Sahası", "area": "Sincan", "at": [39.9688, 32.5852],
+      "address": "Atatürk Mah., Sincan", "phone": "+90 312 000 0101", "whatsapp": "+90 532 000 0101",
+      "description": "İki adet ışıklı halı saha, soyunma odası ve kafeterya.",
+      "payment": ["cash", "card_on_site"], "amenities": ["parking", "showers", "changing_rooms", "cafe", "lighting"],
+      "schedule": "ankara-day", "fields": [{ "name": "Saha 1", "format": "F7" }, { "name": "Saha 2", "format": "F7" }]
+    },
+    {
+      "key": "an-cankaya", "city": "ankara", "owner": "owner-ank", "name": "Çankaya Halı Saha 7", "area": "Çankaya", "at": [39.9051, 32.8541],
+      "address": "Kızılay, Çankaya", "phone": "+90 312 000 0202", "whatsapp": "+90 532 000 0202",
+      "description": "Şehir merkezinde kapalı ve açık saha.",
+      "payment": ["cash", "card_on_site", "bank_transfer"], "amenities": ["showers", "changing_rooms", "lighting", "indoor", "bibs"],
+      "schedule": "ankara-day", "fields": [{ "name": "Açık Saha", "format": "F7" }, { "name": "Kapalı Saha", "format": "F6", "surface": "indoor_hard", "indoor": true }]
+    },
+    {
+      "key": "an-kuzey", "city": "ankara", "owner": null, "name": "Kuzey Yıldız Arena", "area": "Sincan", "at": [39.9601, 32.5737],
+      "address": "Pınarbaşı Mah., Sincan", "phone": "+90 312 000 0303", "whatsapp": null,
+      "description": "Mahalle sahası. Rezervasyon telefonla.", "payment": ["cash"], "amenities": ["lighting"], "schedule": null,
+      "fields": [{ "name": "Saha", "format": "F7" }]
+    },
+    {
+      "key": "lo-northside", "city": "london", "owner": "owner-lon", "name": "Northside Five", "area": "Hackney", "at": [51.5481, -0.0509],
+      "address": "Marsh Lane, Hackney", "phone": "+44 20 0000 0101", "whatsapp": "+44 7700 000101",
+      "description": "Three floodlit five-a-side pitches next to the marshes.",
+      "payment": ["card_on_site", "mobile_wallet"], "amenities": ["parking", "changing_rooms", "lighting", "bibs", "ball_rental"],
+      "schedule": "london-day", "fields": [{ "name": "Pitch 1", "format": "F5" }, { "name": "Pitch 2", "format": "F5" }, { "name": "Pitch 3", "format": "F5" }]
+    },
+    {
+      "key": "lo-brixton", "city": "london", "owner": "owner-lon", "name": "Brixton Cage Pitches", "area": "Brixton", "at": [51.4642, -0.1121],
+      "address": "Coldharbour Lane, Brixton", "phone": "+44 20 0000 0202", "whatsapp": "+44 7700 000202",
+      "description": "Five- and seven-a-side cages under the railway arches.",
+      "payment": ["cash", "card_on_site"], "amenities": ["lighting", "cafe", "bibs"],
+      "schedule": "london-day", "fields": [{ "name": "Cage", "format": "F5" }, { "name": "Big Cage", "format": "F7" }]
+    },
+    {
+      "key": "lo-marsh", "city": "london", "owner": null, "name": "Marsh Lane Turf", "area": "Hackney", "at": [51.5530, -0.0434],
+      "address": "Lea Bridge Road, Hackney", "phone": "+44 20 0000 0303", "whatsapp": null,
+      "description": "Council-run grass pitch. Call to book.", "payment": ["card_on_site"], "amenities": ["parking"], "schedule": null,
+      "fields": [{ "name": "Grass", "format": "F7", "surface": "grass" }]
+    }
+  ],
+  "matches": [
+    { "key": "M1", "home": "SLF", "away": "HWH", "field": "kw-night/0", "day": 1, "time": "21:00", "state": "confirmed", "going": ["k01", "k02", "k04"] },
+    { "key": "M2", "home": "JBN", "away": "GRR", "field": "kw-breeze/0", "day": 2, "time": "20:00", "state": "awaiting_pitch", "going": ["k07", "k10", "k11"] },
+    { "key": "M3", "home": "HWH", "away": "GRR", "field": "kw-night/1", "day": 3, "time": "22:00", "state": "need_players", "going": ["k04", "k05", "k06", "k10"], "openSlot": { "team": "HWH", "needed": 2, "hint": "ANY", "applicants": ["k14"] } },
+    { "key": "M4", "home": "SNY", "away": "CNK", "field": "an-sincan/0", "day": 1, "time": "20:00", "state": "confirmed", "going": ["a01", "a02", "a03", "a04", "a05"] },
+    { "key": "M5", "home": "KZG", "away": "OVR", "field": "an-cankaya/1", "day": 2, "time": "19:00", "state": "awaiting_pitch", "going": ["a07"] },
+    { "key": "M6", "home": "HMW", "away": "BXF", "field": "lo-northside/0", "day": 1, "time": "19:00", "state": "need_players", "going": ["l01", "l02", "l03", "l04", "l05"], "openSlot": { "team": "BXF", "needed": 1, "hint": "GK", "applicants": [] } }
+  ],
+  "challenges": [
+    { "from": "GRR", "to": "SLF", "field": "kw-breeze/1", "day": 4, "time": "20:00", "message": "Rematch? Loser brings the water." },
+    { "from": "CNK", "to": "KZG", "field": "an-cankaya/0", "day": 3, "time": "20:00", "message": "Perşembe akşamı?" },
+    { "from": "DLF", "to": "HMW", "field": "lo-northside/1", "day": 2, "time": "20:00", "message": "Fancy a game on Pitch 2?" }
+  ],
+  "reservations": [
+    { "field": "kw-night/0", "day": 1, "time": "17:00", "status": "requested", "requester": "k13", "note": "Five friends, first time here." },
+    { "field": "kw-breeze/1", "day": 2, "time": "18:00", "status": "confirmed", "requester": "k07", "team": "JBN" },
+    { "field": "kw-night/1", "day": -3, "time": "20:00", "status": "completed", "requester": "k01", "team": "SLF" },
+    { "field": "kw-night/0", "day": -5, "time": "21:00", "status": "completed", "requester": "k04", "team": "HWH" },
+    { "field": "kw-breeze/0", "day": -7, "time": "22:00", "status": "no_show", "requester": "k10", "team": "GRR" },
+    { "field": "kw-night/0", "day": -2, "time": "19:00", "status": "declined", "requester": "k07", "team": "JBN" },
+    { "field": "kw-night/1", "day": 1, "time": "23:00", "status": "cancelled", "requester": "k12" },
+    { "field": "kw-breeze/2", "day": -1, "time": "20:00", "status": "expired", "requester": "k07", "team": "JBN" },
+    { "field": "kw-night/0", "day": -10, "time": "20:00", "status": "completed", "requester": "k01", "team": "SLF" },
+    { "field": "an-sincan/1", "day": -4, "time": "20:00", "status": "completed", "requester": "a01", "team": "SNY" },
+    { "field": "an-cankaya/0", "day": 3, "time": "21:00", "status": "confirmed", "requester": "a04", "team": "CNK" },
+    { "field": "an-sincan/0", "day": -6, "time": "19:00", "status": "no_show", "requester": "a10", "team": "OVR" },
+    { "field": "lo-northside/1", "day": -3, "time": "20:00", "status": "completed", "requester": "l07", "team": "DLF" },
+    { "field": "lo-brixton/0", "day": 2, "time": "20:00", "status": "requested", "requester": "l10", "team": "EAF", "note": "Seven of us, need bibs." }
+  ],
+  "blocks": [
+    { "field": "kw-night/0", "day": 1, "from": "18:00", "to": "19:00", "reason": "phone_booking", "note": "Phone: Abu Khaled" },
+    { "field": "kw-breeze/2", "day": 2, "from": "16:00", "to": "18:00", "reason": "maintenance", "note": "AC service" },
+    { "field": "an-sincan/0", "day": 1, "from": "10:00", "to": "12:00", "reason": "phone_booking", "note": "Telefon: Okul takımı" },
+    { "field": "lo-northside/2", "day": 1, "from": "18:00", "to": "20:00", "reason": "private_event", "note": "Birthday party" }
+  ],
+  "deals": [
+    { "field": "kw-night/1", "day": 1, "from": "16:00", "to": "19:00", "pct": 25 },
+    { "field": "kw-breeze/0", "day": 1, "from": "16:00", "to": "18:00", "pct": 20 },
+    { "field": "lo-brixton/1", "day": 1, "from": "09:00", "to": "12:00", "pct": 30 }
+  ],
+  "recurring": [
+    { "field": "kw-night/1", "weekday": 2, "time": "21:00", "minutes": 90, "label": "Company team — Tuesday league", "note": "Pays monthly" },
+    { "field": "kw-breeze/1", "weekday": 0, "time": "20:00", "minutes": 60, "label": "Diwaniya friends", "note": null },
+    { "field": "an-cankaya/0", "weekday": 3, "time": "20:00", "minutes": 60, "label": "Ofis takımı", "note": null },
+    { "field": "lo-northside/0", "weekday": 4, "time": "20:00", "minutes": 60, "label": "Fintech five-a-side", "note": "Invoice monthly" }
+  ],
+  "demand": { "rows": 200, "noFreeShare": 0.38, "cityWeights": { "kuwait": 0.5, "ankara": 0.25, "london": 0.25 } }
+}

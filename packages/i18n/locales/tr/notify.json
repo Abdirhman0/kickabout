@@ -1,3 +1,9 @@
 {
-  "title": "Bildirimler"
+  "title": "Bildirimler",
+  "goal": {
+    "title": "GOL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "titleReplay": "TEKRAR · GOL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
+    "body": "{{minute}}' {{scorer}}{{assist}}",
+    "unknownScorer": "Gol"
+  }
 }
