@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/tokens.ts", "./tokens.css": "./src/tokens.css", "./tokens.json": "./tokens.json" },
+  "exports": { ".": "./src/tokens.ts", "./tokens.css": "./src/tokens.css", "./contrast": "./src/contrast.ts", "./tokens.json": "./tokens.json" },
   "scripts": {
     "build": "tsx scripts/generate.ts && tsx scripts/contrast-check.ts",
     "generate": "tsx scripts/generate.ts",
