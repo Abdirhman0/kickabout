@@ -24,6 +24,9 @@ export const PlayChangedPayload = z.object({
   matchId: z.string().uuid().nullable().default(null),
   reservationId: z.string().uuid().nullable().default(null),
   pitchId: z.string().uuid().nullable().default(null),
+  /** v2 groups & games (additive): changed groups / game — the index-worker may upsert public ones (see docs/API_GROUPS_GAMES.md). */
+  groupIds: z.array(z.string().uuid()).default([]),
+  gameId: z.string().uuid().nullable().default(null),
   /** Optional notification to deliver (push + toast) to `notifyUserIds`. */
   notify: z
     .object({ userIds: z.array(z.string().uuid()), kind: z.string(), titleKey: z.string(), bodyKey: z.string(), vars: z.record(z.string(), z.union([z.string(), z.number()])), url: z.string() })
