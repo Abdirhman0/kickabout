@@ -24,6 +24,9 @@ describe("index definition (§13)", () => {
   });
   it("derived aliases and event type mapping", () => {
     expect(derivedAliases("Galatasaray S.K.", ["GS"])).toEqual(["Galatasaray SK", "GS"]);
+    // Wikidata label with a Greek capital alpha (U+0391) gets a Latin alias; pure Greek/Cyrillic names do not
+    expect(derivedAliases("Αrda Güler")).toEqual(["Arda Güler"]);
+    expect(derivedAliases("Αλέξης Τσίπρας")).toEqual([]);
     expect(toSearchType("club")).toBe("team");
     expect(toSearchType("amTeam")).toBe("am_team");
     expect(toSearchType("sim_moment")).toBe("moment");

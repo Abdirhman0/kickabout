@@ -32,17 +32,23 @@ export async function loadManifest(force = false): Promise<GraphManifest | null>
   return manifest;
 }
 
+/**
+ * DEPRECATED (v2 Phase D): the world-graph Explore page is replaced by Discover (`/discover/*`). Kept read-only
+ * until the v1 Explore page is removed from the web app; responses carry `Deprecation: true` + a successor link.
+ */
+const deprecated = { deprecation: "true", link: '</api/discover/connect>; rel="successor-version"' };
+
 /** Graph routes (§8.4): world-tier manifest + detail-tier neighborhoods. */
 export default async function graphRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   app.get("/graph/manifest", async (_req, reply) => {
     const m = await loadManifest();
     if (!m) throw err("NOT_FOUND", "Graph not built yet (run graph-builder layout)");
-    return reply.header("cache-control", "public, max-age=60").send(m);
+    return reply.headers({ ...deprecated, "cache-control": "public, max-age=60" }).send(m);
   });
 
   app.get("/graph/neighborhood/:entityId", async (req, reply) => {
     const { entityId } = params(req, z.object({ entityId: z.string().uuid() }));
     const { hops, season } = query(req, NeighborhoodQuery);
-    return reply.header("cache-control", "public, max-age=60").send(await neighborhood(deps.sql, entityId, hops, season ?? null));
+    return reply.headers({ ...deprecated, "cache-control": "public, max-age=60" }).send(await neighborhood(deps.sql, entityId, hops, season ?? null));
   });
 }
