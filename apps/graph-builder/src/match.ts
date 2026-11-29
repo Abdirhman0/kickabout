@@ -65,7 +65,7 @@ export function bestMatch(name: string, countryId: string | null, candidates: Ca
 
 /** Override entry from data/seed/xref_overrides.json. */
 export interface XrefOverride {
-  provider: "apifootball" | "footballdata";
+  provider: "apifootball" | "footballdata" | "statsbomb" | "skillcorner" | "metrica" | "pff";
   providerId: string;
   entityType: "team";
   /** Wikidata QID to link to, or null to force "no match". */
