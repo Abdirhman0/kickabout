@@ -1,3 +1,56 @@
 {
-  "title": "Geliştirici Paneli"
+  "title": "Geliştirici Paneli",
+  "adminOnly": "Geliştirici Panelini kullanmak için yönetici olarak giriş yapın",
+  "refresh": "Yenile",
+  "noProviderKey": "Sağlayıcı anahtarı yapılandırılmamış — canlı çekimler kapalı; geçmiş tekrarı kullanın",
+  "pool": { "auto_reference": "Otomatik · referans", "auto_live": "Otomatik · canlı (gösterim rezervi)", "manual": "Manuel" },
+  "budget": { "title": "API bütçesi", "exhausted": "Tükendi", "total": "Bugün toplam", "resetIn": "Sıfırlanmaya" },
+  "fetch": {
+    "title": "Manuel çekim",
+    "live": "Canlıyı şimdi çek",
+    "scores": "Yalnızca skorları çek",
+    "reference": "Referans verisini çek",
+    "queued": "Çekim kuyruğa alındı",
+    "blocked": {
+      "noKey": "Sağlayıcı anahtarı yapılandırılmamış",
+      "budget": "Manuel havuzda yeterli çağrı kalmadı",
+      "loading": "Bütçe yükleniyor…"
+    }
+  },
+  "showcase": {
+    "title": "Gösterim penceresi",
+    "start": "Başlangıç (yerel saat)",
+    "duration": "Dakika",
+    "schedule": "Planla",
+    "cancel": "Pencereyi iptal et",
+    "scheduled": "Gösterim penceresi planlandı",
+    "cancelled": "Gösterim penceresi iptal edildi",
+    "status": { "scheduled": "Planlandı", "active": "Etkin" }
+  },
+  "replay": {
+    "title": "Tekrar",
+    "source": "Maç günü",
+    "speed": "Hız",
+    "start": "Tekrarı başlat",
+    "restart": "Tekrarı yeniden başlat",
+    "stop": "Durdur",
+    "running": "Çalışıyor",
+    "none": "Kullanılabilir tekrar kaynağı yok",
+    "historical": "{{date}} · geçmiş",
+    "recorded": "{{date}} · kayıtlı ({{n}} anlık görüntü)",
+    "started": "Tekrar başladı · {{n}} maç",
+    "stopped": "Tekrar durduruldu"
+  },
+  "sim": {
+    "title": "Simülasyon işleri",
+    "unavailable": "Simülasyon servisine ulaşılamıyor",
+    "queued": "Kuyrukta",
+    "processing": "Hazırlanıyor",
+    "ready": "Hazır",
+    "failed": "Başarısız"
+  },
+  "alert": { "title": "Geliştirici uyarısı" },
+  "error": { "title": "İşlem başarısız", "api": "{{code}}: {{message}}", "generic": "İstek başarısız" },
+  "lastTick": "Son tur",
+  "nextTick": "sonraki"
 }

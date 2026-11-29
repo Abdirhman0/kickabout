@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { EVENT_TYPES, type NotificationPayload } from "@pw/contracts";
 import { cx } from "@pw/ui";
 import { useMe } from "../lib/auth.ts";
-import { useToasts } from "../lib/stores.ts";
+import { claimToastKey, useToasts } from "../lib/stores.ts";
 import { realtime } from "../lib/ws.ts";
 
 const tone = { goal: "border-s-goal", info: "border-s-info", warn: "border-s-warn", turf: "border-s-turf" } as const;
@@ -22,6 +22,9 @@ export function Toasts() {
     return realtime.subscribe("user", (m) => {
       if (m.kind !== "event" || m.envelope.type !== EVENT_TYPES.notification) return;
       const n = m.envelope.payload as NotificationPayload;
+      // goal toasts may already have been shown from the live room → dedupe by goal:{fixtureId}:{h}-{a}
+      const fixtureId = /[?&]fixture=([0-9a-f-]{36})/.exec(n.url)?.[1];
+      if (n.kind === "goal" && fixtureId && !claimToastKey(`goal:${fixtureId}:${n.vars.homeGoals ?? 0}-${n.vars.awayGoals ?? 0}`)) return;
       push({
         tone: n.kind === "goal" ? "goal" : n.kind.includes("declined") || n.kind.includes("expired") ? "warn" : "turf",
         title: t(n.titleKey, n.vars),

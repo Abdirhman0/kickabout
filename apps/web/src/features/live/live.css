@@ -1,0 +1,32 @@
+/* Live feature motion (§12.5): drawer slides in from the end edge (mirrored in RTL), reduced motion → fade only. */
+:root {
+  --pw-drawer-from: 100%;
+}
+[dir="rtl"] {
+  --pw-drawer-from: -100%;
+}
+@keyframes pw-drawer {
+  from {
+    transform: translateX(var(--pw-drawer-from));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pw-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Cesium credits: keep attribution visible but quiet */
+.pw-globe-credits .cesium-credit-logoContainer img {
+  height: 14px;
+  opacity: 0.6;
+}
+.pw-globe-credits .cesium-credit-textContainer,
+.pw-globe-credits .cesium-credit-expand-link {
+  color: var(--text-lo);
+}

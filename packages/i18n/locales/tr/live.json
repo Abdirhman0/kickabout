@@ -3,5 +3,123 @@
   "pages": {
     "LivePage": "Canlı",
     "FollowingPage": "Takip"
+  },
+  "header": {
+    "live": "şu an canlı"
+  },
+  "view": {
+    "label": "Görünüm",
+    "globe": "Küre",
+    "list": "Liste"
+  },
+  "sync": {
+    "lastUpdated": "Son güncelleme {{time}}",
+    "waiting": "Veri bekleniyor"
+  },
+  "globe": {
+    "loading": "Küre yükleniyor…",
+    "liveCount": "{{count}} canlı",
+    "jumpTo": "Git",
+    "noMatchesIn": "Şu anda burada maç yok",
+    "failed": "3D küre durdu (grafik bağlamı kaybedildi). Bunun yerine liste gösteriliyor.",
+    "retry": "Küreyi yeniden dene",
+    "city": {
+      "london": "Londra",
+      "ankara": "Ankara",
+      "istanbul": "İstanbul",
+      "kuwaitCity": "Kuveyt"
+    }
+  },
+  "list": {
+    "empty": "Şu anda maç yok"
+  },
+  "drawer": {
+    "title": "Maç",
+    "error": "Maç ayrıntıları şu anda alınamıyor",
+    "tabs": "Maç bölümleri",
+    "overview": "Özet",
+    "stats": "İstatistik",
+    "lineups": "Kadrolar",
+    "pulse": "Nabız",
+    "replay2d": "2D Tekrar",
+    "kickoff": "Başlama",
+    "venue": "Stadyum",
+    "round": "Hafta",
+    "timeline": "Akış",
+    "noEvents": "Henüz olay yok",
+    "noStats": "Henüz istatistik yok",
+    "noLineups": "Kadrolar henüz açıklanmadı",
+    "bench": "Yedekler",
+    "coach": "Teknik direktör"
+  },
+  "event": {
+    "goal": "Gol",
+    "ownGoal": "Kendi kalesine",
+    "penalty": "Penaltı",
+    "redCard": "Kırmızı kart",
+    "yellowCard": "Sarı kart",
+    "sub": "Oyuncu değişikliği",
+    "var": "VAR",
+    "for": "yerine",
+    "unknown": "Bilinmeyen oyuncu",
+    "assist": "asist {{name}}"
+  },
+  "stat": {
+    "ball_possession": "Topla oynama",
+    "expected_goals": "Gol beklentisi",
+    "total_shots": "Şut",
+    "shots_on_goal": "İsabetli şut",
+    "shots_off_goal": "İsabetsiz şut",
+    "blocked_shots": "Engellenen şut",
+    "shots_insidebox": "Ceza sahası içi şut",
+    "shots_outsidebox": "Ceza sahası dışı şut",
+    "corner_kicks": "Korner",
+    "offsides": "Ofsayt",
+    "fouls": "Faul",
+    "yellow_cards": "Sarı kart",
+    "red_cards": "Kırmızı kart",
+    "goalkeeper_saves": "Kurtarış",
+    "total_passes": "Pas",
+    "passes_accurate": "İsabetli pas",
+    "passes_pct": "Pas isabeti"
+  },
+  "follow": {
+    "follow": "{{name}} takip et",
+    "unfollow": "{{name}} takibi bırak",
+    "match": "Maç"
+  },
+  "pulse": {
+    "empty": "Nabız ilk maç olayıyla başlar",
+    "approximate": "Yaklaşık",
+    "note": "Olay tabanlı, oyuncu takibi değil",
+    "possession": "Topla oynama",
+    "pitch": "Olay haritası",
+    "pitchAria": "{{n}} olay işaretli saha",
+    "corner": "Korner",
+    "momentum": "Momentum",
+    "momentumAria": "İstatistik örneği başına momentum: ev sahibi üstte, deplasman altta"
+  },
+  "following": {
+    "loginPrompt": "Takım, lig ve maç takip etmek için giriş yapın",
+    "empty": "Henüz hiçbir şeyi takip etmiyorsunuz",
+    "browse": "Canlı maçlara göz at",
+    "pinned": "Sabitlenenler",
+    "matches": "Maçları",
+    "noMatches": "Takımlarınızdan hiçbiri şu anda oynamıyor",
+    "enablePush": "Gol bildirimlerini aç",
+    "pushOn": "Bildirimler açık",
+    "push": {
+      "unsupported": "Bu tarayıcı bildirimleri desteklemiyor",
+      "denied": "Bildirimler tarayıcı ayarlarında engellenmiş",
+      "subscribed": "Bildirimler açık",
+      "noKey": "Bu sunucuda push yapılandırılmamış",
+      "error": "Bildirimler açılamadı"
+    },
+    "type": {
+      "team": "Takımlar",
+      "league": "Ligler",
+      "fixture": "Maçlar",
+      "player": "Oyuncular"
+    }
   }
 }

@@ -1,0 +1,4 @@
+{
+  "$comment": "Real stadium GLB models (PLAN 11.2). Each entry: key = venues.model_key, url = path served by the web app (put files under apps/web/public/stadiums/real/), license + attribution are mandatory. Venues without an entry get the procedural proc-{S,M,L,XL}.glb.",
+  "models": []
+}

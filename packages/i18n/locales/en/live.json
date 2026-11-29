@@ -3,5 +3,123 @@
   "pages": {
     "LivePage": "Live",
     "FollowingPage": "Following"
+  },
+  "header": {
+    "live": "live now"
+  },
+  "view": {
+    "label": "View",
+    "globe": "Globe",
+    "list": "List"
+  },
+  "sync": {
+    "lastUpdated": "Last updated {{time}}",
+    "waiting": "Waiting for data"
+  },
+  "globe": {
+    "loading": "Loading globe…",
+    "liveCount": "{{count}} live",
+    "jumpTo": "Jump to",
+    "noMatchesIn": "No matches here right now",
+    "failed": "The 3D globe stopped (graphics context lost). Showing the list instead.",
+    "retry": "Retry globe",
+    "city": {
+      "london": "London",
+      "ankara": "Ankara",
+      "istanbul": "Istanbul",
+      "kuwaitCity": "Kuwait City"
+    }
+  },
+  "list": {
+    "empty": "No matches right now"
+  },
+  "drawer": {
+    "title": "Match",
+    "error": "Match details are unavailable right now",
+    "tabs": "Match sections",
+    "overview": "Overview",
+    "stats": "Stats",
+    "lineups": "Lineups",
+    "pulse": "Pulse",
+    "replay2d": "2D Replay",
+    "kickoff": "Kick-off",
+    "venue": "Venue",
+    "round": "Round",
+    "timeline": "Timeline",
+    "noEvents": "No events yet",
+    "noStats": "No statistics yet",
+    "noLineups": "Lineups not announced yet",
+    "bench": "Bench",
+    "coach": "Coach"
+  },
+  "event": {
+    "goal": "Goal",
+    "ownGoal": "Own goal",
+    "penalty": "Penalty",
+    "redCard": "Red card",
+    "yellowCard": "Yellow card",
+    "sub": "Substitution",
+    "var": "VAR",
+    "for": "for",
+    "unknown": "Unknown player",
+    "assist": "assist {{name}}"
+  },
+  "stat": {
+    "ball_possession": "Possession",
+    "expected_goals": "Expected goals",
+    "total_shots": "Shots",
+    "shots_on_goal": "Shots on target",
+    "shots_off_goal": "Shots off target",
+    "blocked_shots": "Blocked shots",
+    "shots_insidebox": "Shots inside box",
+    "shots_outsidebox": "Shots outside box",
+    "corner_kicks": "Corners",
+    "offsides": "Offsides",
+    "fouls": "Fouls",
+    "yellow_cards": "Yellow cards",
+    "red_cards": "Red cards",
+    "goalkeeper_saves": "Saves",
+    "total_passes": "Passes",
+    "passes_accurate": "Accurate passes",
+    "passes_pct": "Pass accuracy"
+  },
+  "follow": {
+    "follow": "Follow {{name}}",
+    "unfollow": "Unfollow {{name}}",
+    "match": "Match"
+  },
+  "pulse": {
+    "empty": "Pulse starts with the first match event",
+    "approximate": "Approximate",
+    "note": "Event-driven, not player tracking",
+    "possession": "Possession",
+    "pitch": "Event map",
+    "pitchAria": "Pitch with {{n}} event markers",
+    "corner": "Corner",
+    "momentum": "Momentum",
+    "momentumAria": "Momentum per stat sample: home above, away below"
+  },
+  "following": {
+    "loginPrompt": "Log in to follow teams, leagues and matches",
+    "empty": "You are not following anything yet",
+    "browse": "Browse live matches",
+    "pinned": "Pinned",
+    "matches": "Their matches",
+    "noMatches": "None of your teams are playing right now",
+    "enablePush": "Enable goal notifications",
+    "pushOn": "Notifications on",
+    "push": {
+      "unsupported": "This browser does not support notifications",
+      "denied": "Notifications are blocked in your browser settings",
+      "subscribed": "Notifications on",
+      "noKey": "Push is not configured on this server",
+      "error": "Could not enable notifications"
+    },
+    "type": {
+      "team": "Teams",
+      "league": "Leagues",
+      "fixture": "Matches",
+      "player": "Players"
+    }
   }
 }
