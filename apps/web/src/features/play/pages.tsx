@@ -14,7 +14,7 @@ import { ChallengeComposer } from "./ChallengeComposer.tsx";
 import {
   Amenities, AvailabilityMeter, Field, FieldTabs, Label, Modal, PaymentChips, PlayHeader, SlotGrid, StatusChip, TeamCrest, inputCls,
 } from "./components.tsx";
-import { PlayMap, type MapPin as Pin } from "./map.tsx";
+import { PlayMap, type MapPin as Pin } from "./LazyMap.tsx";
 import "./play.css";
 
 // ── shared bits ─────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@ export function MatchCard({ m, compact }: { m: MatchDTO; compact?: boolean }) {
                 <Button size="sm" variant={m.myStatus === "going" ? "primary" : "secondary"} disabled={!canAnswer || setAvail.isPending} onClick={() => setAvail.mutate("going")} data-testid="im-in">
                   {t("availability.going")}
                 </Button>
-                <Button size="sm" variant={m.myStatus === "not_going" ? "secondary" : "ghost"} disabled={!canAnswer || setAvail.isPending} onClick={() => setAvail.mutate("not_going")}>
+                <Button size="sm" variant={m.myStatus === "not_going" ? "secondary" : "ghost"} disabled={!canAnswer || setAvail.isPending} onClick={() => setAvail.mutate("not_going")} data-testid="not-going">
                   {t("availability.notGoing")}
                 </Button>
               </div>

@@ -135,6 +135,9 @@ export function ExplorePage() {
   const [fps, setFps] = useState<number | null>(null);
   const [outside, setOutside] = useState<string | null>(null);
   const [focusIdx, setFocusIdx] = useState<number | null>(null);
+  // bumped when the canvas rebuilds its season adjacency, so the side panel's degree is never one season behind
+  const [, setAdjVersion] = useState(0);
+  const onAdjacency = useCallback(() => setAdjVersion((v) => v + 1), []);
   const [showFps] = useState(() => typeof window !== "undefined" && /[?&]fps=1/.test(window.location.search));
 
   const w = world.data;
@@ -217,7 +220,7 @@ export function ExplorePage() {
             )}
           </div>
         )}
-        {w && <GraphCanvas ref={canvas} world={w} season={season} current={current} focus={focusIdx} onSelect={onSelect} onFps={showFps ? setFps : undefined} />}
+        {w && <GraphCanvas ref={canvas} world={w} season={season} current={current} focus={focusIdx} onSelect={onSelect} onAdjacency={onAdjacency} onFps={showFps ? setFps : undefined} />}
         {w && (
           <div className="absolute inset-x-0 top-0 p-3 flex flex-col gap-2 pointer-events-none">
             <div className="pointer-events-auto self-start bg-bg-1 border border-line rounded-md px-3 py-2 flex flex-col gap-1">
@@ -227,6 +230,13 @@ export function ExplorePage() {
                 {fps !== null && <span className="font-mono ms-2" data-testid="fps">{t("fps", { fps })}</span>}
               </p>
             </div>
+            <Link
+              to="/explore/moments"
+              className="pointer-events-auto self-start h-8 px-3 inline-flex items-center bg-bg-1 border border-line rounded-md text-[13px] text-info hover:border-text-lo"
+              data-testid="explore-moments-link"
+            >
+              {tc("sim:pages.MomentsPage")}
+            </Link>
           </div>
         )}
         {w && (

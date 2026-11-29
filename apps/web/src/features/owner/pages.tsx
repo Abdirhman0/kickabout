@@ -10,7 +10,7 @@ import { useMe } from "../../lib/auth.ts";
 import { weekInfo } from "../../lib/i18n.ts";
 import { api, clock, dayLabel, money, untilText, usePlayMutation, usePlaySync, weekdayName, whenText } from "../play/api.ts";
 import { Field, FieldTabs, Label, Modal, StatusChip, TeamCrest, amount, inputCls } from "../play/components.tsx";
-import { PlayMap } from "../play/map.tsx";
+import { PlayMap } from "../play/LazyMap.tsx";
 import "../play/play.css";
 import {
   GRID_HOURS, gridToRules, rulesToGrid, useAnalytics, useCalendar, useDeals, useOwnerPitch, useOwnerPitches, useRecurring, useRequests,
@@ -266,6 +266,8 @@ function Calendar({ p }: { p: OwnerPitchDTO }) {
                         <div
                           role="gridcell"
                           data-kind={c.kind}
+                          data-start={c.startAt}
+                          data-past={c.past ? "true" : undefined}
                           aria-label={`${dayLabel(d.date)} ${tm} ${t(`calendar.kind.${c.kind}`)}${c.label ? ` · ${c.label}` : ""}`}
                           title={c.label ?? undefined}
                           onMouseDown={(e) => { if (c.kind === "free" && !c.past) { e.preventDefault(); setDrag({ date: d.date, a: ti, b: ti }); } }}

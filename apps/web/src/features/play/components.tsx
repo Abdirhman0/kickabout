@@ -183,6 +183,7 @@ export function SlotGrid({
                       aria-pressed={isSel}
                       aria-label={`${dayLabel(d.date)} ${time} ${t(`slots.${s.status}`)}${free ? ` ${amount(s.priceMinor, s.currency)} ${s.currency}` : ""}`}
                       data-status={s.status}
+                      data-start={s.startAt}
                       className={cx(
                         "w-full rounded-sm border px-1.5 text-start transition-colors duration-[120ms]",
                         compact ? "h-8 min-w-[64px]" : "h-10 min-w-[76px]",

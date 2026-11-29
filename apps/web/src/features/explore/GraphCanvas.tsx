@@ -22,7 +22,7 @@ export function typeColors(): string[] {
 }
 
 export function GraphCanvas({
-  world, season, current, focus, onSelect, onFps, ref,
+  world, season, current, focus, onSelect, onFps, onAdjacency, ref,
 }: {
   world: WorldGraph;
   season: number | null;
@@ -30,6 +30,8 @@ export function GraphCanvas({
   focus: number | null;
   onSelect: (i: number | null) => void;
   onFps?: (fps: number) => void;
+  /** Called after the season filter rebuilt the adjacency (the side panel's degree depends on it). */
+  onAdjacency?: () => void;
   ref?: Ref<GraphCanvasHandle>;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -47,6 +49,8 @@ export function GraphCanvas({
   });
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const onAdjacencyRef = useRef(onAdjacency);
+  onAdjacencyRef.current = onAdjacency;
 
   // build graphology + sigma once per world
   useEffect(() => {
@@ -120,8 +124,8 @@ export function GraphCanvas({
     sigma.on("clickNode", ({ node }) => onSelectRef.current(+node));
     sigma.on("clickStage", () => onSelectRef.current(null));
     sigmaRef.current = sigma;
-    // dev/e2e hook: lets tests and the fps check read the renderer state
-    if (import.meta.env.DEV) (window as unknown as { __pwGraph?: unknown }).__pwGraph = { sigma, state: s };
+    // dev/e2e hook: lets tests and the fps check read the renderer state (dev, e2e and showcase builds)
+    if (import.meta.env.DEV || import.meta.env.VITE_E2E === "true" || import.meta.env.VITE_DEV_TOOLS === "true") (window as unknown as { __pwGraph?: unknown }).__pwGraph = { sigma, state: s };
 
     // fps meter (§10.4 performance target is recorded from this)
     let frames = 0;
@@ -156,6 +160,7 @@ export function GraphCanvas({
     s.hasSeason = season !== null;
     s.adj = buildAdjacency(s.n, world.edges, mask);
     applyFocus(focus, false);
+    onAdjacencyRef.current?.();
   }, [world, season, current]);
 
   useEffect(() => {
