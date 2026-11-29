@@ -4,7 +4,7 @@ import type { Redis } from "ioredis";
 import type { Meilisearch } from "meilisearch";
 import { EVENT_TYPES, STREAMS, type EventEnvelope } from "@pw/contracts";
 import type { Sql } from "./docs.ts";
-import { deleteEntity, syncEntity, syncFixture, toSearchType } from "./indexer.ts";
+import { deleteEntity, syncEntity, syncFixtures, toSearchType } from "./indexer.ts";
 import { indexName } from "./meili.ts";
 
 export const GROUP = "index-worker";
@@ -38,7 +38,7 @@ export async function handleBatch(sql: Sql, client: Meilisearch, batch: Array<{ 
       if (typeof p.pitchId === "string") entities.set(`pitch:${p.pitchId}`, { type: "pitch", id: p.pitchId, deleted: false });
     }
   }
-  for (const f of fixtures) await syncFixture(sql, client, f, uid);
+  await syncFixtures(sql, client, [...fixtures], uid);
   for (const e of entities.values()) {
     const t = toSearchType(e.type);
     if (!t) {

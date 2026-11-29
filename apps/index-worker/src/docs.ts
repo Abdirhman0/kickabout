@@ -7,6 +7,11 @@ export type Sql = ReturnType<typeof createDb>["sql"];
 export const uidOf = (type: SearchType, id: string) => `${type}_${id}`;
 
 const LIVE = LIVE_STATUSES as string[];
+/** A fixture is live when its status is live and it is not frozen in a stopped/failed replay run. */
+const liveFixture = (sql: Sql, f: "f" | "fixtures" = "fixtures") =>
+  f === "f"
+    ? sql`f.status::text in ${sql(LIVE)} and (f.replay_run_id is null or exists (select 1 from replay_runs rr where rr.id = f.replay_run_id and rr.status = 'running'))`
+    : sql`fixtures.status::text in ${sql(LIVE)} and (fixtures.replay_run_id is null or exists (select 1 from replay_runs rr where rr.id = fixtures.replay_run_id and rr.status = 'running'))`;
 
 /** "Galatasaray S.K." → ["Galatasaray SK"] so dotted abbreviations match typed queries. */
 export function derivedAliases(name: string, extra: Array<string | null | undefined> = []): string[] {
@@ -44,8 +49,8 @@ const geo = (lat: number | null, lng: number | null) => (lat === null || lng ===
 /** Live team ids, resolved to their canonical (Wikidata) team when a provider team is linked. */
 const liveTeamsCte = (sql: Sql) => sql`
   lf as (
-    select home_team_id as tid from fixtures where status::text in ${sql(LIVE)}
-    union select away_team_id from fixtures where status::text in ${sql(LIVE)}
+    select home_team_id as tid from fixtures where ${liveFixture(sql)}
+    union select away_team_id from fixtures where ${liveFixture(sql)}
   ),
   live_teams as (
     select distinct coalesce(w.id, lf.tid) as id from lf
@@ -126,7 +131,7 @@ export async function fixtureDocs(sql: Sql, id?: string): Promise<SearchDoc[]> {
       l.name as league, c.iso2
     from fixtures f join teams h on h.id = f.home_team_id join teams a on a.id = f.away_team_id join leagues l on l.id = f.league_id
     left join countries c on c.id = l.country_id
-    where f.status::text in ${sql(LIVE)} ${id ? sql`and f.id = ${id}` : sql``}`;
+    where ${liveFixture(sql, "f")} ${id ? sql`and f.id = ${id}` : sql``}`;
   return rows.map((r) => withKey({
     uid: uidOf("fixture", r.id), id: r.id, type: "fixture", name: `${r.home} – ${r.away}`, aliases: [r.home, r.away, `${r.hs} ${r.as}`, ...derivedAliases(r.home), ...derivedAliases(r.away)],
     countryIso2: r.iso2, leagueName: r.league, teamName: null, notability: 1000, isLive: true,

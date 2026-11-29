@@ -149,6 +149,20 @@ describe("search (§13)", () => {
     await h.sql`update fixtures set status = 'FT' where id = ${lf!.id}`;
     await syncFixture(h.sql, meiliClient(), lf!.id, INDEX);
     expect((await search("galatasaray")).groups.find((g) => g.group === "live")).toBeUndefined();
+
+    // a fixture frozen mid-match in a stopped replay run is not "Live now" — neither in the index nor while the index lags
+    const [run] = await h.sql`insert into replay_runs (kind, source_date, speed, started_at, status) values ('historical', '2016-02-06', 6, now(), 'running') returning id`;
+    await h.sql`update fixtures set status = '1H', elapsed = 30, replay_run_id = ${run!.id} where id = ${lf!.id}`;
+    await syncFixture(h.sql, meiliClient(), lf!.id, INDEX);
+    expect((await search("galatasaray")).groups[0]!.group).toBe("live");
+    await h.sql`update replay_runs set status = 'stopped', stopped_at = now() where id = ${run!.id}`;
+    expect((await search("galatasaray")).groups.find((g) => g.group === "live")).toBeUndefined(); // index still stale
+    await syncFixture(h.sql, meiliClient(), lf!.id, INDEX);
+    const after = await search("galatasaray");
+    expect(after.groups.find((g) => g.group === "live")).toBeUndefined();
+    expect(after.groups.find((g) => g.group === "teams")!.hits.every((x) => !x.isLive)).toBe(true);
+    await h.sql`update fixtures set status = 'FT', replay_run_id = null where id = ${lf!.id}`;
+
     await h.sql`delete from player_career where player_id = ${ids.Q10}`;
     await h.sql`delete from players where id = ${ids.Q10}`;
     await syncEntity(h.sql, meiliClient(), "player", ids.Q10, INDEX);

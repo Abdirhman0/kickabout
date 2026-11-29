@@ -54,6 +54,8 @@ export const QUEUES = {
 export const EVENT_TYPES = {
   fixtureUpdated: "fixture.updated",
   fixtureSummary: "fixture.summary",
+  /** ev:fixture only: the fixture belongs to a replay run that was stopped (search drops it from "Live now"). */
+  fixtureReplayStopped: "fixture.replay_stopped",
   goalScored: "goal.scored",
   goalEnriched: "goal.enriched",
   entityUpserted: "entity.upserted",

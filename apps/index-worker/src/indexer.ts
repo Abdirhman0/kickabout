@@ -68,13 +68,40 @@ export async function deleteEntity(client: Meilisearch, type: SearchType, id: st
 
 /** ev:fixture: (re)index the fixture while live, and refresh isLive on both teams (canonical ids). */
 export async function syncFixture(sql: Sql, client: Meilisearch, fixtureId: string, uid = indexName()) {
-  await syncEntity(sql, client, "fixture", fixtureId, uid);
+  return syncFixtures(sql, client, [fixtureId], uid);
+}
+
+/**
+ * Batched ev:fixture sync: every fixture and every (canonical) team they touch is rebuilt from Postgres, then written
+ * with ONE addDocuments + ONE deleteDocuments task. Per-document tasks made a 20-fixture replay batch take ~15 s
+ * (3 awaited Meilisearch tasks per fixture), so "Live now" lagged the replay by that much.
+ * Returns the number of team documents refreshed.
+ */
+export async function syncFixtures(sql: Sql, client: Meilisearch, fixtureIds: string[], uid = indexName()) {
+  const ids = [...new Set(fixtureIds)];
+  if (!ids.length) return 0;
+  const upserts: SearchDoc[] = [];
+  const deletes: string[] = [];
+  for (const id of ids) {
+    const docs = await BUILDERS.fixture(sql, id);
+    if (docs.length) upserts.push(...docs);
+    else deletes.push(uidOf("fixture", id));
+  }
   const teams = await sql<{ id: string }[]>`
-    select coalesce(w.id, t.id) as id from fixtures f
+    select distinct coalesce(w.id, t.id) as id from fixtures f
     join teams t on t.id in (f.home_team_id, f.away_team_id)
     left join entity_xref x on x.entity_id = t.id and x.provider = 'wikidata' and x.entity_type = 'team'
     left join teams w on w.wikidata_qid = x.provider_id
-    where f.id = ${fixtureId}`;
-  for (const t of teams) await syncEntity(sql, client, "team", t.id, uid);
+    where f.id in ${sql(ids)}`;
+  for (const t of teams) {
+    const docs = await BUILDERS.team(sql, t.id);
+    if (docs.length) upserts.push(...docs);
+    else deletes.push(uidOf("team", t.id));
+  }
+  const index = client.index(uid);
+  const tasks = [];
+  if (upserts.length) tasks.push(index.addDocuments(upserts).waitTask({ timeout: 120_000 }));
+  if (deletes.length) tasks.push(index.deleteDocuments(deletes).waitTask({ timeout: 120_000 }));
+  await Promise.all(tasks);
   return teams.length;
 }
