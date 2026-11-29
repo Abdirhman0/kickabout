@@ -22,7 +22,7 @@ export function loadSynonyms(path = join(repoRoot(), "data", "seed", "synonyms.j
 
 export function indexSettings(synonyms = loadSynonyms()): Settings {
   return {
-    searchableAttributes: ["name", "aliases", "teamName", "leagueName"],
+    searchableAttributes: ["nameKey", "name", "aliases", "teamName", "leagueName"],
     filterableAttributes: ["type", "countryIso2", "isLive", "_geo"],
     sortableAttributes: ["notability", "_geo"],
     // §13 order; `sort` last so geo-sorting of pitches / amateur teams only breaks ties after relevance

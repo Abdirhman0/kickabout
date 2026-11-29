@@ -16,8 +16,13 @@ const csv = (v: unknown) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
-export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPath?: string; overridesPath?: string }) {
+export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPath?: string; overridesPath?: string; providerDb?: string; dryRun?: boolean }) {
   const { sql, close } = createDb(opts.databaseUrl, { max: 2 });
+  // --provider-db: read provider teams from another database (e.g. the live workstream's) — implies a dry run
+  const src = opts.providerDb ? createDb(opts.providerDb, { max: 1 }) : null;
+  const psql = src?.sql ?? sql;
+  const dryRun = opts.dryRun || !!src;
+  const sample: Array<{ name: string; qid: string | null; candidate: string | null; score: number }> = [];
   try {
     const overrides: XrefOverride[] = existsSync(opts.overridesPath ?? OVERRIDES_PATH())
       ? (JSON.parse(readFileSync(opts.overridesPath ?? OVERRIDES_PATH(), "utf8")) as { overrides?: XrefOverride[] }).overrides ?? []
@@ -26,11 +31,11 @@ export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPat
     const aliases: Record<string, string[]> = aliasBuf ? JSON.parse(aliasBuf.toString("utf8")) : {};
 
     // provider-sourced teams: rows without a Wikidata QID, identified by af_team_id or a provider xref
-    const provider = await sql<{ id: string; name: string; country_id: string | null; provider: string; provider_id: string; venue_id: string | null }[]>`
-      select t.id, t.name, t.country_id, coalesce(x.provider::text, 'apifootball') as provider,
+    const provider = await psql<{ id: string; name: string; country_id: string | null; iso2: string | null; provider: string; provider_id: string; venue_id: string | null }[]>`
+      select t.id, t.name, t.country_id, (select iso2 from countries c where c.id = t.country_id) as iso2, coalesce(x.provider::text, 'apifootball') as provider,
         coalesce(x.provider_id, t.af_team_id::text) as provider_id, t.venue_id
       from teams t
-      left join entity_xref x on x.entity_id = t.id and x.entity_type = 'team' and x.provider in ('apifootball', 'footballdata')
+      left join entity_xref x on x.entity_id = t.id and x.entity_type = 'team' and x.provider <> 'wikidata'
       where t.wikidata_qid is null and (t.af_team_id is not null or x.id is not null)`;
     const wd = await sql<{ id: string; qid: string; name: string; country_id: string | null; notability: number; venue_id: string | null }[]>`
       select id, wikidata_qid as qid, name, country_id, notability, venue_id from teams where wikidata_qid is not null`;
@@ -42,6 +47,7 @@ export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPat
       byCountry.set(c.countryId, l);
     }
     const venueByQid = new Map(wd.map((t) => [t.qid, t.venue_id]));
+    const countryByIso = new Map((await sql<{ id: string; iso2: string }[]>`select id, iso2 from countries`).map((c) => [c.iso2, c.id]));
     const byQid = new Map(cands.map((c) => [c.qid, c]));
 
     const review: string[] = ["provider,provider_id,team_id,provider_name,candidate_qid,candidate_name,score"];
@@ -62,8 +68,10 @@ export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPat
         score = 1;
         isManual = true;
       } else {
-        const pool = p.country_id ? (byCountry.get(p.country_id) ?? []) : cands;
-        const r = bestMatch(p.name, p.country_id, pool);
+        const countryId = p.iso2 ? (countryByIso.get(p.iso2) ?? null) : null;
+        const pool = countryId ? (byCountry.get(countryId) ?? []) : cands;
+        const r = bestMatch(p.name, countryId, pool);
+        sample.push({ name: p.name, qid: r.decision === "accept" ? (r.candidate?.qid ?? null) : null, candidate: r.candidate?.name ?? null, score: r.score });
         if (r.decision === "review" && r.candidate) review.push([p.provider, p.provider_id, p.id, p.name, r.candidate.qid, r.candidate.name, r.score].map(csv).join(","));
         if (r.decision !== "accept" || !r.candidate) {
           rejected++;
@@ -73,6 +81,11 @@ export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPat
         score = r.score;
       }
       if (!byQid.has(qid)) continue;
+      if (dryRun) {
+        if (isManual) manual++;
+        else accepted++;
+        continue;
+      }
       await sql`
         insert into entity_xref (provider, provider_id, entity_type, entity_id, confidence, is_manual)
         values ('wikidata', ${qid}, 'team', ${p.id}, ${score}, ${isManual})
@@ -85,9 +98,11 @@ export async function runMatch(opts: { log: Log; databaseUrl?: string; reviewPat
       else accepted++;
     }
     writeFileSync(opts.reviewPath ?? REVIEW_PATH(), review.join("\n") + "\n");
-    opts.log("match done", { providerTeams: provider.length, accepted, manual, review: review.length - 1, rejected });
+    opts.log("match done", { dryRun, providerTeams: provider.length, accepted, manual, review: review.length - 1, rejected });
+    if (dryRun) opts.log("match sample", { results: sample.map((x) => `${x.name} → ${x.candidate ?? "∅"} (${x.score})${x.qid ? "" : " [not accepted]"}`) });
     return { providerTeams: provider.length, accepted, manual, review: review.length - 1, rejected };
   } finally {
+    await src?.close();
     await close();
   }
 }

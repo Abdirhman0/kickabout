@@ -95,7 +95,7 @@ export async function runLoad(opts: { only?: string[]; log: Log; databaseUrl?: s
     for (const iso of isos) {
       const countryId = isoToId.get(iso);
       if (!countryId) continue;
-      const clubs = clubsFrom(rowsOf("clubs", [iso])).filter((c) => !teamIds.has(c.qid));
+      const clubs = clubsFrom([...rowsOf("clubs", [iso]), ...rowsOf("clubs-mens", [iso])]).filter((c) => !teamIds.has(c.qid));
       const ids = await upsertByQid(
         (j) => sql`
           insert into teams (wikidata_qid, name, short_name, country_id, founded, notability, is_national)
@@ -241,7 +241,7 @@ export async function runStatus(log: Log) {
       (select count(*) from players)::int as players, (select count(*) from player_career)::int as careers,
       (select count(*) from coaches)::int as coaches, (select count(*) from coach_career)::int as coach_careers,
       (select count(*) from league_teams)::int as league_teams, (select count(*) from entity_xref)::int as xref`;
-    const dirs = ["countries", "leagues", "clubs", "venues", "coaches", "careers", "players"].map((t) => {
+    const dirs = ["countries", "leagues", "clubs", "clubs-mens", "venues", "coaches", "careers", "players"].map((t) => {
       const keys = cacheKeys(t);
       const bytes = keys.reduce((a, k) => a + statSync(join(dataDir(), "wikidata", t, `${k}.json`)).size, 0);
       return { type: t, files: keys.length, mb: Math.round(bytes / 1e5) / 10, countries: new Set(keys.map((k) => k.slice(0, 2))).size };

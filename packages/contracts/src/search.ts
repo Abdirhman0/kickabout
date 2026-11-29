@@ -42,6 +42,8 @@ export function parsePrefix(raw: string): { q: string; types: SearchType[] | nul
 export const SearchDoc = z.object({
   uid: z.string(),
   id: z.string(),
+  /** normalizeName(name): stop tokens like "FC"/"S.K." removed, so "barca" → FC Barcelona ranks by notability. */
+  nameKey: z.string(),
   type: SearchTypeSchema,
   name: z.string(),
   aliases: z.array(z.string()),
@@ -85,3 +87,22 @@ export const SearchResponse = z.object({
   tookMs: z.number(),
 });
 export type SearchResponse = z.infer<typeof SearchResponse>;
+
+// ── name normalisation (§8.3) — shared by entity matching (graph-builder) and the search index ──
+/** Tokens removed during normalisation (already diacritic-free, lowercase). */
+export const STOP_TOKENS = new Set(["fc", "cf", "sc", "ac", "afc", "sk", "club", "de", "futbol", "kulubu"]);
+
+const SPECIAL: Record<string, string> = { ı: "i", ß: "ss", ø: "o", æ: "ae", œ: "oe", đ: "d", ł: "l", þ: "th", ð: "d", "&": " and " };
+
+/** lowercase → strip diacritics → drop punctuation → remove stop tokens. "Galatasaray S.K." → "galatasaray". */
+export function normalizeName(name: string): string {
+  let s = name.toLowerCase();
+  s = s.replace(/[ıßøæœđłþð&]/g, (c) => SPECIAL[c] ?? c);
+  s = s.normalize("NFD").replace(/\p{M}+/gu, "");
+  // "s.k." / "a.ş." style abbreviations collapse to one token before punctuation is removed
+  s = s.replace(/\b(\p{L})\.(?=\p{L}\.)/gu, "$1").replace(/\./g, "");
+  s = s.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const tokens = s.split(/\s+/).filter((t) => t && !STOP_TOKENS.has(t));
+  return tokens.join(" ");
+}
+

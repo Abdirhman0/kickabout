@@ -88,18 +88,25 @@ export async function fetchGlobal(client: SparqlClient, log: Log): Promise<{ cou
 export async function fetchCountry(client: SparqlClient, c: FifaCountry, log: Log, seenPlayers: Set<string>) {
   const clubs = await cached("clubs", c.iso2, () => client.query(loadQuery("clubs", { COUNTRY: c.qid })), log);
   const clubIds = [...new Set(clubs.map((r) => r.club!))].sort();
+  // "men's association football team" items (FC Barcelona, Chelsea …) come from a second query; they get their own
+  // batch series (keys <ISO2>-m<nnn>) so the already-cached batches of clubs.rq stay valid.
+  const mens = await cached("clubs-mens", c.iso2, () => client.query(loadQuery("clubs-mens", { COUNTRY: c.qid })), log);
+  const known = new Set(clubIds);
+  const mensIds = [...new Set(mens.map((r) => r.club!))].filter((q) => !known.has(q)).sort();
   const byClubBatch = async (type: string, query: string, batchSize: number) => {
     const out: Row[] = [];
-    const bs = chunk(clubIds, batchSize);
-    for (let i = 0; i < bs.length; i++) {
-      const key = `${c.iso2}-${String(i).padStart(3, "0")}`;
-      const rows = await cached(
-        type,
-        key,
-        () => queryBatched(client, bs[i]!, (b) => loadQuery(query, { CLUBS: vals(b) }), (q) => log("batch item skipped after timeouts", { type, club: q })),
-        log,
-      );
-      out.push(...rows);
+    for (const [series, ids] of [["", clubIds], ["m", mensIds]] as const) {
+      const bs = chunk(ids, batchSize);
+      for (let i = 0; i < bs.length; i++) {
+        const key = `${c.iso2}-${series}${String(i).padStart(3, "0")}`;
+        const rows = await cached(
+          type,
+          key,
+          () => queryBatched(client, bs[i]!, (b) => loadQuery(query, { CLUBS: vals(b) }), (q) => log("batch item skipped after timeouts", { type, club: q })),
+          log,
+        );
+        out.push(...rows);
+      }
     }
     return out;
   };
@@ -126,7 +133,7 @@ export async function fetchCountry(client: SparqlClient, c: FifaCountry, log: Lo
     );
     for (const q of batch) seenPlayers.add(q);
   }
-  return { clubs: clubIds.length, careerRows: careerRows.length, newPlayers: fresh.length };
+  return { clubs: clubIds.length + mensIds.length, careerRows: careerRows.length, newPlayers: fresh.length };
 }
 
 export async function fetchAll(opts: { only?: string[]; limit?: number; log: Log }) {

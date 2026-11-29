@@ -1,0 +1,13 @@
+# Clubs typed only as "men's association football team" (Q103229495) — e.g. FC Barcelona, Chelsea —
+# which clubs.rq (P31 Q476028) misses. Same columns as clubs.rq; rows already returned by clubs.rq are dropped in code.
+SELECT ?club ?label ?mul ?labelTr ?alias ?short ?league ?lstart ?lend ?founded ?sitelinks WHERE {
+  ?club wdt:P31 wd:Q103229495 ; wdt:P17 wd:{{COUNTRY}} ; wikibase:sitelinks ?sitelinks .
+  FILTER(?sitelinks >= 1)
+  OPTIONAL { ?club rdfs:label ?label FILTER(LANG(?label)="en") }
+  OPTIONAL { ?club rdfs:label ?mul FILTER(LANG(?mul)="mul") }
+  OPTIONAL { ?club rdfs:label ?labelTr FILTER(LANG(?labelTr)="tr") }
+  OPTIONAL { ?club skos:altLabel ?alias FILTER(LANG(?alias)="en") }
+  OPTIONAL { ?club wdt:P1813 ?short }
+  OPTIONAL { ?club p:P118 ?ls . ?ls ps:P118 ?league . OPTIONAL { ?ls pq:P580 ?lstart } OPTIONAL { ?ls pq:P582 ?lend } }
+  OPTIONAL { ?club wdt:P571 ?founded }
+}

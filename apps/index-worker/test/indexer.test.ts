@@ -4,7 +4,7 @@ import { createTestDb, type TestDb } from "@pw/db/testing";
 import { createRedis } from "@pw/runtime";
 import { EVENT_TYPES, STREAMS, type SearchDoc } from "@pw/contracts";
 import type { Redis } from "ioredis";
-import { derivedAliases } from "../src/docs.ts";
+import { derivedAliases, nameKeyFor } from "../src/docs.ts";
 import { toSearchType } from "../src/indexer.ts";
 import { ensureIndex, indexSettings, loadSynonyms, meiliClient } from "../src/meili.ts";
 import { ensureGroups, startConsumers } from "../src/consumers.ts";
@@ -13,7 +13,7 @@ describe("index definition (§13)", () => {
   it("ranking rules, searchable attributes, synonyms", () => {
     const s = indexSettings({ gs: ["galatasaray"] });
     expect(s.rankingRules).toEqual(["words", "typo", "proximity", "attribute", "isLive:desc", "notability:desc", "exactness", "sort"]);
-    expect(s.searchableAttributes).toEqual(["name", "aliases", "teamName", "leagueName"]);
+    expect(s.searchableAttributes).toEqual(["nameKey", "name", "aliases", "teamName", "leagueName"]);
     expect(s.filterableAttributes).toContain("type");
     expect(s.filterableAttributes).toContain("_geo");
     expect(s.typoTolerance?.enabled).toBe(true);
@@ -28,6 +28,10 @@ describe("index definition (§13)", () => {
     expect(toSearchType("amTeam")).toBe("am_team");
     expect(toSearchType("sim_moment")).toBe("moment");
     expect(toSearchType("nope")).toBeNull();
+    expect(nameKeyFor("team", "FC Barcelona")).toBe("barcelona");
+    expect(nameKeyFor("team", "Galatasaray S.K.")).toBe("galatasaray");
+    expect(nameKeyFor("player", "Lionel Messi")).toBe("messi lionel");
+    expect(nameKeyFor("player", "Pelé")).toBe("pele");
   });
 });
 

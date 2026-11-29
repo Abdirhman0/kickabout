@@ -1,21 +1,7 @@
 // Entity matching provider ↔ Wikidata (§8.3): name normalisation + trigram similarity (pg_trgm semantics).
 
-/** Tokens removed during normalisation (already diacritic-free, lowercase). */
-export const STOP_TOKENS = new Set(["fc", "cf", "sc", "ac", "afc", "sk", "club", "de", "futbol", "kulubu"]);
-
-const SPECIAL: Record<string, string> = { ı: "i", ß: "ss", ø: "o", æ: "ae", œ: "oe", đ: "d", ł: "l", þ: "th", ð: "d", "&": " and " };
-
-/** lowercase → strip diacritics → drop punctuation → remove stop tokens. "Galatasaray S.K." → "galatasaray". */
-export function normalizeName(name: string): string {
-  let s = name.toLowerCase();
-  s = s.replace(/[ıßøæœđłþð&]/g, (c) => SPECIAL[c] ?? c);
-  s = s.normalize("NFD").replace(/\p{M}+/gu, "");
-  // "s.k." / "a.ş." style abbreviations collapse to one token before punctuation is removed
-  s = s.replace(/\b(\p{L})\.(?=\p{L}\.)/gu, "$1").replace(/\./g, "");
-  s = s.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  const tokens = s.split(/\s+/).filter((t) => t && !STOP_TOKENS.has(t));
-  return tokens.join(" ");
-}
+export { STOP_TOKENS, normalizeName } from "@pw/contracts";
+import { normalizeName } from "@pw/contracts";
 
 /** pg_trgm trigram set: each word padded with two leading and one trailing space. */
 export function trigrams(s: string): Set<string> {

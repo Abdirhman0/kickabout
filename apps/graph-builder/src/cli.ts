@@ -33,7 +33,7 @@ async function main() {
     }
     case "match": {
       const { runMatch } = await import("./match-cmd.ts");
-      await runMatch({ log: info });
+      await runMatch({ log: info, providerDb: flags["provider-db"], dryRun: flags["dry-run"] === "true" });
       break;
     }
     case "layout": {
