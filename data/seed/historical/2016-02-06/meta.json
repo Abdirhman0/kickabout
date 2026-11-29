@@ -1,0 +1,15 @@
+{
+ "date": "2016-02-06",
+ "source": "statsbomb-open-data",
+ "attribution": "Data: StatsBomb Open Data (https://github.com/statsbomb/open-data)",
+ "shape": "api-football v3 /fixtures",
+ "idNamespace": {
+  "fixture": "statsbomb",
+  "team": "statsbomb",
+  "player": "statsbomb",
+  "venue": "statsbomb",
+  "league": "apifootball"
+ },
+ "notes": "Possession estimated from pass share; kickoff times approximate (StatsBomb local kick-off → UTC); venue coordinates are well-known stadium coordinates.",
+ "fixtures": 20
+}
