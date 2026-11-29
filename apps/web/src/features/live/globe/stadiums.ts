@@ -37,6 +37,11 @@ export class StadiumManager {
     return [...this.models.values()].filter((m) => m.model).length;
   }
 
+  /** true while a model is still loading (request-render mode needs frames to finish loading). */
+  get busy(): boolean {
+    return [...this.models.values()].some((m) => m.pending || (m.model && !m.model.ready));
+  }
+
   show(reqs: StadiumRequest[]): void {
     const now = performance.now();
     const want = new Set(reqs.slice(0, MAX_MODELS).map((r) => r.fixtureId));
@@ -67,6 +72,7 @@ export class StadiumManager {
           slot.model = model;
           slot.pending = false;
           this.scene.primitives.add(model);
+          this.scene.requestRender();
         })
         .catch(() => this.models.delete(r.fixtureId));
     }

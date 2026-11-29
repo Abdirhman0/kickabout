@@ -27,7 +27,31 @@ export const useLive = create<LiveStore>(() => ({
 }));
 
 export const POLL_MS = 30_000;
+/** Deltas are coalesced and committed at most every FLUSH_MS (≈ 13 summaries/s at 60× replay → one render). Goals signal immediately. */
+export const FLUSH_MS = 250;
 const tracker = new SeqTracker();
+
+let pending: FixtureMap | null = null;
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+const current = () => pending ?? useLive.getState().fixtures;
+function schedule(next: FixtureMap) {
+  pending = next;
+  flushTimer ??= setTimeout(flush, FLUSH_MS);
+}
+function flush() {
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = null;
+  if (!pending) return;
+  const fixtures = pending;
+  pending = null;
+  useLive.setState({ fixtures, lastUpdated: Date.now() });
+}
+function replaceAll(fixtures: FixtureMap, extra: Partial<LiveStore>) {
+  pending = null;
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = null;
+  useLive.setState({ fixtures, loaded: true, lastUpdated: Date.now(), ...extra });
+}
 
 function signalGoal(g: GoalPayload, source: string) {
   useLive.setState((s) => ({ goals: { ...s.goals, [g.fixtureId]: Date.now() } }));
@@ -49,7 +73,7 @@ async function refetchOne(id: string) {
   try {
     const d = await get<FixtureDetail>(`/fixtures/${id}`);
     tracker.set(id, d.seq);
-    useLive.setState((s) => ({ fixtures: { ...s.fixtures, [id]: toSummary(d) }, lastUpdated: Date.now() }));
+    schedule({ ...current(), [id]: toSummary(d) });
   } catch {
     /* keep last known state */
   }
@@ -58,7 +82,7 @@ async function refetchOne(id: string) {
 async function poll() {
   try {
     const list = await get<FixtureSummary[]>("/fixtures/live");
-    useLive.setState({ fixtures: fromList(list, tracker), loaded: true, lastUpdated: Date.now(), status: realtime.status === "open" ? "realtime" : "polling" });
+    replaceAll(fromList(list, tracker), { status: realtime.status === "open" ? "realtime" : "polling" });
   } catch {
     useLive.setState({ loaded: true, status: realtime.status === "open" ? "realtime" : "offline" });
   }
@@ -66,11 +90,11 @@ async function poll() {
 
 export function handleLiveMessage(m: { kind: "snapshot"; data: unknown } | { kind: "event"; envelope: EventEnvelope<unknown> }) {
   if (m.kind === "snapshot") {
-    useLive.setState({ fixtures: fromList(m.data as FixtureSummary[], tracker), loaded: true, lastUpdated: Date.now(), status: "realtime" });
+    replaceAll(fromList(m.data as FixtureSummary[], tracker), { status: "realtime" });
     return;
   }
-  const r = applyEnvelope(useLive.getState().fixtures, m.envelope, tracker);
-  if (r.changed) useLive.setState({ fixtures: r.fixtures, lastUpdated: Date.now() });
+  const r = applyEnvelope(current(), m.envelope, tracker);
+  if (r.changed) schedule(r.fixtures);
   for (const id of r.gaps) void refetchOne(id);
   for (const g of r.goals) signalGoal(g, m.envelope.source);
 }

@@ -56,7 +56,10 @@ export type GlobeDebug = {
   height: number;
   glowsStarted: number;
   lastGlow: { fixtureId: string; at: number } | null;
+  glowLog: { fixtureId: string; at: number }[];
   stadiumModels: number;
+  /** rendered frames (postRender count) — FPS measurement */
+  frames: number;
   flyToFixture: (id: string) => void;
   setView: (lat: number, lng: number, height: number) => void;
   addSynthetic: (n: number) => number;
@@ -125,6 +128,9 @@ export default function GlobeView({
       scene3DOnly: true,
       creditContainer: credits.current ?? undefined,
       msaaSamples: 1,
+      // render only on change (camera move, tiles, data, glow animation): keeps the main thread free for realtime events
+      requestRenderMode: true,
+      maximumRenderTimeChange: Infinity,
     });
     const scene = viewer.scene;
     const bg = Color.fromCssColorString(colors["bg-0"]);
@@ -150,9 +156,12 @@ export default function GlobeView({
     const clusterById = new Map<string, { p: PointPrimitive; pos: Cartesian3; c: Cluster }>();
     const glowing = new Map<string, { start: number; halo: Billboard }>();
     const debug: GlobeDebug = {
-      dots: 0, points: 0, clusters: 0, overlays: 0, lod: "dots", height: 0, glowsStarted: 0, lastGlow: null, stadiumModels: 0,
+      dots: 0, points: 0, clusters: 0, overlays: 0, lod: "dots", height: 0, glowsStarted: 0, lastGlow: null, glowLog: [], stadiumModels: 0, frames: 0,
       flyToFixture: (id) => flyTo(id),
-      setView: (lat, lng, height) => viewer.camera.setView({ destination: Cartesian3.fromDegrees(lng, lat, height) }),
+      setView: (lat, lng, height) => {
+        viewer.camera.setView({ destination: Cartesian3.fromDegrees(lng, lat, height) });
+        scene.requestRender();
+      },
       addSynthetic: (n) => {
         // FPS measurement helper (dev/test builds only): extra markers spread deterministically over the land masses
         for (let i = 0; i < n; i++) {
@@ -160,7 +169,8 @@ export default function GlobeView({
           const lng = -120 + ((i * 53) % 260);
           synthetic.add({ position: Cartesian3.fromDegrees(lng, lat, MARKER_HEIGHT), pixelSize: 10, color: COLOR.live, outlineColor: OUTLINE, outlineWidth: 1 });
         }
-        return synthetic.length;
+        scene.requestRender();
+        return byId.size + synthetic.length;
       },
       clearSynthetic: () => synthetic.removeAll(),
     };
@@ -224,8 +234,10 @@ export default function GlobeView({
       if (prev) halos.remove(prev.halo);
       const halo = halos.add({ position: m.pos, image: haloTexture(), color: GOAL.withAlpha(0), width: 96, height: 96 });
       glowing.set(fixtureId, { start: performance.now(), halo });
+      scene.requestRender();
       debug.glowsStarted++;
       debug.lastGlow = { fixtureId, at: Date.now() };
+      debug.glowLog = [...debug.glowLog.slice(-199), debug.lastGlow];
     };
 
     const flyTo = (id: string) => {
@@ -242,7 +254,11 @@ export default function GlobeView({
         complete: () => data.current.onOpen(id),
       });
     };
-    api.current = { sync, flyTo };
+    const syncAndRender = () => {
+      sync();
+      scene.requestRender();
+    };
+    api.current = { sync: syncAndRender, flyTo };
     usePaletteTargets.getState().set({ flyToFixture: flyTo });
 
     // goal glows from the live store
@@ -359,6 +375,9 @@ export default function GlobeView({
       debug.lod = lod;
       debug.height = height;
       debug.stadiumModels = stadiums.count;
+      debug.frames = frames;
+      // keep animating while glows run (request-render mode)
+      if (glowing.size || stadiums.busy) requestAnimationFrame(() => !viewer.isDestroyed() && scene.requestRender());
     };
     scene.postRender.addEventListener(onFrame);
     sync();

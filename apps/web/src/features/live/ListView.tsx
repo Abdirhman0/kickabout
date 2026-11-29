@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FixtureSummary } from "@pw/contracts";
 import { cx, EmptyState, Scorebug } from "@pw/ui";
@@ -17,6 +17,30 @@ function useNow(active: boolean) {
   }, [active]);
   return now;
 }
+
+/** One row; memoised so a delta for one fixture re-renders one row (≈ 13 updates/s at 60× replay). */
+const Row = memo(function Row({ f, flash, selected, onOpen, locale, replayLabel }: { f: FixtureSummary; flash: boolean; selected: boolean; onOpen: (id: string) => void; locale: string; replayLabel: string }) {
+  return (
+    <li id={`fx-${f.id}`}>
+      <button
+        type="button"
+        data-testid="live-row"
+        data-fixture-id={f.id}
+        onClick={() => onOpen(f.id)}
+        aria-current={selected ? "true" : undefined}
+        className={cx(
+          "w-full flex items-center gap-4 min-h-11 px-2 border-b border-line text-start hover:bg-bg-1 focus-visible:outline-2 focus-visible:outline-turf focus-visible:-outline-offset-2",
+          selected && "bg-bg-1",
+        )}
+      >
+        <Scorebug fixture={f} size="md" locale={locale} replayLabel={replayLabel} goalFlash={flash} />
+        <span className="ms-auto hidden md:block truncate text-[13px] text-text-md max-w-[40%]" dir="auto">
+          {f.lastEvent ?? f.venue?.name ?? ""}
+        </span>
+      </button>
+    </li>
+  );
+});
 
 /** Dense scoreboard grouped by league (§1.2) — same data as the globe. */
 export function ListView({ fixtures, selectedId, onOpen }: { fixtures: FixtureSummary[]; selectedId?: string; onOpen: (id: string) => void }) {
@@ -45,24 +69,7 @@ export function ListView({ fixtures, selectedId, onOpen }: { fixtures: FixtureSu
             {g.fixtures.map((f) => {
               const flash = now - (goals[f.id] ?? 0) < FLASH_MS;
               return (
-                <li key={f.id} id={`fx-${f.id}`}>
-                  <button
-                    type="button"
-                    data-testid="live-row"
-                    data-fixture-id={f.id}
-                    onClick={() => onOpen(f.id)}
-                    aria-current={selectedId === f.id ? "true" : undefined}
-                    className={cx(
-                      "w-full flex items-center gap-4 min-h-11 px-2 border-b border-line text-start hover:bg-bg-1 focus-visible:outline-2 focus-visible:outline-turf focus-visible:-outline-offset-2",
-                      selectedId === f.id && "bg-bg-1",
-                    )}
-                  >
-                    <Scorebug fixture={f} size="md" locale={i18n.language} replayLabel={t("common:replay.badge")} goalFlash={flash} />
-                    <span className="ms-auto hidden md:block truncate text-[13px] text-text-md max-w-[40%]" dir="auto">
-                      {f.lastEvent ?? f.venue?.name ?? ""}
-                    </span>
-                  </button>
-                </li>
+                <Row key={f.id} f={f} flash={flash} selected={selectedId === f.id} onOpen={onOpen} locale={i18n.language} replayLabel={t("common:replay.badge")} />
               );
             })}
           </ul>

@@ -13,5 +13,11 @@ export default defineConfig({
     trace: "retain-on-failure",
     viewport: { width: 1440, height: 900 },
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } }],
+  // E2E_CHANNEL=chrome uses the locally installed Google Chrome instead of the downloaded Playwright Chromium.
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, ...(process.env.E2E_CHANNEL ? { channel: process.env.E2E_CHANNEL } : {}) },
+    },
+  ],
 });
