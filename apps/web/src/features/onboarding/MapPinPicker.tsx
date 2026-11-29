@@ -61,6 +61,7 @@ export function MapPinPicker({ value, onChange, label, className }: { value: Lat
       disposed = true;
       map.current?.remove();
       map.current = null;
+      marker.current = null;
     };
   }, []);
 

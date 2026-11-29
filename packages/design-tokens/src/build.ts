@@ -37,7 +37,7 @@ export function buildCss(t: TokenFile): string {
   l.push(":root {");
   for (const [k, v] of strip(t.space)) l.push(`  --sp-${k.replace(".", "_")}: ${v}px;`);
   for (const [k, v] of strip(t.radius)) l.push(`  --r-${k}: ${v}px;`);
-  for (const [k, v] of strip(t.fontSize)) l.push(`  --fs-${k}: ${v / 16}rem;`);
+  for (const [k, v] of strip(t.fontSize)) l.push(`  --fs-${k}: ${Number(v) / 16}rem;`);
   for (const [k, v] of strip(t.lineHeight)) l.push(`  --lh-${k}: ${v};`);
   for (const [k, v] of strip(t.duration)) l.push(`  --dur-${k}: ${v}ms;`);
   for (const [k, v] of strip(t.easing)) l.push(`  --motion-${k}: ${v};`);
