@@ -202,3 +202,10 @@ layout finished (75 640 nodes, threshold 9) but its upload hit the Docker VM OOM
 VM became unresponsive (docker CLI timing out), the final `layout` + `index-worker rebuild` must be re-run once the
 data services are healthy: `pnpm --filter @pw/graph-builder layout && pnpm --filter @pw/index-worker rebuild`
 (≈ 8 + 3 min; no Wikidata calls). Raising Docker Desktop's VM memory above 2 GB is recommended.
+
+## v2 (Kickabout redesign) — see docs/PLAN_V2.md
+
+| # | Topic | Decision | Reason |
+|---|---|---|---|
+| V1 | Plan | PLAN_V2 approved by the operator on 2026-11-29; name **Kickabout**. | Operator approval. |
+| V2 | UI skills | Installed `ui-ux-pro-max` and `design-system` skills (github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT) into `.claude/skills/` (project-local, git-ignored); audited: local Python over CSV data, no network/shell calls. Its `--design-system` run for "sports community casual football pickup games" proposed Vibrant & Block-based + red palette + Bebas Neue. Kept the approved "Matchday Paper" palette and Readex Pro (Bebas has no Arabic; red collides with the live signal); adopted block-based cards, staggered list motion (300–450 ms, no overshoot on data lists), 44 px touch targets and its pre-delivery checklist. | Operator asked for the skill; approved direction wins on conflicts. |
