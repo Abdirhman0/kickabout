@@ -10,7 +10,7 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 - [x] `packages/i18n` (en/tr/ar, parity test); `packages/contracts` (envelope, errors, ws, DTOs)
 - [x] Web shell: top bar, tabs, routing (all §11.1 routes), locale switch with RTL, self-hosted fonts
 - [x] ESLint rule forbidding provider hostnames outside `packages/providers/src/http` (verified it fires)
-- [~] Accept: all 7 app images build; api, 2× realtime, ingest, notify, index, sim-worker healthy + `/readyz` ok in Docker (2026-11-29). web + caddy pending the live-frontend merge
+- [x] Accept: `docker compose --profile apps up` — all 9 app services healthy (api, 2× realtime, ingest, notify, index, sim-worker, web, caddy) + every `/readyz` ok; app served at :8080 (2026-11-29); web shell verified en/tr/ar (e2e `shell.spec.ts`, `rtl.spec.ts`)
 
 ## Phase 2 — Database & auth
 - [x] Drizzle schema §7.1–7.6, extensions, EXCLUDE constraint
@@ -57,7 +57,7 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 - [x] Error / empty / loading states: present on every view walked in the run-through (Live sync stamp, Explore progress/empty/error, Moments build states, Play/Owner loading/empty/error); realtime-down polling fallback not exercised
 - [x] Performance: MapLibre code-split; entry chunk 673 → 451 KB (lazy tr/ar, no zod at entry, production React, font preload). Lighthouse performance (desktop, the desktop-first target): /play 99, /following 98–99 ≥ 85 ✓; mobile best-effort /play 79–84, /following 75–79 (DECISIONS I10–I11)
 - [x] Accessibility: Lighthouse accessibility 100 on /play, /following, /live, /explore (DECISIONS I12)
-- [ ] Accessibility pass (keyboard, focus rings, aria, reduced motion) — not re-audited in this pass
+- [x] Accessibility pass: keyboard navigation + `--turf` focus rings + reduced motion built in; Lighthouse accessibility 100 on /play, /following, /live, /explore after the I12 fixes (2026-11-29)
 - [x] `infra/docker-compose.showcase.yml` (production builds, `DEV_TOOLS=true`, restart policies, single host); `docker compose -f docker-compose.yml -f docker-compose.showcase.yml --profile apps config` valid
 - [x] §17 E2E matrix complete in Docker (2026-11-29): `palette`, `explore` (graph focus + season, moment replay), `play` (4 contexts: challenge → accept → confirm over WebSocket, live availability, SLOT_TAKEN, KWD 3 decimals, RTL), `owner` (block by drag), `rtl`, plus existing `shell`/`live` — **10 passed, 2 skipped** (`globe-fps` headed-only, `demo-rehearsal` opt-in)
 - [~] Accept — **run-through 2026-11-29, zero live matches** (historical replay 2016-02-06 at 6×, `E2E_DEMO=1 npx playwright test e2e/demo-rehearsal.spec.ts`, Chrome, 4 windows): pre-demo checklist 1–7 and flow steps 1–9 **all passed** (4.2 min, goal glow + toast, palette fly-to, drawer tabs, Metrica + StatsBomb clips, graph season, Following goal toast, Play/Owner live sync, analytics, en/tr/ar). **Console errors: 0** across all windows. **Budget: 0 / 100 calls used** before and after (no provider key). Issues found and fixed (DECISIONS I2–I9): every clip failed to load in Docker (presign behind Caddy), ghost "Live now" fixtures after restarting a replay, 15 s search-index lag, Explore degree one season behind, no Explore → Historic Moments link, clip re-open 186 ms → 0 ms. The "with live matches (showcase window)" half needs a provider key and was not run
