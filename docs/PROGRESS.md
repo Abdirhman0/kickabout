@@ -23,6 +23,13 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 ## Phase 5 — Knowledge graph ETL & entity pages data — graph workstream
 ## Phase 6 — Search — graph workstream
 ## Phase 7 — Live UI — live workstream
+- [x] GlobeView (Cesium direct, code-split): LOD per §11.2, pooled overlays, goal glow, fly-to + drawer, palette handler, globe/list toggle
+- [x] Procedural stadium generator (deterministic GLB) + GLB manifest loader (max 3 models)
+- [x] List view, match drawer (Overview, Stats, Lineups, Pulse, conditional 2D Replay), REPLAY badge everywhere
+- [x] Following tab, follow buttons, service worker + Web Push subscribe, in-app goal toasts (deduped)
+- [x] Dev Panel (budget, fetch buttons, showcase scheduler, replay controls, sim job counts)
+- [x] Country borders/labels (Natural Earth 1:50m, en/tr/ar), Kuwait quick-jump, WebGL fallback
+- [x] Accept: Playwright replay → ≥ 5 dots → glow + toast < 2 s → drawer tabs → fly-to; FPS 113 with 200 markers (DECISIONS "Live frontend")
 ## Phase 8 — Explore graph UI — graph workstream
 ## Phase 9 — Simulation worker & replay player — sim workstream
 ## Phase 10 — Play module & Owner Console — play workstream
