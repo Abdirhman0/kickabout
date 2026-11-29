@@ -7,7 +7,7 @@ import type { Redis } from "ioredis";
 import { derivedAliases } from "../src/docs.ts";
 import { toSearchType } from "../src/indexer.ts";
 import { ensureIndex, indexSettings, loadSynonyms, meiliClient } from "../src/meili.ts";
-import { startConsumers } from "../src/consumers.ts";
+import { ensureGroups, startConsumers } from "../src/consumers.ts";
 
 describe("index definition (§13)", () => {
   it("ranking rules, searchable attributes, synonyms", () => {
@@ -43,6 +43,8 @@ describe("consumers (ev:play / ev:entity)", () => {
     redis = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: 21 });
     await redis.flushdb();
     await ensureIndex(client, INDEX);
+    // groups must exist before the first XADD, otherwise "$" skips the test events
+    await ensureGroups(redis, [STREAMS.entity, STREAMS.fixture, STREAMS.play]);
     stop = startConsumers(t.sql, client, redis, () => {}, { uid: INDEX, blockMs: 200 });
     await new Promise((r) => setTimeout(r, 300));
   });
@@ -56,7 +58,7 @@ describe("consumers (ev:play / ev:entity)", () => {
   const env = (type: string, payload: unknown, entityId = "x") =>
     JSON.stringify({ id: randomBytes(8).toString("hex"), type, occurredAt: new Date().toISOString(), source: "live", entityId, seq: 0, payload });
   const waitDoc = async (uid: string, present = true) => {
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 200; i++) {
       const d = await client.index(INDEX).getDocument<SearchDoc>(uid).catch(() => null);
       if (!!d === present) return d;
       await new Promise((r) => setTimeout(r, 200));

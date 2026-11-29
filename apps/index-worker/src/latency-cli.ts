@@ -25,3 +25,5 @@ client.sort((a, b) => a - b);
 server.sort((a, b) => a - b);
 const fmt = (x: number) => Math.round(x * 10) / 10;
 console.log(JSON.stringify({ requests: client.length, client: { p50: fmt(pct(client, 50)), p95: fmt(pct(client, 95)), max: fmt(client[client.length - 1]!) }, server: { p50: fmt(pct(server, 50)), p95: fmt(pct(server, 95)) } }));
+
+export {};

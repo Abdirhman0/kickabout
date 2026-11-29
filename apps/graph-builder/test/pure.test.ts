@@ -4,7 +4,7 @@ import { bestMatch, normalizeName, similarity } from "../src/match.ts";
 import { CURRENT_SEASON, clubsFrom, currentClub, inferEnds, leagueSeasons, mapPosition, playerDetailsFrom, shortNameFor, stintsFrom, venuesFrom } from "../src/transform.ts";
 import { hash32, nodeSize, seedPositions, selectThreshold, type SeedNode } from "../src/layout.ts";
 import { seasonRanges } from "../src/build.ts";
-import { SparqlClient, queryBatched, QueryTimeout, simplifyBindings } from "../src/sparql.ts";
+import { SparqlClient, queryBatched, QueryTimeout, simplifyBindings, type Row } from "../src/sparql.ts";
 import { fifaCountries } from "../src/fetch.ts";
 import { parsePoint, parseYear } from "../src/countries.ts";
 
@@ -53,7 +53,7 @@ describe("transforms", () => {
       { club: "Q1", label: "Galatasaray S.K.", short: "GS", league: "Q485568", sitelinks: "93", founded: "1905-10-30T00:00:00Z", alias: "Cimbom" },
       { club: "Q1", label: "Galatasaray S.K.", short: "GS", league: "Q485568", sitelinks: "93", alias: "Aslan" },
       { club: "Q2", mul: "Q2" },
-    ];
+    ] as Row[];
     const c = clubsFrom(rows);
     expect(c).toHaveLength(1);
     expect(c[0]).toMatchObject({ qid: "Q1", shortName: "GS", founded: 1905, sitelinks: 93 });

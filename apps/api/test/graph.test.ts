@@ -8,7 +8,7 @@ import { meiliClient } from "../../index-worker/src/meili.ts";
 
 const INDEX = `graph_test_${randomBytes(3).toString("hex")}_entities`;
 let h: Harness;
-const ids: Record<string, string> = {};
+const ids = { tr: "", league: "", gs: "", fb: "", a2: "", prov: "", coach: "", Q10: "", Q11: "", Q12: "" };
 
 async function seed(sql: Harness["sql"]) {
   const [tr] = await sql`insert into countries (iso2, name, wikidata_qid, centroid) values ('TR', 'Turkey', 'Q43', 'SRID=4326;POINT(35 39)'::geography) returning id`;
@@ -35,11 +35,11 @@ async function seed(sql: Harness["sql"]) {
   for (const [q, name, pos, s, e] of players) {
     const [p] = await sql`insert into players (wikidata_qid, full_name, known_as, position, nationality_country_id, notability, birth_date)
       values (${q}, ${name}, ${name}, ${pos}, ${ids.tr}, 40, '1986-06-16') returning id`;
-    ids[q] = p!.id;
+    ids[q as "Q10" | "Q11" | "Q12"] = p!.id;
     await sql`insert into player_career (player_id, team_id, start_year, end_year, apps, goals) values (${p!.id}, ${ids.gs}, ${s}, ${e}, 100, 20)`;
   }
-  await sql`insert into player_career (player_id, team_id, start_year, end_year) values (${ids.Q12!}, ${ids.fb}, 2015, 2016)`;
-  await sql`update players set current_team_id = ${ids.gs} where id = ${ids.Q10!}`;
+  await sql`insert into player_career (player_id, team_id, start_year, end_year) values (${ids.Q12}, ${ids.fb}, 2015, 2016)`;
+  await sql`update players set current_team_id = ${ids.gs} where id = ${ids.Q10}`;
   const [c] = await sql`insert into coaches (wikidata_qid, full_name, nationality_country_id) values ('Q20', 'Fatih Terim', ${ids.tr}) returning id`;
   ids.coach = c!.id;
   await sql`insert into coach_career (coach_id, team_id, start_year, end_year) values (${ids.coach}, ${ids.gs}, 2017, 2021)`;
@@ -149,9 +149,9 @@ describe("search (§13)", () => {
     await h.sql`update fixtures set status = 'FT' where id = ${lf!.id}`;
     await syncFixture(h.sql, meiliClient(), lf!.id, INDEX);
     expect((await search("galatasaray")).groups.find((g) => g.group === "live")).toBeUndefined();
-    await h.sql`delete from player_career where player_id = ${ids.Q10!}`;
-    await h.sql`delete from players where id = ${ids.Q10!}`;
-    await syncEntity(h.sql, meiliClient(), "player", ids.Q10!, INDEX);
+    await h.sql`delete from player_career where player_id = ${ids.Q10}`;
+    await h.sql`delete from players where id = ${ids.Q10}`;
+    await syncEntity(h.sql, meiliClient(), "player", ids.Q10, INDEX);
     expect((await search("p: muslera")).groups).toEqual([]);
   });
 });
