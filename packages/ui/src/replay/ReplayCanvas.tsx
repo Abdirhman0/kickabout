@@ -43,7 +43,7 @@ const C = {
   chalkHi: "#EEF2EC",
   bg0: "#0A0D0B",
   textMd: "#A9B4AA",
-  textLo: "#6E7A70",
+  textLo: "#7E8A80", // = --text-lo
   goal: "#FFC53D",
 };
 

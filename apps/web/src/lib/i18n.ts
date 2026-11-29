@@ -1,6 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { NAMESPACES, isRtl, resources, LOCALES, type Locale } from "@pw/i18n";
+import { NAMESPACES, enResources, isRtl, loadLocale, LOCALES, type Locale } from "@pw/i18n";
 import { safeStorage } from "./storage.ts";
 
 const stored = safeStorage.get("pw.locale");
@@ -11,9 +11,26 @@ const initial: Locale = (LOCALES as readonly string[]).includes(stored ?? "")
     ? (browser as Locale)
     : "en";
 
+const isLocale = (l: string): l is Locale => (LOCALES as readonly string[]).includes(l);
+
+/** Adds a locale's namespaces to i18next (lazy chunk for tr/ar; en is bundled). */
+async function ensureLocale(lng: Locale): Promise<void> {
+  if (lng === "en" || i18n.hasResourceBundle(lng, "common")) return;
+  const bundle = await loadLocale(lng);
+  for (const [ns, dict] of Object.entries(bundle)) i18n.addResourceBundle(lng, ns, dict, true, true);
+}
+
+// Every caller of i18n.changeLanguage() gets the locale chunk loaded first.
+const originalChange = i18n.changeLanguage.bind(i18n);
+i18n.changeLanguage = (async (lng?: string, cb?: Parameters<typeof originalChange>[1]) => {
+  if (lng && isLocale(lng)) await ensureLocale(lng);
+  return originalChange(lng, cb);
+}) as typeof i18n.changeLanguage;
+
 void i18n.use(initReactI18next).init({
-  resources,
-  lng: initial,
+  resources: { en: enResources },
+  partialBundledLanguages: true,
+  lng: "en",
   fallbackLng: "en",
   ns: NAMESPACES,
   defaultNS: "common",
@@ -27,6 +44,9 @@ export function applyDocumentLocale(lng: string): void {
   document.documentElement.dir = isRtl(lng) ? "rtl" : "ltr";
 }
 applyDocumentLocale(initial);
+
+/** Resolves when the initial locale is loaded; main.tsx awaits it before the first render (no English flash). */
+export const i18nReady: Promise<unknown> = initial === "en" ? Promise.resolve() : i18n.changeLanguage(initial).catch(() => undefined);
 i18n.on("languageChanged", (lng) => {
   applyDocumentLocale(lng);
   safeStorage.set("pw.locale", lng);

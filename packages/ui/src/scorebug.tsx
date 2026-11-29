@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FixtureSummary } from "@pw/contracts";
-import { LIVE_STATUSES } from "@pw/contracts";
+import { LIVE_STATUSES } from "@pw/contracts/consts";
 import { Crest } from "./crest.tsx";
 import { cx, LiveDot, ReplayBadge } from "./primitives.tsx";
 

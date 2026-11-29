@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadResources, translate } from "../src/node.ts";
-import { resources } from "../src/index.ts";
+import { enResources, loadLocale } from "../src/index.ts";
 
 function keys(obj: unknown, prefix = ""): string[] {
   if (typeof obj !== "object" || obj === null) return [prefix];
@@ -23,6 +23,9 @@ describe("i18n parity", () => {
     expect(translate("greeting", "xx", { name: "Ada" })).toBe("Hello, Ada");
   });
   it("browser glob loader sees the same namespaces", () => {
-    expect(Object.keys(resources.en).sort()).toEqual(Object.keys(res.en).sort());
+    expect(Object.keys(enResources).sort()).toEqual(Object.keys(res.en).sort());
+  });
+  it("lazy loader returns every namespace for tr and ar", async () => {
+    for (const lng of ["tr", "ar"] as const) expect(Object.keys(await loadLocale(lng)).sort()).toEqual(Object.keys(res[lng]).sort());
   });
 });

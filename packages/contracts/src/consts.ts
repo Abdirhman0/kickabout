@@ -1,0 +1,48 @@
+// Zod-free constants. Safe to import from the browser's initial bundle (`@pw/contracts/consts`) without pulling in zod.
+import type { FixtureStatus } from "./live.ts";
+
+/** Redis Streams (durable domain events). */
+export const STREAMS = {
+  fixture: "ev:fixture",
+  goal: "ev:goal",
+  entity: "ev:entity",
+  sim: "ev:sim",
+  play: "ev:play",
+} as const;
+export const STREAM_MAXLEN = 100_000;
+
+/** Redis Pub/Sub channels (realtime fan-out). */
+export const CHANNELS = {
+  live: "rt:live",
+  dev: "rt:dev",
+  fixture: (id: string) => `rt:fixture:${id}`,
+  user: (id: string) => `rt:user:${id}`,
+} as const;
+
+/** BullMQ queues (commands). */
+export const QUEUES = {
+  ingestManual: "ingest-manual",
+  sim: "sim",
+  indexRebuild: "index-rebuild",
+  notifyPlay: "notify-play",
+} as const;
+
+/** Well-known event types. */
+export const EVENT_TYPES = {
+  fixtureUpdated: "fixture.updated",
+  fixtureSummary: "fixture.summary",
+  /** ev:fixture only: the fixture belongs to a replay run that was stopped (search drops it from "Live now"). */
+  fixtureReplayStopped: "fixture.replay_stopped",
+  goalScored: "goal.scored",
+  goalEnriched: "goal.enriched",
+  entityUpserted: "entity.upserted",
+  entityDeleted: "entity.deleted",
+  simClipUpdated: "sim.clip.updated",
+  devBudget: "dev.budget",
+  devAlert: "dev.alert",
+  notification: "user.notification",
+  playChanged: "play.changed",
+} as const;
+
+export const LIVE_STATUSES: readonly FixtureStatus[] = ["1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"];
+export const FINISHED_STATUSES: readonly FixtureStatus[] = ["FT", "AET", "PEN", "AWD", "WO"];

@@ -4,8 +4,7 @@ export const FixtureStatus = z.enum([
   "NS", "1H", "HT", "2H", "ET", "BT", "P", "FT", "AET", "PEN", "SUSP", "INT", "PST", "CANC", "ABD", "AWD", "WO", "LIVE",
 ]);
 export type FixtureStatus = z.infer<typeof FixtureStatus>;
-export const LIVE_STATUSES: FixtureStatus[] = ["1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"];
-export const FINISHED_STATUSES: FixtureStatus[] = ["FT", "AET", "PEN", "AWD", "WO"];
+export { LIVE_STATUSES, FINISHED_STATUSES } from "./consts.ts";
 
 export const FixtureSourceKind = z.enum(["live", "replay", "historic"]);
 export const GeoPrecision = z.enum(["venue", "city", "country"]);

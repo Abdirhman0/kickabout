@@ -1,5 +1,4 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirect } from "@tanstack/react-router";
-import { z } from "zod";
 import { RootLayout } from "./shell/RootLayout.tsx";
 import { NotFound } from "./shell/NotFound.tsx";
 
@@ -15,7 +14,23 @@ const indexRoute = createRoute({
 });
 
 // ── Module A — Live World ────────────────────────────────────────────────────
-export const liveSearch = z.object({ view: z.enum(["globe", "list"]).optional(), fixture: z.string().uuid().optional() });
+// URL search parsers — hand-written (no zod in the initial bundle); invalid values are dropped, never thrown.
+type Raw = Record<string, unknown>;
+const str = (v: unknown): string | undefined => (typeof v === "string" && v !== "" ? v : typeof v === "number" ? String(v) : undefined);
+const num = (v: unknown): number | undefined => {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : undefined;
+};
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const parser = <T,>(fn: (s: Raw) => T) => ({ parse: fn });
+/** Drops undefined keys so TanStack Router doesn't write `?key=` for absent values. */
+const clean = <T extends Record<string, unknown>>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+
+export const liveSearch = parser((s) => {
+  const view = s.view === "globe" || s.view === "list" ? s.view : undefined;
+  const f = str(s.fixture);
+  return clean({ view, fixture: f && UUID.test(f) ? f : undefined }) as { view?: "globe" | "list"; fixture?: string };
+});
 const liveRoute = createRoute({
   getParentRoute: parent,
   path: "/live",
@@ -23,7 +38,10 @@ const liveRoute = createRoute({
   component: lazyRouteComponent(() => import("./features/live/pages.tsx"), "LivePage"),
 });
 const followingRoute = createRoute({ getParentRoute: parent, path: "/following", component: lazyRouteComponent(() => import("./features/following/pages.tsx"), "FollowingPage") });
-export const exploreSearch = z.object({ focus: z.string().optional(), season: z.coerce.number().int().optional() });
+export const exploreSearch = parser((s) => {
+  const season = num(s.season);
+  return clean({ focus: str(s.focus), season: season !== undefined && Number.isInteger(season) ? season : undefined }) as { focus?: string; season?: number };
+});
 const exploreRoute = createRoute({
   getParentRoute: parent,
   path: "/explore",
@@ -42,7 +60,9 @@ const nearbyRoute = createRoute({ getParentRoute: parent, path: "/play/teams/nea
 const amTeamRoute = createRoute({ getParentRoute: parent, path: "/play/teams/$id", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "AmTeamPage") });
 const amMatchRoute = createRoute({ getParentRoute: parent, path: "/play/matches/$id", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "AmMatchPage") });
 const openSlotsRoute = createRoute({ getParentRoute: parent, path: "/play/open-slots", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "OpenSlotsPage") });
-export const pitchesSearch = z.object({ lat: z.coerce.number().optional(), lng: z.coerce.number().optional(), date: z.string().optional(), format: z.string().optional() });
+export const pitchesSearch = parser(
+  (s) => clean({ lat: num(s.lat), lng: num(s.lng), date: str(s.date), format: str(s.format) }) as { lat?: number; lng?: number; date?: string; format?: string },
+);
 const pitchesRoute = createRoute({
   getParentRoute: parent,
   path: "/play/pitches",
@@ -54,7 +74,10 @@ const ownerRoute = createRoute({ getParentRoute: parent, path: "/owner", compone
 const ownerSectionRoute = createRoute({ getParentRoute: parent, path: "/owner/pitches/$id/$section", component: lazyRouteComponent(() => import("./features/owner/pages.tsx"), "OwnerPitchPage") });
 
 // ── Account ──────────────────────────────────────────────────────────────────
-export const authSearch = z.object({ next: z.string().optional() });
+export const authSearch = parser((s) => {
+  const next = str(s.next);
+  return clean({ next: next && next.startsWith("/") && !next.startsWith("//") ? next : undefined }) as { next?: string }; // same-origin paths only
+});
 const loginRoute = createRoute({
   getParentRoute: parent,
   path: "/auth/login",
@@ -75,7 +98,19 @@ const routeTree = rootRoute.addChildren([
   loginRoute, registerRoute, settingsRoute,
 ]);
 
-export const router = createRouter({ routeTree, defaultPreload: "intent", scrollRestoration: true });
+/** Shown in the outlet while a route chunk loads, so the shell (top bar) paints immediately instead of waiting for it. */
+function RoutePending() {
+  return <div className="p-6" aria-busy="true" />;
+}
+
+export const router = createRouter({
+  routeTree,
+  defaultPreload: "intent",
+  scrollRestoration: true,
+  defaultPendingComponent: RoutePending,
+  defaultPendingMs: 0,
+  defaultPendingMinMs: 0,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {

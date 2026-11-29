@@ -6,7 +6,7 @@ export const colors = {
   "line": "#243026",
   "text-hi": "#EEF2EC",
   "text-md": "#A9B4AA",
-  "text-lo": "#6E7A70",
+  "text-lo": "#7E8A80",
   "turf": "#2FBF71",
   "turf-deep": "#1F7A4A",
   "live": "#FF4D3D",

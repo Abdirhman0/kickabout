@@ -56,21 +56,21 @@ export function TopBar() {
           type="button"
           onClick={() => openPalette(true)}
           className="flex items-center gap-2 h-8 ps-2 pe-1.5 rounded-sm border border-line bg-bg-1 text-text-md text-[13px] hover:border-text-lo lg:min-w-[200px]"
-          aria-label={t("search.button")}
           aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
           data-testid="search-button"
         >
           <Search size={16} strokeWidth={1.5} aria-hidden />
-          <span className="max-lg:hidden">{t("search.button")}</span>
-          <kbd className="ms-auto font-mono text-[12px] text-text-lo border border-line rounded-sm px-1 max-lg:hidden" dir="ltr">
+          <span className="max-lg:sr-only">{t("search.button")}</span>
+          <kbd aria-hidden className="ms-auto font-mono text-[12px] text-text-md border border-line rounded-sm px-1 max-lg:hidden" dir="ltr">
             {isMac ? "⌘ K" : "Ctrl K"}
           </kbd>
         </button>
 
         <Dropdown.Root>
-          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" aria-label={t("locale.label")} data-testid="locale-switcher">
+          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" data-testid="locale-switcher">
             <Languages size={16} strokeWidth={1.5} aria-hidden />
-            <span className="text-[13px] uppercase max-sm:hidden">{i18n.language}</span>
+            <span className="sr-only">{t("locale.label")} </span>
+            <span className="text-[13px] uppercase max-sm:sr-only">{i18n.language}</span>
           </Dropdown.Trigger>
           <Dropdown.Portal>
             <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[160px] bg-bg-1 border border-line rounded-md p-1">
@@ -84,9 +84,10 @@ export function TopBar() {
         </Dropdown.Root>
 
         <Dropdown.Root>
-          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1.5 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" aria-label={t("account.menu")} data-testid="account-menu">
+          <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1.5 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" data-testid="account-menu">
             <User size={16} strokeWidth={1.5} aria-hidden />
-            <span className="text-[13px] max-w-[120px] truncate max-md:hidden">{me ? me.displayName : t("account.login")}</span>
+            <span className="sr-only">{t("account.menu")} </span>
+            <span className="text-[13px] max-w-[120px] truncate max-md:sr-only">{me ? me.displayName : t("account.login")}</span>
           </Dropdown.Trigger>
           <Dropdown.Portal>
             <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[200px] bg-bg-1 border border-line rounded-md p-1">

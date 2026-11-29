@@ -36,13 +36,32 @@ function cesiumStatic(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+/** Preload the Latin UI/display fonts so they download in parallel with the CSS instead of after it (first paint). */
+function preloadCriticalFonts(): Plugin {
+  const critical = /(ibm-plex-sans-latin-(400|500)|barlow-condensed-latin-600)-normal-[\w-]+\.woff2$/;
+  return {
+    name: "pw-preload-critical-fonts",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, ctx) {
+        return Object.keys(ctx.bundle ?? {})
+          .filter((f) => critical.test(f))
+          .map((f) => ({ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${f}`, crossorigin: "" }, injectTo: "head" as const }));
+      },
+    },
+  };
+}
+
+export default defineConfig(({ mode, command }) => {
+  // the repo .env carries NODE_ENV=development for the servers; never let it turn `vite build` into a dev React bundle
+  if (command === "build") process.env.NODE_ENV = "production";
   const env = loadEnv(mode, root, "");
   const apiTarget = env.DEV_API_TARGET ?? "http://localhost:3000";
   const wsTarget = env.DEV_WS_TARGET ?? "ws://localhost:3001";
   return {
     envDir: root,
-    plugins: [cesiumStatic(), react(), tailwindcss()],
+    plugins: [cesiumStatic(), react(), tailwindcss(), preloadCriticalFonts()],
     define: { CESIUM_BASE_URL: JSON.stringify("/cesium") },
     server: {
       port: Number(env.WEB_PORT ?? 5173),
