@@ -111,7 +111,8 @@ describe("transforms", () => {
       { country: "Q21", label: "England" },
       { country: "Q43", iso2: "TR", label: "Turkey", coord: "Point(35 39)" },
     ]);
-    expect(c.map((x) => x.iso2)).toEqual(["GB", "TR"]);
+    // Greece is always injected (missed by the FIFA-membership query, DECISIONS "Graph & search")
+    expect(c.map((x) => x.iso2)).toEqual(["GB", "GR", "TR"]);
     expect(c[0]!.qid).toBe("Q145");
   });
 });
