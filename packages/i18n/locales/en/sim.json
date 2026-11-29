@@ -2,5 +2,63 @@
   "title": "Historic Moments",
   "pages": {
     "MomentsPage": "Historic Moments"
+  },
+  "subtitle": "2D tracking replays from open datasets, built when you ask for them.",
+  "openData": "Open data",
+  "filters": {
+    "provider": "Provider",
+    "kind": "Moment type",
+    "all": "All"
+  },
+  "provider": {
+    "skillcorner": "SkillCorner",
+    "metrica": "Metrica Sports",
+    "statsbomb": "StatsBomb 360",
+    "pff": "PFF FC"
+  },
+  "kind": {
+    "goal": "Goal",
+    "shot": "Shot",
+    "chance": "Chance",
+    "highlight": "Highlight",
+    "freeze_frame": "Freeze frame"
+  },
+  "side": {
+    "home": "Home",
+    "away": "Away",
+    "none": "Neutral"
+  },
+  "moment": {
+    "half": "Half {{n}}",
+    "momentCount": "Moments: {{count}}",
+    "undated": "Undated sample match",
+    "licence": "Licence"
+  },
+  "build": {
+    "load": "Load replay",
+    "open": "Open replay",
+    "queued": "Queued",
+    "processing": "Building replay",
+    "fetching": "Loading clip",
+    "failed": "Replay could not be built",
+    "retry": "Retry"
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "stepBack": "Back one frame",
+    "stepForward": "Forward one frame",
+    "speed": "Playback speed",
+    "names": "Names",
+    "timeline": "Clip timeline",
+    "freezeFrame": "Freeze frame (event moment)",
+    "canvas": "2D replay pitch",
+    "close": "Close replay",
+    "shortcuts": "Space play or pause · Arrow keys step · N names"
+  },
+  "empty": "No moments match these filters",
+  "emptyCatalog": "No historic moments yet. Run the catalog to import the open datasets.",
+  "tab": {
+    "empty": "No 2D moments for this match"
   }
 }
