@@ -135,7 +135,7 @@ export function ExplorePage() {
   const [fps, setFps] = useState<number | null>(null);
   const [outside, setOutside] = useState<string | null>(null);
   const [focusIdx, setFocusIdx] = useState<number | null>(null);
-  const showFps = typeof window !== "undefined" && /[?&]fps=1/.test(window.location.search);
+  const [showFps] = useState(() => typeof window !== "undefined" && /[?&]fps=1/.test(window.location.search));
 
   const w = world.data;
   const current = w?.meta.seasons.max ?? new Date().getUTCFullYear();

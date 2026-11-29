@@ -113,13 +113,15 @@ export function GraphCanvas({
         const ri = +key;
         if (!s.renderActive[ri]) return { ...data, hidden: true };
         const [a, b] = g.extremities(key);
-        const op = s.dist ? edgeOpacityFor(s.cur[+a]!, s.cur[+b]!) : s.hasSeason ? 0.35 : 0.18;
+        const op = s.dist ? edgeOpacityFor(s.cur[+a]!, s.cur[+b]!) : s.hasSeason ? 0.2 : 0.08;
         return { ...data, color: withAlpha(edgeBase, op), zIndex: op >= 0.45 ? 1 : 0 };
       },
     });
     sigma.on("clickNode", ({ node }) => onSelectRef.current(+node));
     sigma.on("clickStage", () => onSelectRef.current(null));
     sigmaRef.current = sigma;
+    // dev/e2e hook: lets tests and the fps check read the renderer state
+    if (import.meta.env.DEV) (window as unknown as { __pwGraph?: unknown }).__pwGraph = { sigma, state: s };
 
     // fps meter (§10.4 performance target is recorded from this)
     let frames = 0;
@@ -172,9 +174,12 @@ export function GraphCanvas({
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const t0 = performance.now();
     const step = () => {
-      const k = reduce ? 1 : ease((performance.now() - t0) / FOCUS_MS);
+      const tt = (performance.now() - t0) / FOCUS_MS;
+      // hidden tabs get no animation frames: jump straight to the final state
+      const k = reduce || tt >= 1 || document.visibilityState === "hidden" ? 1 : ease(tt);
       for (let j = 0; j < s.n; j++) s.cur[j] = from[j]! + (target[j]! - from[j]!) * k;
-      sigma.refresh({ skipIndexation: true });
+      // reducers only re-run on a full refresh (skipIndexation would keep stale colours)
+      sigma.refresh();
       if (k < 1) s.anim = requestAnimationFrame(step);
     };
     step();
