@@ -8,7 +8,8 @@
     "start": "tsx src/main.ts",
     "rebuild": "tsx src/rebuild-cli.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "latency": "tsx src/latency-cli.ts"
   },
   "dependencies": {
     "@pw/contracts": "workspace:*",
