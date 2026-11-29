@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CreateGameBody, defaultMaxPlayers, defaultMinPlayers, deriveShortCode, hashSeed, splitTeams, type SplitPlayer } from "../src/index.ts";
+import { CreateGameBody, GAMES_NOTIFY, defaultMaxPlayers, defaultMinPlayers, deriveShortCode, hashSeed, splitTeams, type SplitPlayer } from "../src/index.ts";
 
 const players: SplitPlayer[] = [
   { userId: "u01", position: "GK", level: 3 },
@@ -40,6 +41,18 @@ describe("splitTeams", () => {
     expect(splitTeams([], 1)).toMatchObject({ A: [], B: [] });
     const one = splitTeams([{ userId: "x", position: "ANY", level: null }], 1);
     expect(one.A.length + one.B.length).toBe(1);
+  });
+});
+
+describe("games notifications", () => {
+  it("every kind has en/tr/ar title + body in the play namespace", () => {
+    for (const lng of ["en", "tr", "ar"]) {
+      const play = JSON.parse(readFileSync(new URL(`../../i18n/locales/${lng}/play.json`, import.meta.url), "utf8")) as { notify: Record<string, { title?: string; body?: string }> };
+      for (const key of Object.values(GAMES_NOTIFY)) {
+        expect(play.notify[key]?.title, `${lng} ${key}`).toBeTruthy();
+        expect(play.notify[key]?.body, `${lng} ${key}`).toBeTruthy();
+      }
+    }
   });
 });
 
