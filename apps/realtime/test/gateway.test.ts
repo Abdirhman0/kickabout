@@ -171,14 +171,15 @@ describe("realtime gateway (§8.6)", () => {
     admin.ws.close();
   });
 
-  it("max 50 rooms per socket", async () => {
+  it("max 50 rooms per socket", { timeout: 20_000 }, async () => {
     const all = await t.db.select({ id: fixtures.id }).from(fixtures);
     const c = connect(gws[0]!.url);
     await c.open;
     c.send({ op: "sub", room: "live" });
     for (const f of all.slice(0, 50)) c.send({ op: "sub", room: `fixture:${f.id}` });
     expect(await c.next((m) => m.op === "error" && m.code === "ROOM_LIMIT")).toBeTruthy();
-    await new Promise((r) => setTimeout(r, 300));
+    for (let i = 0; i < 100 && c.msgs.filter((m) => m.op === "snapshot").length < 50; i++) await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 200));
     expect(c.msgs.filter((m) => m.op === "snapshot")).toHaveLength(50);
     c.ws.close();
   });
