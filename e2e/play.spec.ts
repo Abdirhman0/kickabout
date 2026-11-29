@@ -76,7 +76,7 @@ test("challenge → accept → owner confirm, live in every window (WebSocket); 
     const expected = before.going + (goingNow ? -1 : 1);
     await expect.poll(async () => (await meter(cardOf(B.page), "SLF")).going, { timeout: 8_000, intervals: [100] }).toBe(expected);
     await waitPlayChanged(B.page, tAvail);
-    expect((await meter(cardOf(A.page), "SLF")).going).toBe(expected);
+    await expect.poll(async () => (await meter(cardOf(A.page), "SLF")).going, { timeout: 8_000, intervals: [100] }).toBe(expected);
 
     // ── pick a free slot (first field, 2–5 days ahead, randomised so re-runs don't collide) ──
     const av = (await (await A.ctx.request.get(`/api/pitches/${pitchId}/availability?days=7`)).json()) as Avail;
