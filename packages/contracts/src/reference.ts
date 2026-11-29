@@ -133,4 +133,5 @@ export const CountryDetail = CountryLite.extend({
 export type CountryDetail = z.infer<typeof CountryDetail>;
 
 export const RefSeasonQuery = z.object({ season: z.coerce.number().int().min(1850).max(2100).optional() });
-export const Iso2Param = z.object({ iso2: z.string().regex(/^[A-Za-z]{2}$/) });
+/** Country route param: ISO2 code, or the country uuid (graph nodes carry uuids). */
+export const Iso2Param = z.object({ iso2: z.union([z.string().regex(/^[A-Za-z]{2}$/), z.string().uuid()]) });

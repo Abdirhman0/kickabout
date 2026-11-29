@@ -182,9 +182,11 @@ export async function getLeague(sql: Sql, id: string, season?: number): Promise<
   };
 }
 
-export async function getCountry(sql: Sql, iso2: string): Promise<CountryDetail> {
+export async function getCountry(sql: Sql, iso2OrId: string): Promise<CountryDetail> {
+  const byIso = iso2OrId.length === 2;
   const [c] = await sql<{ id: string; iso2: string; name: string; wikidata_qid: string | null; lon: number | null; lat: number | null }[]>`
-    select id, iso2, name, wikidata_qid, st_x(centroid::geometry) as lon, st_y(centroid::geometry) as lat from countries where iso2 = ${iso2.toUpperCase()}`;
+    select id, iso2, name, wikidata_qid, st_x(centroid::geometry) as lon, st_y(centroid::geometry) as lat from countries
+    where ${byIso ? sql`iso2 = ${iso2OrId.toUpperCase()}` : sql`id = ${iso2OrId}`}`;
   if (!c) throw err("NOT_FOUND", "Country not found");
   const leagues = await sql<{ id: string; name: string; short_name: string | null; tier: number | null }[]>`
     select l.id, l.name, l.short_name, l.tier from leagues l where l.country_id = ${c.id}

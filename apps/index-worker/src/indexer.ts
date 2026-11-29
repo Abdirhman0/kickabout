@@ -1,5 +1,5 @@
 // Index maintenance: full rebuild (zero-downtime swap) + incremental upserts/deletes driven by events.
-import type { Meilisearch } from "meilisearch";
+import type { IndexSwap, Meilisearch } from "meilisearch";
 import { SEARCH_TYPES, type SearchDoc, type SearchType } from "@pw/contracts";
 import { BUILDERS, type Sql, countryUuid, playerDocs, uidOf } from "./docs.ts";
 import { ensureIndex, indexName, indexSettings } from "./meili.ts";
@@ -35,7 +35,8 @@ export async function rebuild(sql: Sql, client: Meilisearch, opts: { uid?: strin
     await addAll(client, tmp, docs);
     counts[type] = docs.length;
   }
-  await client.swapIndexes([{ indexes: [uid, tmp], rename: false }]).waitTask();
+  // Meilisearch 1.15 rejects the client-side `rename` field (added in later servers), so it is omitted
+  await client.swapIndexes([{ indexes: [uid, tmp] } as unknown as IndexSwap]).waitTask();
   await client.deleteIndexIfExists(tmp);
   opts.log?.("index rebuilt", { uid, counts, ms: Date.now() - t0 });
   return counts;

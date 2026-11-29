@@ -1,3 +1,33 @@
 {
-  "title": "Ara"
+  "title": "Ara",
+  "placeholder": "Takım, oyuncu, lig, saha ara…",
+  "empty": "Sonuç yok",
+  "loading": "Aranıyor…",
+  "error": "Arama şu anda kullanılamıyor",
+  "hint": "↑↓ gezin · Enter aç · Tab sonraki grup · Esc kapat",
+  "prefixHint": "Filtreler: p: oyuncular · t: takımlar · l: ligler · c: ülkeler · m: anlar",
+  "filterActive": "Filtre: {{label}}",
+  "groups": {
+    "live": "Şimdi canlı",
+    "teams": "Takımlar",
+    "players": "Oyuncular",
+    "leagues": "Ligler",
+    "countries": "Ülkeler",
+    "moments": "Anlar",
+    "pitches": "Sahalar",
+    "amTeams": "Amatör takımlar"
+  },
+  "types": {
+    "fixture": "Maç",
+    "team": "Takım",
+    "player": "Oyuncu",
+    "coach": "Teknik direktör",
+    "league": "Lig",
+    "country": "Ülke",
+    "moment": "An",
+    "pitch": "Saha",
+    "am_team": "Amatör takım"
+  },
+  "distanceKm": "{{km}} km",
+  "live": "Canlı"
 }

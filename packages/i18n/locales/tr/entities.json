@@ -5,5 +5,80 @@
     "TeamPage": "Takım",
     "LeaguePage": "Lig",
     "CountryPage": "Ülke"
+  },
+  "common": {
+    "openInGraph": "Grafikte aç",
+    "source": "Kaynak: Wikidata (CC0)",
+    "notFound": "Bu profil mevcut değil.",
+    "present": "bugün",
+    "unknown": "—",
+    "years": "{{from}}–{{to}}"
+  },
+  "player": {
+    "age": "Yaş",
+    "ageValue": "{{age}}",
+    "position": "Mevki",
+    "height": "Boy",
+    "heightValue": "{{cm}} cm",
+    "nationality": "Uyruk",
+    "currentClub": "Mevcut kulüp",
+    "career": "Kariyer",
+    "club": "Kulüp",
+    "years": "Yıllar",
+    "apps": "Maç",
+    "goals": "Gol",
+    "goalsPerStint": "Dönem başına gol",
+    "marketValue": "Piyasa değeri",
+    "premium": "— · Premium veri",
+    "noCareer": "Henüz kariyer verisi yok."
+  },
+  "positions": {
+    "GK": "Kaleciler",
+    "DF": "Defans",
+    "MF": "Orta saha",
+    "FW": "Forvetler",
+    "UNK": "Diğer"
+  },
+  "position": {
+    "GK": "Kaleci",
+    "DF": "Defans",
+    "MF": "Orta saha",
+    "FW": "Forvet",
+    "UNK": "Bilinmiyor"
+  },
+  "team": {
+    "country": "Ülke",
+    "league": "Lig",
+    "founded": "Kuruluş",
+    "venue": "Stadyum",
+    "capacity": "Kapasite",
+    "capacityValue": "{{n}} koltuk",
+    "season": "Sezon",
+    "squad": "Kadro",
+    "squadCount": "{{count}} oyuncu",
+    "arrivals": "Gelenler",
+    "departures": "Gidenler",
+    "vsPrevious": "{{season}} ile karşılaştırma",
+    "from": "{{team}} takımından",
+    "to": "{{team}} takımına",
+    "coaches": "Teknik direktör geçmişi",
+    "noSquad": "Bu sezon için kadro verisi yok.",
+    "noTransfers": "Değişiklik yok.",
+    "noCoaches": "Henüz teknik direktör geçmişi yok."
+  },
+  "league": {
+    "country": "Ülke",
+    "tier": "Seviye",
+    "tierValue": "{{n}}. seviye",
+    "teams": "Takımlar",
+    "season": "Sezon",
+    "noTeams": "Bu sezon için kayıtlı takım yok."
+  },
+  "country": {
+    "leagues": "Ligler",
+    "topTeams": "Öne çıkan kulüpler",
+    "topPlayers": "Öne çıkan oyuncular",
+    "counts": "{{teams}} kulüp · {{players}} oyuncu",
+    "noLeagues": "Kayıtlı aktif lig yok."
   }
 }

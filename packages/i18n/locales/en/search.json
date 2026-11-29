@@ -1,3 +1,33 @@
 {
-  "title": "Search"
+  "title": "Search",
+  "placeholder": "Search teams, players, leagues, pitches…",
+  "empty": "No results",
+  "loading": "Searching…",
+  "error": "Search is unavailable right now",
+  "hint": "↑↓ move · Enter open · Tab next group · Esc close",
+  "prefixHint": "Filters: p: players · t: teams · l: leagues · c: countries · m: moments",
+  "filterActive": "Filter: {{label}}",
+  "groups": {
+    "live": "Live now",
+    "teams": "Teams",
+    "players": "Players",
+    "leagues": "Leagues",
+    "countries": "Countries",
+    "moments": "Moments",
+    "pitches": "Pitches",
+    "amTeams": "Amateur teams"
+  },
+  "types": {
+    "fixture": "Match",
+    "team": "Team",
+    "player": "Player",
+    "coach": "Coach",
+    "league": "League",
+    "country": "Country",
+    "moment": "Moment",
+    "pitch": "Pitch",
+    "am_team": "Amateur team"
+  },
+  "distanceKm": "{{km}} km",
+  "live": "Live"
 }

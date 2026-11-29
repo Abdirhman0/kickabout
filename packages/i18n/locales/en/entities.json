@@ -5,5 +5,80 @@
     "TeamPage": "Team",
     "LeaguePage": "League",
     "CountryPage": "Country"
+  },
+  "common": {
+    "openInGraph": "Open in graph",
+    "source": "Source: Wikidata (CC0)",
+    "notFound": "This profile does not exist.",
+    "present": "present",
+    "unknown": "—",
+    "years": "{{from}}–{{to}}"
+  },
+  "player": {
+    "age": "Age",
+    "ageValue": "{{age}}",
+    "position": "Position",
+    "height": "Height",
+    "heightValue": "{{cm}} cm",
+    "nationality": "Nationality",
+    "currentClub": "Current club",
+    "career": "Career",
+    "club": "Club",
+    "years": "Years",
+    "apps": "Apps",
+    "goals": "Goals",
+    "goalsPerStint": "Goals per stint",
+    "marketValue": "Market value",
+    "premium": "— · Premium data",
+    "noCareer": "No career data yet."
+  },
+  "positions": {
+    "GK": "Goalkeepers",
+    "DF": "Defenders",
+    "MF": "Midfielders",
+    "FW": "Forwards",
+    "UNK": "Other"
+  },
+  "position": {
+    "GK": "Goalkeeper",
+    "DF": "Defender",
+    "MF": "Midfielder",
+    "FW": "Forward",
+    "UNK": "Unknown"
+  },
+  "team": {
+    "country": "Country",
+    "league": "League",
+    "founded": "Founded",
+    "venue": "Venue",
+    "capacity": "Capacity",
+    "capacityValue": "{{n}} seats",
+    "season": "Season",
+    "squad": "Squad",
+    "squadCount": "{{count}} players",
+    "arrivals": "Arrivals",
+    "departures": "Departures",
+    "vsPrevious": "vs {{season}}",
+    "from": "from {{team}}",
+    "to": "to {{team}}",
+    "coaches": "Coach history",
+    "noSquad": "No squad data for this season.",
+    "noTransfers": "No changes.",
+    "noCoaches": "No coach history yet."
+  },
+  "league": {
+    "country": "Country",
+    "tier": "Tier",
+    "tierValue": "Tier {{n}}",
+    "teams": "Teams",
+    "season": "Season",
+    "noTeams": "No teams recorded for this season."
+  },
+  "country": {
+    "leagues": "Leagues",
+    "topTeams": "Top clubs",
+    "topPlayers": "Top players",
+    "counts": "{{teams}} clubs · {{players}} players",
+    "noLeagues": "No active leagues recorded."
   }
 }
