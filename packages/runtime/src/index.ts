@@ -119,10 +119,21 @@ export const storage = {
     const c = s3Config();
     return `${c.publicEndpoint.replace(/\/$/, "")}/${c.bucket}/${key}`;
   },
-  /** Presigned GET valid for `seconds` (default 10 min), signed against the public endpoint. */
+  /**
+   * Presigned GET valid for `seconds` (default 10 min) as seen by browsers.
+   * A public endpoint with a path (`http://localhost:8080/s3`) is a path-stripping reverse proxy (Caddy
+   * `handle_path /s3/*`, `header_up Host <internal host>`): MinIO then receives the internal host and the unprefixed
+   * path, so the URL is signed against the internal endpoint and re-pointed at the proxy. Without a path the public
+   * endpoint is MinIO itself and is signed directly.
+   */
   async presign(key: string, seconds = 600): Promise<string> {
     const c = s3Config();
-    return getSignedUrl(createS3(c.publicEndpoint), new GetObjectCommand({ Bucket: c.bucket, Key: key }), { expiresIn: seconds });
+    const cmd = new GetObjectCommand({ Bucket: c.bucket, Key: key });
+    const pub = new URL(c.publicEndpoint);
+    const prefix = pub.pathname.replace(/\/+$/, "");
+    if (!prefix) return getSignedUrl(createS3(c.publicEndpoint), cmd, { expiresIn: seconds });
+    const signed = new URL(await getSignedUrl(createS3(c.endpoint), cmd, { expiresIn: seconds }));
+    return `${pub.origin}${prefix}${signed.pathname}${signed.search}`;
   },
 };
 
