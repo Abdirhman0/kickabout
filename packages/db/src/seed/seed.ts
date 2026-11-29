@@ -16,6 +16,7 @@ import {
   amAvailability, amChallenges, amMatches, amOpenSlots, amSlotApplications, amTeamMembers, amTeams, notificationPrefs, pitchBlocks,
   pitchDeals, pitchFields, pitches, pitchRecurring, pitchReservations, pitchScheduleRules, searchDemandLog, users,
 } from "../schema/index.ts";
+import { deleteDemoGroups, seedGroupsGames } from "./groups.ts";
 
 /** Same argon2id parameters as apps/api/src/modules/auth/routes.ts (OWASP baseline). */
 export const SEED_ARGON = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
@@ -80,6 +81,7 @@ export const demoInviteCode = (key: string) => {
 
 /** Deletes every demo row (and the rows hanging off demo pitches/teams). */
 export async function deleteDemo(tx: Tx): Promise<void> {
+  await deleteDemoGroups(tx); // v2 groups & games first (their players/members reference demo users)
   const demoPitches = (await tx.select({ id: pitches.id }).from(pitches).where(sql`${pitches.isDemo}`)).map((p) => p.id);
   const demoFields = demoPitches.length ? (await tx.select({ id: pitchFields.id }).from(pitchFields).where(inArray(pitchFields.pitchId, demoPitches))).map((f) => f.id) : [];
   if (demoPitches.length) {
@@ -367,6 +369,12 @@ export async function seedDemo(db: Db, opts: { password: string; now?: Date; dir
     }
     await tx.insert(searchDemandLog).values(rows);
     bump("searchDemand", rows.length);
+
+    // ── v2 Phase B: casual groups & pickup games ───────────────────────────
+    const gg = await seedGroupsGames(tx, {
+      now, dir: opts.dir ?? SEED_DIR, uid, areas: U.areas, cities: W.cities, fieldId: (ref) => field(ref).id, hash32, inviteCode: demoInviteCode,
+    });
+    for (const [k, v] of Object.entries(gg)) bump(k, v);
     return count;
   });
 }

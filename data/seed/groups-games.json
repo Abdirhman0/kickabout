@@ -1,0 +1,134 @@
+{
+  "_comment": "v2 Phase B demo: casual groups & pickup games (fictional). Loaded by packages/db/src/seed/groups.ts. day = days from today in the city's time zone; time = local wall clock.",
+  "groups": [
+    {
+      "key": "SBK", "name": "Salmiya Beach Kickabout", "city": "kuwait", "area": "Salmiya", "at": [29.3402, 48.0899], "visibility": "public", "kind": "casual",
+      "organizer": "k01", "coOrganizers": ["k13"], "members": ["k02", "k03", "k11"],
+      "description": "Weekly games on the sand by the flag. Barefoot welcome, bring white and dark shirts.",
+      "requests": [{ "user": "k14", "message": "Can I join? I usually play midfield." }, { "user": "k06", "message": "" }]
+    },
+    {
+      "key": "HSF", "name": "Hawalli Sunset Five", "city": "kuwait", "area": "Hawalli", "visibility": "public", "kind": "casual",
+      "organizer": "k04", "coOrganizers": [], "members": ["k05", "k06", "k12"],
+      "description": "After-work 5-a-side, any level. We split teams on the spot.", "requests": []
+    },
+    {
+      "key": "JNR", "name": "Jabriya Night Runners", "city": "kuwait", "area": "Jabriya", "visibility": "invite_only", "kind": "casual",
+      "organizer": "k07", "coOrganizers": [], "members": ["k08", "k09", "k10"],
+      "description": "Late games for night owls. Invite only.", "requests": []
+    },
+    {
+      "key": "CBK", "name": "Corniche Ballers", "city": "kuwait", "area": "Salmiya", "at": [29.3466, 48.0741], "visibility": "public", "kind": "casual",
+      "organizer": "k10", "coOrganizers": [], "members": ["k11", "k12", "k02"],
+      "description": "Gulf Road regulars. We take on other groups most weeks.", "requests": []
+    },
+    {
+      "key": "GKC", "name": "Gençlik Parkı Keyif Maçı", "city": "ankara", "area": "Çankaya", "at": [39.9389, 32.8522], "visibility": "public", "kind": "casual",
+      "organizer": "a04", "coOrganizers": [], "members": ["a05", "a06", "a08", "a13"],
+      "description": "Parkta haftalık keyif maçı. Herkes gelebilir.",
+      "requests": [{ "user": "a07", "message": "Bu hafta boşum, katılabilir miyim?" }]
+    },
+    {
+      "key": "SIF", "name": "Sincan İş Çıkışı", "city": "ankara", "area": "Sincan", "visibility": "public", "kind": "casual",
+      "organizer": "a01", "coOrganizers": [], "members": ["a02", "a03", "a11", "a12"],
+      "description": "Hafta içi akşam halı saha.", "requests": [{ "user": "a10", "message": "" }]
+    },
+    {
+      "key": "HMS", "name": "Hackney Marshes Regulars", "city": "london", "area": "Hackney", "at": [51.5577, -0.0262], "visibility": "public", "kind": "casual",
+      "organizer": "l01", "coOrganizers": ["l07"], "members": ["l02", "l03", "l08", "l09", "l13"],
+      "description": "Morning 11-a-side on the Marshes. Turn up, we split teams.",
+      "requests": [{ "user": "l05", "message": "Keen to play, any position." }, { "user": "l11", "message": "" }]
+    },
+    {
+      "key": "BLL", "name": "Brixton Lunch League", "city": "london", "area": "Brixton", "visibility": "public", "kind": "club",
+      "organizer": "l04", "coOrganizers": [], "members": ["l05", "l06", "l10", "l11", "l12"],
+      "description": "Lunchtime 5s that became a proper team.", "requests": []
+    }
+  ],
+  "profiles": {
+    "k01": [["MF"], 3], "k02": [["DF"], 3], "k03": [["FW"], 4], "k11": [["GK"], 3], "k13": [["GK"], 3], "k14": [["MF", "FW"], 4],
+    "k04": [["DF", "MF"], 3], "k05": [["GK"], 2], "k06": [["FW"], 4], "k12": [["MF"], 3],
+    "a04": [["MF"], 3], "a05": [["GK"], 3], "a06": [["DF"], 2], "a08": [["FW"], 4], "a13": [["DF"], 3],
+    "l01": [["DF"], 3], "l02": [["GK"], 3], "l03": [["MF"], 4], "l07": [["FW"], 3], "l08": [["MF"], 2], "l09": [["DF"], 3], "l13": [["FW"], 4]
+  },
+  "games": [
+    {
+      "key": "G01", "title": "Beach kickabout by the flag", "group": "SBK", "type": "internal", "organizer": "k01", "city": "kuwait", "day": 1, "time": "17:00", "duration": 90,
+      "place": { "custom": { "name": "Salmiya Beach by the flag", "at": [29.3402, 48.0899] } },
+      "format": "F7", "max": 14, "min": 8, "level": "casual", "weekly": true, "note": "Bring white and dark shirts. Water on us.",
+      "in": ["k01", "k02", "k03", "k11", "k13"], "waitlist": [], "requests": [["k14", "Can I play this week?"]]
+    },
+    {
+      "key": "G02", "title": "Sea Park 5-a-side", "group": "HSF", "type": "open", "organizer": "k04", "city": "kuwait", "day": 2, "time": "18:30", "duration": 60,
+      "place": { "custom": { "name": "Al-Shaab Sea Park, south lawn", "at": [29.3586, 48.0175] } },
+      "format": "F5", "max": 10, "min": 8, "level": "mixed", "cost": [500, "KWD"], "note": "0.500 KWD each for the ball and water, cash on the spot.",
+      "in": ["k04", "k05", "k06", "k12", "k14", "k08", "k09", "k02", "k03", "k07"], "waitlist": ["k11", "k13"], "requests": []
+    },
+    {
+      "key": "G03", "title": "Gulf Road sunset game", "group": null, "type": "open", "organizer": "k10", "city": "kuwait", "day": 3, "time": "19:00", "duration": 60,
+      "place": { "custom": { "name": "Gulf Road Corniche, by the kiosks", "at": [29.3566, 48.0436] } },
+      "format": "F6", "max": 12, "min": 8, "level": "mixed", "note": "",
+      "in": ["k10", "k11", "k12", "k01"], "waitlist": [], "requests": []
+    },
+    {
+      "key": "G04", "title": "Beach crew vs Corniche Ballers", "group": "SBK", "opponent": "CBK", "type": "vs_group", "organizer": "k01", "city": "kuwait", "day": 4, "time": "21:00", "duration": 60,
+      "place": { "pitch": "kw-night/0" },
+      "format": "F5", "max": 10, "min": 10, "level": "competitive", "note": "",
+      "in": ["k01", "k02", "k03", "k10", "k11"], "sides": { "k01": "A", "k02": "A", "k03": "A", "k10": "B", "k11": "B" }, "waitlist": [], "requests": []
+    },
+    {
+      "key": "G05", "title": "Hawalli after-work five", "group": "HSF", "type": "internal", "organizer": "k04", "city": "kuwait", "day": 5, "time": "20:00", "duration": 60,
+      "place": { "pitch": "kw-breeze/0" },
+      "format": "F5", "max": 10, "min": 8, "level": "casual", "note": "",
+      "in": ["k04", "k05", "k06", "k12"], "waitlist": [], "requests": [["k13", "I can play in goal."]]
+    },
+    {
+      "key": "G06", "title": "Late one at the sand court", "group": "JNR", "type": "internal", "visibility": "invite_only", "organizer": "k07", "city": "kuwait", "day": 2, "time": "22:00", "duration": 90,
+      "place": { "pitch": "kw-sand/0" },
+      "format": "F7", "max": 14, "min": 10, "level": "mixed", "note": "",
+      "in": ["k07", "k08", "k09", "k10"], "waitlist": [], "requests": []
+    },
+    {
+      "key": "G07", "title": "Gençlik Parkı sabah maçı", "group": "GKC", "type": "internal", "organizer": "a04", "city": "ankara", "day": 3, "time": "10:00", "duration": 90,
+      "place": { "custom": { "name": "Ankara Gençlik Parkı, havuz yanı çimen", "at": [39.9389, 32.8522] } },
+      "format": "F7", "max": 14, "min": 8, "level": "casual", "weekly": true, "note": "Beyaz ve koyu forma getirin.",
+      "in": ["a04", "a05", "a06", "a08", "a13"], "waitlist": [], "requests": [["a09", "Bu hafta gelebilirim."]]
+    },
+    {
+      "key": "G08", "title": "Sincan akşam halı saha", "group": "SIF", "type": "open", "organizer": "a01", "city": "ankara", "day": 1, "time": "20:00", "duration": 60,
+      "place": { "pitch": "an-sincan/0" },
+      "format": "F7", "max": 14, "min": 10, "level": "mixed", "cost": [15000, "TRY"], "note": "Saha ücreti kişi başı, sahada nakit.",
+      "in": ["a01", "a02", "a03", "a11", "a12", "a10"], "waitlist": [], "requests": []
+    },
+    {
+      "key": "G09", "title": "Gençlik Parkı vs Sincan", "group": "GKC", "opponent": "SIF", "type": "vs_group", "organizer": "a04", "city": "ankara", "day": 6, "time": "19:00", "duration": 60,
+      "place": { "pitch": "an-cankaya/0" },
+      "format": "F7", "max": 14, "min": 14, "level": "competitive", "note": "",
+      "in": ["a04", "a05", "a01", "a02"], "sides": { "a04": "A", "a05": "A", "a01": "B", "a02": "B" }, "waitlist": [], "requests": []
+    },
+    {
+      "key": "G10", "title": "Marshes morning 11s", "group": "HMS", "type": "internal", "organizer": "l01", "city": "london", "day": 2, "time": "10:00", "duration": 90,
+      "place": { "custom": { "name": "Hackney Marshes, pitch by the café", "at": [51.5577, -0.0262] } },
+      "format": "F11", "max": 22, "min": 14, "level": "mixed", "weekly": true, "note": "Bibs provided. Split teams on the day.",
+      "in": ["l01", "l02", "l03", "l07", "l08", "l09", "l13"], "waitlist": [], "requests": [["l05", "Happy to play anywhere."]]
+    },
+    {
+      "key": "G11", "title": "Victoria Park pickup", "group": null, "type": "open", "organizer": "l07", "city": "london", "day": 1, "time": "18:00", "duration": 60,
+      "place": { "custom": { "name": "Victoria Park, by the pavilion", "at": [51.5362, -0.0388] } },
+      "format": "F5", "max": 10, "min": 8, "level": "casual", "cost": [300, "GBP"], "note": "£3 each for the ball and bibs.",
+      "in": ["l07", "l08", "l09", "l01", "l02", "l03", "l13", "l05", "l06", "l10"], "waitlist": ["l11", "l12"], "requests": []
+    },
+    {
+      "key": "G12", "title": "Lunch League five", "group": "BLL", "type": "internal", "organizer": "l04", "city": "london", "day": 3, "time": "12:30", "duration": 60,
+      "place": { "pitch": "lo-brixton/0" },
+      "format": "F5", "max": 10, "min": 10, "level": "competitive", "note": "",
+      "in": ["l04", "l05", "l06", "l10", "l11", "l12"], "waitlist": [], "requests": []
+    },
+    {
+      "key": "G13", "title": "Northside evening five", "group": "HMS", "type": "open", "organizer": "l01", "city": "london", "day": 4, "time": "19:00", "duration": 60,
+      "place": { "pitch": "lo-northside/0" },
+      "format": "F5", "max": 10, "min": 8, "level": "casual", "note": "",
+      "in": ["l01", "l02"], "waitlist": [], "requests": []
+    }
+  ]
+}
