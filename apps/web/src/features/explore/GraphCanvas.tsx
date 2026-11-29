@@ -167,22 +167,38 @@ export function GraphCanvas({
     const sigma = sigmaRef.current;
     if (!sigma || !s.adj) return;
     s.focus = i;
+    const prev = s.dist;
     s.dist = i === null ? null : bfsDistances(s.adj, s.n, i, 3);
     const target = nodeOpacities(s.dist, s.n);
-    const from = s.cur.slice();
     cancelAnimationFrame(s.anim);
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // A full refresh re-runs the reducers for every node/edge (~200 ms at 70k nodes / 210k edges), so it happens
+    // once: everything outside the old and new 2-hop neighbourhoods jumps to its target, then only that
+    // neighbourhood (and its edges) is animated over 320 ms with partial refreshes (~1–5 ms each).
+    const animated: number[] = [];
+    for (let j = 0; j < s.n; j++) {
+      const near = (s.dist !== null && s.dist[j]! <= 2) || (prev !== null && prev[j]! <= 2);
+      if (s.cur[j] !== target[j] && near) animated.push(j);
+      else s.cur[j] = target[j]!;
+    }
+    const from = Float32Array.from(animated, (j) => s.cur[j]!);
+    const g = sigma.getGraph();
+    const nodeKeys = animated.map(String);
+    const edgeKeys = new Set<string>();
+    if (animated.length < 20_000) for (const k of nodeKeys) g.forEachEdge(k, (e) => void edgeKeys.add(e));
+    const partial = animated.length < 20_000 ? { nodes: nodeKeys, edges: [...edgeKeys] } : null;
+    sigma.refresh();
     const t0 = performance.now();
     const step = () => {
       const tt = (performance.now() - t0) / FOCUS_MS;
       // hidden tabs get no animation frames: jump straight to the final state
-      const k = reduce || tt >= 1 || document.visibilityState === "hidden" ? 1 : ease(tt);
-      for (let j = 0; j < s.n; j++) s.cur[j] = from[j]! + (target[j]! - from[j]!) * k;
-      // reducers only re-run on a full refresh (skipIndexation would keep stale colours)
-      sigma.refresh();
+      const k = reduce || tt >= 1 || document.visibilityState === "hidden" || !partial ? 1 : ease(tt);
+      animated.forEach((j, x) => (s.cur[j] = from[x]! + (target[j]! - from[x]!) * k));
+      if (partial) sigma.refresh({ partialGraph: partial });
+      else sigma.refresh();
       if (k < 1) s.anim = requestAnimationFrame(step);
     };
-    step();
+    if (animated.length) step();
     if (i !== null && animateCamera) {
       const d = sigma.getNodeDisplayData(String(i));
       if (d) void sigma.getCamera().animate({ x: d.x, y: d.y, ratio: Math.min(sigma.getCamera().ratio, 0.12) }, { duration: reduce ? 0 : 600 });
