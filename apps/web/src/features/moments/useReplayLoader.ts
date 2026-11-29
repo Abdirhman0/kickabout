@@ -23,6 +23,13 @@ export type LoadState =
 export type OpenReplay = { moment: SimMoment; clip: DecodedClip; loadMs: number };
 
 /**
+ * Decoded clips by moment id for the page session. A clip is immutable once ready, and its presigned URL changes on
+ * every request (so the HTTP cache never hits): re-opening a moment is served from here without any request
+ * (DEMO_SCRIPT "second open < 100 ms").
+ */
+const decoded = new Map<string, DecodedClip>();
+
+/**
  * Button-triggered clip builds (PLAN §9.3): POST build → progress via WS room `user`
  * (`sim.clip.updated`), with GET /sim/clips/:id polling every 1.5 s as the fallback → player opens.
  */
@@ -55,6 +62,7 @@ export function useReplayLoader() {
           return;
         }
         const clip = await fetchClip(info.url);
+        decoded.set(momentId, clip);
         const entry = moments.current.get(momentId);
         if (entry)
           setOpen({ moment: entry.moment, clip, loadMs: Math.round(performance.now() - entry.startedAt) });
@@ -82,7 +90,13 @@ export function useReplayLoader() {
 
   const load = useCallback(
     async (moment: SimMoment) => {
-      moments.current.set(moment.id, { moment, startedAt: performance.now() });
+      const startedAt = performance.now();
+      const cached = decoded.get(moment.id);
+      if (cached) {
+        setOpen({ moment, clip: cached, loadMs: Math.round(performance.now() - startedAt) });
+        return;
+      }
+      moments.current.set(moment.id, { moment, startedAt });
       setState(moment.id, { status: "queued", clipId: moment.clip?.id ?? "" });
       try {
         const r = await post<SimBuildResponse>(`/sim/moments/${moment.id}/build`);
