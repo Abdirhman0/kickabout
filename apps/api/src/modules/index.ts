@@ -11,10 +11,14 @@ import sim from "./sim/routes.ts";
 import play from "./play/routes.ts";
 import owner from "./owner/routes.ts";
 import { playJobs } from "./play/jobs.ts";
+import groups from "./groups/routes.ts";
+import games from "./games/routes.ts";
+import people from "./games/people.ts";
+import { gamesJobs } from "./games/jobs.ts";
 
 export type Module = (app: FastifyInstance, deps: Deps) => Promise<void>;
 export type Job = { name: string; everyMs: number; run: (deps: Deps) => Promise<void> };
 
 /** Each workstream owns its module folder; this list is the only shared touch point. */
-export const modules: Module[] = [auth, live, dev, reference, search, graph, discover, sim, play, owner];
-export const jobs: Job[] = [...playJobs];
+export const modules: Module[] = [auth, live, dev, reference, search, graph, discover, sim, play, owner, groups, games, people];
+export const jobs: Job[] = [...playJobs, ...gamesJobs];

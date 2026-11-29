@@ -221,6 +221,27 @@
     "slotDeclined": { "title": "Başvuru reddedildi", "body": "{{team}} yeri başka biriyle doldurdu." },
     "availabilityReminder": { "title": "Yarın oynuyor musunuz?", "body": "{{home}} – {{away}} · {{when}}. “Varım”a dokunun." },
     "joinRequest": { "title": "Katılma isteği", "body": "{{name}}, {{team}} takımına katılmak istiyor." },
-    "joinAccepted": { "title": "Takıma hoş geldiniz", "body": "Artık {{team}} üyesisiniz." }
+    "joinAccepted": { "title": "Takıma hoş geldiniz", "body": "Artık {{team}} üyesisiniz." },
+    "groupJoinRequest": { "title": "Katılım isteği", "body": "{{name}}, {{group}} grubuna katılmak istiyor." },
+    "groupRequestApproved": { "title": "Gruba katıldınız", "body": "{{group}} katılım isteğinizi kabul etti." },
+    "groupRequestDeclined": { "title": "İstek reddedildi", "body": "{{group}} bu sefer isteğinizi kabul etmedi." },
+    "groupAdded": { "title": "Gruba eklendiniz", "body": "{{group}} grubuna eklendiniz." },
+    "groupRemoved": { "title": "Gruptan çıkarıldınız", "body": "Artık {{group}} üyesi değilsiniz." },
+    "groupPromoted": { "title": "Artık yardımcı organizatörsünüz", "body": "{{group}} grubunda oyuncuları ve maçları yönetebilirsiniz." },
+    "groupOwnership": { "title": "Grubu artık siz yönetiyorsunuz", "body": "{{group}} grubunun yeni organizatörü sizsiniz." },
+    "gameNew": { "title": "Yeni maç", "body": "{{game}} · {{when}}, {{place}}. Katılmak için dokunun." },
+    "gameJoinRequest": { "title": "Biri oynamak istiyor", "body": "{{name}}, {{game}} · {{when}} maçına katılmak istedi." },
+    "gameRequestApproved": { "title": "İstek kabul edildi", "body": "{{game}} · {{when}}, {{place}} maçında oynayabilirsiniz." },
+    "gameRequestDeclined": { "title": "İstek reddedildi", "body": "{{game}} · {{when}} bu sefer sizi alamadı." },
+    "gameAdded": { "title": "Kadrodasınız", "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına ekledi." },
+    "gameRemoved": { "title": "Maçtan çıkarıldınız", "body": "Artık {{game}} · {{when}} maçında değilsiniz." },
+    "gameInvited": { "title": "Davetlisiniz", "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına davet etti." },
+    "gameVsGroup": { "title": "Grubunuza meydan okundu", "body": "{{group}} sizinle oynamak istiyor · {{when}}, {{place}}." },
+    "gameChanged": { "title": "Maç güncellendi", "body": "{{game}} artık {{when}}, {{place}}." },
+    "gameCancelled": { "title": "Maç iptal edildi", "body": "{{game}} · {{when}} iptal edildi." },
+    "gameFull": { "title": "Maç doldu", "body": "{{game}} · {{when}} için tüm oyuncular tamam." },
+    "gameWaitlistPromoted": { "title": "Yer açıldı", "body": "Bekleme listesinden {{game}} · {{when}} maçına geçtiniz." },
+    "gameTeams": { "title": "Takımlar belli oldu", "body": "{{game}} · {{when}} için tarafınıza bakın." },
+    "gameReminder": { "title": "Maçınız yaklaşıyor", "body": "{{game}} · {{when}}, {{place}}. Beyaz ve koyu forma getirin." }
   }
 }

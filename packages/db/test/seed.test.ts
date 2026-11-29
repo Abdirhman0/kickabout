@@ -2,7 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { verify } from "@node-rs/argon2";
 import { eq, sql } from "drizzle-orm";
 import { createTestDb, type TestDb } from "../src/testing.ts";
-import { amMatches, amTeams, pitchReservations, pitches, searchDemandLog, users } from "../src/schema/index.ts";
+import {
+  amMatches, amTeams, gamePlayers, games, groupJoinRequests, groupMembers, groups, pitchReservations, pitches, searchDemandLog, users,
+} from "../src/schema/index.ts";
 import { demoInviteCode, seedDemo } from "../src/seed/seed.ts";
 
 let t: TestDb;
@@ -44,5 +46,24 @@ describe("demo seed (§14)", () => {
     expect(slf!.inviteCode).toBe(demoInviteCode("SLF"));
     const locales = new Set((await t.db.select({ l: users.locale }).from(users).where(eq(users.isDemo, true))).map((r) => r.l));
     expect([...locales].sort()).toEqual(["ar", "en", "tr"]);
+  });
+
+  it("seeds v2 casual groups and pickup games (future, waitlists, requests, custom pins)", async () => {
+    const s = await seedDemo(t.db, { password: "demo-pass-test" });
+    expect(s).toMatchObject({ groups: 8, games: 13 });
+    const all = await t.db.select().from(games);
+    expect(all).toHaveLength(13);
+    expect(all.every((g) => g.isDemo && g.startsAt.getTime() > Date.now())).toBe(true);
+    expect(new Set(all.map((g) => g.type))).toEqual(new Set(["internal", "open", "vs_group"]));
+    expect(all.filter((g) => g.status === "full")).toHaveLength(2);
+    expect(all.filter((g) => g.pitchFieldId === null).map((g) => g.placeName)).toContain("Salmiya Beach by the flag");
+    const ps = await t.db.select().from(gamePlayers);
+    expect(ps.filter((p) => p.status === "waitlist")).toHaveLength(4);
+    expect(ps.filter((p) => p.status === "requested").length).toBeGreaterThanOrEqual(4);
+    const [sbk] = await t.db.select().from(groups).where(eq(groups.shortCode, "SBK"));
+    expect(sbk!.inviteCode).toBe(demoInviteCode("group:SBK"));
+    const reqs = await t.db.select().from(groupJoinRequests).where(eq(groupJoinRequests.status, "pending"));
+    expect(reqs.length).toBe(6);
+    expect((await t.db.select().from(groupMembers).where(eq(groupMembers.groupId, sbk!.id))).length).toBe(5);
   });
 });

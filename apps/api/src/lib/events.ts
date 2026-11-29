@@ -16,9 +16,11 @@ export async function emitPlay(tx: DbOrTx, input: Partial<PlayChangedPayload> & 
     matchId: input.matchId ?? null,
     reservationId: input.reservationId ?? null,
     pitchId: input.pitchId ?? null,
+    groupIds: input.groupIds ?? [],
+    gameId: input.gameId ?? null,
     notify: input.notify ?? null,
   };
-  const entityId = payload.matchId ?? payload.reservationId ?? payload.teamIds[0] ?? payload.pitchId ?? payload.userIds[0] ?? "play";
+  const entityId = payload.gameId ?? payload.matchId ?? payload.reservationId ?? payload.teamIds[0] ?? payload.groupIds[0] ?? payload.pitchId ?? payload.userIds[0] ?? "play";
   const env = makeEnvelope({ type: EVENT_TYPES.playChanged, source: "manual", entityId, seq: 0, payload });
   await enqueueOutbox(tx, env, [{ stream: STREAMS.play }, ...payload.userIds.map((u) => ({ channel: CHANNELS.user(u) }))]);
 

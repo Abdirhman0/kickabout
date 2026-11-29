@@ -241,6 +241,27 @@
     "slotDeclined": { "title": "رُفض الطلب", "body": "ملأ {{team}} المكان بلاعب آخر." },
     "availabilityReminder": { "title": "هل ستلعب غدًا؟", "body": "{{home}} ضد {{away}} · {{when}}. اضغط «أنا حاضر»." },
     "joinRequest": { "title": "طلب انضمام", "body": "يريد {{name}} الانضمام إلى {{team}}." },
-    "joinAccepted": { "title": "مرحبًا بك في الفريق", "body": "أصبحت عضوًا في {{team}}." }
+    "joinAccepted": { "title": "مرحبًا بك في الفريق", "body": "أصبحت عضوًا في {{team}}." },
+    "groupJoinRequest": { "title": "طلب انضمام", "body": "{{name}} يريد الانضمام إلى {{group}}." },
+    "groupRequestApproved": { "title": "انضممت إلى المجموعة", "body": "تم قبول طلب انضمامك إلى {{group}}." },
+    "groupRequestDeclined": { "title": "تم رفض الطلب", "body": "لم تقبل {{group}} طلبك هذه المرة." },
+    "groupAdded": { "title": "تمت إضافتك إلى مجموعة", "body": "تمت إضافتك إلى {{group}}." },
+    "groupRemoved": { "title": "تمت إزالتك من مجموعة", "body": "لم تعد عضوًا في {{group}}." },
+    "groupPromoted": { "title": "أصبحت منظمًا مساعدًا", "body": "يمكنك الآن إدارة اللاعبين والمباريات في {{group}}." },
+    "groupOwnership": { "title": "أنت منظم المجموعة الآن", "body": "أنت المنظم الجديد لـ {{group}}." },
+    "gameNew": { "title": "مباراة جديدة", "body": "{{game}} · {{when}} في {{place}}. اضغط للانضمام." },
+    "gameJoinRequest": { "title": "شخص يريد اللعب", "body": "{{name}} طلب الانضمام إلى {{game}} · {{when}}." },
+    "gameRequestApproved": { "title": "تم قبول الطلب", "body": "يمكنك لعب {{game}} · {{when}} في {{place}}." },
+    "gameRequestDeclined": { "title": "تم رفض الطلب", "body": "لم يتسع {{game}} · {{when}} لك هذه المرة." },
+    "gameAdded": { "title": "أنت ضمن اللاعبين", "body": "أضافك {{name}} إلى {{game}} · {{when}} في {{place}}." },
+    "gameRemoved": { "title": "تمت إزالتك من مباراة", "body": "لم تعد ضمن {{game}} · {{when}}." },
+    "gameInvited": { "title": "أنت مدعو", "body": "دعاك {{name}} إلى {{game}} · {{when}} في {{place}}." },
+    "gameVsGroup": { "title": "تحدٍّ لمجموعتك", "body": "{{group}} تريد اللعب ضدكم · {{when}} في {{place}}." },
+    "gameChanged": { "title": "تم تحديث المباراة", "body": "{{game}} أصبحت {{when}} في {{place}}." },
+    "gameCancelled": { "title": "أُلغيت المباراة", "body": "تم إلغاء {{game}} · {{when}}." },
+    "gameFull": { "title": "اكتمل العدد", "body": "اكتمل عدد لاعبي {{game}} · {{when}}." },
+    "gameWaitlistPromoted": { "title": "توفر مكان", "body": "انتقلت من قائمة الانتظار إلى {{game}} · {{when}}." },
+    "gameTeams": { "title": "تم تقسيم الفرق", "body": "اطّلع على فريقك في {{game}} · {{when}}." },
+    "gameReminder": { "title": "مباراتك قريبة", "body": "{{game}} · {{when}} في {{place}}. أحضر قميصًا أبيض وآخر داكنًا." }
   }
 }

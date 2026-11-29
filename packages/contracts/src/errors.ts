@@ -26,6 +26,13 @@ export const ErrorCode = z.enum([
   "PITCH_UNCLAIMED",
   "BUDGET_EXHAUSTED",
   "DEV_TOOLS_DISABLED",
+  // v2 groups & games
+  "NOT_ORGANIZER",
+  "LAST_ORGANIZER",
+  "ALREADY_MEMBER",
+  "ALREADY_IN_CLUB",
+  "GAME_FULL",
+  "GAME_CLOSED",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;
 
@@ -57,6 +64,12 @@ export const httpStatusFor: Partial<Record<ErrorCode, number>> = {
   ALREADY_IN_TEAM: 409,
   SLOT_TAKEN: 409,
   INVALID_STATE: 409,
+  NOT_ORGANIZER: 403,
+  LAST_ORGANIZER: 409,
+  ALREADY_MEMBER: 409,
+  ALREADY_IN_CLUB: 409,
+  GAME_FULL: 409,
+  GAME_CLOSED: 409,
   RATE_LIMITED: 429,
   BUDGET_EXHAUSTED: 429,
   UNAVAILABLE: 503,
