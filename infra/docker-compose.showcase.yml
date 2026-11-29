@@ -1,0 +1,41 @@
+# Investor showcase on a single host (PLAN §16 Phase 11): production builds, operator tools on, everything restarts.
+#
+#   cd infra
+#   docker compose -f docker-compose.yml -f docker-compose.showcase.yml --profile apps up -d --build
+#   docker compose -f docker-compose.yml -f docker-compose.showcase.yml --profile apps config   # validate
+#
+# Everything is served same-origin through Caddy on ${HTTP_PORT:-8080}; set PUBLIC_BASE_URL / S3_PUBLIC_ENDPOINT when
+# the host is reached by another name (an https:// PUBLIC_BASE_URL also turns on Secure cookies).
+# DEV_TOOLS=true keeps the admin-only Dev Panel (replay controls, budget, showcase window) — required by DEMO_SCRIPT.
+
+x-showcase-env: &showcase-env
+  NODE_ENV: production
+  DEV_TOOLS: "true"
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:8080/s3}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-pass-2026}
+
+services:
+  postgres: { restart: unless-stopped }
+  redis: { restart: unless-stopped }
+  meilisearch: { restart: unless-stopped }
+  minio: { restart: unless-stopped }
+
+  api: { restart: unless-stopped, environment: *showcase-env }
+  realtime: { restart: unless-stopped, environment: *showcase-env }
+  ingest-worker: { restart: unless-stopped, environment: *showcase-env }
+  notify-worker: { restart: unless-stopped, environment: *showcase-env }
+  index-worker: { restart: unless-stopped, environment: *showcase-env }
+  sim-worker: { restart: unless-stopped, environment: *showcase-env }
+
+  web:
+    restart: unless-stopped
+    # Vite production bundle (minified, code-split Cesium / sigma / MapLibre routes) served by nginx
+    build:
+      args:
+        VITE_DEV_TOOLS: "true"
+        VITE_API_BASE: /api
+        VITE_WS_URL: /ws
+        VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:-}
+
+  caddy: { restart: unless-stopped }
