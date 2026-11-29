@@ -5,7 +5,13 @@ import type { FixtureDetail, PulseSeries } from "@pw/contracts";
 import { EmptyState } from "@pw/ui";
 
 /** A marker on the 2D pitch, in pitch coordinates (x 0..105 from the home goal line, y 0..68). */
-export type PulseMarker = { kind: "goal" | "corner" | "yellow" | "red"; x: number; y: number; minute: number | null; side: "home" | "away" };
+export type PulseMarker = {
+  kind: "goal" | "corner" | "yellow" | "red";
+  x: number;
+  y: number;
+  minute: number | null;
+  side: "home" | "away";
+};
 
 /**
  * Canonical zones (§11.4) — home attacks left → right:
@@ -26,7 +32,13 @@ export function pulseMarkers(d: Pick<FixtureDetail, "events" | "home" | "away" |
     } else if (e.type === "card") {
       const i = cardsBy[side]++;
       const x = side === "home" ? 52.5 - 12 - (i % 3) * 5 : 52.5 + 12 + (i % 3) * 5;
-      out.push({ kind: /red/i.test(e.detail) ? "red" : "yellow", x, y: 14 + ((i * 11) % 40), minute: e.minute, side });
+      out.push({
+        kind: /red/i.test(e.detail) ? "red" : "yellow",
+        x,
+        y: 14 + ((i * 11) % 40),
+        minute: e.minute,
+        side,
+      });
     }
   }
   // corners: increments of the `corner_kicks` stat between samples
@@ -152,17 +164,33 @@ export function PulseTab({ d }: { d: FixtureDetail }) {
   return (
     <div className="flex flex-col gap-4" data-testid="pulse">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center h-5 px-1.5 rounded-sm border border-line text-text-md text-[12px]" data-testid="pulse-approx">{t("pulse.approximate")}</span>
+        <span
+          className="inline-flex items-center h-5 px-1.5 rounded-sm border border-line text-text-md text-[12px]"
+          data-testid="pulse-approx"
+        >
+          {t("pulse.approximate")}
+        </span>
         <span className="text-[12px] text-text-lo">{t("pulse.note")}</span>
       </div>
       {pos && (
         <section aria-label={t("pulse.possession")}>
           <div className="flex justify-between text-[13px] mb-1" dir="ltr">
-            <span className="font-mono text-text-hi">{d.home.shortName} {pos.home}%</span>
-            <span className="text-text-md" dir="auto">{t("pulse.possession")}</span>
-            <span className="font-mono text-text-hi">{pos.away}% {d.away.shortName}</span>
+            <span className="font-mono text-text-hi">
+              {d.home.shortName} {pos.home}%
+            </span>
+            <span className="text-text-md" dir="auto">
+              {t("pulse.possession")}
+            </span>
+            <span className="font-mono text-text-hi">
+              {pos.away}% {d.away.shortName}
+            </span>
           </div>
-          <div className="flex h-1.5 gap-0.5" dir="ltr" role="img" aria-label={`${d.home.shortName} ${pos.home}% · ${d.away.shortName} ${pos.away}%`}>
+          <div
+            className="flex h-1.5 gap-0.5"
+            dir="ltr"
+            role="img"
+            aria-label={`${d.home.shortName} ${pos.home}% · ${d.away.shortName} ${pos.away}%`}
+          >
             <div className="bg-text-hi" style={{ width: `${pos.home}%` }} />
             <div className="bg-text-lo flex-1" />
           </div>
@@ -173,20 +201,46 @@ export function PulseTab({ d }: { d: FixtureDetail }) {
           <span>{d.home.shortName} →</span>
           <span>← {d.away.shortName}</span>
         </div>
-        <canvas ref={pitchRef} className="w-full aspect-[105/68] block rounded-sm" role="img" aria-label={t("pulse.pitchAria", { n: markers.length })} data-testid="pulse-pitch" />
+        <canvas
+          ref={pitchRef}
+          className="w-full aspect-[105/68] block rounded-sm"
+          role="img"
+          aria-label={t("pulse.pitchAria", { n: markers.length })}
+          data-testid="pulse-pitch"
+        />
         <ul className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[12px] text-text-md">
-          <li className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-goal" />{t("event.goal")}</li>
-          <li className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full border border-text-md" />{t("pulse.corner")}</li>
-          <li className="flex items-center gap-1.5"><span aria-hidden className="w-1.5 h-2 bg-warn" />{t("event.yellowCard")}</li>
-          <li className="flex items-center gap-1.5"><span aria-hidden className="w-1.5 h-2 bg-live" />{t("event.redCard")}</li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden className="size-2 rounded-full bg-goal" />
+            {t("event.goal")}
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden className="size-2 rounded-full border border-text-md" />
+            {t("pulse.corner")}
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden className="w-1.5 h-2 bg-warn" />
+            {t("event.yellowCard")}
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden className="w-1.5 h-2 bg-live" />
+            {t("event.redCard")}
+          </li>
         </ul>
       </section>
       <section aria-label={t("pulse.momentum")}>
         <div className="flex justify-between text-[12px] mb-1">
           <span className="text-text-md">{t("pulse.momentum")}</span>
-          <span className="text-text-lo" dir="ltr">{d.home.shortName} + / − {d.away.shortName}</span>
+          <span className="text-text-lo" dir="ltr">
+            {d.home.shortName} + / − {d.away.shortName}
+          </span>
         </div>
-        <canvas ref={momRef} className="w-full h-16 block rounded-sm" role="img" aria-label={t("pulse.momentumAria")} data-testid="pulse-momentum" />
+        <canvas
+          ref={momRef}
+          className="w-full h-16 block rounded-sm"
+          role="img"
+          aria-label={t("pulse.momentumAria")}
+          data-testid="pulse-momentum"
+        />
         <div className="flex justify-between font-mono text-[11px] text-text-lo mt-0.5" dir="ltr">
           <span>0'</span>
           <span>45'</span>

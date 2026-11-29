@@ -3,7 +3,12 @@
 export type Lod = "cluster" | "dots" | "mini" | "card" | "stadium";
 
 /** §11.2 level of detail by camera height (metres above the ellipsoid). */
-export const LOD_THRESHOLDS = { cluster: 8_000_000, mini: 1_500_000, card: 150_000, stadium: 20_000 } as const;
+export const LOD_THRESHOLDS = {
+  cluster: 8_000_000,
+  mini: 1_500_000,
+  card: 150_000,
+  stadium: 20_000,
+} as const;
 
 export function lodForHeight(h: number): Lod {
   if (h > LOD_THRESHOLDS.cluster) return "cluster";
@@ -21,10 +26,21 @@ export type OverlayCandidate = { id: string; x: number; y: number; followed: boo
  * Overlay priority (§11.2): followed > live > nearest to screen centre. Candidates must already be on-screen and
  * not occluded. Returns at most `max` ids, highest priority first.
  */
-export function prioritize(c: OverlayCandidate[], cx: number, cy: number, max = MAX_OVERLAYS): OverlayCandidate[] {
+export function prioritize(
+  c: OverlayCandidate[],
+  cx: number,
+  cy: number,
+  max = MAX_OVERLAYS,
+): OverlayCandidate[] {
   const d2 = (o: OverlayCandidate) => (o.x - cx) ** 2 + (o.y - cy) ** 2;
   return [...c]
-    .sort((a, b) => Number(b.followed) - Number(a.followed) || Number(b.live) - Number(a.live) || d2(a) - d2(b) || a.id.localeCompare(b.id))
+    .sort(
+      (a, b) =>
+        Number(b.followed) - Number(a.followed) ||
+        Number(b.live) - Number(a.live) ||
+        d2(a) - d2(b) ||
+        a.id.localeCompare(b.id),
+    )
     .slice(0, max);
 }
 
@@ -34,7 +50,8 @@ export function prioritize(c: OverlayCandidate[], cx: number, cy: number, max = 
  */
 export function declutter<T extends { x: number; y: number }>(sorted: T[], w: number, h: number): T[] {
   const kept: T[] = [];
-  for (const c of sorted) if (!kept.some((k) => Math.abs(k.x - c.x) < w && Math.abs(k.y - c.y) < h)) kept.push(c);
+  for (const c of sorted)
+    if (!kept.some((k) => Math.abs(k.x - c.x) < w && Math.abs(k.y - c.y) < h)) kept.push(c);
   return kept;
 }
 
@@ -44,7 +61,10 @@ export const GLOW_PULSES = 3;
 export const REDUCED_GLOW_MS = 3_000;
 
 export function glowAt(elapsedMs: number, reduced = false): { size: number; halo: number; active: boolean } {
-  if (reduced) return elapsedMs < REDUCED_GLOW_MS ? { size: 18, halo: 0.6, active: true } : { size: 10, halo: 0, active: false };
+  if (reduced)
+    return elapsedMs < REDUCED_GLOW_MS
+      ? { size: 18, halo: 0.6, active: true }
+      : { size: 10, halo: 0, active: false };
   if (elapsedMs >= GLOW_MS || elapsedMs < 0) return { size: 10, halo: 0, active: false };
   const per = GLOW_MS / GLOW_PULSES;
   const p = (elapsedMs % per) / per; // 0..1 within the pulse
@@ -85,7 +105,12 @@ export function clusterByCountry(items: ClusterInput[]): Cluster[] {
  * Fly-to camera target: the brief's `fromDegrees(lng, lat, 2500)` with pitch −35° looks *past* a point directly below the
  * camera, so the camera is placed 2500/tan(35°) ≈ 3.57 km south of the venue to keep it in the centre of the view.
  */
-export function flyToTarget(lat: number, lng: number, height = 2_500, pitchDeg = -35): { lat: number; lng: number; height: number } {
+export function flyToTarget(
+  lat: number,
+  lng: number,
+  height = 2_500,
+  pitchDeg = -35,
+): { lat: number; lng: number; height: number } {
   const back = height / Math.tan((Math.abs(pitchDeg) * Math.PI) / 180);
   return { lat: lat - back / 111_320, lng, height };
 }

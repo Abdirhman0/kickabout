@@ -4,11 +4,35 @@
     "LivePage": "Canlı",
     "FollowingPage": "Takip"
   },
-  "header": { "live": "şu an canlı" },
-  "view": { "label": "Görünüm", "globe": "Küre", "list": "Liste" },
-  "sync": { "lastUpdated": "Son güncelleme {{time}}", "waiting": "Veri bekleniyor" },
-  "globe": { "loading": "Küre yükleniyor…", "liveCount": "{{count}} canlı" },
-  "list": { "empty": "Şu anda maç yok" },
+  "header": {
+    "live": "şu an canlı"
+  },
+  "view": {
+    "label": "Görünüm",
+    "globe": "Küre",
+    "list": "Liste"
+  },
+  "sync": {
+    "lastUpdated": "Son güncelleme {{time}}",
+    "waiting": "Veri bekleniyor"
+  },
+  "globe": {
+    "loading": "Küre yükleniyor…",
+    "liveCount": "{{count}} canlı",
+    "jumpTo": "Git",
+    "noMatchesIn": "Şu anda burada maç yok",
+    "failed": "3D küre durdu (grafik bağlamı kaybedildi). Bunun yerine liste gösteriliyor.",
+    "retry": "Küreyi yeniden dene",
+    "city": {
+      "london": "Londra",
+      "ankara": "Ankara",
+      "istanbul": "İstanbul",
+      "kuwaitCity": "Kuveyt"
+    }
+  },
+  "list": {
+    "empty": "Şu anda maç yok"
+  },
   "drawer": {
     "title": "Maç",
     "error": "Maç ayrıntıları şu anda alınamıyor",
@@ -59,7 +83,11 @@
     "passes_accurate": "İsabetli pas",
     "passes_pct": "Pas isabeti"
   },
-  "follow": { "follow": "{{name}} takip et", "unfollow": "{{name}} takibi bırak", "match": "Maç" },
+  "follow": {
+    "follow": "{{name}} takip et",
+    "unfollow": "{{name}} takibi bırak",
+    "match": "Maç"
+  },
   "pulse": {
     "empty": "Nabız ilk maç olayıyla başlar",
     "approximate": "Yaklaşık",
@@ -87,6 +115,11 @@
       "noKey": "Bu sunucuda push yapılandırılmamış",
       "error": "Bildirimler açılamadı"
     },
-    "type": { "team": "Takımlar", "league": "Ligler", "fixture": "Maçlar", "player": "Oyuncular" }
+    "type": {
+      "team": "Takımlar",
+      "league": "Ligler",
+      "fixture": "Maçlar",
+      "player": "Oyuncular"
+    }
   }
 }

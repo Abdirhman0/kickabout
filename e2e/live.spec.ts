@@ -14,7 +14,14 @@ const PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? process.env.DEMO_PASSWORD ?? 
 
 declare global {
   interface Window {
-    __pwGlobe?: { dots: number; height: number; glowsStarted: number; lastGlow: { fixtureId: string; at: number } | null; glowLog: { fixtureId: string; at: number }[]; flyToFixture: (id: string) => void };
+    __pwGlobe?: {
+      dots: number;
+      height: number;
+      glowsStarted: number;
+      lastGlow: { fixtureId: string; at: number } | null;
+      glowLog: { fixtureId: string; at: number }[];
+      flyToFixture: (id: string) => void;
+    };
   }
 }
 
@@ -44,7 +51,9 @@ test("live: replay → globe dots → goal glow + toast → drawer tabs → fly-
       for (const m of muts)
         for (const n of m.addedNodes)
           if (n instanceof HTMLElement) {
-            const els = n.matches('[data-testid="toast"]') ? [n] : [...n.querySelectorAll<HTMLElement>('[data-testid="toast"]')];
+            const els = n.matches('[data-testid="toast"]')
+              ? [n]
+              : [...n.querySelectorAll<HTMLElement>('[data-testid="toast"]')];
             for (const el of els) w.__e2eToasts.push({ at: Date.now(), text: el.innerText });
           }
     }).observe(document, { childList: true, subtree: true });
@@ -61,13 +70,18 @@ test("live: replay → globe dots → goal glow + toast → drawer tabs → fly-
     const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
     ws.onopen = () => ws.send(JSON.stringify({ op: "sub", room: "live" }));
     ws.onmessage = (ev) => {
-      const m = JSON.parse(String(ev.data)) as { op: string; envelope?: { type: string; occurredAt: string; payload: Record<string, unknown> } };
+      const m = JSON.parse(String(ev.data)) as {
+        op: string;
+        envelope?: { type: string; occurredAt: string; payload: Record<string, unknown> };
+      };
       const k = m.envelope?.type ?? m.op;
       w.__e2eWs[k] = (w.__e2eWs[k] ?? 0) + 1;
       if (m.op !== "event" || m.envelope?.type !== "goal.scored") return;
       const p = m.envelope.payload;
       w.__e2eGoals.push({
-        fixtureId: String(p.fixtureId), occurredAt: Date.parse(m.envelope.occurredAt), receivedAt: Date.now(),
+        fixtureId: String(p.fixtureId),
+        occurredAt: Date.parse(m.envelope.occurredAt),
+        receivedAt: Date.now(),
         label: `${String(p.homeShort)} ${String(p.homeGoals)}–${String(p.awayGoals)} ${String(p.awayShort)}`,
       });
     };
@@ -92,34 +106,50 @@ test("live: replay → globe dots → goal glow + toast → drawer tabs → fly-
   expect(dots).toBeGreaterThanOrEqual(5);
 
   const goal = await page
-    .waitForFunction(() => (window as unknown as { __e2eGoals: GoalSeen[] }).__e2eGoals[0] ?? null, null, { timeout: 120_000, polling: 100 })
+    .waitForFunction(() => (window as unknown as { __e2eGoals: GoalSeen[] }).__e2eGoals[0] ?? null, null, {
+      timeout: 120_000,
+      polling: 100,
+    })
     .then((h) => h.jsonValue() as Promise<GoalSeen>)
     .catch(async (e: unknown) => {
-      console.log("socket messages", await page.evaluate(() => (window as unknown as { __e2eWs: unknown }).__e2eWs));
+      console.log(
+        "socket messages",
+        await page.evaluate(() => (window as unknown as { __e2eWs: unknown }).__e2eWs),
+      );
       throw e;
     });
 
   // glow for that fixture
   const glowAt = await page
     .waitForFunction(
-      (g) => window.__pwGlobe?.glowLog.find((l) => l.fixtureId === g.fixtureId && l.at >= g.occurredAt - 50)?.at ?? null,
+      (g) =>
+        window.__pwGlobe?.glowLog.find((l) => l.fixtureId === g.fixtureId && l.at >= g.occurredAt - 50)?.at ??
+        null,
       goal,
       { timeout: 5_000, polling: 50 },
     )
     .then((h) => h.jsonValue() as Promise<number>);
   // toast for the same score
   await page.waitForFunction(
-    (label) => (window as unknown as { __e2eToasts: { text: string }[] }).__e2eToasts.some((t) => t.text.includes(label)),
+    (label) =>
+      (window as unknown as { __e2eToasts: { text: string }[] }).__e2eToasts.some((t) =>
+        t.text.includes(label),
+      ),
     goal.label,
     { timeout: 5_000, polling: 50 },
   );
   const toastAt = await page.evaluate(
-    (label) => (window as unknown as { __e2eToasts: { at: number; text: string }[] }).__e2eToasts.find((t) => t.text.includes(label))!.at,
+    (label) =>
+      (window as unknown as { __e2eToasts: { at: number; text: string }[] }).__e2eToasts.find((t) =>
+        t.text.includes(label),
+      )!.at,
     goal.label,
   );
   const glowLatency = glowAt - goal.occurredAt;
   const toastLatency = toastAt - goal.occurredAt;
-  console.log(`goal ${goal.label}: glow +${glowLatency} ms, toast +${toastLatency} ms after occurredAt (socket +${goal.receivedAt - goal.occurredAt} ms)`);
+  console.log(
+    `goal ${goal.label}: glow +${glowLatency} ms, toast +${toastLatency} ms after occurredAt (socket +${goal.receivedAt - goal.occurredAt} ms)`,
+  );
   expect(toastLatency).toBeLessThan(2_000);
   expect(glowLatency).toBeLessThan(2_000);
 
@@ -153,4 +183,33 @@ test("live: replay → globe dots → goal glow + toast → drawer tabs → fly-
   expect(h).toBeLessThan(5_000);
 
   expect(errors).toEqual([]);
+});
+
+test("globe: Kuwait quick-jump selects the country; context loss falls back to the list", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("pw.locale", "en");
+      localStorage.setItem("pw.live.view", "globe");
+    } catch {
+      /* ignore */
+    }
+  });
+  await page.goto("/live?view=globe");
+  await expect(page.getByTestId("globe")).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId("jump-kuwaitCity").click();
+  await expect(page.getByTestId("globe-country")).toContainText("Kuwait");
+  await page.waitForFunction(() => (window.__pwGlobe?.height ?? 1e9) < 1_000_000, null, { timeout: 15_000 });
+
+  // simulate a lost WebGL context → list fallback with retry, the page stays alive
+  await page.evaluate(() => {
+    const c = document.querySelector<HTMLCanvasElement>('[data-testid="globe"] canvas');
+    const gl = c?.getContext("webgl2") ?? c?.getContext("webgl");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  });
+  await expect(page.getByTestId("globe-fallback")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId("live-list").or(page.getByText("No matches right now"))).toBeVisible();
+  await page.getByTestId("globe-fallback").getByRole("button").click();
+  await expect(page.getByTestId("globe")).toBeVisible({ timeout: 30_000 });
 });

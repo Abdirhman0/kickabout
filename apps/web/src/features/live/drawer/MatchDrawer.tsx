@@ -59,33 +59,95 @@ export function MatchDrawer({ fixtureId, onClose }: { fixtureId: string | undefi
             </div>
           ) : !d ? (
             <div className="p-4">
-              <ErrorState text={t("drawer.error")} retryLabel={t("common:state.retry")} onRetry={() => void q.refetch()} />
+              <ErrorState
+                text={t("drawer.error")}
+                retryLabel={t("common:state.retry")}
+                onRetry={() => void q.refetch()}
+              />
             </div>
           ) : (
             <>
               <div className="px-4 pt-4 pb-3 border-b border-line flex flex-col items-center gap-3">
-                <Scorebug fixture={d} size="lg" locale={i18n.language} replayLabel={t("common:replay.badge")} className="max-w-full" />
-                {d.lastEvent && <p className="text-[13px] text-text-md" dir="auto">{d.lastEvent}</p>}
+                <Scorebug
+                  fixture={d}
+                  size="lg"
+                  locale={i18n.language}
+                  replayLabel={t("common:replay.badge")}
+                  className="max-w-full"
+                />
+                {d.lastEvent && (
+                  <p className="text-[13px] text-text-md" dir="auto">
+                    {d.lastEvent}
+                  </p>
+                )}
                 <div className="flex flex-wrap justify-center gap-2">
-                  <FollowButton entityType="fixture" entityId={d.id} label={t("follow.match")} testId="follow-fixture" />
-                  <FollowButton entityType="team" entityId={d.home.id} label={d.home.name} testId="follow-home" />
-                  <FollowButton entityType="team" entityId={d.away.id} label={d.away.name} testId="follow-away" />
-                  <FollowButton entityType="league" entityId={d.league.id} label={d.league.name} testId="follow-league" />
+                  <FollowButton
+                    entityType="fixture"
+                    entityId={d.id}
+                    label={t("follow.match")}
+                    testId="follow-fixture"
+                  />
+                  <FollowButton
+                    entityType="team"
+                    entityId={d.home.id}
+                    label={d.home.name}
+                    testId="follow-home"
+                  />
+                  <FollowButton
+                    entityType="team"
+                    entityId={d.away.id}
+                    label={d.away.name}
+                    testId="follow-away"
+                  />
+                  <FollowButton
+                    entityType="league"
+                    entityId={d.league.id}
+                    label={d.league.name}
+                    testId="follow-league"
+                  />
                 </div>
               </div>
-              <Tabs.Root value={tab} onValueChange={setTab} dir={i18n.dir()} className="flex-1 min-h-0 flex flex-col">
-                <Tabs.List className="flex border-b border-line px-1 overflow-x-auto shrink-0" aria-label={t("drawer.tabs")}>
-                  <Tabs.Trigger value="overview" className={tabCls} data-testid="tab-overview">{t("drawer.overview")}</Tabs.Trigger>
-                  <Tabs.Trigger value="stats" className={tabCls} data-testid="tab-stats">{t("drawer.stats")}</Tabs.Trigger>
-                  <Tabs.Trigger value="lineups" className={tabCls} data-testid="tab-lineups">{t("drawer.lineups")}</Tabs.Trigger>
-                  <Tabs.Trigger value="pulse" className={tabCls} data-testid="tab-pulse">{t("drawer.pulse")}</Tabs.Trigger>
-                  {d.simSourceId && <Tabs.Trigger value="replay" className={tabCls} data-testid="tab-replay">{t("drawer.replay2d")}</Tabs.Trigger>}
+              <Tabs.Root
+                value={tab}
+                onValueChange={setTab}
+                dir={i18n.dir()}
+                className="flex-1 min-h-0 flex flex-col"
+              >
+                <Tabs.List
+                  className="flex border-b border-line px-1 overflow-x-auto shrink-0"
+                  aria-label={t("drawer.tabs")}
+                >
+                  <Tabs.Trigger value="overview" className={tabCls} data-testid="tab-overview">
+                    {t("drawer.overview")}
+                  </Tabs.Trigger>
+                  <Tabs.Trigger value="stats" className={tabCls} data-testid="tab-stats">
+                    {t("drawer.stats")}
+                  </Tabs.Trigger>
+                  <Tabs.Trigger value="lineups" className={tabCls} data-testid="tab-lineups">
+                    {t("drawer.lineups")}
+                  </Tabs.Trigger>
+                  <Tabs.Trigger value="pulse" className={tabCls} data-testid="tab-pulse">
+                    {t("drawer.pulse")}
+                  </Tabs.Trigger>
+                  {d.simSourceId && (
+                    <Tabs.Trigger value="replay" className={tabCls} data-testid="tab-replay">
+                      {t("drawer.replay2d")}
+                    </Tabs.Trigger>
+                  )}
                 </Tabs.List>
                 <div className="flex-1 min-h-0 overflow-auto p-4">
-                  <Tabs.Content value="overview" className="outline-none"><OverviewTab d={d} /></Tabs.Content>
-                  <Tabs.Content value="stats" className="outline-none"><StatsTab d={d} /></Tabs.Content>
-                  <Tabs.Content value="lineups" className="outline-none"><LineupsTab d={d} /></Tabs.Content>
-                  <Tabs.Content value="pulse" className="outline-none">{tab === "pulse" && <PulseTab d={d} />}</Tabs.Content>
+                  <Tabs.Content value="overview" className="outline-none">
+                    <OverviewTab d={d} />
+                  </Tabs.Content>
+                  <Tabs.Content value="stats" className="outline-none">
+                    <StatsTab d={d} />
+                  </Tabs.Content>
+                  <Tabs.Content value="lineups" className="outline-none">
+                    <LineupsTab d={d} />
+                  </Tabs.Content>
+                  <Tabs.Content value="pulse" className="outline-none">
+                    {tab === "pulse" && <PulseTab d={d} />}
+                  </Tabs.Content>
                   {d.simSourceId && (
                     <Tabs.Content value="replay" className="outline-none">
                       <Suspense fallback={<LoadingState label={t("common:state.loading")} />}>

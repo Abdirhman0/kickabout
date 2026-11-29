@@ -2,7 +2,13 @@ import { useCallback, useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
-  EVENT_TYPES, type EventEnvelope, type FixtureDetail, type FixtureUpdatedPayload, type FollowBody, type FollowItem, type GoalPayload,
+  EVENT_TYPES,
+  type EventEnvelope,
+  type FixtureDetail,
+  type FixtureUpdatedPayload,
+  type FollowBody,
+  type FollowItem,
+  type GoalPayload,
 } from "@pw/contracts";
 import { del, get, post } from "../../lib/api.ts";
 import { useAuthActions, useMe } from "../../lib/auth.ts";
@@ -17,7 +23,9 @@ export const liveKeys = {
 /** Merges a `fixture.updated` delta into a cached FixtureDetail. */
 export function mergeDetail(d: FixtureDetail, p: FixtureUpdatedPayload): FixtureDetail {
   const known = new Set(d.events.map((e) => e.id));
-  const events = [...d.events, ...p.newEvents.filter((e) => !known.has(e.id))].sort((a, b) => a.minute - b.minute || (a.extra ?? 0) - (b.extra ?? 0));
+  const events = [...d.events, ...p.newEvents.filter((e) => !known.has(e.id))].sort(
+    (a, b) => a.minute - b.minute || (a.extra ?? 0) - (b.extra ?? 0),
+  );
   return { ...d, ...p.fixture, events };
 }
 
@@ -71,19 +79,28 @@ export function useFixtureDetail(id: string | undefined) {
 // ── follows ───────────────────────────────────────────────────────────────────
 export function useFollows() {
   const { data: me } = useMe();
-  return useQuery({ queryKey: liveKeys.follows, queryFn: () => get<FollowItem[]>("/follows"), enabled: !!me, staleTime: 30_000 });
+  return useQuery({
+    queryKey: liveKeys.follows,
+    queryFn: () => get<FollowItem[]>("/follows"),
+    enabled: !!me,
+    staleTime: 30_000,
+  });
 }
 
 export function useFollowToggle() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ follow, ...b }: FollowBody & { follow: boolean }) => (follow ? post<FollowItem>("/follows", b) : del<void>("/follows", b)),
+    mutationFn: async ({ follow, ...b }: FollowBody & { follow: boolean }) =>
+      follow ? post<FollowItem>("/follows", b) : del<void>("/follows", b),
     onMutate: async ({ follow, entityType, entityId }) => {
       await qc.cancelQueries({ queryKey: liveKeys.follows });
       const prev = qc.getQueryData<FollowItem[]>(liveKeys.follows);
       qc.setQueryData<FollowItem[]>(liveKeys.follows, (cur = []) =>
         follow
-          ? [{ entityType, entityId, createdAt: new Date().toISOString(), label: null, shortLabel: null }, ...cur]
+          ? [
+              { entityType, entityId, createdAt: new Date().toISOString(), label: null, shortLabel: null },
+              ...cur,
+            ]
           : cur.filter((f) => !(f.entityType === entityType && f.entityId === entityId)),
       );
       return { prev };
@@ -93,7 +110,11 @@ export function useFollowToggle() {
   });
 }
 
-export function isFollowing(list: FollowItem[] | undefined, entityType: FollowBody["entityType"], entityId: string): boolean {
+export function isFollowing(
+  list: FollowItem[] | undefined,
+  entityType: FollowBody["entityType"],
+  entityId: string,
+): boolean {
   return !!list?.some((f) => f.entityType === entityType && f.entityId === entityId);
 }
 
@@ -101,7 +122,11 @@ export function isFollowing(list: FollowItem[] | undefined, entityType: FollowBo
 const VIEW_KEY = "pw.live.view";
 export type LiveView = "globe" | "list";
 
-export function resolveView(urlView: LiveView | undefined, stored: string | null, prefGlobe: boolean | undefined): LiveView {
+export function resolveView(
+  urlView: LiveView | undefined,
+  stored: string | null,
+  prefGlobe: boolean | undefined,
+): LiveView {
   if (urlView) return urlView;
   if (stored === "globe" || stored === "list") return stored;
   if (prefGlobe === false) return "list";

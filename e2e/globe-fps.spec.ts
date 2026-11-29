@@ -9,7 +9,13 @@ import { expect, test } from "@playwright/test";
  */
 declare global {
   interface Window {
-    __pwGlobe?: { points: number; dots: number; frames: number; addSynthetic: (n: number) => number; setView: (lat: number, lng: number, h: number) => void };
+    __pwGlobe?: {
+      points: number;
+      dots: number;
+      frames: number;
+      addSynthetic: (n: number) => number;
+      setView: (lat: number, lng: number, h: number) => void;
+    };
   }
 }
 
@@ -25,7 +31,9 @@ test("globe renders ≥ 50 fps with ~200 markers", async ({ page }) => {
     }
   });
   await page.goto("/live?view=globe");
-  await page.waitForFunction(() => !!window.__pwGlobe && window.__pwGlobe.points > 0, null, { timeout: 60_000 });
+  await page.waitForFunction(() => !!window.__pwGlobe && window.__pwGlobe.points > 0, null, {
+    timeout: 60_000,
+  });
   const points = await page.evaluate(() => {
     const g = window.__pwGlobe!;
     const n = g.addSynthetic(Math.max(0, 200 - g.points));
@@ -49,7 +57,9 @@ test("globe renders ≥ 50 fps with ~200 markers", async ({ page }) => {
         requestAnimationFrame(tick);
       }),
   );
-  console.log(`globe fps: ${fps.toFixed(1)} with ${points} markers (${await page.evaluate(() => window.__pwGlobe!.dots)} fixture dots visible)`);
+  console.log(
+    `globe fps: ${fps.toFixed(1)} with ${points} markers (${await page.evaluate(() => window.__pwGlobe!.dots)} fixture dots visible)`,
+  );
   expect(points).toBeGreaterThanOrEqual(200);
   expect(fps).toBeGreaterThanOrEqual(50);
 });

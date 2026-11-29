@@ -2,8 +2,23 @@ import { describe, expect, it } from "vitest";
 import type { EventEnvelope, FixtureDetail, FixtureSummary, GoalPayload } from "@pw/contracts";
 import { SeqTracker } from "../src/lib/ws.ts";
 import { claimToastKey } from "../src/lib/stores.ts";
-import { applyEnvelope, fromList, goalKey, groupByLeague, hasReplay, markerState, toSummary } from "../src/features/live/liveState.ts";
-import { clusterByCountry, declutter, flyToTarget, glowAt, lodForHeight, prioritize } from "../src/features/live/globe/lod.ts";
+import {
+  applyEnvelope,
+  fromList,
+  goalKey,
+  groupByLeague,
+  hasReplay,
+  markerState,
+  toSummary,
+} from "../src/features/live/liveState.ts";
+import {
+  clusterByCountry,
+  declutter,
+  flyToTarget,
+  glowAt,
+  lodForHeight,
+  prioritize,
+} from "../src/features/live/globe/lod.ts";
 import { mergeDetail, resolveView } from "../src/features/live/api.ts";
 import { formationRows, pairStats } from "../src/features/live/drawer/tabs.tsx";
 import { pulseMarkers } from "../src/features/live/drawer/PulseTab.tsx";
@@ -11,20 +26,65 @@ import { fetchBlock, fmtCountdown, msUntilReset } from "../src/features/dev/DevP
 import { urlBase64ToUint8Array } from "../src/features/following/push.ts";
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const team = (n: number, s: string) => ({ id: uuid(100 + n), name: s, shortName: s, logoUrl: null, primaryColor: null });
-const league = (n: number, iso: string, tier = 1) => ({ id: uuid(200 + n), name: `L${n}`, shortName: null, countryIso2: iso, logoUrl: null, tier });
+const team = (n: number, s: string) => ({
+  id: uuid(100 + n),
+  name: s,
+  shortName: s,
+  logoUrl: null,
+  primaryColor: null,
+});
+const league = (n: number, iso: string, tier = 1) => ({
+  id: uuid(200 + n),
+  name: `L${n}`,
+  shortName: null,
+  countryIso2: iso,
+  logoUrl: null,
+  tier,
+});
 
 function fx(n: number, over: Partial<FixtureSummary> = {}): FixtureSummary {
   return {
-    id: uuid(n), source: "replay", replayRunId: uuid(999), league: league(1, "GB"), kickoffUtc: "2026-11-29T12:00:00Z", status: "1H", elapsed: 10,
-    home: team(1, "HOM"), away: team(2, "AWY"), homeGoals: 0, awayGoals: 0, geo: { lat: 51.5, lng: -0.1, precision: "venue" }, venue: null,
-    lastEvent: null, seq: 1, updatedAt: "2026-11-29T12:10:00Z", ...over,
+    id: uuid(n),
+    source: "replay",
+    replayRunId: uuid(999),
+    league: league(1, "GB"),
+    kickoffUtc: "2026-11-29T12:00:00Z",
+    status: "1H",
+    elapsed: 10,
+    home: team(1, "HOM"),
+    away: team(2, "AWY"),
+    homeGoals: 0,
+    awayGoals: 0,
+    geo: { lat: 51.5, lng: -0.1, precision: "venue" },
+    venue: null,
+    lastEvent: null,
+    seq: 1,
+    updatedAt: "2026-11-29T12:10:00Z",
+    ...over,
   };
 }
-const env = <T,>(type: string, entityId: string, seq: number, payload: T): EventEnvelope<T> => ({ id: `e${seq}`, type, occurredAt: "", source: "replay", entityId, seq, payload });
+const env = <T>(type: string, entityId: string, seq: number, payload: T): EventEnvelope<T> => ({
+  id: `e${seq}`,
+  type,
+  occurredAt: "",
+  source: "replay",
+  entityId,
+  seq,
+  payload,
+});
 const goal = (f: FixtureSummary, h: number, a: number): GoalPayload => ({
-  fixtureId: f.id, homeGoals: h, awayGoals: a, teamId: f.home.id, minute: 12, scorer: "X", assist: null, homeShort: "HOM", awayShort: "AWY",
-  leagueId: f.league.id, homeTeamId: f.home.id, awayTeamId: f.away.id,
+  fixtureId: f.id,
+  homeGoals: h,
+  awayGoals: a,
+  teamId: f.home.id,
+  minute: 12,
+  scorer: "X",
+  assist: null,
+  homeShort: "HOM",
+  awayShort: "AWY",
+  leagueId: f.league.id,
+  homeTeamId: f.home.id,
+  awayTeamId: f.away.id,
 });
 
 describe("live store reducer (§3.4)", () => {
@@ -63,7 +123,16 @@ describe("live store reducer (§3.4)", () => {
   });
 
   it("toSummary strips detail fields; marker states; replay flag", () => {
-    const d = { ...fx(4), round: "R1", season: 2016, events: [], stats: [], lineups: [], pulse: null, simSourceId: null } as FixtureDetail;
+    const d = {
+      ...fx(4),
+      round: "R1",
+      season: 2016,
+      events: [],
+      stats: [],
+      lineups: [],
+      pulse: null,
+      simSourceId: null,
+    } as FixtureDetail;
     expect(Object.keys(toSummary(d))).not.toContain("events");
     expect(markerState({ status: "HT" })).toBe("live");
     expect(markerState({ status: "FT" })).toBe("finished");
@@ -106,7 +175,13 @@ describe("globe helpers (§11.2)", () => {
       { id: "far-live", x: 900, y: 900, followed: false, live: true },
       { id: "near", x: 500, y: 500, followed: false, live: false },
       { id: "fol", x: 0, y: 0, followed: true, live: false },
-      ...Array.from({ length: 60 }, (_, i) => ({ id: `n${i}`, x: 501 + i, y: 500, followed: false, live: false })),
+      ...Array.from({ length: 60 }, (_, i) => ({
+        id: `n${i}`,
+        x: 501 + i,
+        y: 500,
+        followed: false,
+        live: false,
+      })),
     ];
     const p = prioritize(c, 500, 500);
     expect(p).toHaveLength(40);
@@ -114,7 +189,17 @@ describe("globe helpers (§11.2)", () => {
   });
 
   it("declutter keeps the higher-priority overlay at the same spot", () => {
-    expect(declutter([{ id: "a", x: 10, y: 10 }, { id: "b", x: 12, y: 11 }, { id: "c", x: 300, y: 10 }], 100, 20).map((x) => x.id)).toEqual(["a", "c"]);
+    expect(
+      declutter(
+        [
+          { id: "a", x: 10, y: 10 },
+          { id: "b", x: 12, y: 11 },
+          { id: "c", x: 300, y: 10 },
+        ],
+        100,
+        20,
+      ).map((x) => x.id),
+    ).toEqual(["a", "c"]);
   });
 
   it("glow: 10 → 34 → 12 per pulse, 3 pulses over 2.4 s; reduced motion = static 3 s", () => {
@@ -155,22 +240,65 @@ describe("drawer + views", () => {
   });
 
   it("merges fixture.updated deltas without duplicating events", () => {
-    const base = { ...fx(11), round: null, season: 2016, events: [{ id: uuid(1), minute: 5, extra: null, teamId: uuid(101), type: "goal", detail: "Normal Goal", comments: null, player: null, assist: null }], stats: [], lineups: [], pulse: null, simSourceId: null } as FixtureDetail;
+    const base = {
+      ...fx(11),
+      round: null,
+      season: 2016,
+      events: [
+        {
+          id: uuid(1),
+          minute: 5,
+          extra: null,
+          teamId: uuid(101),
+          type: "goal",
+          detail: "Normal Goal",
+          comments: null,
+          player: null,
+          assist: null,
+        },
+      ],
+      stats: [],
+      lineups: [],
+      pulse: null,
+      simSourceId: null,
+    } as FixtureDetail;
     const ev2 = { ...base.events[0]!, id: uuid(2), minute: 3 };
-    const m = mergeDetail(base, { fixture: { ...fx(11), homeGoals: 2 }, changes: { created: false }, newEvents: [base.events[0]!, ev2], statsChanged: false, lineupsChanged: false });
+    const m = mergeDetail(base, {
+      fixture: { ...fx(11), homeGoals: 2 },
+      changes: { created: false },
+      newEvents: [base.events[0]!, ev2],
+      statsChanged: false,
+      lineupsChanged: false,
+    });
     expect(m.homeGoals).toBe(2);
     expect(m.events.map((e) => e.minute)).toEqual([3, 5]);
   });
 
   it("formation rows from grid x:y", () => {
-    const p = (grid: string | null, starter = true) => ({ playerId: null, name: grid ?? "b", number: 1, pos: null, grid, starter });
-    const rows = formationRows({ teamId: uuid(1), formation: "4-4-2", coach: null, players: [p("2:2"), p("1:1"), p("2:1"), p("3:1"), p(null, false)] });
+    const p = (grid: string | null, starter = true) => ({
+      playerId: null,
+      name: grid ?? "b",
+      number: 1,
+      pos: null,
+      grid,
+      starter,
+    });
+    const rows = formationRows({
+      teamId: uuid(1),
+      formation: "4-4-2",
+      coach: null,
+      players: [p("2:2"), p("1:1"), p("2:1"), p("3:1"), p(null, false)],
+    });
     expect(rows.map((r) => r.map((x) => x.grid))).toEqual([["1:1"], ["2:1", "2:2"], ["3:1"]]);
   });
 
   it("pairs stats in display order", () => {
     const s = (teamId: string, key: string, v: number) => ({ teamId, key, valueNum: v, valueText: null });
-    const r = pairStats([s("h", "fouls", 3), s("a", "fouls", 5), s("h", "ball_possession", 60), s("a", "ball_possession", 40)], "h", "a");
+    const r = pairStats(
+      [s("h", "fouls", 3), s("a", "fouls", 5), s("h", "ball_possession", 60), s("a", "ball_possession", 40)],
+      "h",
+      "a",
+    );
     expect(r.map((x) => x.key)).toEqual(["ball_possession", "fouls"]);
     expect(r[1]).toEqual({ key: "fouls", home: 3, away: 5 });
   });
@@ -178,12 +306,39 @@ describe("drawer + views", () => {
   it("pulse markers in canonical zones", () => {
     const f = fx(12);
     const d = {
-      home: f.home, away: f.away,
+      home: f.home,
+      away: f.away,
       events: [
-        { id: uuid(1), minute: 10, extra: null, teamId: f.home.id, type: "goal", detail: "Normal Goal", comments: null, player: null, assist: null },
-        { id: uuid(2), minute: 20, extra: null, teamId: f.away.id, type: "card", detail: "Red Card", comments: null, player: null, assist: null },
+        {
+          id: uuid(1),
+          minute: 10,
+          extra: null,
+          teamId: f.home.id,
+          type: "goal",
+          detail: "Normal Goal",
+          comments: null,
+          player: null,
+          assist: null,
+        },
+        {
+          id: uuid(2),
+          minute: 20,
+          extra: null,
+          teamId: f.away.id,
+          type: "card",
+          detail: "Red Card",
+          comments: null,
+          player: null,
+          assist: null,
+        },
       ],
-      pulse: { fixtureId: f.id, approximate: true, samples: [{ sampledAt: "", minute: 15, home: { corner_kicks: 2 }, away: {} }], momentum: [], possession: null },
+      pulse: {
+        fixtureId: f.id,
+        approximate: true,
+        samples: [{ sampledAt: "", minute: 15, home: { corner_kicks: 2 }, away: {} }],
+        momentum: [],
+        possession: null,
+      },
     } as unknown as Pick<FixtureDetail, "events" | "home" | "away" | "pulse">;
     const m = pulseMarkers(d);
     const g = m.find((x) => x.kind === "goal")!;
@@ -203,7 +358,10 @@ describe("dev panel + push helpers", () => {
 
   it("fetch buttons blocked without a key or calls", () => {
     const b = (configured: boolean, used: number) =>
-      ({ providerConfigured: configured, pools: [{ pool: "manual", used, reserved: 0, limit: 25, exhausted: false }] }) as never;
+      ({
+        providerConfigured: configured,
+        pools: [{ pool: "manual", used, reserved: 0, limit: 25, exhausted: false }],
+      }) as never;
     expect(fetchBlock(undefined, 1)).toBe("loading");
     expect(fetchBlock(b(false, 0), 1)).toBe("noKey");
     expect(fetchBlock(b(true, 24), 2)).toBe("budget");
@@ -212,5 +370,56 @@ describe("dev panel + push helpers", () => {
 
   it("decodes the VAPID key", () => {
     expect([...urlBase64ToUint8Array("AQID-_8")]).toEqual([1, 2, 3, 251, 255]);
+  });
+});
+
+describe("country layer data (Natural Earth 1:50m)", () => {
+  it("compacts rings and keeps small states", async () => {
+    const { compactRing, convert } = await import("../scripts/build-countries.ts");
+    expect(
+      compactRing([
+        [47.123, 29.001],
+        [47.124, 29.002],
+        [48, 29.5],
+        [48.2, 28.6],
+        [47.123, 29.001],
+      ]),
+    ).toEqual([47.12, 29, 48, 29.5, 48.2, 28.6, 47.12, 29]);
+    const out = convert([
+      {
+        properties: {
+          ISO_A2: "KW",
+          ISO_A2_EH: "KW",
+          NAME: "Kuwait",
+          NAME_EN: "Kuwait",
+          NAME_TR: "Kuveyt",
+          NAME_AR: "الكويت",
+          LABEL_X: 47.31,
+          LABEL_Y: 29.41,
+          MIN_LABEL: 5,
+        },
+        geometry: {
+          type: "Polygon",
+          coordinates: [
+            [
+              [46.5, 29.1],
+              [48, 29.9],
+              [48.4, 28.5],
+              [46.5, 29.1],
+            ],
+          ],
+        },
+      },
+    ]);
+    expect(out[0]).toMatchObject({ iso2: "KW", en: "Kuwait", tr: "Kuveyt", ar: "الكويت", minLabel: 5 });
+  });
+
+  it("the bundled layer contains Kuwait, Qatar and Bahrain with Arabic names", async () => {
+    const { readFileSync } = await import("node:fs");
+    const j = JSON.parse(readFileSync(`${process.cwd()}/public/geo/countries-50m.json`, "utf8")) as {
+      countries: { iso2: string; ar: string }[];
+    };
+    for (const iso of ["KW", "QA", "BH", "TR", "GB"])
+      expect(j.countries.find((c) => c.iso2 === iso)?.ar).toBeTruthy();
   });
 });

@@ -58,8 +58,13 @@ function signalGoal(g: GoalPayload, source: string) {
   // in-app toast: one per goal across both producers (live room here, notify-worker via the user room) — §8.7 dedupe key
   if (!claimToastKey(goalKey(g.fixtureId, g.homeGoals, g.awayGoals))) return;
   const vars = {
-    home: g.homeShort, away: g.awayShort, homeGoals: g.homeGoals, awayGoals: g.awayGoals, minute: g.minute ?? "",
-    scorer: g.scorer ?? i18n.t("notify:goal.unknownScorer"), assist: g.assist ? ` (${g.assist})` : "",
+    home: g.homeShort,
+    away: g.awayShort,
+    homeGoals: g.homeGoals,
+    awayGoals: g.awayGoals,
+    minute: g.minute ?? "",
+    scorer: g.scorer ?? i18n.t("notify:goal.unknownScorer"),
+    assist: g.assist ? ` (${g.assist})` : "",
   };
   useToasts.getState().push({
     tone: "goal",
@@ -88,7 +93,9 @@ async function poll() {
   }
 }
 
-export function handleLiveMessage(m: { kind: "snapshot"; data: unknown } | { kind: "event"; envelope: EventEnvelope<unknown> }) {
+export function handleLiveMessage(
+  m: { kind: "snapshot"; data: unknown } | { kind: "event"; envelope: EventEnvelope<unknown> },
+) {
   if (m.kind === "snapshot") {
     replaceAll(fromList(m.data as FixtureSummary[], tracker), { status: "realtime" });
     return;

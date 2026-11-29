@@ -1,4 +1,13 @@
-import { Cartesian3, Color, ColorBlendMode, HeadingPitchRoll, Math as CMath, Model, Transforms, type Scene } from "cesium";
+import {
+  Cartesian3,
+  Color,
+  ColorBlendMode,
+  HeadingPitchRoll,
+  Math as CMath,
+  Model,
+  Transforms,
+  type Scene,
+} from "cesium";
 import manifest from "../../../../../../assets/stadiums/manifest.json";
 
 /** Real-model manifest (`assets/stadiums/manifest.json`, license per model). Empty list → procedural models only. */
@@ -14,14 +23,26 @@ export function sizeForCapacity(capacity: number | null | undefined): StadiumSiz
   return "XL";
 }
 
-export function modelUrlFor(modelKey: string | null, capacity: number | null): { url: string; real: ManifestEntry | null } {
+export function modelUrlFor(
+  modelKey: string | null,
+  capacity: number | null,
+): { url: string; real: ManifestEntry | null } {
   const real = modelKey ? (MODELS.find((m) => m.key === modelKey) ?? null) : null;
-  return real ? { url: real.url, real } : { url: `/stadiums/proc-${sizeForCapacity(capacity)}.glb`, real: null };
+  return real
+    ? { url: real.url, real }
+    : { url: `/stadiums/proc-${sizeForCapacity(capacity)}.glb`, real: null };
 }
 
 export const MAX_MODELS = 3;
 
-export type StadiumRequest = { fixtureId: string; lat: number; lng: number; modelKey: string | null; capacity: number | null; color: string | null };
+export type StadiumRequest = {
+  fixtureId: string;
+  lat: number;
+  lng: number;
+  modelKey: string | null;
+  capacity: number | null;
+  color: string | null;
+};
 
 /**
  * Lazy stadium models at venues (< 20 km, geo_precision = venue): at most MAX_MODELS live in memory (LRU eviction →
@@ -57,12 +78,21 @@ export class StadiumManager {
       this.models.set(r.fixtureId, slot);
       const { url, real } = modelUrlFor(r.modelKey, r.capacity);
       const origin = Cartesian3.fromDegrees(r.lng, r.lat, 0);
-      const modelMatrix = Transforms.headingPitchRollToFixedFrame(origin, new HeadingPitchRoll(CMath.toRadians(0), 0, 0));
+      const modelMatrix = Transforms.headingPitchRollToFixedFrame(
+        origin,
+        new HeadingPitchRoll(CMath.toRadians(0), 0, 0),
+      );
       void Model.fromGltfAsync({
         url,
         modelMatrix,
         minimumPixelSize: 0,
-        ...(real || !r.color ? {} : { color: Color.fromCssColorString(r.color), colorBlendMode: ColorBlendMode.MIX, colorBlendAmount: 0.15 }),
+        ...(real || !r.color
+          ? {}
+          : {
+              color: Color.fromCssColorString(r.color),
+              colorBlendMode: ColorBlendMode.MIX,
+              colorBlendAmount: 0.15,
+            }),
       })
         .then((model) => {
           if (this.disposed || this.models.get(r.fixtureId) !== slot) {

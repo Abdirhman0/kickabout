@@ -20,7 +20,14 @@ import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 export type StadiumSize = "S" | "M" | "L" | "XL";
 export const SIZES: StadiumSize[] = ["S", "M", "L", "XL"];
 
-type Spec = { tiers: number; tierDepth: number; tierRise: number; gap: number; roof: boolean; masts: boolean };
+type Spec = {
+  tiers: number;
+  tierDepth: number;
+  tierRise: number;
+  gap: number;
+  roof: boolean;
+  masts: boolean;
+};
 export const SPECS: Record<StadiumSize, Spec> = {
   S: { tiers: 1, tierDepth: 12, tierRise: 6, gap: 6, roof: false, masts: true },
   M: { tiers: 2, tierDepth: 14, tierRise: 8, gap: 7, roof: false, masts: true },
@@ -80,7 +87,10 @@ function buildStadium(size: StadiumSize): THREE.Scene {
   const mast = mat("mast", 0x6e7a70, 0.5, 0.6);
 
   // Pitch: 12 mown stripes across the length (turf texture stripes without bitmaps), + surround
-  const surround = new THREE.Mesh(new THREE.BoxGeometry(PITCH_L + 2 * spec.gap, 0.2, PITCH_W + 2 * spec.gap), turfB);
+  const surround = new THREE.Mesh(
+    new THREE.BoxGeometry(PITCH_L + 2 * spec.gap, 0.2, PITCH_W + 2 * spec.gap),
+    turfB,
+  );
   surround.position.set(0, -0.1, 0);
   surround.name = "surround";
   scene.add(surround);
@@ -151,7 +161,12 @@ function buildStadium(size: StadiumSize): THREE.Scene {
   }
   // Corner fillers so the bowl reads as closed from above
   const cornerH = 1.5 + spec.tiers * spec.tierRise * 0.6;
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+  for (const [sx, sz] of [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ] as const) {
     const c = new THREE.Mesh(new THREE.BoxGeometry(depth, cornerH, depth), concrete);
     c.position.set(sx * (halfL + depth / 2), cornerH / 2, sz * (halfW + depth / 2));
     c.name = `corner-${sx}-${sz}`;
@@ -179,7 +194,12 @@ function buildStadium(size: StadiumSize): THREE.Scene {
       scene.add(m);
     }
     // support columns at the back edge
-    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+    for (const [sx, sz] of [
+      [-1, -1],
+      [1, -1],
+      [-1, 1],
+      [1, 1],
+    ] as const) {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, roofY, 12), mast);
       col.position.set(sx * (halfL + depth), roofY / 2, sz * (halfW + depth));
       col.name = `roof-col-${sx}-${sz}`;
@@ -189,7 +209,12 @@ function buildStadium(size: StadiumSize): THREE.Scene {
   if (spec.masts) {
     // Four floodlight masts at the corners
     const mh = topH + 22;
-    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+    for (const [sx, sz] of [
+      [-1, -1],
+      [1, -1],
+      [-1, 1],
+      [1, 1],
+    ] as const) {
       const g = new THREE.Group();
       g.name = `mast-${sx}-${sz}`;
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, mh, 10), mast);
@@ -216,18 +241,24 @@ function ensureFileReader(): void {
     onloadend: ((e: unknown) => void) | null = null;
     onerror: ((e: unknown) => void) | null = null;
     readAsArrayBuffer(blob: Blob) {
-      void blob.arrayBuffer().then((b) => {
-        this.result = b;
-        this.onload?.({ target: this });
-        this.onloadend?.({ target: this });
-      }, (e: unknown) => this.onerror?.(e));
+      void blob.arrayBuffer().then(
+        (b) => {
+          this.result = b;
+          this.onload?.({ target: this });
+          this.onloadend?.({ target: this });
+        },
+        (e: unknown) => this.onerror?.(e),
+      );
     }
     readAsDataURL(blob: Blob) {
-      void blob.arrayBuffer().then((b) => {
-        this.result = `data:${blob.type || "application/octet-stream"};base64,${Buffer.from(b).toString("base64")}`;
-        this.onload?.({ target: this });
-        this.onloadend?.({ target: this });
-      }, (e: unknown) => this.onerror?.(e));
+      void blob.arrayBuffer().then(
+        (b) => {
+          this.result = `data:${blob.type || "application/octet-stream"};base64,${Buffer.from(b).toString("base64")}`;
+          this.onload?.({ target: this });
+          this.onloadend?.({ target: this });
+        },
+        (e: unknown) => this.onerror?.(e),
+      );
     }
   }
   g.FileReader = NodeFileReader;

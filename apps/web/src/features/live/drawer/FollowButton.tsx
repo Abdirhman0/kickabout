@@ -7,7 +7,12 @@ import { useMe } from "../../../lib/auth.ts";
 import { isFollowing, useFollows, useFollowToggle } from "../api.ts";
 
 /** Follow / unfollow a team, league or fixture (POST/DELETE /api/follows). Logged-out users go to login. */
-export function FollowButton({ entityType, entityId, label, testId }: FollowBody & { label: string; testId?: string }) {
+export function FollowButton({
+  entityType,
+  entityId,
+  label,
+  testId,
+}: FollowBody & { label: string; testId?: string }) {
   const { t } = useTranslation("live");
   const { data: me } = useMe();
   const follows = useFollows();
@@ -35,7 +40,9 @@ export function FollowButton({ entityType, entityId, label, testId }: FollowBody
       title={on ? t("follow.unfollow", { name: label }) : t("follow.follow", { name: label })}
     >
       <Star size={14} strokeWidth={1.5} aria-hidden fill={on ? "currentColor" : "none"} />
-      <span className="truncate max-w-[140px]" dir="auto">{label}</span>
+      <span className="truncate max-w-[140px]" dir="auto">
+        {label}
+      </span>
     </button>
   );
 }

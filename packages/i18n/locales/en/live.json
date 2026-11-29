@@ -4,11 +4,35 @@
     "LivePage": "Live",
     "FollowingPage": "Following"
   },
-  "header": { "live": "live now" },
-  "view": { "label": "View", "globe": "Globe", "list": "List" },
-  "sync": { "lastUpdated": "Last updated {{time}}", "waiting": "Waiting for data" },
-  "globe": { "loading": "Loading globe…", "liveCount": "{{count}} live" },
-  "list": { "empty": "No matches right now" },
+  "header": {
+    "live": "live now"
+  },
+  "view": {
+    "label": "View",
+    "globe": "Globe",
+    "list": "List"
+  },
+  "sync": {
+    "lastUpdated": "Last updated {{time}}",
+    "waiting": "Waiting for data"
+  },
+  "globe": {
+    "loading": "Loading globe…",
+    "liveCount": "{{count}} live",
+    "jumpTo": "Jump to",
+    "noMatchesIn": "No matches here right now",
+    "failed": "The 3D globe stopped (graphics context lost). Showing the list instead.",
+    "retry": "Retry globe",
+    "city": {
+      "london": "London",
+      "ankara": "Ankara",
+      "istanbul": "Istanbul",
+      "kuwaitCity": "Kuwait City"
+    }
+  },
+  "list": {
+    "empty": "No matches right now"
+  },
   "drawer": {
     "title": "Match",
     "error": "Match details are unavailable right now",
@@ -59,7 +83,11 @@
     "passes_accurate": "Accurate passes",
     "passes_pct": "Pass accuracy"
   },
-  "follow": { "follow": "Follow {{name}}", "unfollow": "Unfollow {{name}}", "match": "Match" },
+  "follow": {
+    "follow": "Follow {{name}}",
+    "unfollow": "Unfollow {{name}}",
+    "match": "Match"
+  },
   "pulse": {
     "empty": "Pulse starts with the first match event",
     "approximate": "Approximate",
@@ -87,6 +115,11 @@
       "noKey": "Push is not configured on this server",
       "error": "Could not enable notifications"
     },
-    "type": { "team": "Teams", "league": "Leagues", "fixture": "Matches", "player": "Players" }
+    "type": {
+      "team": "Teams",
+      "league": "Leagues",
+      "fixture": "Matches",
+      "player": "Players"
+    }
   }
 }

@@ -1,4 +1,13 @@
-import { EVENT_TYPES, FINISHED_STATUSES, FixtureSummary as FixtureSummarySchema, LIVE_STATUSES, type EventEnvelope, type FixtureSummary, type FixtureUpdatedPayload, type GoalPayload } from "@pw/contracts";
+import {
+  EVENT_TYPES,
+  FINISHED_STATUSES,
+  FixtureSummary as FixtureSummarySchema,
+  LIVE_STATUSES,
+  type EventEnvelope,
+  type FixtureSummary,
+  type FixtureUpdatedPayload,
+  type GoalPayload,
+} from "@pw/contracts";
 import type { SeqTracker } from "../../lib/ws.ts";
 
 /** Pure reducer logic for the live store (§3.4) — kept free of React/zustand so it is unit-testable. */
@@ -40,7 +49,11 @@ const summaryOf = (env: EventEnvelope<unknown>): FixtureSummary | null => {
  * Applies one envelope from the `live` room. Apply-if-newer per fixture: stale → ignored; gap → the summary payload is
  * still applied when it carries a full summary (it is a complete state), and the fixture is reported for a refetch.
  */
-export function applyEnvelope(fixtures: FixtureMap, env: EventEnvelope<unknown>, tracker: SeqTracker): ApplyResult {
+export function applyEnvelope(
+  fixtures: FixtureMap,
+  env: EventEnvelope<unknown>,
+  tracker: SeqTracker,
+): ApplyResult {
   const verdict = tracker.check(env.entityId, env.seq);
   const res: ApplyResult = { fixtures, gaps: [], goals: [], changed: false };
   if (verdict === "stale") return res;
@@ -55,7 +68,10 @@ export function applyEnvelope(fixtures: FixtureMap, env: EventEnvelope<unknown>,
     const g = env.payload as GoalPayload;
     const cur = fixtures[g.fixtureId];
     if (cur) {
-      res.fixtures = { ...fixtures, [cur.id]: { ...cur, homeGoals: g.homeGoals, awayGoals: g.awayGoals, seq: env.seq } };
+      res.fixtures = {
+        ...fixtures,
+        [cur.id]: { ...cur, homeGoals: g.homeGoals, awayGoals: g.awayGoals, seq: env.seq },
+      };
       res.changed = true;
     } else res.gaps.push(g.fixtureId);
     if (env.type === EVENT_TYPES.goalScored) res.goals.push(g); // a goal after a gap is still a goal
@@ -63,10 +79,13 @@ export function applyEnvelope(fixtures: FixtureMap, env: EventEnvelope<unknown>,
   return res;
 }
 
-export const goalKey = (fixtureId: string, h: number | null, a: number | null) => `goal:${fixtureId}:${h ?? 0}-${a ?? 0}`;
+export const goalKey = (fixtureId: string, h: number | null, a: number | null) =>
+  `goal:${fixtureId}:${h ?? 0}-${a ?? 0}`;
 
 /** Fixtures grouped by league for the list view: live first, then upcoming by kickoff, then finished. */
-export function groupByLeague(list: FixtureSummary[]): { league: FixtureSummary["league"]; fixtures: FixtureSummary[] }[] {
+export function groupByLeague(
+  list: FixtureSummary[],
+): { league: FixtureSummary["league"]; fixtures: FixtureSummary[] }[] {
   const rank: Record<MarkerState, number> = { live: 0, upcoming: 1, finished: 2 };
   const groups = new Map<string, { league: FixtureSummary["league"]; fixtures: FixtureSummary[] }>();
   for (const f of list) {
@@ -76,8 +95,18 @@ export function groupByLeague(list: FixtureSummary[]): { league: FixtureSummary[
   }
   const out = [...groups.values()];
   for (const g of out)
-    g.fixtures.sort((a, b) => rank[markerState(a)] - rank[markerState(b)] || a.kickoffUtc.localeCompare(b.kickoffUtc) || a.home.name.localeCompare(b.home.name));
-  out.sort((a, b) => (a.league.tier ?? 9) - (b.league.tier ?? 9) || (a.league.countryIso2 ?? "").localeCompare(b.league.countryIso2 ?? "") || a.league.name.localeCompare(b.league.name));
+    g.fixtures.sort(
+      (a, b) =>
+        rank[markerState(a)] - rank[markerState(b)] ||
+        a.kickoffUtc.localeCompare(b.kickoffUtc) ||
+        a.home.name.localeCompare(b.home.name),
+    );
+  out.sort(
+    (a, b) =>
+      (a.league.tier ?? 9) - (b.league.tier ?? 9) ||
+      (a.league.countryIso2 ?? "").localeCompare(b.league.countryIso2 ?? "") ||
+      a.league.name.localeCompare(b.league.name),
+  );
   return out;
 }
 

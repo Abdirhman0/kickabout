@@ -19,7 +19,21 @@ function useNow(active: boolean) {
 }
 
 /** One row; memoised so a delta for one fixture re-renders one row (≈ 13 updates/s at 60× replay). */
-const Row = memo(function Row({ f, flash, selected, onOpen, locale, replayLabel }: { f: FixtureSummary; flash: boolean; selected: boolean; onOpen: (id: string) => void; locale: string; replayLabel: string }) {
+const Row = memo(function Row({
+  f,
+  flash,
+  selected,
+  onOpen,
+  locale,
+  replayLabel,
+}: {
+  f: FixtureSummary;
+  flash: boolean;
+  selected: boolean;
+  onOpen: (id: string) => void;
+  locale: string;
+  replayLabel: string;
+}) {
   return (
     <li id={`fx-${f.id}`}>
       <button
@@ -43,7 +57,15 @@ const Row = memo(function Row({ f, flash, selected, onOpen, locale, replayLabel 
 });
 
 /** Dense scoreboard grouped by league (§1.2) — same data as the globe. */
-export function ListView({ fixtures, selectedId, onOpen }: { fixtures: FixtureSummary[]; selectedId?: string; onOpen: (id: string) => void }) {
+export function ListView({
+  fixtures,
+  selectedId,
+  onOpen,
+}: {
+  fixtures: FixtureSummary[];
+  selectedId?: string;
+  onOpen: (id: string) => void;
+}) {
   const { t, i18n } = useTranslation("live");
   const goals = useLive((s) => s.goals);
   const groups = useMemo(() => groupByLeague(fixtures), [fixtures]);
@@ -61,15 +83,29 @@ export function ListView({ fixtures, selectedId, onOpen }: { fixtures: FixtureSu
       {groups.map((g) => (
         <section key={g.league.id} aria-labelledby={`lg-${g.league.id}`}>
           <h2 id={`lg-${g.league.id}`} className="flex items-baseline gap-2 border-b border-line pb-1.5 mb-1">
-            <span className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi">{g.league.name}</span>
-            {g.league.countryIso2 && <span className="font-mono text-[12px] text-text-lo">{g.league.countryIso2}</span>}
-            <span className="ms-auto font-mono text-[12px] text-text-lo" dir="ltr">{g.fixtures.length}</span>
+            <span className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi">
+              {g.league.name}
+            </span>
+            {g.league.countryIso2 && (
+              <span className="font-mono text-[12px] text-text-lo">{g.league.countryIso2}</span>
+            )}
+            <span className="ms-auto font-mono text-[12px] text-text-lo" dir="ltr">
+              {g.fixtures.length}
+            </span>
           </h2>
           <ul className="flex flex-col">
             {g.fixtures.map((f) => {
               const flash = now - (goals[f.id] ?? 0) < FLASH_MS;
               return (
-                <Row key={f.id} f={f} flash={flash} selected={selectedId === f.id} onOpen={onOpen} locale={i18n.language} replayLabel={t("common:replay.badge")} />
+                <Row
+                  key={f.id}
+                  f={f}
+                  flash={flash}
+                  selected={selectedId === f.id}
+                  onOpen={onOpen}
+                  locale={i18n.language}
+                  replayLabel={t("common:replay.badge")}
+                />
               );
             })}
           </ul>

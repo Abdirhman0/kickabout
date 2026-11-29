@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "gen:stadiums": "tsx scripts/gen-stadiums.ts"
+    "gen:stadiums": "tsx scripts/gen-stadiums.ts",
+    "build:countries": "tsx scripts/build-countries.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.0",

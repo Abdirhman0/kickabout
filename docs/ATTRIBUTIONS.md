@@ -15,3 +15,13 @@ Third-party data, fonts, icons and libraries used by PitchWorld. One heading per
 | [Lucide](https://lucide.dev/) icons in the replay controls | UI | ISC | – |
 
 Pitch markings are drawn from IFAB Laws of the Game dimensions (no third-party artwork).
+
+## Live frontend (live workstream)
+
+| Source | Used for | Licence / terms | Credit shown |
+|---|---|---|---|
+| [CesiumJS](https://cesium.com/platform/cesiumjs/) incl. bundled NaturalEarthII imagery | 3D globe | Apache-2.0; Natural Earth imagery public domain | Cesium credit line on the globe |
+| [Natural Earth](https://www.naturalearthdata.com/) admin-0 countries 1:50m (`apps/web/public/geo/countries-50m.json`, simplified) | Country borders, labels (en/tr/ar names) | Public domain | Globe credit list ("Data attribution") |
+| [Esri World Hillshade (Dark)](https://www.arcgis.com/home/item.html?id=1b243539f4514b6ba35e7d995890db1d) raster tiles | Globe relief layer (online, optional: `VITE_GLOBE_TILES_URL=none` disables) | Esri Terms of Use / ArcGIS Online basemap terms; attribution required; showcase only — re-check (ArcGIS Location Platform account) before any commercial launch | "Hillshade: Esri, USGS, NGA, NASA, CGIAR, GEBCO, …" in the globe credit list |
+| [three.js](https://threejs.org/) + GLTFExporter | Build-time procedural stadium models | MIT | – |
+| [StatsBomb Open Data](https://github.com/statsbomb/open-data) (historical replay bundle 2016-02-06, live backend) | Replay match day | StatsBomb open-data terms | REPLAY badge + attribution in the replay API |
