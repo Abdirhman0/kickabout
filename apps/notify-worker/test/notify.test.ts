@@ -29,7 +29,10 @@ beforeAll(async () => {
   sub = createRedis(url, { db: 19 });
   await redis.flushdb();
   await sub.psubscribe("rt:user:*");
-  sub.on("pmessage", (_p, channel, m) => toasts.push({ channel, msg: JSON.parse(m) }));
+  // Pub/Sub ignores the Redis db index: only count toasts for this test's users (a running stack publishes too).
+  sub.on("pmessage", (_p, channel, m) => {
+    if (Object.values(ids).some((id) => channel === `rt:user:${id}`)) toasts.push({ channel, msg: JSON.parse(m) });
+  });
   const [lg] = await t.db.insert(leagues).values({ name: "League" }).returning();
   const [h] = await t.db.insert(teams).values({ name: "Liverpool", shortName: "LIV" }).returning();
   const [a] = await t.db.insert(teams).values({ name: "Sunderland", shortName: "SUN" }).returning();
