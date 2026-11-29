@@ -1,3 +1,4 @@
+import { retryTx } from "../../lib/tx.ts";
 import type { FastifyInstance } from "fastify";
 import { and, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import {
@@ -149,7 +150,7 @@ export default async function pitchRoutes(app: FastifyInstance, deps: Deps): Pro
     const { id } = params(req, IdParam);
     const b = body(req, ReservationRequestBody);
     const now = new Date();
-    const row = await db.transaction(async (tx) => {
+    const row = await retryTx(db, async (tx) => {
       const p = await loadPitch(tx, id);
       if (!p.isClaimed || !p.ownerUserId) throw err("PITCH_UNCLAIMED", "This pitch takes bookings by phone or WhatsApp only");
       const field = (await fieldsWithPitch(tx, [b.fieldId])).get(b.fieldId);
@@ -212,7 +213,7 @@ export default async function pitchRoutes(app: FastifyInstance, deps: Deps): Pro
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     body(req, ReservationCancelBody);
-    const row = await db.transaction(async (tx) => {
+    const row = await retryTx(db, async (tx) => {
       const [r] = await tx.select().from(pitchReservations).where(eq(pitchReservations.id, id));
       if (!r) throw err("NOT_FOUND", "Reservation not found");
       let allowed = r.requesterUserId === me.id;

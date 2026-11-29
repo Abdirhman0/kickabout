@@ -1,3 +1,4 @@
+import { retryTx } from "../../lib/tx.ts";
 import type { FastifyInstance } from "fastify";
 import { and, asc, desc, eq, gt, gte, inArray, isNull, or, sql } from "drizzle-orm";
 import {
@@ -150,7 +151,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
     const b = body(req, CreateChallengeBody);
     const now = new Date();
     const start = new Date(b.slotStart);
-    const row = await db.transaction(async (tx) => {
+    const row = await retryTx(db, async (tx) => {
       const from = await requireLeader(tx, me.id);
       if (b.toTeamId === from.teamId) throw err("BAD_REQUEST", "A team cannot challenge itself");
       const fromTeam = await liveTeamRow(tx, from.teamId);
@@ -208,7 +209,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
     const { id } = params(req, IdParam);
     const { action } = body(req, ChallengeActionBody);
     const now = new Date();
-    const outcome = await db.transaction(async (tx) => {
+    const outcome = await retryTx(db, async (tx) => {
       const [c] = await tx.select().from(amChallenges).where(eq(amChallenges.id, id)).for("update");
       if (!c) throw err("NOT_FOUND", "Challenge not found");
       if (c.status === "expired") throw err("CHALLENGE_EXPIRED", "This challenge has expired");
@@ -280,7 +281,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
       return m!.id;
     });
     if (outcome === "expired") {
-      await db.transaction(async (tx) => {
+      await retryTx(db, async (tx) => {
         const [c] = await tx.update(amChallenges).set({ status: "expired" }).where(and(eq(amChallenges.id, id), eq(amChallenges.status, "pending"))).returning();
         if (c) await emitPlay(tx, { kind: "challenge.expired", userIds: await teamMemberIds(tx, [c.fromTeamId, c.toTeamId]), teamIds: [c.fromTeamId, c.toTeamId] });
       });
@@ -320,7 +321,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const { status } = body(req, AvailabilityBody);
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       const m = await loadMatch(tx, id);
       const mine = await myMembership(tx, me.id);
       if (!mine || (mine.teamId !== m.homeTeamId && mine.teamId !== m.awayTeamId)) throw err("FORBIDDEN", "Only team members can answer");
@@ -340,7 +341,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const b = body(req, OpenSlotBody);
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       const m = await loadMatch(tx, id);
       const mine = await myMembership(tx, me.id);
       if (!mine || mine.role !== "leader" || (mine.teamId !== m.homeTeamId && mine.teamId !== m.awayTeamId)) throw err("NOT_LEADER", "Only a leader of this match can open slots");
@@ -361,7 +362,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
   app.delete("/am/open-slots/:id", { config: writeLimit }, async (req) => {
     const me = requireUser(req);
     const { id } = params(req, IdParam);
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       const [s] = await tx.select().from(amOpenSlots).where(eq(amOpenSlots.id, id));
       if (!s) throw err("NOT_FOUND", "Open slot not found");
       await requireLeader(tx, me.id, s.teamId);
@@ -435,7 +436,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
   app.post("/am/open-slots/:id/apply", { config: writeLimit }, async (req, reply) => {
     const me = requireUser(req);
     const { id } = params(req, IdParam);
-    const out = await db.transaction(async (tx) => {
+    const out = await retryTx(db, async (tx) => {
       const u = await guestProfile(tx, me.id);
       if (!u.guest) throw err("FORBIDDEN", "Turn on 'available as guest' first");
       const [row] = await visibleOpenSlots(tx, me.id, u.home, u.radius, id);
@@ -469,7 +470,7 @@ export default async function matchRoutes(app: FastifyInstance, deps: Deps): Pro
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const { action } = body(req, SlotApplicationActionBody);
-    return db.transaction(async (tx) => {
+    return retryTx(db, async (tx) => {
       const [a] = await tx.select().from(amSlotApplications).where(eq(amSlotApplications.id, id)).for("update");
       if (!a) throw err("NOT_FOUND", "Application not found");
       const [s] = await tx.select().from(amOpenSlots).where(eq(amOpenSlots.id, a.openSlotId)).for("update");

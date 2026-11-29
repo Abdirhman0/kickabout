@@ -1,3 +1,4 @@
+import { retryTx } from "../../lib/tx.ts";
 import { randomInt } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { and, asc, eq, isNull, or, sql } from "drizzle-orm";
@@ -100,7 +101,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
   app.post("/am/teams", { config: writeLimit }, async (req, reply) => {
     const me = requireUser(req);
     const b = body(req, CreateTeamBody);
-    const id = await db.transaction(async (tx) => {
+    const id = await retryTx(db, async (tx) => {
       if (await myMembership(tx, me.id)) throw err("ALREADY_IN_TEAM", "Leave your current team first");
       const h = await userHome(tx, me.id);
       const home = b.home ?? h?.home;
@@ -160,7 +161,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const b = body(req, PatchTeamBody);
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       await liveTeam(tx, id);
       await requireLeader(tx, me.id, id);
       const patch: Partial<typeof amTeams.$inferInsert> = {};
@@ -179,7 +180,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
   app.post("/am/teams/:id/leave", { config: writeLimit }, async (req) => {
     const me = requireUser(req);
     const { id } = params(req, IdParam);
-    const result = await db.transaction(async (tx) => {
+    const result = await retryTx(db, async (tx) => {
       await liveTeam(tx, id);
       const m = await myMembership(tx, me.id);
       if (!m || m.teamId !== id) throw err("FORBIDDEN", "You are not a member of this team");
@@ -206,7 +207,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
   app.post("/am/teams/join", { config: writeLimit }, async (req) => {
     const me = requireUser(req);
     const { inviteCode } = body(req, JoinByCodeBody);
-    const id = await db.transaction(async (tx) => {
+    const id = await retryTx(db, async (tx) => {
       const [t] = await tx.select().from(amTeams).where(and(eq(amTeams.inviteCode, inviteCode), isNull(amTeams.deletedAt)));
       if (!t) throw err("NOT_FOUND", "Invite code not found");
       await addMember(tx, t.id, me.id, "member");
@@ -220,7 +221,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
   app.post("/am/teams/:id/join-requests", { config: writeLimit }, async (req, reply) => {
     const me = requireUser(req);
     const { id } = params(req, IdParam);
-    const out = await db.transaction(async (tx) => {
+    const out = await retryTx(db, async (tx) => {
       const t = await liveTeam(tx, id);
       if (await myMembership(tx, me.id)) throw err("ALREADY_IN_TEAM", "Leave your current team first");
       const [existing] = await tx
@@ -246,7 +247,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const { action } = body(req, AcceptDeclineBody);
-    return db.transaction(async (tx) => {
+    return retryTx(db, async (tx) => {
       const [r] = await tx.select().from(amJoinRequests).where(eq(amJoinRequests.id, id));
       if (!r) throw err("NOT_FOUND", "Join request not found");
       await requireLeader(tx, me.id, r.teamId);
@@ -268,7 +269,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const { userId } = body(req, TransferLeadershipBody);
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       await liveTeam(tx, id);
       await requireLeader(tx, me.id, id);
       if (userId === me.id) throw err("BAD_REQUEST", "You are already the leader");
@@ -287,7 +288,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
     const { id } = params(req, IdParam);
     const { teamId } = body(req, BlockTeamBody);
     if (teamId === id) throw err("BAD_REQUEST", "A team cannot block itself");
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       await requireLeader(tx, me.id, id);
       await liveTeam(tx, teamId);
       await tx.insert(amBlocks).values({ teamId: id, blockedTeamId: teamId }).onConflictDoNothing();
@@ -309,7 +310,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
   app.delete("/am/teams/:id/block/:teamId", { config: writeLimit }, async (req) => {
     const me = requireUser(req);
     const p = params(req, IdParam.extend({ teamId: IdParam.shape.id }));
-    await db.transaction(async (tx) => {
+    await retryTx(db, async (tx) => {
       await requireLeader(tx, me.id, p.id);
       await tx.delete(amBlocks).where(and(eq(amBlocks.teamId, p.id), eq(amBlocks.blockedTeamId, p.teamId)));
       await emitPlay(tx, { kind: "team.unblocked", userIds: [me.id], teamIds: [p.id, p.teamId] });

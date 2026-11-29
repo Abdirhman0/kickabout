@@ -146,3 +146,9 @@ Every VERIFY result and every deviation from `docs/PLAN.md`, with the reason. Ap
 - Web Push delivery not exercised end-to-end in a browser (permission prompt); subscribe flow + SW are implemented.
 - Real stadium GLBs: manifest loader only (empty list). Overlay cards can cover a stadium model at < 20 km.
 - The relief layer needs internet (offline falls back to NaturalEarthII automatically).
+
+## Integration
+
+| # | Topic | Decision | Reason |
+|---|---|---|---|
+| I1 | Write-transaction retries | Play/Owner writes run through `retryTx` (`apps/api/src/lib/tx.ts`): up to 3 attempts on Postgres `40P01` deadlock / `40001` serialization failure. | A concurrent challenge-accept race occasionally deadlocked and returned 500 instead of `SLOT_TAKEN`; with retries the loser deterministically hits the EXCLUDE constraint (play suite green 5/5 runs). |
