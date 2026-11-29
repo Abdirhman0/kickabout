@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import {
   CHANNELS, EVENT_TYPES, STREAMS, type EventEnvelope, type EventSource, type FixtureEvent, type FixtureUpdatedPayload, type GoalPayload,
 } from "@pw/contracts";
@@ -7,7 +7,7 @@ import {
   bumpFixtureSeq, enqueueOutbox, fixtureEvents, fixtureLineups, fixtureStatSamples, fixtureStats, fixtures, makeEnvelope, teams, venues,
   type Db, type DbOrTx, type Point,
 } from "@pw/db";
-import type { ProviderFixture, ProviderStat } from "@pw/providers";
+import { isOpenProvider, type ProviderFixture, type ProviderStat } from "@pw/providers";
 import { summaryById } from "@pw/providers/readmodel";
 import { EntityResolver } from "./entities.ts";
 import { resolveGeo } from "./geo.ts";
@@ -27,7 +27,8 @@ export const dedupeKey = (fixtureId: string, e: { minute: number; extra: number 
   createHash("sha1").update(`${fixtureId}|${e.minute}|${e.extra ?? ""}|${e.type}|${e.detail}|${e.player}`).digest("hex");
 
 /** Provider fixture id → value stored in fixtures.af_fixture_id (unique per source/run; non-AF live ids are negated). */
-function storedFixtureId(pf: ProviderFixture, source: "live" | "replay"): number {
+function storedFixtureId(pf: ProviderFixture, source: "live" | "replay"): number | null {
+  if (isOpenProvider(pf.provider)) return null; // open sources: (provider, provider_fixture_id)
   const n = Number.parseInt(pf.id, 10);
   if (!Number.isFinite(n)) throw new Error(`non-numeric provider fixture id ${pf.id}`);
   return source === "live" && pf.provider !== "apifootball" ? -n : n;
@@ -68,8 +69,9 @@ export class Normalizer {
     const afId = storedFixtureId(pf, ctx.source);
     const kickoff = ctx.kickoffUtc ?? new Date(pf.kickoffUtc);
 
+    const open = isOpenProvider(p);
     const where = and(
-      eq(fixtures.afFixtureId, afId),
+      open ? and(eq(fixtures.provider, p), eq(fixtures.providerFixtureId, pf.id)) : eq(fixtures.afFixtureId, afId!),
       eq(fixtures.source, ctx.source),
       ctx.replayRunId ? eq(fixtures.replayRunId, ctx.replayRunId) : isNull(fixtures.replayRunId),
     );
@@ -82,6 +84,7 @@ export class Normalizer {
           afFixtureId: afId, source: ctx.source, replayRunId: ctx.replayRunId, leagueId, season: pf.league.season, round: pf.league.round,
           kickoffUtc: kickoff, status: "NS", elapsed: null, homeTeamId, awayTeamId, homeGoals: null, awayGoals: null, venueId: venue?.id ?? null,
           seq: 0, updatedAt: now,
+          provider: open ? p : null, providerFixtureId: open ? pf.id : null,
         })
         .returning();
       prev = ins!;
@@ -96,6 +99,13 @@ export class Normalizer {
     if (prevGoals[0] !== pf.homeGoals || prevGoals[1] !== pf.awayGoals) changes.score = { from: prevGoals, to: [pf.homeGoals, pf.awayGoals] };
     if (created || prev.status !== pf.status) changes.status = { from: created ? null : prev.status, to: pf.status };
     if (created || prev.elapsed !== pf.elapsed) changes.elapsed = { from: created ? null : prev.elapsed, to: pf.elapsed };
+    // open sources: provider labels / kickoff moves / head-to-head also count as changes
+    const labelsChanged =
+      open &&
+      ((pf.statusLong ?? null) !== prev.statusLong ||
+        (pf.minuteLabel ?? null) !== prev.minuteLabel ||
+        kickoff.getTime() !== prev.kickoffUtc.getTime() ||
+        (pf.h2h !== undefined && stable(pf.h2h ?? null) !== stable(prev.h2h ?? null)));
 
     const teamMap = new Map([
       [pf.home.id, homeTeamId],
@@ -121,6 +131,21 @@ export class Normalizer {
         });
       }
       if (rows.length) newEvents = await tx.insert(fixtureEvents).values(rows).onConflictDoNothing({ target: fixtureEvents.dedupeKey }).returning();
+      // open sources: events the provider no longer lists (VAR-cancelled goal, corrected minute) are pruned so that goal
+      // ordinals stay right. Only when the list is non-empty or the score is 0-0 (some leagues ship no event data at all).
+      const auth = pf.details.authoritativeTypes ?? [];
+      if (open && auth.length && (rows.length > 0 || ((pf.homeGoals ?? 0) === 0 && (pf.awayGoals ?? 0) === 0))) {
+        const keep = rows.filter((x) => auth.includes(x.type!)).map((x) => x.dedupeKey);
+        await tx
+          .delete(fixtureEvents)
+          .where(
+            and(
+              eq(fixtureEvents.fixtureId, fixtureId),
+              inArray(fixtureEvents.type, auth),
+              keep.length ? notInArray(fixtureEvents.dedupeKey, keep) : undefined,
+            ),
+          );
+      }
 
       // statistics
       const stats = pf.details.stats.filter((s) => teamMap.has(s.teamId));
@@ -140,7 +165,8 @@ export class Normalizer {
               target: [fixtureStats.fixtureId, fixtureStats.teamId, fixtureStats.key],
               set: { valueNum: sql`excluded.value_num`, valueText: sql`excluded.value_text` },
             });
-        if (ctx.sample !== false) {
+        // open sources are polled often: one Pulse sample per actual stats change
+        if (ctx.sample !== false && (!open || statsChanged)) {
           await tx.insert(fixtureStatSamples).values({ fixtureId, sampledAt: now, payload: samplePayload(pf.elapsed, stats, pf.home.id, pf.away.id) });
         }
       }
@@ -169,13 +195,17 @@ export class Normalizer {
       }
     }
 
-    const changed = created || !!changes.score || !!changes.status || !!changes.elapsed || newEvents.length > 0 || statsChanged || lineupsChanged;
+    const changed =
+      created || !!changes.score || !!changes.status || !!changes.elapsed || newEvents.length > 0 || statsChanged || lineupsChanged || labelsChanged;
     if (!changed) return [];
     await tx
       .update(fixtures)
       .set({
         status: pf.status, elapsed: pf.elapsed, homeGoals: pf.homeGoals, awayGoals: pf.awayGoals, round: pf.league.round, kickoffUtc: kickoff,
         venueId: venue?.id ?? prev.venueId, updatedAt: now,
+        ...(open
+          ? { statusLong: pf.statusLong ?? null, minuteLabel: pf.minuteLabel ?? null, ...(pf.h2h !== undefined ? { h2h: pf.h2h ?? null } : {}) }
+          : {}),
       })
       .where(eq(fixtures.id, fixtureId));
 

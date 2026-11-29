@@ -9,7 +9,66 @@ export const PROVIDER_BASE: Record<ProviderName, string> = {
 };
 
 /** Media hosts we may download logos from (6.7). */
-const MEDIA_HOSTS = [/(^|\.)api-sports\.io$/, /(^|\.)football-data\.org$/, /(^|\.)crests\.football-data\.org$/];
+const MEDIA_HOSTS = [
+  /(^|\.)api-sports\.io$/,
+  /(^|\.)football-data\.org$/,
+  /(^|\.)crests\.football-data\.org$/,
+  /(^|\.)espncdn\.com$/,
+  /(^|\.)thesportsdb\.com$/,
+];
+
+// ── Key-less open sources (v2 Phase C) ──────────────────────────────────────
+// Unofficial public endpoints: fine for a private showcase, licensed data is needed for a public launch (docs/MATCH_DATA.md).
+export type OpenSourceName = "espn" | "thesportsdb";
+
+export const OPEN_BASE: Record<OpenSourceName, string> = {
+  espn: process.env.ESPN_BASE || "https://site.api.espn.com/apis/site/v2/sports/soccer",
+  // v1 free test key "123" (the old key "3" is disabled)
+  thesportsdb: `${process.env.THESPORTSDB_BASE || "https://www.thesportsdb.com/api/v1/json"}/${process.env.THESPORTSDB_KEY || "123"}`,
+};
+
+export function buildOpenUrl(source: OpenSourceName, path: string, params: Record<string, string | number | undefined> = {}): string {
+  const u = new URL(OPEN_BASE[source].replace(/\/$/, "") + (path.startsWith("/") ? path : `/${path}`));
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, String(v));
+  return u.toString();
+}
+
+/** One HTTP GET to a key-less source. Called exclusively by OpenClient (../open/client.ts). */
+export async function openGet(
+  fetchImpl: FetchLike,
+  source: OpenSourceName,
+  path: string,
+  params: Record<string, string | number | undefined>,
+  userAgent: string,
+  timeoutMs = 15_000,
+): Promise<RawResponse & { url: string }> {
+  const url = buildOpenUrl(source, path, params);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(url, { headers: { "user-agent": userAgent, accept: "application/json" }, signal: ctrl.signal });
+    const text = await res.text();
+    let body: unknown = null;
+    try {
+      body = text ? JSON.parse(text) : null;
+    } catch {
+      body = { raw: text.slice(0, 500) };
+    }
+    const h: Record<string, string> = {};
+    for (const n of ["retry-after", "content-type"]) {
+      const v = res.headers.get(n);
+      if (v !== null) h[n] = v;
+    }
+    return { status: res.status, headers: h, body, url };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** ESPN serves a generic placeholder crest for teams without a logo; treat it as "no logo". */
+export function isPlaceholderLogo(url: string | null | undefined): boolean {
+  return !url || /default-team-logo|\/combiner\/i\?img=.*default/i.test(url);
+}
 
 export type FetchLike = (url: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<{
   status: number;
@@ -75,13 +134,16 @@ export async function fetchMedia(fetchImpl: FetchLike, url: string): Promise<{ s
   let host: string;
   try {
     const u = new URL(url);
+    // some ESPN league logos are published as http:// — upgrade known media hosts
+    if (u.protocol === "http:" && MEDIA_HOSTS.some((re) => re.test(u.hostname))) u.protocol = "https:";
     if (u.protocol !== "https:") return null;
     host = u.hostname;
+    url = u.toString();
   } catch {
     return null;
   }
   if (!MEDIA_HOSTS.some((re) => re.test(host))) return null;
-  const res = await fetchImpl(url);
+  const res = await fetchImpl(url, { headers: { "user-agent": process.env.PROVIDER_USER_AGENT || "KickaboutShowcase/0.1" } });
   if (res.status !== 200) return { status: res.status, contentType: "", bytes: Buffer.alloc(0) };
   return { status: 200, contentType: res.headers.get("content-type") ?? "image/png", bytes: Buffer.from(await res.arrayBuffer()) };
 }

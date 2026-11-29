@@ -3,7 +3,7 @@ import { pgEnum } from "drizzle-orm/pg-core";
 export const leagueKind = pgEnum("league_kind", ["league", "cup", "international"]);
 export const playerPosition = pgEnum("player_position", ["GK", "DF", "MF", "FW", "UNK"]);
 export const careerSource = pgEnum("career_source", ["wikidata", "provider"]);
-export const xrefProvider = pgEnum("xref_provider", ["apifootball", "footballdata", "wikidata", "skillcorner", "metrica", "pff", "statsbomb"]);
+export const xrefProvider = pgEnum("xref_provider", ["apifootball", "footballdata", "wikidata", "skillcorner", "metrica", "pff", "statsbomb", "espn", "thesportsdb"]);
 export const xrefEntityType = pgEnum("xref_entity_type", ["team", "league", "player", "venue", "fixture"]);
 
 export const fixtureSource = pgEnum("fixture_source", ["live", "replay", "historic"]);
