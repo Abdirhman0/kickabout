@@ -7,7 +7,7 @@ import type { Deps } from "../src/lib/deps.ts";
 /** Spins up an isolated DB + redis db + app for an integration test file. */
 export async function createHarness(opts: { redisDb?: number; rateLimit?: boolean } = {}) {
   const t: TestDb = await createTestDb("pwapi");
-  const redis = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: opts.redisDb ?? 14 });
+  const redis = createRedis((process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, ""), { db: opts.redisDb ?? 14 });
   await redis.flushdb();
   const deps: Deps = {
     db: t.db,

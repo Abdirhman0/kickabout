@@ -18,6 +18,8 @@ export type PushSender = (sub: PushSubscriptionRow, payload: string) => Promise<
 export type NotifyOptions = {
   db: Db;
   redis: Redis;
+  /** Connection used for blocking XREADGROUP (defaults to `redis`; use a dedicated one in production). */
+  reader?: Redis;
   log: Logger;
   push: PushSender | null;
   consumer?: string;
@@ -53,7 +55,7 @@ export class NotifyWorker {
 
   /** Reads one batch (own pending first when `pending`), handles and ACKs. Returns entries processed. */
   async poll(blockMs = 5000, pending = false): Promise<number> {
-    const r = (await this.o.redis.xreadgroup(
+    const r = (await (this.o.reader ?? this.o.redis).xreadgroup(
       "GROUP", GROUP, this.consumer, "COUNT", 50, "BLOCK", blockMs, "STREAMS", this.streams.goal, this.streams.play,
       pending ? "0" : ">", pending ? "0" : ">",
     )) as [string, [string, string[]][]][] | null;

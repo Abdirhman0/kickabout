@@ -24,7 +24,7 @@ let goal: GoalPayload;
 
 beforeAll(async () => {
   t = await createTestDb("pwnotify");
-  const url = process.env.REDIS_URL ?? "redis://localhost:6379";
+  const url = (process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, "");
   redis = createRedis(url, { db: 19 });
   sub = createRedis(url, { db: 19 });
   await redis.flushdb();

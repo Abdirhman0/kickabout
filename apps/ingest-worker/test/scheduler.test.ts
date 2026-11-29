@@ -59,7 +59,7 @@ describe("auto scheduler (§6.4)", () => {
 describe("leader lock", () => {
   let redis: Redis;
   beforeAll(async () => {
-    redis = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: 17 });
+    redis = createRedis((process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, ""), { db: 17 });
     await redis.flushdb();
   });
   afterAll(() => redis.disconnect());

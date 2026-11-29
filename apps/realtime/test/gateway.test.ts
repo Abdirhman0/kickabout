@@ -8,7 +8,7 @@ import { createRedis } from "@pw/runtime";
 import { createGateway } from "../src/gateway.ts";
 
 const silent = { info: () => {}, warn: () => {}, error: () => {} };
-const REDIS = process.env.REDIS_URL ?? "redis://localhost:6379";
+const REDIS = (process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, "");
 
 type Gw = Awaited<ReturnType<typeof createGateway>> & { url: string; sub: Redis; redis: Redis };
 let t: TestDb;

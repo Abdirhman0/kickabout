@@ -33,7 +33,7 @@ let t: TestDb;
 let redis: Redis;
 beforeAll(async () => {
   t = await createTestDb("pwprov");
-  redis = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: 16 });
+  redis = createRedis((process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, ""), { db: 16 });
 });
 afterAll(async () => {
   redis.disconnect();
@@ -160,7 +160,7 @@ describe("BudgetedClient", () => {
   });
 
   it("429 / quota error → pool exhausted + rt:dev alert; next call refused without HTTP", async () => {
-    const sub = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: 16 });
+    const sub = createRedis((process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, ""), { db: 16 });
     const alerts: string[] = [];
     await sub.subscribe("rt:dev");
     sub.on("message", (_ch, m) => alerts.push(m));

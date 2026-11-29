@@ -44,7 +44,7 @@ describe("historical replay through the live pipeline (zero provider calls)", ()
 
   beforeAll(async () => {
     t = await createTestDb("pwreplay");
-    redis = createRedis(process.env.REDIS_URL ?? "redis://localhost:6379", { db: 17 });
+    redis = createRedis((process.env.REDIS_URL ?? "redis://localhost:6379").replace(/\/\d+$/, ""), { db: 17 });
     await redis.flushdb();
     // no key → any provider call would throw; the bundle path must not need one
     const providers = createProviders({ db: t.db, redis, fetchImpl: script.f, config: { primary: "apifootball", keys: {}, trackedLeagueIds: [39], featuredLeagueIds: [] } });
