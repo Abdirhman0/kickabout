@@ -10,7 +10,7 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 - [x] `packages/i18n` (en/tr/ar, parity test); `packages/contracts` (envelope, errors, ws, DTOs)
 - [x] Web shell: top bar, tabs, routing (all §11.1 routes), locale switch with RTL, self-hosted fonts
 - [x] ESLint rule forbidding provider hostnames outside `packages/providers/src/http` (verified it fires)
-- [ ] Accept: full `docker compose --profile apps up` healthy (verified at integration)
+- [~] Accept: all 7 app images build; api, 2× realtime, ingest, notify, index, sim-worker healthy + `/readyz` ok in Docker (2026-11-29). web + caddy pending the live-frontend merge
 
 ## Phase 2 — Database & auth
 - [x] Drizzle schema §7.1–7.6, extensions, EXCLUDE constraint
