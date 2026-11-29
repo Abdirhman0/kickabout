@@ -47,6 +47,8 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const cmd = process.argv[2] ?? "up";
   const run = async () => {
+    const { loadEnv } = await import("@pw/runtime"); // reads repo-root .env (DATABASE_URL) without overriding exported vars
+    loadEnv();
     await ensureDatabase();
     if (cmd === "down") await migrateDown();
     else if (cmd === "reset") {

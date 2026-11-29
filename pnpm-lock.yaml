@@ -465,6 +465,9 @@ importers:
       '@pw/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@pw/runtime':
+        specifier: workspace:*
+        version: link:../runtime
       drizzle-orm:
         specifier: ^0.45.0
         version: 0.45.4(postgres@3.4.9)
