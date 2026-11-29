@@ -1,3 +1,56 @@
 {
-  "title": "Dev Panel"
+  "title": "Dev Panel",
+  "adminOnly": "Log in as an admin to use the Dev Panel",
+  "refresh": "Refresh",
+  "noProviderKey": "No provider key configured — live fetches are disabled; use historical replay",
+  "pool": { "auto_reference": "Auto · reference", "auto_live": "Auto · live (showcase reserve)", "manual": "Manual" },
+  "budget": { "title": "API budget", "exhausted": "Exhausted", "total": "Total today", "resetIn": "Resets in" },
+  "fetch": {
+    "title": "Manual fetch",
+    "live": "Fetch live now",
+    "scores": "Fetch scores only",
+    "reference": "Fetch reference",
+    "queued": "Fetch queued",
+    "blocked": {
+      "noKey": "No provider key configured",
+      "budget": "Not enough calls left in the manual pool",
+      "loading": "Loading budget…"
+    }
+  },
+  "showcase": {
+    "title": "Showcase window",
+    "start": "Start (local time)",
+    "duration": "Minutes",
+    "schedule": "Schedule",
+    "cancel": "Cancel window",
+    "scheduled": "Showcase window scheduled",
+    "cancelled": "Showcase window cancelled",
+    "status": { "scheduled": "Scheduled", "active": "Active" }
+  },
+  "replay": {
+    "title": "Replay",
+    "source": "Match day",
+    "speed": "Speed",
+    "start": "Start replay",
+    "restart": "Restart replay",
+    "stop": "Stop",
+    "running": "Running",
+    "none": "No replay sources available",
+    "historical": "{{date}} · historical",
+    "recorded": "{{date}} · recorded ({{n}} snapshots)",
+    "started": "Replay started · {{n}} matches",
+    "stopped": "Replay stopped"
+  },
+  "sim": {
+    "title": "Simulation jobs",
+    "unavailable": "Simulation service not reachable",
+    "queued": "Queued",
+    "processing": "Building",
+    "ready": "Ready",
+    "failed": "Failed"
+  },
+  "alert": { "title": "Dev alert" },
+  "error": { "title": "Action failed", "api": "{{code}}: {{message}}", "generic": "Request failed" },
+  "lastTick": "Last tick",
+  "nextTick": "next"
 }

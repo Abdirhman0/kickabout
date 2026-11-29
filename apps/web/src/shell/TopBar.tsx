@@ -34,33 +34,35 @@ export function TopBar() {
   };
 
   return (
-    <header className="h-[52px] shrink-0 border-b border-line bg-bg-0 flex items-center gap-6 px-4" role="banner">
-      <Link to="/live" className="font-display text-[20px] tracking-[0.04em] uppercase text-text-hi">
-        Pitch<span className="text-turf">World</span>
+    <header className="h-[52px] shrink-0 border-b border-line bg-bg-0 flex items-center gap-2 sm:gap-6 px-2 sm:px-4 min-w-0 max-w-full" role="banner">
+      <Link to="/live" className="shrink-0 font-display text-[20px] tracking-[0.04em] uppercase text-text-hi" aria-label="PitchWorld">
+        <span aria-hidden>P<span className="max-sm:hidden">itch</span></span>
+        <span aria-hidden className="text-turf">W<span className="max-sm:hidden">orld</span></span>
       </Link>
-      <nav aria-label="Main" className="flex items-stretch h-full gap-1">
+      <nav aria-label="Main" className="flex items-stretch h-full gap-0 sm:gap-1 min-w-0 overflow-x-auto [scrollbar-width:none]">
         {tabs.map((tab) => (
           <Link
             key={tab.to}
             to={tab.to}
-            className="relative flex items-center px-3 font-display uppercase tracking-[0.04em] text-[16px] text-text-md hover:text-text-hi"
-            activeProps={{ className: "!text-text-hi after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-turf" }}
+            className="relative shrink-0 flex items-center px-1.5 sm:px-3 font-display uppercase tracking-[0.04em] text-[14px] sm:text-[16px] text-text-md hover:text-text-hi"
+            activeProps={{ className: "!text-text-hi after:absolute after:inset-x-1.5 sm:after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-turf" }}
           >
             {t(tab.key)}
           </Link>
         ))}
       </nav>
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto flex items-center gap-1 sm:gap-2 shrink-0">
         <button
           type="button"
           onClick={() => openPalette(true)}
-          className="flex items-center gap-2 h-8 ps-2 pe-1.5 rounded-sm border border-line bg-bg-1 text-text-md text-[13px] hover:border-text-lo min-w-[200px]"
+          className="flex items-center gap-2 h-8 ps-2 pe-1.5 rounded-sm border border-line bg-bg-1 text-text-md text-[13px] hover:border-text-lo lg:min-w-[200px]"
+          aria-label={t("search.button")}
           aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
           data-testid="search-button"
         >
           <Search size={16} strokeWidth={1.5} aria-hidden />
-          <span>{t("search.button")}</span>
-          <kbd className="ms-auto font-mono text-[12px] text-text-lo border border-line rounded-sm px-1" dir="ltr">
+          <span className="max-lg:hidden">{t("search.button")}</span>
+          <kbd className="ms-auto font-mono text-[12px] text-text-lo border border-line rounded-sm px-1 max-lg:hidden" dir="ltr">
             {isMac ? "⌘ K" : "Ctrl K"}
           </kbd>
         </button>
@@ -68,7 +70,7 @@ export function TopBar() {
         <Dropdown.Root>
           <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" aria-label={t("locale.label")} data-testid="locale-switcher">
             <Languages size={16} strokeWidth={1.5} aria-hidden />
-            <span className="text-[13px] uppercase">{i18n.language}</span>
+            <span className="text-[13px] uppercase max-sm:hidden">{i18n.language}</span>
           </Dropdown.Trigger>
           <Dropdown.Portal>
             <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[160px] bg-bg-1 border border-line rounded-md p-1">
@@ -84,7 +86,7 @@ export function TopBar() {
         <Dropdown.Root>
           <Dropdown.Trigger className="h-8 px-2 flex items-center gap-1.5 rounded-sm text-text-md hover:text-text-hi hover:bg-bg-2" aria-label={t("account.menu")} data-testid="account-menu">
             <User size={16} strokeWidth={1.5} aria-hidden />
-            <span className="text-[13px] max-w-[120px] truncate">{me ? me.displayName : t("account.login")}</span>
+            <span className="text-[13px] max-w-[120px] truncate max-md:hidden">{me ? me.displayName : t("account.login")}</span>
           </Dropdown.Trigger>
           <Dropdown.Portal>
             <Dropdown.Content align="end" sideOffset={6} className="z-50 min-w-[200px] bg-bg-1 border border-line rounded-md p-1">
