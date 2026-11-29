@@ -115,3 +115,15 @@ The ETL output lives in the graph dev database `pw_graph`. Two ways to reproduce
    (target must be migrated and have empty reference tables; then run `match`, `layout`, `index-worker rebuild` against it.)
 2. **Re-run from cache (no network)**: `DATABASE_URL=…/<target_db> pnpm --filter @pw/graph-builder build:graph -- --skip-fetch=true`
    then `pnpm --filter @pw/index-worker rebuild`.
+
+## Discover (v2) — replaces the Explore world graph
+
+`/discover/players/:id`, `/discover/teams/:id`, `/discover/featured`, `/discover/connect` (see `docs/API_DISCOVER.md`,
+DECISIONS D1–D11). The connect path finder keeps the dated career stints in memory in the api process (loaded from
+Postgres in ~5 s at start, ~130 MB). Measure it with:
+
+```
+DATABASE_URL=postgres://pw:pw@localhost:5432/<db> pnpm --filter @pw/api exec tsx scripts/connect-latency.ts 5 [--http=http://localhost:3700]
+```
+
+`/graph/manifest` and `/graph/neighborhood` are deprecated (kept until the web Explore page is removed).
