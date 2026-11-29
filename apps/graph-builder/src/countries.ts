@@ -16,10 +16,19 @@ export const COUNTRY_QID_ALIASES: Record<string, string> = {
   Q33946: "CZ", // Czechoslovakia
   Q1246: "XK", // Kosovo (no P297; XK is the common user-assigned code)
   Q34754: "CW", // Netherlands Antilles → Curaçao
+  Q29999: "NL", // Kingdom of the Netherlands
 };
 
 /** ISO2 codes forced for FIFA countries whose Wikidata item has no P297. */
-export const ISO_OVERRIDES: Record<string, string> = { Q1246: "XK" };
+export const ISO_OVERRIDES: Record<string, string> = { Q1246: "XK", Q55: "NL" };
+
+/**
+ * FIFA members the P463 query misses (verified 2026-11-28: the Hellenic FF item has no P463 FIFA; the
+ * Netherlands item Q55 has no P297). Added as if returned by countries.rq.
+ */
+export const SUPPLEMENTARY_COUNTRIES: Array<{ country: string; iso2: string; label: string; coord: string }> = [
+  { country: "Q41", iso2: "GR", label: "Greece", coord: "Point(22.0 39.0)" },
+];
 
 /**
  * Fetch order for per-country queries: strongest football nations first so a partial run already covers

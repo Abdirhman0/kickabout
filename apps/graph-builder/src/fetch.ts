@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { COUNTRY_QID_ALIASES, ISO_OVERRIDES, PRIORITY } from "./countries.ts";
+import { COUNTRY_QID_ALIASES, ISO_OVERRIDES, PRIORITY, SUPPLEMENTARY_COUNTRIES } from "./countries.ts";
 import { type Row, SparqlClient, dataDir, loadQuery, queryBatched, readCache, writeCache } from "./sparql.ts";
 
 export const CLUB_BATCH = 40;
@@ -31,7 +31,7 @@ async function cached(type: string, key: string, run: () => Promise<Row[]>, log:
 /** Distinct FIFA countries (one row per country, iso2 resolved). */
 export function fifaCountries(rows: Row[]): FifaCountry[] {
   const out = new Map<string, FifaCountry>();
-  for (const r of rows) {
+  for (const r of [...rows, ...SUPPLEMENTARY_COUNTRIES]) {
     const qid = r.country!;
     const iso2 = (r.iso2 ?? ISO_OVERRIDES[qid] ?? COUNTRY_QID_ALIASES[qid])?.toUpperCase();
     if (!iso2 || iso2.length !== 2) continue;
