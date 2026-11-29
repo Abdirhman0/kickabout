@@ -1,0 +1,62 @@
+{
+  "$comment": "Fictional demo accounts (is_demo = true). Passwords come from env DEMO_PASSWORD. Coordinates are approximate home AREAS (rounded to 3 decimals on insert).",
+  "admin": { "key": "admin", "email": "admin@demo.local", "displayName": "Demo Admin", "locale": "en" },
+  "owners": [
+    { "key": "owner-kw", "email": "owner.kuwait@demo.local", "displayName": "فيصل الراشد", "locale": "ar", "city": "kuwait" },
+    { "key": "owner-ank", "email": "owner.ankara@demo.local", "displayName": "Mehmet Yıldırım", "locale": "tr", "city": "ankara" },
+    { "key": "owner-lon", "email": "owner.london@demo.local", "displayName": "Grace Okafor", "locale": "en", "city": "london" }
+  ],
+  "areas": {
+    "Salmiya": { "city": "kuwait", "lat": 29.3352, "lng": 48.0761 },
+    "Hawalli": { "city": "kuwait", "lat": 29.3405, "lng": 48.0283 },
+    "Jabriya": { "city": "kuwait", "lat": 29.3186, "lng": 48.0204 },
+    "Sincan": { "city": "ankara", "lat": 39.9653, "lng": 32.5804 },
+    "Çankaya": { "city": "ankara", "lat": 39.9003, "lng": 32.8597 },
+    "Hackney": { "city": "london", "lat": 51.5450, "lng": -0.0553 },
+    "Brixton": { "city": "london", "lat": 51.4613, "lng": -0.1156 }
+  },
+  "players": [
+    { "key": "k01", "email": "leader.salmiya@demo.local", "displayName": "يوسف المطيري", "locale": "ar", "area": "Salmiya", "jitter": [0.004, -0.003] },
+    { "key": "k02", "email": "kw.player02@demo.local", "displayName": "عبدالله الكندري", "locale": "ar", "area": "Salmiya", "jitter": [-0.002, 0.004] },
+    { "key": "k03", "email": "kw.player03@demo.local", "displayName": "Omar Haddad", "locale": "en", "area": "Salmiya", "jitter": [0.006, 0.002] },
+    { "key": "k04", "email": "leader.hawalli@demo.local", "displayName": "بدر العنزي", "locale": "ar", "area": "Hawalli", "jitter": [0.003, 0.003] },
+    { "key": "k05", "email": "kw.player05@demo.local", "displayName": "خالد الشمري", "locale": "ar", "area": "Hawalli", "jitter": [-0.004, 0.001] },
+    { "key": "k06", "email": "kw.player06@demo.local", "displayName": "Rahul Menon", "locale": "en", "area": "Hawalli", "jitter": [0.001, -0.005] },
+    { "key": "k07", "email": "leader.jabriya@demo.local", "displayName": "ناصر الهاجري", "locale": "ar", "area": "Jabriya", "jitter": [0.002, 0.002] },
+    { "key": "k08", "email": "kw.player08@demo.local", "displayName": "حمد العجمي", "locale": "ar", "area": "Jabriya", "jitter": [-0.003, -0.002] },
+    { "key": "k09", "email": "kw.player09@demo.local", "displayName": "Karim Saleh", "locale": "ar", "area": "Jabriya", "jitter": [0.005, -0.001] },
+    { "key": "k10", "email": "leader.gulfroad@demo.local", "displayName": "سالم الدوسري", "locale": "ar", "area": "Salmiya", "jitter": [-0.006, -0.004] },
+    { "key": "k11", "email": "kw.player11@demo.local", "displayName": "مشاري البناي", "locale": "ar", "area": "Salmiya", "jitter": [0.007, -0.006] },
+    { "key": "k12", "email": "kw.player12@demo.local", "displayName": "Tariq Aziz Khan", "locale": "en", "area": "Hawalli", "jitter": [-0.001, 0.006] },
+    { "key": "k13", "email": "guest.salmiya@demo.local", "displayName": "فهد الصباغ", "locale": "ar", "area": "Salmiya", "jitter": [0.001, 0.001], "availableAsGuest": true, "guestRadiusKm": 10 },
+    { "key": "k14", "email": "guest.hawalli@demo.local", "displayName": "Marco Ferreira", "locale": "en", "area": "Hawalli", "jitter": [0.002, -0.002], "availableAsGuest": true, "guestRadiusKm": 12 },
+
+    { "key": "a01", "email": "leader.sincan@demo.local", "displayName": "Emre Demir", "locale": "tr", "area": "Sincan", "jitter": [0.003, 0.004] },
+    { "key": "a02", "email": "tr.player02@demo.local", "displayName": "Burak Şahin", "locale": "tr", "area": "Sincan", "jitter": [-0.004, 0.002] },
+    { "key": "a03", "email": "tr.player03@demo.local", "displayName": "Oğuz Kaya", "locale": "tr", "area": "Sincan", "jitter": [0.002, -0.006] },
+    { "key": "a04", "email": "leader.cankaya@demo.local", "displayName": "Selin Aydın", "locale": "tr", "area": "Çankaya", "jitter": [0.004, -0.002] },
+    { "key": "a05", "email": "tr.player05@demo.local", "displayName": "Cem Öztürk", "locale": "tr", "area": "Çankaya", "jitter": [-0.002, 0.005] },
+    { "key": "a06", "email": "tr.player06@demo.local", "displayName": "Kerem Arslan", "locale": "tr", "area": "Çankaya", "jitter": [0.006, 0.001] },
+    { "key": "a07", "email": "leader.kizilay@demo.local", "displayName": "Deniz Çelik", "locale": "tr", "area": "Çankaya", "jitter": [-0.005, -0.004] },
+    { "key": "a08", "email": "tr.player08@demo.local", "displayName": "Mert Koç", "locale": "tr", "area": "Çankaya", "jitter": [0.001, -0.003] },
+    { "key": "a09", "email": "tr.player09@demo.local", "displayName": "Ali Rıza Polat", "locale": "tr", "area": "Çankaya", "jitter": [-0.003, 0.007] },
+    { "key": "a10", "email": "leader.ova@demo.local", "displayName": "Hakan Erdem", "locale": "tr", "area": "Sincan", "jitter": [-0.006, -0.001] },
+    { "key": "a11", "email": "tr.player11@demo.local", "displayName": "Yusuf Kılıç", "locale": "tr", "area": "Sincan", "jitter": [0.005, 0.005] },
+    { "key": "a12", "email": "tr.player12@demo.local", "displayName": "Arda Güneş", "locale": "tr", "area": "Sincan", "jitter": [-0.001, -0.007] },
+    { "key": "a13", "email": "guest.ankara@demo.local", "displayName": "Baran Toprak", "locale": "tr", "area": "Çankaya", "jitter": [0.002, 0.002], "availableAsGuest": true, "guestRadiusKm": 15 },
+
+    { "key": "l01", "email": "leader.hackney@demo.local", "displayName": "Sam Whitfield", "locale": "en", "area": "Hackney", "jitter": [0.002, 0.003] },
+    { "key": "l02", "email": "uk.player02@demo.local", "displayName": "Kwame Mensah", "locale": "en", "area": "Hackney", "jitter": [-0.003, 0.002] },
+    { "key": "l03", "email": "uk.player03@demo.local", "displayName": "Liam Doherty", "locale": "en", "area": "Hackney", "jitter": [0.004, -0.004] },
+    { "key": "l04", "email": "leader.brixton@demo.local", "displayName": "Jordan Reid", "locale": "en", "area": "Brixton", "jitter": [0.003, -0.002] },
+    { "key": "l05", "email": "uk.player05@demo.local", "displayName": "Tom Ashby", "locale": "en", "area": "Brixton", "jitter": [-0.002, 0.004] },
+    { "key": "l06", "email": "uk.player06@demo.local", "displayName": "Hassan Farah", "locale": "ar", "area": "Brixton", "jitter": [0.005, 0.001] },
+    { "key": "l07", "email": "leader.dalston@demo.local", "displayName": "Priya Shah", "locale": "en", "area": "Hackney", "jitter": [-0.005, -0.003] },
+    { "key": "l08", "email": "uk.player08@demo.local", "displayName": "Ollie Burns", "locale": "en", "area": "Hackney", "jitter": [0.006, 0.005] },
+    { "key": "l09", "email": "uk.player09@demo.local", "displayName": "Mehmet Aksoy", "locale": "tr", "area": "Hackney", "jitter": [-0.001, -0.006] },
+    { "key": "l10", "email": "leader.electric@demo.local", "displayName": "Dan Okoro", "locale": "en", "area": "Brixton", "jitter": [-0.004, -0.005] },
+    { "key": "l11", "email": "uk.player11@demo.local", "displayName": "Chris Lowe", "locale": "en", "area": "Brixton", "jitter": [0.001, 0.006] },
+    { "key": "l12", "email": "uk.player12@demo.local", "displayName": "Ben Carter", "locale": "en", "area": "Brixton", "jitter": [0.004, 0.003] },
+    { "key": "l13", "email": "guest.london@demo.local", "displayName": "Luca Romano", "locale": "en", "area": "Hackney", "jitter": [0.002, -0.001], "availableAsGuest": true, "guestRadiusKm": 15 }
+  ]
+}
