@@ -11,7 +11,7 @@ import {
 } from "@pw/providers";
 import type { Logger } from "@pw/runtime";
 import { EntityResolver } from "./entities.ts";
-import { LogoCache } from "./logos.ts";
+import { LogoCache, type LogoCacheOptions } from "./logos.ts";
 import { Normalizer } from "./normalize.ts";
 import { ReplayEngine } from "./replay/engine.ts";
 import { decideSchedule, prioritySet, type ShowcaseState } from "./scheduler.ts";
@@ -27,6 +27,8 @@ export type IngestDeps = {
   bullConnection?: { url: string };
   /** Key-less match sources (ESPN, TheSportsDB) — v2 Phase C. Omitted → only the API-Football path runs. */
   open?: OpenSources | null;
+  /** logo cache overrides (tests: fake fetch / storage) */
+  logos?: LogoCacheOptions;
 };
 
 /** Everything the ingest LEADER runs: auto scheduler, reference fetches, showcase windows, manual queue, replay engine, outbox. */
@@ -44,7 +46,10 @@ export class IngestWorker {
     const resolver = new EntityResolver();
     this.normalizer = new Normalizer(d.db, resolver);
     const tsdb = d.open?.thesportsdb;
-    this.logos = new LogoCache(d.db, d.redis, d.providers.configured, d.log, { searchBadge: tsdb ? (name, country) => tsdb.searchBadge(name, country) : null });
+    this.logos = new LogoCache(d.db, d.redis, d.providers.configured, d.log, {
+      searchBadge: tsdb ? (name, country) => tsdb.searchBadge(name, country) : null,
+      ...d.logos,
+    });
     resolver.onNewLogo = (kind, provider, providerId, entityId, url) => this.logos.enqueue(kind, provider, providerId, entityId, url);
     resolver.onMissingLogo = (entityId, name, country) => this.logos.enqueueSearch(entityId, name, country);
     this.open = d.open ? new OpenIngest({ db: d.db, redis: d.redis, sources: d.open, normalizer: this.normalizer, log: d.log, now: this.now }) : null;

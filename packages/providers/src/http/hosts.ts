@@ -143,7 +143,19 @@ export async function fetchMedia(fetchImpl: FetchLike, url: string): Promise<{ s
     return null;
   }
   if (!MEDIA_HOSTS.some((re) => re.test(host))) return null;
-  const res = await fetchImpl(url, { headers: { "user-agent": process.env.PROVIDER_USER_AGENT || "KickaboutShowcase/0.1" } });
-  if (res.status !== 200) return { status: res.status, contentType: "", bytes: Buffer.alloc(0) };
-  return { status: 200, contentType: res.headers.get("content-type") ?? "image/png", bytes: Buffer.from(await res.arrayBuffer()) };
+  const get = async (u: string) => {
+    const res = await fetchImpl(u, { headers: { "user-agent": process.env.PROVIDER_USER_AGENT || "KickaboutShowcase/0.1" } });
+    if (res.status !== 200) return { status: res.status, contentType: "", bytes: Buffer.alloc(0) };
+    return { status: 200, contentType: res.headers.get("content-type") ?? "image/png", bytes: Buffer.from(await res.arrayBuffer()) };
+  };
+  // Optional relay for networks that filter a media CDN (e.g. an ISP blocking espncdn.com):
+  // LOGO_FETCH_PROXY="https://wsrv.nl/?url={url}&w=256&output=png" — used only when the direct download fails.
+  const proxy = process.env.LOGO_FETCH_PROXY;
+  try {
+    const direct = await get(url);
+    if (direct.status === 200 || !proxy) return direct;
+  } catch (e) {
+    if (!proxy) throw e;
+  }
+  return get(proxy.replace("{url}", encodeURIComponent(url.replace(/^https:\/\//, ""))));
 }

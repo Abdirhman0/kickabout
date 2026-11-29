@@ -129,7 +129,7 @@ export function pickTsdbBadge(body: unknown, name: string, country?: string | nu
   return best ? { id: String(best.idTeam), badge: best.strBadge! } : null;
 }
 
-/** TheSportsDB adapter (free key: strict rate limit → OpenClient paces it at ≥ 4 s between calls). */
+/** TheSportsDB adapter (free key: strict rate limit → OpenClient paces it at ≥ 10 s between calls). */
 export class TheSportsDbSource {
   readonly name = "thesportsdb" as const;
   constructor(private readonly client: OpenClient) {}

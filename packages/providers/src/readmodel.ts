@@ -139,9 +139,19 @@ export function liveRealWhere(now = new Date()): SQL {
   return or(
     // a provider that never sends the final whistle must not keep a match "live" forever (TheSportsDB free data lags)
     and(eq(fixtures.source, "live"), inArray(fixtures.status, LIVE_STATUSES), gte(fixtures.kickoffUtc, new Date(now.getTime() - LIVE_MAX_AGE_H * 3600e3))),
-    and(eq(fixtures.source, "live"), inArray(fixtures.status, FINISHED_STATUSES), gte(fixtures.updatedAt, grace)),
+    // "finished in the last 30 min": updated recently AND kicked off recently enough (re-ingesting old results — e.g. a
+    // final summary or an ingest restart — bumps updated_at without the match having just ended)
+    and(
+      eq(fixtures.source, "live"),
+      inArray(fixtures.status, FINISHED_STATUSES),
+      gte(fixtures.updatedAt, grace),
+      gte(fixtures.kickoffUtc, new Date(now.getTime() - (FINISHED_KICKOFF_WINDOW_MIN + LIVE_GRACE_MIN) * 60_000)),
+    ),
   )!;
 }
+
+/** A match finished "just now" kicked off at most this long ago (90 min + half-time + stoppage + extra time + penalties). */
+export const FINISHED_KICKOFF_WINDOW_MIN = 165;
 
 export const LIVE_MAX_AGE_H = 4;
 

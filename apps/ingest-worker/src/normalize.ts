@@ -9,7 +9,7 @@ import {
 } from "@pw/db";
 import { isOpenProvider, type ProviderFixture, type ProviderStat } from "@pw/providers";
 import { summaryById } from "@pw/providers/readmodel";
-import { EntityResolver } from "./entities.ts";
+import { deferLogos, EntityResolver } from "./entities.ts";
 import { resolveGeo } from "./geo.ts";
 
 export type ApplyCtx = {
@@ -50,7 +50,7 @@ export class Normalizer {
 
   async apply(pf: ProviderFixture, ctx: ApplyCtx): Promise<EventEnvelope<unknown>[]> {
     try {
-      return await this.db.transaction((tx) => this.applyTx(tx, pf, ctx));
+      return await deferLogos(() => this.db.transaction((tx) => this.applyTx(tx, pf, ctx)));
     } catch (e) {
       // a rolled-back tx may have cached ids of entities that no longer exist
       this.resolver.clearCache();

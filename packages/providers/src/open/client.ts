@@ -19,7 +19,7 @@ export type OpenClientOptions = {
   userAgent?: string;
   /** Global concurrency across all open sources (default 4). */
   maxConcurrency?: number;
-  /** Minimum gap between two request starts per source (TheSportsDB's free key is strict: default 4 s). */
+  /** Minimum gap between two request starts per source (TheSportsDB's free key is strict: default 10 s). */
   minGapMs?: Partial<Record<OpenSourceName, number>>;
   /** Retries on 429 / 5xx / network errors (exponential backoff, default 2). */
   retries?: number;
@@ -75,7 +75,7 @@ export class OpenClient {
   }
 
   private gap(source: OpenSourceName): number {
-    return this.o.minGapMs?.[source] ?? (source === "thesportsdb" ? 4000 : 0);
+    return this.o.minGapMs?.[source] ?? (source === "thesportsdb" ? 10_000 : 0);
   }
 
   private async acquire(): Promise<void> {

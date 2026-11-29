@@ -1,7 +1,18 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { and, eq } from "drizzle-orm";
 import { countries, entityXref, leagues, players, teams, venues, type DbOrTx, type Point } from "@pw/db";
 import { isOpenProvider, type ProviderLeague, type ProviderTeam, type ProviderVenue, type XrefProvider } from "@pw/providers";
 import { lookupCountry } from "./geo.ts";
+
+const logoScope = new AsyncLocalStorage<(() => void)[]>();
+
+/** Runs `fn` (a DB transaction) and fires the logo callbacks it queued only when it succeeded. */
+export async function deferLogos<T>(fn: () => Promise<T>): Promise<T> {
+  const q: (() => void)[] = [];
+  const out = await logoScope.run(q, fn);
+  for (const j of q) j();
+  return out;
+}
 
 type EntityType = "team" | "league" | "player" | "venue" | "fixture";
 
@@ -16,6 +27,14 @@ export class EntityResolver {
   onMissingLogo: ((entityId: string, name: string, country: string | null) => void) | null = null;
   /** entityId → last applied metadata signature (open sources refresh names/colours/logos when the provider changes them). */
   private readonly meta = new Map<string, string>();
+
+  /** Logo callbacks fire only after the surrounding transaction committed (see `deferLogos`); outside a scope: now. */
+  private later<A extends unknown[]>(fn: ((...a: A) => void) | null, ...args: A): void {
+    if (!fn) return;
+    const q = logoScope.getStore();
+    if (q) q.push(() => fn(...args));
+    else fn(...args);
+  }
 
   clearCache(): void {
     this.cache.clear();
@@ -75,7 +94,7 @@ export class EntityResolver {
           tier: kind === "league" ? 1 : null,
         })
         .returning({ id: leagues.id });
-      if (l.logo && id) this.onNewLogo?.("league", provider, l.id, id, l.logo);
+      if (l.logo && id) this.later(this.onNewLogo, "league", provider, l.id, id, l.logo);
     }
     await this.link(tx, provider, "league", l.id, id!);
     return id!;
@@ -101,11 +120,11 @@ export class EntityResolver {
     const sig = JSON.stringify(values);
     if (!id) {
       [{ id } = { id: null }] = await tx.insert(leagues).values(values).returning({ id: leagues.id });
-      if (l.logo && id) this.onNewLogo?.("league", provider, l.id, id, l.logo);
+      if (l.logo && id) this.later(this.onNewLogo, "league", provider, l.id, id, l.logo);
     } else if (this.meta.get(id) !== sig) {
       const [old] = await tx.select({ logoUrl: leagues.logoUrl, logoKey: leagues.logoKey }).from(leagues).where(eq(leagues.id, id)).limit(1);
       await tx.update(leagues).set(values).where(eq(leagues.id, id));
-      if (l.logo && (old?.logoUrl !== l.logo || !old?.logoKey)) this.onNewLogo?.("league", provider, l.id, id, l.logo);
+      if (l.logo && (old?.logoUrl !== l.logo || !old?.logoKey)) this.later(this.onNewLogo, "league", provider, l.id, id, l.logo);
     }
     this.meta.set(id!, sig);
     await this.link(tx, provider, "league", l.id, id!);
@@ -132,10 +151,10 @@ export class EntityResolver {
       const set = t.logo ? values : { ...values, logoUrl: old?.logoUrl ?? null };
       await tx.update(teams).set(set).where(eq(teams.id, id));
       fresh = !!t.logo && (old?.logoUrl !== t.logo || !old?.logoKey);
-      if (!t.logo && !old?.logoUrl) this.onMissingLogo?.(id, t.name, t.country ?? countryName);
+      if (!t.logo && !old?.logoUrl) this.later(this.onMissingLogo, id, t.name, t.country ?? countryName);
     }
-    if (fresh && t.logo) this.onNewLogo?.("team", provider, t.id, id!, t.logo);
-    else if (fresh && !t.logo) this.onMissingLogo?.(id!, t.name, t.country ?? countryName);
+    if (fresh && t.logo) this.later(this.onNewLogo, "team", provider, t.id, id!, t.logo);
+    else if (fresh && !t.logo) this.later(this.onMissingLogo, id!, t.name, t.country ?? countryName);
     this.meta.set(id!, sig);
     await this.link(tx, provider, "team", t.id, id!);
     return id!;
@@ -158,7 +177,7 @@ export class EntityResolver {
           isNational: false, primaryColor: t.primaryColor ?? null,
         })
         .returning({ id: teams.id });
-      if (t.logo && id) this.onNewLogo?.("team", provider, t.id, id, t.logo);
+      if (t.logo && id) this.later(this.onNewLogo, "team", provider, t.id, id, t.logo);
     }
     await this.link(tx, provider, "team", t.id, id!);
     return id!;

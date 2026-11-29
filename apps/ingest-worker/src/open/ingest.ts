@@ -146,21 +146,33 @@ export class OpenIngest {
         for (const pf of res.fixtures) this.track(pf, t.comp, t.date);
         await this.apply(res.fixtures);
       } else {
-        const detail = await this.d.sources.espn.summary(t.comp, t.eventId);
+        const fk = fixtureKey(t.comp.provider, t.eventId);
+        const detail = await this.d.sources.espn.summary(t.comp, t.eventId).catch((e: unknown) => {
+          // a final summary that keeps failing is given up after 3 attempts (the board already has score + goals)
+          const n = (this.ftFailures.get(fk) ?? 0) + 1;
+          this.ftFailures.set(fk, n);
+          if (t.reason === "ft" && n >= 3) void this.markFtDone(fk);
+          throw e;
+        });
         this.counters.summaries++;
-        if (!detail) return;
+        if (!detail) {
+          if (t.reason === "ft") await this.markFtDone(fk);
+          return;
+        }
         this.track(detail, t.comp, null);
         await this.apply([detail]);
-        if (FINISHED_STATUSES.includes(detail.status)) {
-          const k = fixtureKey(detail.provider, detail.id);
-          this.ftDone.add(k);
-          await this.d.redis.hset(OPEN_KEYS.ftDone, k, String(this.now().getTime()));
-        }
+        if (FINISHED_STATUSES.includes(detail.status)) await this.markFtDone(fk);
       }
     } catch (e) {
       this.counters.failures++;
       this.d.log.warn("open task failed", { task: taskKey(t), e: String(e) });
     }
+  }
+
+  private readonly ftFailures = new Map<string, number>();
+  private async markFtDone(k: string): Promise<void> {
+    this.ftDone.add(k);
+    await this.d.redis.hset(OPEN_KEYS.ftDone, k, String(this.now().getTime()));
   }
 
   /** Hourly: drop open-source raw snapshots older than N days and FT markers older than 4 days. */
