@@ -2,5 +2,47 @@
   "title": "Explore",
   "pages": {
     "ExplorePage": "Explore"
-  }
+  },
+  "loading": "Loading the football graph… {{pct}}%",
+  "stage": {
+    "manifest": "Manifest",
+    "nodes": "Nodes",
+    "edges": "Connections",
+    "meta": "Labels",
+    "build": "Building"
+  },
+  "notBuilt": "The knowledge graph has not been built yet.",
+  "error": "The graph could not be loaded.",
+  "season": {
+    "label": "Season",
+    "all": "All seasons",
+    "value": "{{season}}/{{next}}"
+  },
+  "legend": {
+    "country": "Countries",
+    "league": "Leagues",
+    "club": "Clubs",
+    "player": "Players",
+    "coach": "Coaches"
+  },
+  "stats": "{{nodes}} nodes · {{edges}} connections",
+  "threshold": "Players with {{n}}+ Wikipedia articles or in a top-tier league",
+  "fps": "{{fps}} fps",
+  "focus": {
+    "clear": "Clear focus",
+    "openPage": "Open page",
+    "neighbors": "{{count}} direct connections",
+    "outside": "Outside the world graph — loaded its neighborhood"
+  },
+  "panel": {
+    "empty": "Select a node, or press Ctrl K to find one."
+  },
+  "types": {
+    "country": "Country",
+    "league": "League",
+    "club": "Club",
+    "player": "Player",
+    "coach": "Coach"
+  },
+  "attribution": "Data: Wikidata (CC0)"
 }

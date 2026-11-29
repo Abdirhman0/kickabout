@@ -1,0 +1,8 @@
+{
+  "$comment": "Manual provider -> Wikidata team links (PLAN 8.3). wikidataQid null forces 'no match'. Applied by `pnpm --filter @pw/graph-builder match`. Entries below resolve the 0.60-0.80 review rows of the StatsBomb historical bundle (2026-11-29).",
+  "overrides": [
+    { "provider": "statsbomb", "providerId": "322", "entityType": "team", "wikidataQid": "Q770740", "note": "Eibar -> SD Eibar (0.667)" },
+    { "provider": "statsbomb", "providerId": "139", "entityType": "team", "wikidataQid": "Q19513", "note": "Montpellier -> Montpellier HSC (0.75)" },
+    { "provider": "statsbomb", "providerId": "236", "entityType": "team", "wikidataQid": "Q2609", "note": "Lazio -> SS Lazio (0.667)" }
+  ]
+}

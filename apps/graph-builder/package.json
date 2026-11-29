@@ -5,8 +5,13 @@
   "type": "module",
   "scripts": {
     "build:graph": "tsx src/cli.ts all",
+    "fetch": "tsx src/cli.ts fetch",
+    "load": "tsx src/cli.ts load",
+    "match": "tsx src/cli.ts match",
+    "layout": "tsx src/cli.ts layout",
+    "status": "tsx src/cli.ts status",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
     "@pw/contracts": "workspace:*",

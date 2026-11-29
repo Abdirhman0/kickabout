@@ -1,0 +1,18 @@
+# Home venues (P115 -> P625 coords, P1083 capacity, P131 city) and headquarters city (P159 -> P625)
+# for a batch of clubs (from clubs.rq of one country).
+SELECT ?club ?venue ?venueLabel ?venueCoord ?capacity ?venueCityLabel ?city ?cityLabel ?cityCoord WHERE {
+  VALUES ?club { {{CLUBS}} }
+  OPTIONAL {
+    ?club wdt:P115 ?venue .
+    OPTIONAL { ?venue wdt:P625 ?venueCoord }
+    OPTIONAL { ?venue wdt:P1083 ?capacity }
+    OPTIONAL { ?venue rdfs:label ?venueLabel FILTER(LANG(?venueLabel)="en") }
+    OPTIONAL { ?venue wdt:P131 ?venueCity . ?venueCity rdfs:label ?venueCityLabel FILTER(LANG(?venueCityLabel)="en") }
+  }
+  OPTIONAL {
+    ?club wdt:P159 ?city .
+    OPTIONAL { ?city wdt:P625 ?cityCoord }
+    OPTIONAL { ?city rdfs:label ?cityLabel FILTER(LANG(?cityLabel)="en") }
+  }
+  FILTER(BOUND(?venue) || BOUND(?city))
+}

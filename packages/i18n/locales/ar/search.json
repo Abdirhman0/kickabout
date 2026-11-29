@@ -1,3 +1,33 @@
 {
-  "title": "بحث"
+  "title": "بحث",
+  "placeholder": "ابحث عن فرق ولاعبين ودوريات وملاعب…",
+  "empty": "لا توجد نتائج",
+  "loading": "جارٍ البحث…",
+  "error": "البحث غير متاح حاليًا",
+  "hint": "↑↓ للتنقل · Enter للفتح · Tab للمجموعة التالية · Esc للإغلاق",
+  "prefixHint": "عوامل التصفية: p: لاعبون · t: فرق · l: دوريات · c: دول · m: لحظات",
+  "filterActive": "التصفية: {{label}}",
+  "groups": {
+    "live": "مباشر الآن",
+    "teams": "الفرق",
+    "players": "اللاعبون",
+    "leagues": "الدوريات",
+    "countries": "الدول",
+    "moments": "اللحظات",
+    "pitches": "الملاعب",
+    "amTeams": "فرق الهواة"
+  },
+  "types": {
+    "fixture": "مباراة",
+    "team": "فريق",
+    "player": "لاعب",
+    "coach": "مدرب",
+    "league": "دوري",
+    "country": "دولة",
+    "moment": "لحظة",
+    "pitch": "ملعب",
+    "am_team": "فريق هواة"
+  },
+  "distanceKm": "{{km}} كم",
+  "live": "مباشر"
 }

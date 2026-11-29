@@ -1,0 +1,10 @@
+# Player attributes for a batch of players: birth (P569), height (P2048, normalised to metres),
+# position (P413), country for sport (P1532), citizenship (P27, fallback).
+SELECT ?player ?birth ?heightM ?pos ?posLabel ?sportCountry ?citizen WHERE {
+  VALUES ?player { {{PLAYERS}} }
+  OPTIONAL { ?player wdt:P569 ?birth }
+  OPTIONAL { ?player p:P2048/psn:P2048/wikibase:quantityAmount ?heightM }
+  OPTIONAL { ?player wdt:P413 ?pos . OPTIONAL { ?pos rdfs:label ?posLabel FILTER(LANG(?posLabel)="en") } }
+  OPTIONAL { ?player wdt:P1532 ?sportCountry }
+  OPTIONAL { ?player wdt:P27 ?citizen }
+}

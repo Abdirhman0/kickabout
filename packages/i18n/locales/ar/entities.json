@@ -5,5 +5,80 @@
     "TeamPage": "فريق",
     "LeaguePage": "دوري",
     "CountryPage": "دولة"
+  },
+  "common": {
+    "openInGraph": "فتح في الشبكة",
+    "source": "المصدر: ويكي بيانات (CC0)",
+    "notFound": "هذا الملف غير موجود.",
+    "present": "الآن",
+    "unknown": "—",
+    "years": "{{from}}–{{to}}"
+  },
+  "player": {
+    "age": "العمر",
+    "ageValue": "{{age}}",
+    "position": "المركز",
+    "height": "الطول",
+    "heightValue": "{{cm}} سم",
+    "nationality": "الجنسية",
+    "currentClub": "النادي الحالي",
+    "career": "المسيرة",
+    "club": "النادي",
+    "years": "السنوات",
+    "apps": "المباريات",
+    "goals": "الأهداف",
+    "goalsPerStint": "الأهداف في كل فترة",
+    "marketValue": "القيمة السوقية",
+    "premium": "— · بيانات مميزة",
+    "noCareer": "لا توجد بيانات مسيرة بعد."
+  },
+  "positions": {
+    "GK": "حراس المرمى",
+    "DF": "المدافعون",
+    "MF": "لاعبو الوسط",
+    "FW": "المهاجمون",
+    "UNK": "أخرى"
+  },
+  "position": {
+    "GK": "حارس مرمى",
+    "DF": "مدافع",
+    "MF": "لاعب وسط",
+    "FW": "مهاجم",
+    "UNK": "غير معروف"
+  },
+  "team": {
+    "country": "الدولة",
+    "league": "الدوري",
+    "founded": "التأسيس",
+    "venue": "الملعب",
+    "capacity": "السعة",
+    "capacityValue": "{{n}} مقعد",
+    "season": "الموسم",
+    "squad": "التشكيلة",
+    "squadCount": "{{count}} لاعب",
+    "arrivals": "القادمون",
+    "departures": "المغادرون",
+    "vsPrevious": "مقارنة بموسم {{season}}",
+    "from": "من {{team}}",
+    "to": "إلى {{team}}",
+    "coaches": "سجل المدربين",
+    "noSquad": "لا توجد بيانات تشكيلة لهذا الموسم.",
+    "noTransfers": "لا تغييرات.",
+    "noCoaches": "لا يوجد سجل مدربين بعد."
+  },
+  "league": {
+    "country": "الدولة",
+    "tier": "المستوى",
+    "tierValue": "المستوى {{n}}",
+    "teams": "الفرق",
+    "season": "الموسم",
+    "noTeams": "لا توجد فرق مسجلة لهذا الموسم."
+  },
+  "country": {
+    "leagues": "الدوريات",
+    "topTeams": "أبرز الأندية",
+    "topPlayers": "أبرز اللاعبين",
+    "counts": "{{teams}} نادٍ · {{players}} لاعب",
+    "noLeagues": "لا توجد دوريات نشطة مسجلة."
   }
 }

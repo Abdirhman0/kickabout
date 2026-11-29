@@ -1,0 +1,11 @@
+# Head coaches (P286 on club items, with P580/P582 qualifiers) for a batch of clubs.
+SELECT ?club ?coach ?start ?end ?label ?mul ?nat ?sitelinks WHERE {
+  VALUES ?club { {{CLUBS}} }
+  ?club p:P286 ?st . ?st ps:P286 ?coach .
+  ?coach wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?coach wdt:P27 ?nat }
+  OPTIONAL { ?coach rdfs:label ?label FILTER(LANG(?label)="en") }
+  OPTIONAL { ?coach rdfs:label ?mul FILTER(LANG(?mul)="mul") }
+}

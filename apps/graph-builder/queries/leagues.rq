@@ -1,0 +1,9 @@
+# Association football leagues (Q15991303 and subclasses) with country (P17), tier (P3983).
+SELECT ?league ?label ?mul ?labelTr ?short ?country ?tier ?sitelinks WHERE {
+  ?league wdt:P31/wdt:P279* wd:Q15991303 ; wdt:P17 ?country ; wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?league wdt:P3983 ?tier }
+  OPTIONAL { ?league wdt:P1813 ?short }
+  OPTIONAL { ?league rdfs:label ?label FILTER(LANG(?label)="en") }
+  OPTIONAL { ?league rdfs:label ?mul FILTER(LANG(?mul)="mul") }
+  OPTIONAL { ?league rdfs:label ?labelTr FILTER(LANG(?labelTr)="tr") }
+}
