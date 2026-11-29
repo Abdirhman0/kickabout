@@ -51,6 +51,45 @@ Invite codes are deterministic (derived from the team code), so they survive re-
 - Pending challenge to Salmiya Lights FC from Gulf Road Rovers (+4 days), plus one in Ankara and one in London.
 - 20 reservations in every state, 4 blocks, 3 deals, 4 weekly bookings, 200 synthetic searches (missed demand).
 
+## v2 casual groups & pickup games (Phase B — `data/seed/groups-games.json`, API in `docs/API_GROUPS_GAMES.md`)
+
+Same accounts, same `pnpm db:seed`. Group invite codes are deterministic too.
+
+| Group (code, invite) | City / area | Organizer | Notes |
+|---|---|---|---|
+| Salmiya Beach Kickabout (SBK, `VPTEQJ8N`) | Kuwait / Salmiya (beach pin) | `leader.salmiya` (co: `guest.salmiya`) | public casual; **2 pending join requests** (`guest.hawalli`, `kw.player06`) |
+| Hawalli Sunset Five (HSF, `9EY2SZFT`) | Kuwait / Hawalli | `leader.hawalli` | public casual |
+| Jabriya Night Runners (JNR, `CSB7CQVD`) | Kuwait / Jabriya | `leader.jabriya` | **invite-only** (hidden from nearby lists) |
+| Corniche Ballers (CBK, `KVBGWKM3`) | Kuwait / Salmiya | `leader.gulfroad` | public casual |
+| Gençlik Parkı Keyif Maçı (GKC, `FRG9EFET`) | Ankara / Çankaya (park pin) | `leader.cankaya` | public; 1 pending request (`leader.kizilay`) |
+| Sincan İş Çıkışı (SIF, `EPVSHFTW`) | Ankara / Sincan | `leader.sincan` | public; 1 pending request (`leader.ova`) |
+| Hackney Marshes Regulars (HMS, `5CAWGD53`) | London / Hackney (Marshes pin) | `leader.hackney` (co: `leader.dalston`) | public; **2 pending requests** (`uk.player05`, `uk.player11`) |
+| Brixton Lunch League (BLL, `VD23TC8C`) | London / Brixton | `leader.brixton` | **club** (one-club rule applies) |
+
+Upcoming games (day = from today, local time):
+
+| Game | When | Where | Type | State |
+|---|---|---|---|---|
+| Beach kickabout by the flag (SBK) | +1 d 17:00 | custom pin **Salmiya Beach by the flag** | internal, weekly | 5/14 in, **request from `guest.hawalli`** |
+| Sea Park 5-a-side (HSF) | +2 d 18:30 | custom pin **Al-Shaab Sea Park** | open, 0.500 KWD | **full 10/10 + 2 on the waitlist** |
+| Gulf Road sunset game | +3 d 19:00 | custom pin **Gulf Road Corniche** | open (no group) | 4/12 — join instantly |
+| Beach crew vs Corniche Ballers | +4 d 21:00 | Night Turf Arena 3 · Cage A | vs_group (A/B sides) | 5/10 |
+| Hawalli after-work five (HSF) | +5 d 20:00 | Gulf Breeze Five · Pitch 1 | internal | 4/10, request from `guest.salmiya` |
+| Late one at the sand court (JNR) | +2 d 22:00 | Jabriya Sand Court | internal, invite-only | 4/14 |
+| Gençlik Parkı sabah maçı (GKC) | +3 d 10:00 | custom pin **Ankara Gençlik Parkı** | internal, weekly | 5/14, request from `tr.player09` |
+| Sincan akşam halı saha (SIF) | +1 d 20:00 | Sincan Gece Sahası | open, 150 TRY | 6/14 |
+| Gençlik Parkı vs Sincan | +6 d 19:00 | Çankaya Halı Saha 7 | vs_group | 4/14 |
+| Marshes morning 11s (HMS) | +2 d 10:00 | custom pin **Hackney Marshes** | internal, weekly | 7/22, request from `uk.player05` |
+| Victoria Park pickup | +1 d 18:00 | custom pin **Victoria Park** | open (no group), £3 | **full 10/10 + 2 waitlist** |
+| Lunch League five (BLL) | +3 d 12:30 | Brixton Cage Pitches | internal | 6/10 |
+| Northside evening five (HMS) | +4 d 19:00 | Northside Five | open | 2/10 |
+
+Weekly games get their next occurrence created by the api job within a minute of starting the api. Play profiles
+(preferred positions + self-rated level) are seeded for 22 players; "People near you" shows the four `guest.*` accounts
+(available to play). Demo flow: `guest.hawalli` → Play → games near Hawalli → *Beach kickabout* shows "requested";
+`leader.salmiya` (second window) → game page → approve → both windows update; split teams; `guest.hawalli` leaves
+*Sea Park 5-a-side* → the first waitlisted player is promoted.
+
 ## Personas for DEMO_SCRIPT step 7–8 (Play + Owner Console)
 
 1. **Browser window A** — `leader.salmiya@demo.local` → Play → Nearby teams (Kuwait City) → availability toggle on the

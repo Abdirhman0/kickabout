@@ -12,10 +12,21 @@ const POS_ORDER = { GK: 0, DF: 1, MF: 2, FW: 3, UNK: 4 } as const;
 
 export const logoUrl = (key: string | null) => (key ? storage.publicUrl(key) : null);
 
-type TeamRow = { id: string; name: string; short_name: string; iso2: string | null; logo_key: string | null; notability: number };
+/**
+ * Logo storage key of team alias `a`: its own logo, else the logo of a provider team (live data) that `match`
+ * linked to it via entity_xref (Wikidata rows have no logos of their own).
+ */
+export const logoKeyOf = (sql: Sql, a: string) => {
+  if (!/^[a-z_][a-z0-9_]*$/.test(a)) throw new Error("bad alias");
+  return sql.unsafe(
+    `coalesce(${a}.logo_key, (select lp.logo_key from entity_xref lx join teams lp on lp.id = lx.entity_id where lx.provider = 'wikidata' and lx.entity_type = 'team' and lx.provider_id = ${a}.wikidata_qid and lp.logo_key is not null limit 1))`,
+  );
+};
+
+export type TeamRow = { id: string; name: string; short_name: string; iso2: string | null; logo_key: string | null; notability: number };
 export const teamLite = (r: TeamRow): TeamLite => ({ id: r.id, name: r.name, shortName: r.short_name, countryIso2: r.iso2, logoUrl: logoUrl(r.logo_key), notability: r.notability });
 
-type PlayerRow = { id: string; known_as: string; position: PlayerLite["position"]; nat_iso2: string | null; birth_date: string | null; notability: number };
+export type PlayerRow = { id: string; known_as: string; position: PlayerLite["position"]; nat_iso2: string | null; birth_date: string | null; notability: number };
 export const playerLite = (r: PlayerRow): PlayerLite => ({ id: r.id, name: r.known_as, position: r.position, nationalityIso2: r.nat_iso2, birthDate: r.birth_date, notability: r.notability });
 
 export function ageOn(birth: string | null, at = new Date()): number | null {
@@ -53,7 +64,7 @@ export async function getTeam(sql: Sql, id: string): Promise<TeamDetail> {
   const [t] = await sql<(TeamRow & { wikidata_qid: string | null; founded: number | null; primary_color: string | null; country_name: string | null;
     venue_id: string | null; venue_name: string | null; venue_city: string | null; venue_capacity: number | null; venue_qid: string | null;
     vlon: number | null; vlat: number | null; clon: number | null; clat: number | null })[]>`
-    select t.id, t.name, t.short_name, c.iso2, t.logo_key, t.notability, t.wikidata_qid, t.founded, t.primary_color, c.name as country_name,
+    select t.id, t.name, t.short_name, c.iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability, t.wikidata_qid, t.founded, t.primary_color, c.name as country_name,
       v.id as venue_id, v.name as venue_name, v.city as venue_city, v.capacity as venue_capacity, v.wikidata_qid as venue_qid,
       st_x(v.geom::geometry) as vlon, st_y(v.geom::geometry) as vlat, st_x(c.centroid::geometry) as clon, st_y(c.centroid::geometry) as clat
     from teams t left join countries c on c.id = t.country_id left join venues v on v.id = t.venue_id
@@ -118,7 +129,7 @@ export async function transfersOf(sql: Sql, teamId: string, season: number): Pro
   const other = async (ids: string[], at: number) => {
     if (!ids.length) return new Map<string, TeamLite>();
     const rows = await sql<(TeamRow & { player_id: string })[]>`
-      select distinct on (pc.player_id) pc.player_id, t.id, t.name, t.short_name, c.iso2, t.logo_key, t.notability
+      select distinct on (pc.player_id) pc.player_id, t.id, t.name, t.short_name, c.iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability
       from player_career pc join teams t on t.id = pc.team_id left join countries c on c.id = t.country_id
       where pc.player_id in ${sql(ids)} and pc.team_id <> ${teamId} and pc.start_year is not null
         and pc.start_year <= ${at} and coalesce(pc.end_year, ${CURRENT_SEASON}) >= ${at}
@@ -143,13 +154,13 @@ export async function getPlayer(sql: Sql, id: string): Promise<PlayerDetail> {
     from players p left join countries c on c.id = p.nationality_country_id where p.id = ${id}`;
   if (!p) throw err("NOT_FOUND", "Player not found");
   const career = await sql<(TeamRow & { start_year: number | null; end_year: number | null; apps: number | null; goals: number | null; source: "wikidata" | "provider" })[]>`
-    select t.id, t.name, t.short_name, c.iso2, t.logo_key, t.notability, pc.start_year, pc.end_year, pc.apps, pc.goals, pc.source
+    select t.id, t.name, t.short_name, c.iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability, pc.start_year, pc.end_year, pc.apps, pc.goals, pc.source
     from player_career pc join teams t on t.id = pc.team_id left join countries c on c.id = t.country_id
     where pc.player_id = ${id} order by pc.start_year asc nulls first, pc.end_year asc nulls last`;
   const cur = p.current_team_id ? career.find((c) => c.id === p.current_team_id) : undefined;
   let currentTeam: TeamLite | null = cur ? teamLite(cur) : null;
   if (!currentTeam && p.current_team_id) {
-    const [t] = await sql<TeamRow[]>`select t.id, t.name, t.short_name, c.iso2, t.logo_key, t.notability from teams t left join countries c on c.id = t.country_id where t.id = ${p.current_team_id}`;
+    const [t] = await sql<TeamRow[]>`select t.id, t.name, t.short_name, c.iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability from teams t left join countries c on c.id = t.country_id where t.id = ${p.current_team_id}`;
     currentTeam = t ? teamLite(t) : null;
   }
   return {
@@ -173,7 +184,7 @@ export async function getLeague(sql: Sql, id: string, season?: number): Promise<
   const seasons = (await sql<{ season: number }[]>`select distinct season from league_teams where league_id = ${id} order by season desc`).map((r) => r.season);
   const s = season ?? seasons[0] ?? null;
   const teams = s === null ? [] : await sql<TeamRow[]>`
-    select t.id, t.name, t.short_name, c.iso2, t.logo_key, t.notability from league_teams lt join teams t on t.id = lt.team_id
+    select t.id, t.name, t.short_name, c.iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability from league_teams lt join teams t on t.id = lt.team_id
     left join countries c on c.id = t.country_id where lt.league_id = ${id} and lt.season = ${s} order by t.notability desc, t.name`;
   return {
     id: l.id, name: l.name, shortName: l.short_name, countryIso2: l.iso2, tier: l.tier, wikidataQid: l.wikidata_qid, kind: l.kind,
@@ -193,7 +204,7 @@ export async function getCountry(sql: Sql, iso2OrId: string): Promise<CountryDet
       and exists (select 1 from league_teams lt where lt.league_id = l.id and lt.season >= ${CURRENT_SEASON - 2})
     order by l.tier asc nulls last, l.name limit 40`;
   const teams = await sql<TeamRow[]>`
-    select t.id, t.name, t.short_name, ${c.iso2}::text as iso2, t.logo_key, t.notability from teams t where t.country_id = ${c.id} and t.wikidata_qid is not null
+    select t.id, t.name, t.short_name, ${c.iso2}::text as iso2, ${logoKeyOf(sql, "t")} as logo_key, t.notability from teams t where t.country_id = ${c.id} and t.wikidata_qid is not null
     order by t.notability desc, t.name limit 24`;
   const players = await sql<PlayerRow[]>`
     select p.id, p.known_as, p.position, ${c.iso2}::text as nat_iso2, p.birth_date::text as birth_date, p.notability from players p

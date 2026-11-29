@@ -221,6 +221,27 @@
     "slotDeclined": { "title": "Application declined", "body": "{{team}} filled the place with someone else." },
     "availabilityReminder": { "title": "Are you playing tomorrow?", "body": "{{home}} vs {{away}} · {{when}}. Tap “I'm in”." },
     "joinRequest": { "title": "Join request", "body": "{{name}} wants to join {{team}}." },
-    "joinAccepted": { "title": "Welcome to the team", "body": "You are now a member of {{team}}." }
+    "joinAccepted": { "title": "Welcome to the team", "body": "You are now a member of {{team}}." },
+    "groupJoinRequest": { "title": "Join request", "body": "{{name}} wants to join {{group}}." },
+    "groupRequestApproved": { "title": "You're in the group", "body": "Your request to join {{group}} was accepted." },
+    "groupRequestDeclined": { "title": "Request declined", "body": "{{group}} did not accept your request this time." },
+    "groupAdded": { "title": "Added to a group", "body": "You were added to {{group}}." },
+    "groupRemoved": { "title": "Removed from a group", "body": "You are no longer a member of {{group}}." },
+    "groupPromoted": { "title": "You're a co-organizer", "body": "You can now manage players and games in {{group}}." },
+    "groupOwnership": { "title": "You organize the group now", "body": "You are the new organizer of {{group}}." },
+    "gameNew": { "title": "New game", "body": "{{game}} · {{when}} at {{place}}. Tap to join." },
+    "gameJoinRequest": { "title": "Someone wants to play", "body": "{{name}} asked to join {{game}} · {{when}}." },
+    "gameRequestApproved": { "title": "Request accepted", "body": "You can play {{game}} · {{when}} at {{place}}." },
+    "gameRequestDeclined": { "title": "Request declined", "body": "{{game}} · {{when}} could not take you this time." },
+    "gameAdded": { "title": "You're in", "body": "{{name}} added you to {{game}} · {{when}} at {{place}}." },
+    "gameRemoved": { "title": "Removed from a game", "body": "You are no longer in {{game}} · {{when}}." },
+    "gameInvited": { "title": "You're invited", "body": "{{name}} invited you to {{game}} · {{when}} at {{place}}." },
+    "gameVsGroup": { "title": "Your group was challenged", "body": "{{group}} wants to play you · {{when}} at {{place}}." },
+    "gameChanged": { "title": "Game updated", "body": "{{game}} is now {{when}} at {{place}}." },
+    "gameCancelled": { "title": "Game cancelled", "body": "{{game}} · {{when}} is cancelled." },
+    "gameFull": { "title": "Game full", "body": "{{game}} · {{when}} has all its players." },
+    "gameWaitlistPromoted": { "title": "A place opened up", "body": "You moved from the waitlist into {{game}} · {{when}}." },
+    "gameTeams": { "title": "Teams are out", "body": "See your side for {{game}} · {{when}}." },
+    "gameReminder": { "title": "You play soon", "body": "{{game}} · {{when}} at {{place}}. Bring white and dark shirts." }
   }
 }

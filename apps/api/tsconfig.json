@@ -1,1 +1,1 @@
-{ "extends": "@pw/config/tsconfig.base.json", "include": ["src", "test"] }
+{ "extends": "@pw/config/tsconfig.base.json", "include": ["src", "test", "scripts"] }

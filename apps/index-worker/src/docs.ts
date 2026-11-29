@@ -13,9 +13,26 @@ const liveFixture = (sql: Sql, f: "f" | "fixtures" = "fixtures") =>
     ? sql`f.status::text in ${sql(LIVE)} and (f.replay_run_id is null or exists (select 1 from replay_runs rr where rr.id = f.replay_run_id and rr.status = 'running'))`
     : sql`fixtures.status::text in ${sql(LIVE)} and (fixtures.replay_run_id is null or exists (select 1 from replay_runs rr where rr.id = fixtures.replay_run_id and rr.status = 'running'))`;
 
+// Greek / Cyrillic letters that look Latin. Wikidata labels occasionally mix them in ("Αrda Güler" starts with a
+// Greek capital alpha), which makes the player unfindable by "arda" — such names get a Latin-folded alias.
+const HOMOGLYPHS: Record<string, string> = {
+  Α: "A", Β: "B", Ε: "E", Ζ: "Z", Η: "H", Ι: "I", Κ: "K", Μ: "M", Ν: "N", Ο: "O", Ρ: "P", Τ: "T", Υ: "Y", Χ: "X",
+  ο: "o", ν: "v", ι: "i", κ: "k", ρ: "p", υ: "u", α: "a",
+  А: "A", В: "B", Е: "E", К: "K", М: "M", Н: "H", О: "O", Р: "P", С: "C", Т: "T", Х: "X", І: "I", Ј: "J", Ѕ: "S",
+  а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ј: "j", ѕ: "s",
+};
+/** Latin-folded copy of a name that mixes Latin with Greek/Cyrillic look-alikes; null when the name is single-script. */
+export function foldHomoglyphs(name: string): string | null {
+  if (!/\p{Script=Latin}/u.test(name) || !/[\p{Script=Greek}\p{Script=Cyrillic}]/u.test(name)) return null;
+  const folded = name.replace(/[\p{Script=Greek}\p{Script=Cyrillic}]/gu, (c) => HOMOGLYPHS[c] ?? c);
+  return folded !== name ? folded : null;
+}
+
 /** "Galatasaray S.K." → ["Galatasaray SK"] so dotted abbreviations match typed queries. */
 export function derivedAliases(name: string, extra: Array<string | null | undefined> = []): string[] {
   const out = new Set<string>();
+  const folded = foldHomoglyphs(name);
+  if (folded) out.add(folded);
   const undotted = name.replace(/\.(?=\S)/g, "").replace(/\./g, "").replace(/\s+/g, " ").trim();
   if (undotted !== name) out.add(undotted);
   for (const e of extra) if (e && e !== name) out.add(e);
