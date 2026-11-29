@@ -12,3 +12,4 @@ export * from "./sim.ts";
 export * from "./play.ts";
 export * from "./owner.ts";
 export * from "./money.ts";
+export * from "./extras.ts";

@@ -3,3 +3,4 @@ export * from "./football.ts";
 export * from "./users.ts";
 export * from "./sim.ts";
 export * from "./play.ts";
+export * from "./extras.ts";
