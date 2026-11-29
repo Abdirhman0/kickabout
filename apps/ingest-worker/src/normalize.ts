@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import {
-  CHANNELS, EVENT_TYPES, STREAMS, type EventEnvelope, type EventSource, type FixtureEvent, type FixtureSummary, type GoalPayload,
+  CHANNELS, EVENT_TYPES, STREAMS, type EventEnvelope, type EventSource, type FixtureEvent, type FixtureUpdatedPayload, type GoalPayload,
 } from "@pw/contracts";
 import {
   bumpFixtureSeq, enqueueOutbox, fixtureEvents, fixtureLineups, fixtureStatSamples, fixtureStats, fixtures, makeEnvelope, teams, venues,
@@ -21,19 +21,7 @@ export type ApplyCtx = {
   /** Override kickoff (replay timelines kick off at T0). */
   kickoffUtc?: Date;
 };
-
-export type FixtureUpdatedPayload = {
-  fixture: FixtureSummary;
-  changes: {
-    created: boolean;
-    score?: { from: [number | null, number | null]; to: [number | null, number | null] };
-    status?: { from: string | null; to: string };
-    elapsed?: { from: number | null; to: number | null };
-  };
-  newEvents: FixtureEvent[];
-  statsChanged: boolean;
-  lineupsChanged: boolean;
-};
+export type { FixtureUpdatedPayload };
 
 export const dedupeKey = (fixtureId: string, e: { minute: number; extra: number | null; type: string; detail: string; player: string }) =>
   createHash("sha1").update(`${fixtureId}|${e.minute}|${e.extra ?? ""}|${e.type}|${e.detail}|${e.player}`).digest("hex");

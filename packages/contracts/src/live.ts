@@ -141,3 +141,29 @@ export const FixturesQuery = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   leagueId: z.string().uuid().optional(),
 });
+
+/** GET /follows item (label resolved server-side for display). */
+export const FollowItem = z.object({
+  entityType: FollowEntityType,
+  entityId: z.string().uuid(),
+  createdAt: z.string(),
+  label: z.string().nullable(),
+  shortLabel: z.string().nullable(),
+});
+export type FollowItem = z.infer<typeof FollowItem>;
+
+export const PushUnsubscribeBody = z.object({ endpoint: z.string().url() });
+
+/** Payload of `fixture.updated` (ev:fixture + rt:fixture:{id}); `fixture.summary` on rt:live carries a bare FixtureSummary. */
+export type FixtureUpdatedPayload = {
+  fixture: FixtureSummary;
+  changes: {
+    created: boolean;
+    score?: { from: [number | null, number | null]; to: [number | null, number | null] };
+    status?: { from: string | null; to: string };
+    elapsed?: { from: number | null; to: number | null };
+  };
+  newEvents: FixtureEvent[];
+  statsChanged: boolean;
+  lineupsChanged: boolean;
+};

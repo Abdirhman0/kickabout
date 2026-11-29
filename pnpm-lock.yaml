@@ -53,6 +53,9 @@ importers:
       '@pw/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@pw/providers':
+        specifier: workspace:*
+        version: link:../../packages/providers
       '@pw/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
