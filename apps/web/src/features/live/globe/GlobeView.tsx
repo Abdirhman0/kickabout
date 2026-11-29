@@ -47,7 +47,8 @@ import {
 import { StadiumManager } from "./stadiums.ts";
 import { countryName, CountryLayer, type Country } from "./countries.ts";
 
-const DEBUG = import.meta.env.DEV || import.meta.env.VITE_E2E === "true";
+// read-only globe stats for e2e/ops: dev builds, e2e builds and the showcase build (operator tools on)
+const DEBUG = import.meta.env.DEV || import.meta.env.VITE_E2E === "true" || import.meta.env.VITE_DEV_TOOLS === "true";
 const ION_TOKEN = (import.meta.env.VITE_CESIUM_ION_TOKEN as string | undefined) ?? "";
 /**
  * Sharper relief above the bundled NaturalEarthII (about zoom 2): Esri "World Hillshade (Dark)" raster tiles, no key and
