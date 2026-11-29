@@ -16,8 +16,10 @@ Accounts: see `docs/DEMO_ACCOUNTS.md` (all passwords = `DEMO_PASSWORD`). Open th
    **Showcase window** (start = demo start, 15 min). Without a key the panel says "No provider key configured" — fine.
 4. Prepare the replay: log in as `admin@demo.local` → account menu → **Dev Panel** → Replay → historical `2016-02-06`,
    speed **6×** (a 90-minute match ≈ 16 min) → **Start** about 2 minutes before the demo so first goals land early.
-5. Warm caches: open **Explore** once (graph download), open 3 Historic Moments and press **Load replay**
-   (clips are cached; second open < 100 ms), run one search (Ctrl K → "galatasaray").
+5. Warm caches: open **Explore** once (graph download), click **Historic Moments** (top-left of the graph), press
+   **Load replay** on 3 moments (first build ≈ 2 s; re-opening a clip in the same tab is instant), run one search
+   (Ctrl K → "galatasaray"). Start the replay ≥ 30 s before step 2: the search index picks up replay fixtures within
+   a few seconds.
 6. Browser windows: **A** = `leader.salmiya@demo.local` (Arabic), **B** = `leader.hawalli@demo.local`,
    **C** = `owner.kuwait@demo.local`. Window **D** = `admin@demo.local` on Live (the main screen).
 7. Optional: in window D enable notifications on **Following** and follow one replay team, for step 6.
@@ -29,11 +31,11 @@ Accounts: see `docs/DEMO_ACCOUNTS.md` (all passwords = `DEMO_PASSWORD`). Open th
 | 1 | 0:00 | **Live → Globe** | Globe spins slowly; country borders + labels (Kuwait, Qatar, Bahrain visible). Replay dots across Europe, REPLAY badge. Wait for a goal: amber glow pulse + toast. Zoom in on a dot → mini scorebug → full card → stadium model. Quick-jump chip **Kuwait City**. |
 | 2 | 2:00 | **Ctrl K** | Type `gs` → Galatasaray (synonyms + typo tolerance); then type a replay team → **Live now** group → Enter → camera flies to the stadium and the match drawer opens. |
 | 3 | 3:30 | Drawer | **Overview** (goals with assists, cards, subs) → **Stats** → **Lineups** (formation grid) → **Pulse** (labelled *Approximate*: possession + momentum from real stat deltas, never fake player movement). Toggle **List** view: same data, dense scoreboard. |
-| 4 | 5:00 | **Explore → Historic Moments** | Pick a Metrica or SkillCorner goal → **Load replay** → 2D tracking of all 22 players + ball, scrub, 0.5×/2×, names on. Point at the attribution line (open datasets). StatsBomb 360 = freeze frame. |
-| 5 | 6:30 | **Explore** graph | World football graph (≈75k nodes, Wikidata CC0, 61 countries). Search Galatasaray → focus: neighbours bright, 2-hop dimmer, rest fades. Move the **season** slider → squad changes. Side panel → **Open team page** (squad by season, arrivals/departures). |
+| 4 | 5:00 | **Explore → Historic Moments** (link top-left of the graph) | Filter *Metrica Sports* + *Goal* (or SkillCorner) → **Load replay** → 2D tracking of all 22 players + ball, scrub, 0.5×/2×, names on. Point at the attribution line (open datasets). StatsBomb 360 = freeze frame. |
+| 5 | 6:30 | **Explore** graph | World football graph (≈75k nodes, Wikidata CC0, 61 countries). Ctrl K → Galatasaray → Enter focuses the node (in Explore the palette focuses instead of navigating): neighbours bright, 2-hop dimmer, rest fades. Untick **All seasons** and move the **season** slider → squad and "direct connections" change. Side panel → **Open team page** (squad by season, arrivals/departures). |
 | 6 | 8:30 | **Following** | Followed team cards; a goal in the replay arrives as an in-app toast (and Web Push if enabled). |
 | 7 | 9:30 | **Play** (windows A/B/C) | A (Arabic, mirrored UI): team dashboard, availability toggle → `going/needed` meter updates in B without reload. **Nearby teams** map of Kuwait City → **Challenge** Hawalli Harbour → Night Turf Arena 3 → free slot (KWD price, 3 decimals) → send. B: toast → **Accept** → match *Awaiting pitch*. C: **Owner Console → Requests** shows it instantly → **Confirm** → A and B flip to *Confirmed* live. Mention: payment at the venue, no in-app payments, no rankings (abuse-prone). |
-| 8 | 12:30 | **Owner Console** (C) | Calendar (requested / confirmed / blocks / recurring), drag to add a phone booking, Deals "fill empty slots", **Analytics**: occupancy heatmap, revenue estimate, no-show rate, **missed demand** (searches nearby with no free slot = the upsell for owners). |
+| 8 | 12:30 | **Owner Console** (C) | Night Turf Arena 3 → Calendar (requested / confirmed / blocks; the weekly *Tuesday league* booking is on **Cage B**), drag over free slots → *Phone booking* → Create block, Deals "fill empty slots", **Analytics**: occupancy heatmap, revenue estimate, no-show rate, **missed demand** (searches nearby with no free slot = the upsell for owners). |
 | 9 | 14:00 | Wrap | Global by design: en / tr / ar (switch locale live), Kuwait/Turkey/UK seed. $0 data budget: free tiers + open datasets; budget ledger hard-caps provider calls at 100/day. |
 
 ## If something goes wrong
