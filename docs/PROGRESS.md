@@ -26,4 +26,12 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 ## Phase 8 — Explore graph UI — graph workstream
 ## Phase 9 — Simulation worker & replay player — sim workstream
 ## Phase 10 — Play module & Owner Console — play workstream
+- [x] Teams, membership rules, invite codes, join requests, leadership transfer
+- [x] Nearby teams (PostGIS ST_DWithin), map view, challenges + state machine
+- [x] Matches, availability, open slots, guest applications
+- [x] Pitches, free-slot algorithm (8.5), reservation requests + expiry job
+- [x] Owner Console: profile, fields, pricing grid, blocks, calendar, requests, deals, recurring, analytics
+- [x] Play notifications (emitPlay to rt:user + notifications rows; ev:play for push)
+- [~] Accept: API e2e + browser (en/ar) verified; two-browser WS push pending the realtime gateway
+- [x] Phase 11 item 1 (play part): pnpm db:seed + docs/DEMO_ACCOUNTS.md
 ## Phase 11 — Seed, polish, demo hardening — integration

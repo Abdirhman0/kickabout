@@ -301,7 +301,7 @@ function Dashboard() {
             {team.members.map((m) => (
               <li key={m.userId} className="flex items-center gap-2 text-[14px]">
                 <Monogram name={m.displayName} size={24} />
-                <span className="flex-1 truncate" dir="auto">{m.displayName}</span>
+                <span className="flex-1 truncate [unicode-bidi:isolate]">{m.displayName}</span>
                 {m.role === "leader" && <Chip tone="turf">{t("team.leader")}</Chip>}
               </li>
             ))}
@@ -313,7 +313,7 @@ function Dashboard() {
                 {team.joinRequests.map((r) => (
                   <li key={r.id} className="flex items-center gap-2 text-[13px]">
                     <Monogram name={r.displayName} size={22} />
-                    <span className="flex-1 truncate" dir="auto">{r.displayName}</span>
+                    <span className="flex-1 truncate [unicode-bidi:isolate]">{r.displayName}</span>
                     <Button size="sm" variant="primary" onClick={() => answer.mutate({ id: r.id, action: "accept" })}>{t("actions.accept")}</Button>
                     <Button size="sm" variant="ghost" onClick={() => answer.mutate({ id: r.id, action: "decline" })}>{t("actions.decline")}</Button>
                   </li>
@@ -539,7 +539,7 @@ function AmTeam() {
             {team.members.length > 0 && (
               <ul className="flex flex-wrap gap-3 mt-2">
                 {team.members.map((m) => (
-                  <li key={m.userId} className="flex items-center gap-1.5 text-[13px]"><Monogram name={m.displayName} size={22} /><span dir="auto">{m.displayName}</span></li>
+                  <li key={m.userId} className="flex items-center gap-1.5 text-[13px]"><Monogram name={m.displayName} size={22} /><bdi>{m.displayName}</bdi></li>
                 ))}
               </ul>
             )}
@@ -631,7 +631,7 @@ function AmMatch() {
                       {m.roster.filter((r) => r.teamId === team.id).map((r) => (
                         <li key={r.userId} className="flex items-center gap-2 text-[13px]">
                           <Monogram name={r.displayName} size={20} />
-                          <span className="flex-1 truncate" dir="auto">{r.displayName}</span>
+                          <span className="flex-1 truncate [unicode-bidi:isolate]">{r.displayName}</span>
                           {r.guest && <Chip tone="info">{t("match.guest")}</Chip>}
                           <span className={r.status === "going" ? "text-turf" : "text-text-lo"}>{t(r.status === "going" ? "availability.going" : r.status === "not_going" ? "availability.notGoing" : "availability.noReply")}</span>
                         </li>
@@ -668,7 +668,7 @@ function AmMatch() {
                       {mySlot.applications.map((a) => (
                         <li key={a.id} className="flex items-center gap-2 text-[13px]">
                           <Monogram name={a.displayName} size={22} />
-                          <span className="flex-1 truncate" dir="auto">{a.displayName}</span>
+                          <span className="flex-1 truncate [unicode-bidi:isolate]">{a.displayName}</span>
                           {a.status === "pending" ? (
                             <>
                               <Button size="sm" variant="primary" onClick={() => decide.mutate({ id: a.id, action: "accept" })}>{t("actions.accept")}</Button>

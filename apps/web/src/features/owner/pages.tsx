@@ -341,7 +341,7 @@ function Requests({ p }: { p: OwnerPitchDTO }) {
               <div className="flex-1 min-w-0 text-[13px]">
                 <div className="text-[14px] text-text-hi truncate">{r.team?.name ?? r.requester?.displayName ?? "—"}</div>
                 <div className="text-text-md">{whenText(r.startAt, r.pitch.timezone)} · {r.field.name} · <span className="font-mono" dir="ltr">{r.field.format}</span></div>
-                <div className="text-text-md">{t("requests.requester")}: <span dir="auto">{r.requester?.displayName ?? "—"}</span>{r.matchId && <> · {t("requests.match")}</>}</div>
+                <div className="text-text-md">{t("requests.requester")}: <bdi>{r.requester?.displayName ?? "—"}</bdi>{r.matchId && <> · {t("requests.match")}</>}</div>
                 {r.contactNote && <div className="text-text-lo truncate" dir="auto">“{r.contactNote}”</div>}
               </div>
               <div className="text-end text-[13px] shrink-0">

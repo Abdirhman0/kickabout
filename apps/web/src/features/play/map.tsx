@@ -4,11 +4,15 @@ import type { GeoJSONSource, Map as MlMap, StyleSpecification } from "maplibre-g
 
 type FeatureCollection = { type: "FeatureCollection"; features: { type: "Feature"; geometry: { type: "Point"; coordinates: [number, number] }; properties: Record<string, unknown> }[] };
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { colors } from "@pw/design-tokens";
 import { hash32 } from "@pw/ui";
 
 /** OpenFreeMap positron (VERIFIED: HTTP 200, MapLibre style v8) recoloured to Floodlight tokens at runtime. */
 export const MAP_STYLE_URL: string = (import.meta.env.VITE_MAP_STYLE_URL as string | undefined) ?? "https://tiles.openfreemap.org/styles/positron";
+// MapLibre 6 loads its tile worker from a separate module; Vite pre-bundling breaks the default relative URL.
+if (typeof window !== "undefined" && typeof Worker !== "undefined") maplibregl.setWorkerUrl(workerUrl);
+
 export const OSM_ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap";
 
 type Layer = StyleSpecification["layers"][number];
@@ -19,8 +23,9 @@ export function floodlightStyle(style: StyleSpecification): StyleSpecification {
     if (type === "background") return { "background-color": colors["bg-0"] };
     if (/water/.test(id) && type === "fill") return { "fill-color": "#0C1518" };
     if (/waterway/.test(id) && type === "line") return { "line-color": "#0F1B1F" };
-    if (/park|wood|glacier|ice/.test(id)) return { "fill-color": "#0D130F" };
-    if (/residential|building|aeroway-area|pier/.test(id) && type === "fill") return { "fill-color": colors["bg-1"] };
+    if (/park|wood|glacier|ice_shelf/.test(id) && type === "fill") return { "fill-color": "#0D130F" };
+    if (/building/.test(id) && type === "fill") return { "fill-color": colors["bg-1"], "fill-outline-color": colors["bg-2"] };
+    if (/residential|aeroway-area|pier/.test(id) && type === "fill") return { "fill-color": colors["bg-1"] };
     if (/boundary/.test(id)) return { "line-color": "#34413A" };
     if (/rail/.test(id)) return { "line-color": "#1A221C" };
     if (/motorway|major/.test(id) && type === "line") return { "line-color": /casing/.test(id) ? colors["bg-1"] : "#26302A" };
@@ -28,7 +33,8 @@ export function floodlightStyle(style: StyleSpecification): StyleSpecification {
     if (type === "fill") return { "fill-color": colors["bg-1"] };
     return {};
   };
-  const layers = style.layers.map((l): Layer => {
+  // light sprite shields clash with the dark palette; road names remain
+  const layers = style.layers.filter((l) => !/shield/.test(l.id)).map((l): Layer => {
     const paint = { ...((l as { paint?: Record<string, unknown> }).paint ?? {}), ...pick(l.id, l.type) };
     if (l.type === "symbol") {
       const major = /city|country|state|town/.test(l.id);
@@ -154,6 +160,7 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
       m.touchZoomRotate.disableRotation();
       mapRef.current = m;
+      if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__pwMap = m; // debugging aid in dev only
       map.on("load", () => {
         if (!map) return;
         map.addSource("pins", { type: "geojson", data: toGeo([]), cluster: true, clusterRadius: 36, clusterMaxZoom: 13 });
@@ -203,7 +210,15 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    (map.getSource("pins") as GeoJSONSource | undefined)?.setData(toGeo(pins.filter((p) => p.kind === "team"), selectedId));
+    const teams = pins.filter((p) => p.kind === "team");
+    for (const p of teams) {
+      const seed = p.crestSeed ?? hash32(p.id);
+      const id = `crest-${seed}-${p.code ?? ""}`;
+      if (map.hasImage(id)) continue;
+      const img = crestImage(seed, p.code ?? "");
+      if (img) map.addImage(id, img, { pixelRatio: 1 });
+    }
+    (map.getSource("pins") as GeoJSONSource | undefined)?.setData(toGeo(teams, selectedId));
     (map.getSource("dots") as GeoJSONSource | undefined)?.setData(toGeo(pins.filter((p) => p.kind !== "team"), selectedId));
     if (fitPins && pins.length > 1) {
       const b = new maplibregl.LngLatBounds();
