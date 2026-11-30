@@ -61,3 +61,41 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 - [x] `infra/docker-compose.showcase.yml` (production builds, `DEV_TOOLS=true`, restart policies, single host); `docker compose -f docker-compose.yml -f docker-compose.showcase.yml --profile apps config` valid
 - [x] §17 E2E matrix complete in Docker (2026-11-29): `palette`, `explore` (graph focus + season, moment replay), `play` (4 contexts: challenge → accept → confirm over WebSocket, live availability, SLOT_TAKEN, KWD 3 decimals, RTL), `owner` (block by drag), `rtl`, plus existing `shell`/`live` — **10 passed, 2 skipped** (`globe-fps` headed-only, `demo-rehearsal` opt-in)
 - [~] Accept — **run-through 2026-11-29, zero live matches** (historical replay 2016-02-06 at 6×, `E2E_DEMO=1 npx playwright test e2e/demo-rehearsal.spec.ts`, Chrome, 4 windows): pre-demo checklist 1–7 and flow steps 1–9 **all passed** (4.2 min, goal glow + toast, palette fly-to, drawer tabs, Metrica + StatsBomb clips, graph season, Following goal toast, Play/Owner live sync, analytics, en/tr/ar). **Console errors: 0** across all windows. **Budget: 0 / 100 calls used** before and after (no provider key). Issues found and fixed (DECISIONS I2–I9): every clip failed to load in Docker (presign behind Caddy), ghost "Live now" fixtures after restarting a replay, 15 s search-index lag, Explore degree one season behind, no Explore → Historic Moments link, clip re-open 186 ms → 0 ms. The "with live matches (showcase window)" half needs a provider key and was not run
+
+# v2: Kickabout (mirrors PLAN_V2 phases A–G)
+
+Status as of 2026-11-30. **Done** means merged on `main`. Screen work for B–F is being built in other branches and is marked [~] until merged.
+
+## Phase A: Identity & design system
+- [x] Name Kickabout, "Matchday Paper" tokens (light + dark, 94 contrast pairs AA), Readex Pro + Big Shoulders, Phosphor icons
+- [x] `packages/ui` kit (buttons, fields, date/time pickers, sheets, dialogs, toasts, crests, meters, coach marks…) + `/dev/ui` gallery
+- [x] 4-tab navigation (Play / Matches / Discover / You), route redirects from v1, first-run welcome + coach marks
+- [~] Restyle of every v1 feature screen (v1 pages run on compatibility aliases until their phase rebuilds them); Playwright shell/rtl specs not re-run; 390 px visual pass
+
+## Phase B: Play rebuilt (groups & pickup games)
+- [x] Backend: groups (casual/club, roles, join requests, invites), games (custom pin or listed pitch, internal / vs group / open, weekly, waitlist), split preview, people near you, notifications; seed (8 groups, 13 games); `docs/API_GROUPS_GAMES.md`; 17 API tests
+- [~] Screens: Play home (map + lists), create-game stepper, game page, group page, people near you
+- [ ] Acceptance B: 3-browser E2E (beach pin → request → approve → live counts → split) in en/tr/ar
+
+## Phase C: Matches (real data, logos, list first)
+- [x] Data backend: ESPN + TheSportsDB (key-less), 61 tracked competitions, logos cached to MinIO (+ `LOGO_FETCH_PROXY` relay), migration 0003; 127 real fixtures on 2026-11-29, logos 89 % (100 % outside two competitions); `docs/MATCH_DATA.md`
+- [~] Screens: by competition / timeline / my matches / globe views, primary + secondary view pickers, date strip, match page
+- [ ] Acceptance C: ≥ 80 matches with logos in the UI, view preferences persist
+
+## Phase D: Discover (replaces Explore)
+- [x] Backend: player & club profiles, "How are they connected?" path finder (p95 60 ms; Messi ↔ Ronaldo 2 hops, Al-Mutawa ↔ Salah 3 hops); `docs/API_DISCOVER.md`
+- [~] Screens: profiles, connect chain, Historic Moments card grid
+- [ ] Old graph code removed (still reachable at `/discover/graph`)
+
+## Phase E: Extras tray
+- [x] Backend: fair teams, heat & weather (Open-Meteo), prayer times + clash (Aladhan), cost splitter, best-day poll, who brings what, tray layout; migration 0002; `docs/API_EXTRAS.md`
+- [~] Screens: drag & drop tray (dnd-kit; mouse, touch, keyboard) on Play home and game page
+
+## Phase F: Globe as a secondary view
+- [ ] Lighter palette, real logos on markers, country clustering, shared match sheet
+
+## Phase G: QA, docs, demo
+- [x] Docker: env vars for every v2 source in both compose files, migrate applies 0000–0003, one-shot `seed` service; `docker compose --profile apps config` valid (base + showcase)
+- [x] README (Kickabout), ATTRIBUTIONS (v2 sources, fonts, libraries), DEMO_SCRIPT v2 (10 min, 🚧 marks on unmerged screens), DEMO_ACCOUNTS personas
+- [ ] E2E for every main flow in en/tr/ar; Lighthouse desktop perf ≥ 90 / a11y ≥ 95 on Play, Matches, Discover
+- [ ] Demo rehearsal of DEMO_SCRIPT v2 (blocked on the B–E screens)

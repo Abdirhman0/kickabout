@@ -30,3 +30,20 @@ Pitch markings are drawn from IFAB Laws of the Game dimensions (no third-party a
 
 - Readex Pro and Big Shoulders Display (SIL OFL 1.1) via Fontsource, self-hosted.
 - Phosphor Icons (MIT), Motion (MIT), Vaul (MIT), Sonner (MIT), react-day-picker (MIT).
+
+## v2 release (data sources, fonts, libraries)
+
+| Source | Used for | Licence / terms | Credit shown |
+|---|---|---|---|
+| [ESPN public site API](https://site.api.espn.com/apis/site/v2/sports/soccer) (scoreboard, summary) | Matches: fixtures, scores, events, lineups, stats, team logos | **Unofficial, undocumented endpoint**. No published licence. Used for a **private showcase only**. Logos and data remain ESPN's and the clubs'. A public launch needs licensed data (DECISIONS v2 Phase C) | "Data: ESPN" in the Matches footer |
+| [TheSportsDB](https://www.thesportsdb.com/) (free **test key `123`**) | Kuwaiti and Gulf leagues, team badges for gaps | Free tier with the public test key. TheSportsDB asks for attribution. Badges are user-contributed artwork of the clubs | "Data & badges: TheSportsDB" in the Matches footer |
+| [Open-Meteo](https://open-meteo.com/) forecast API | Extras: heat & weather check | Data **CC BY 4.0**. **Credit is required** ("Weather data by Open-Meteo.com" with a link). Free for non-commercial use | "Weather data by Open-Meteo.com" on the heat-check card |
+| [Aladhan API](https://aladhan.com/prayer-times-api) | Extras: prayer times and clash warning | Free public API, no key. Credit given as a courtesy | "Prayer times: Aladhan" on the prayer-time card |
+| [wsrv.nl](https://wsrv.nl/) (images.weserv.nl) | Logo relay. Used **only when the direct logo download fails** (`LOGO_FETCH_PROXY`, off by default). The cached copy lives in our MinIO | Free open-source image proxy (BSD-3-Clause code). No content licence of its own; logos keep their owners' rights | – |
+| [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) and [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) via Fontsource | UI text (Latin/Arabic/Turkish); scores and numbers | SIL Open Font License 1.1. Self-hosted | – |
+| [Phosphor Icons](https://phosphoricons.com/) | All v2 icons | MIT | – |
+| [Motion](https://motion.dev/), [dnd-kit](https://dndkit.com/), [Vaul](https://vaul.emilkowal.ski/), [Sonner](https://sonner.emilkowal.ski/), [react-day-picker](https://daypicker.dev/) | Animation, Extras tray drag & drop, sheets, toasts, date picker | MIT | – |
+| [ui-ux-pro-max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design guidance and review checklists during development | MIT. **Not shipped**: no code or assets from it are in the app bundle | – |
+
+The "Credit shown" lines in this table are **required** on the screens named. Those v2 screens (Matches, Extras cards)
+are still being built, so check that each credit line is visible before any demo (see DEMO_SCRIPT pre-demo checklist).

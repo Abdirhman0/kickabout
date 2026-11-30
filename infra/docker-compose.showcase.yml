@@ -6,6 +6,8 @@
 #
 # Everything is served same-origin through Caddy on ${HTTP_PORT:-8080}; set PUBLIC_BASE_URL / S3_PUBLIC_ENDPOINT when
 # the host is reached by another name (an https:// PUBLIC_BASE_URL also turns on Secure cookies).
+#   docker compose -f docker-compose.yml -f docker-compose.showcase.yml --profile apps run --rm seed   # demo world
+#
 # DEV_TOOLS=true keeps the admin-only Dev Panel (replay controls, budget, showcase window) — required by DEMO_SCRIPT.
 
 x-showcase-env: &showcase-env
@@ -14,6 +16,15 @@ x-showcase-env: &showcase-env
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
   S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:8080/s3}
   DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-pass-2026}
+  # v2 data sources (same safe defaults as docker-compose.yml; repeated so the showcase overrides are explicit)
+  OPEN_SOURCES: ${OPEN_SOURCES:-on}
+  PROVIDER_USER_AGENT: "${PROVIDER_USER_AGENT:-KickaboutShowcase/0.1 (private showcase)}"
+  TRACKED_COMPETITIONS: ${TRACKED_COMPETITIONS:-}
+  THESPORTSDB_KEY: ${THESPORTSDB_KEY:-123}
+  LOGO_DAILY_CAP_OPEN: ${LOGO_DAILY_CAP_OPEN:-3000}
+  LOGO_FETCH_PROXY: ${LOGO_FETCH_PROXY:-}
+  OPENMETEO_BASE: ${OPENMETEO_BASE:-https://api.open-meteo.com/v1}
+  ALADHAN_BASE: ${ALADHAN_BASE:-https://api.aladhan.com/v1}
 
 services:
   postgres: { restart: unless-stopped }
@@ -39,3 +50,4 @@ services:
         VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:-}
 
   caddy: { restart: unless-stopped }
+  seed: { environment: *showcase-env }
