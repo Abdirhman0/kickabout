@@ -48,6 +48,12 @@ export function useAuthActions() {
       void qc.invalidateQueries();
     },
   });
-  const update = useMutation({ mutationFn: (b: PatchMeBody) => patch<Me>("/me", b), onSuccess: (me) => qc.setQueryData(meKey, me) });
+  const update = useMutation({
+    mutationFn: (b: PatchMeBody) => patch<Me>("/me", b),
+    onSuccess: (me) => {
+      qc.setQueryData(meKey, me);
+      void qc.invalidateQueries({ queryKey: ["play", "card"] });
+    },
+  });
   return { login, register, logout, update };
 }

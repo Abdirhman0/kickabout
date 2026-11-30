@@ -803,6 +803,7 @@
       "cupNamePlaceholder": "e.g. Friday Night Cup",
       "format": "Format",
       "format4": "4 teams (1 group → Final)",
+      "format6": "6 teams (2 groups of 3 → Semis → Final)",
       "format8": "8 teams (Groups A & B → Semis → Final)",
       "teamsLabel": "Teams",
       "teamPlaceholder": "Team {{n}}",
@@ -824,7 +825,8 @@
         "drawn": "D",
         "lost": "L",
         "gd": "GD",
-        "pts": "Pts"
+        "pts": "Pts",
+        "form": "Form"
       },
       "yourTeam": "Highlight a team",
       "allTeams": "All teams",
@@ -839,7 +841,80 @@
       "save": "Save",
       "simulate": "Random score",
       "drawNotAllowed": "Knockout matches need a winner (no draws)",
-      "waitingGroups": "Finish group matches to unlock the knockout bracket."
+      "waitingGroups": "Finish group matches to unlock the knockout bracket.",
+      "stageGroups": "Group stage ({{done}}/{{total}})",
+      "stageSemis": "Semi-finals",
+      "stageFinals": "3rd place & Final",
+      "stageComplete": "Tournament complete",
+      "thirdPlace": "3rd place playoff",
+      "penalties": "Penalties",
+      "penaltiesHint": "Tied! Enter penalty shootout score to decide the winner.",
+      "penaltiesTie": "Penalties cannot end in a tie",
+      "allRounds": "All matchdays",
+      "groupsLocked": "Group scores are locked while knockout matches are underway.",
+      "unlockGroups": "Unlock to edit",
+      "lockGroups": "Lock group scores",
+      "tiebreakerNote": "Tiebreakers: Points → Goal difference → Goals for → Head-to-head",
+      "qualifiedShort": "Q",
+      "eliminatedShort": "E"
+    },
+    "card": {
+      "title": "Player card",
+      "backToPlay": "Back to Play",
+      "ovr": "OVR",
+      "positions": {
+        "GK": "GK",
+        "DEF": "CB",
+        "MID": "CM",
+        "FWD": "ST"
+      },
+      "stats": {
+        "pac": "PAC",
+        "sho": "SHO",
+        "pas": "PAS",
+        "dri": "DRI",
+        "def": "DEF",
+        "phy": "PHY"
+      },
+      "statNames": {
+        "pac": "Pace",
+        "sho": "Shooting",
+        "pas": "Passing",
+        "dri": "Dribbling",
+        "def": "Defending",
+        "phy": "Physical"
+      },
+      "career": {
+        "title": "Career stats",
+        "gamesPlayed": "Games played",
+        "goalsScored": "Goals scored",
+        "goalsSoon": "Match goal logging coming soon",
+        "ratingsReceived": "Peer ratings",
+        "groups": "Groups"
+      },
+      "attributesTitle": "Attribute breakdown",
+      "basedOnRatings_one": "Based on {{count}} peer rating",
+      "basedOnRatings_other": "Based on {{count}} peer ratings",
+      "noRatingsYet": "Starter card — play matches to earn ratings from teammates",
+      "ratePlayer": "Rate player",
+      "rateTitle": "Rate {{name}}",
+      "rateLead": "Score their performance across the 6 attributes. Ratings update their player card.",
+      "presets": {
+        "balanced": "All-rounder",
+        "speedster": "Speedster",
+        "finisher": "Finisher",
+        "playmaker": "Playmaker",
+        "wall": "Defensive wall"
+      },
+      "submitRating": "Save rating",
+      "ratingSaved": "Rating saved — player card updated!",
+      "cannotRateSelf": "You cannot rate yourself",
+      "alreadyRated": "You already rated this player for this match",
+      "signInToRate": "Sign in to rate players after a match",
+      "viewCard": "View card",
+      "yourCard": "Your player card",
+      "rateTeammates": "Rate players",
+      "recentGames": "Recent games"
     }
   }
 }

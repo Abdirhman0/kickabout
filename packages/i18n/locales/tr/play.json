@@ -803,6 +803,7 @@
       "cupNamePlaceholder": "örn. Cuma Gecesi Kupası",
       "format": "Format",
       "format4": "4 takım (1 grup → Final)",
+      "format6": "6 takım (3'erli 2 grup → Yarı final → Final)",
       "format8": "8 takım (A ve B Grupları → Yarı final → Final)",
       "teamsLabel": "Takımlar",
       "teamPlaceholder": "Takım {{n}}",
@@ -824,7 +825,8 @@
         "drawn": "B",
         "lost": "M",
         "gd": "AV",
-        "pts": "P"
+        "pts": "P",
+        "form": "Form"
       },
       "yourTeam": "Takım vurgula",
       "allTeams": "Tüm takımlar",
@@ -839,7 +841,80 @@
       "save": "Kaydet",
       "simulate": "Rastgele skor",
       "drawNotAllowed": "Eleme maçlarında kazanan olmalı (beraberlik olmaz)",
-      "waitingGroups": "Eleme tablosunu açmak için grup maçlarını tamamla."
+      "waitingGroups": "Eleme tablosunu açmak için grup maçlarını tamamla.",
+      "stageGroups": "Grup aşaması ({{done}}/{{total}})",
+      "stageSemis": "Yarı finaller",
+      "stageFinals": "3.'lük ve Final",
+      "stageComplete": "Turnuva tamamlandı",
+      "thirdPlace": "3.'lük maçı",
+      "penalties": "Penaltılar",
+      "penaltiesHint": "Berabere! Kazananı belirlemek için penaltı skorunu gir.",
+      "penaltiesTie": "Penaltılar beraberlikle bitemez",
+      "allRounds": "Tüm maç günleri",
+      "groupsLocked": "Eleme maçları oynanırken grup skorları kilitlidir.",
+      "unlockGroups": "Düzenlemek için kilidi aç",
+      "lockGroups": "Grup skorlarını kilitle",
+      "tiebreakerNote": "Eşitlik bozma: Puan → Averaj → Atılan gol → İkili averaj",
+      "qualifiedShort": "Y",
+      "eliminatedShort": "E"
+    },
+    "card": {
+      "title": "Oyuncu kartı",
+      "backToPlay": "Oyna'ya dön",
+      "ovr": "GEN",
+      "positions": {
+        "GK": "KL",
+        "DEF": "STP",
+        "MID": "MO",
+        "FWD": "SNT"
+      },
+      "stats": {
+        "pac": "HIZ",
+        "sho": "ŞUT",
+        "pas": "PAS",
+        "dri": "DRİ",
+        "def": "DEF",
+        "phy": "FİZ"
+      },
+      "statNames": {
+        "pac": "Hız",
+        "sho": "Şut",
+        "pas": "Pas",
+        "dri": "Dribling",
+        "def": "Defans",
+        "phy": "Fizik"
+      },
+      "career": {
+        "title": "Kariyer istatistikleri",
+        "gamesPlayed": "Oynanan maç",
+        "goalsScored": "Atılan gol",
+        "goalsSoon": "Maç golü kaydı yakında",
+        "ratingsReceived": "Oyuncu puanları",
+        "groups": "Gruplar"
+      },
+      "attributesTitle": "Özellik dağılımı",
+      "basedOnRatings_one": "{{count}} oyuncu değerlendirmesine göre",
+      "basedOnRatings_other": "{{count}} oyuncu değerlendirmesine göre",
+      "noRatingsYet": "Başlangıç kartı — takım arkadaşlarından puan almak için maç oyna",
+      "ratePlayer": "Oyuncuyu puanla",
+      "rateTitle": "{{name}} oyuncusunu puanla",
+      "rateLead": "Performansını 6 özellik üzerinden puanla. Puanlar oyuncu kartını günceller.",
+      "presets": {
+        "balanced": "Çok yönlü",
+        "speedster": "Süratli",
+        "finisher": "Bitirici",
+        "playmaker": "Oyun kurucu",
+        "wall": "Savunma duvarı"
+      },
+      "submitRating": "Puanı kaydet",
+      "ratingSaved": "Puan kaydedildi — oyuncu kartı güncellendi!",
+      "cannotRateSelf": "Kendini puanlayamazsın",
+      "alreadyRated": "Bu maç için bu oyuncuyu zaten puanladın",
+      "signInToRate": "Maç sonrası oyuncuları puanlamak için giriş yap",
+      "viewCard": "Kartı gör",
+      "yourCard": "Oyuncu kartın",
+      "rateTeammates": "Oyuncuları puanla",
+      "recentGames": "Son maçlar"
     }
   }
 }

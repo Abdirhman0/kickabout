@@ -297,3 +297,78 @@ export function splitTeams(players: SplitPlayer[], seed: number): SplitResult {
   return { A: side.A, B: side.B, balance: bal };
 }
 
+// ── FIFA-style player card & peer ratings ───────────────────────────────────
+export type CardPosition = "GK" | "DEF" | "MID" | "FWD";
+export type PlayerCardStats = { pac: number; sho: number; pas: number; dri: number; def: number; phy: number };
+
+const statScore = z.number().int().min(40).max(99);
+export const RatePlayerBody = z.object({
+  gameId: uuid.optional(),
+  pac: statScore,
+  sho: statScore,
+  pas: statScore,
+  dri: statScore,
+  def: statScore,
+  phy: statScore,
+});
+export type RatePlayerBody = z.infer<typeof RatePlayerBody>;
+
+export type PlayerCardDTO = {
+  userId: string;
+  displayName: string;
+  avatarSeed: number;
+  areaLabel: string | null;
+  position: CardPosition;
+  preferredPositions: PositionHint[];
+  primaryGroup: { id: string; name: string; shortCode: string; crestSeed: number } | null;
+  ovr: number;
+  stats: PlayerCardStats;
+  ratingsCount: number;
+  gamesPlayed: number;
+  goalsScored: number;
+  groupsCount: number;
+  canRate: boolean;
+  alreadyRated: boolean;
+  eligibleGameId: string | null;
+  recentGames: { id: string; title: string; startsAt: string; placeName: string }[];
+};
+
+export function toCardPosition(positions: PositionHint[]): CardPosition {
+  const first = positions.find((p) => p !== "ANY");
+  if (first === "GK") return "GK";
+  if (first === "DF") return "DEF";
+  if (first === "MF") return "MID";
+  return "FWD";
+}
+
+const BASE_STATS: Record<CardPosition, PlayerCardStats> = {
+  FWD: { pac: 74, sho: 75, pas: 68, dri: 73, def: 46, phy: 69 },
+  MID: { pac: 70, sho: 68, pas: 76, dri: 74, def: 64, phy: 70 },
+  DEF: { pac: 68, sho: 54, pas: 67, dri: 62, def: 76, phy: 75 },
+  GK: { pac: 58, sho: 48, pas: 68, dri: 56, def: 77, phy: 74 },
+};
+
+const OVR_WEIGHTS: Record<CardPosition, PlayerCardStats> = {
+  FWD: { pac: 0.22, sho: 0.25, pas: 0.15, dri: 0.20, def: 0.05, phy: 0.13 },
+  MID: { pac: 0.16, sho: 0.14, pas: 0.25, dri: 0.22, def: 0.13, phy: 0.10 },
+  DEF: { pac: 0.16, sho: 0.06, pas: 0.14, dri: 0.10, def: 0.30, phy: 0.24 },
+  GK: { pac: 0.10, sho: 0.06, pas: 0.20, dri: 0.12, def: 0.28, phy: 0.24 },
+};
+
+export function computeOvr(stats: PlayerCardStats, pos: CardPosition): number {
+  const w = OVR_WEIGHTS[pos];
+  return Math.min(99, Math.max(40, Math.round(stats.pac * w.pac + stats.sho * w.sho + stats.pas * w.pas + stats.dri * w.dri + stats.def * w.def + stats.phy * w.phy)));
+}
+
+/** Blends peer ratings with a light position-based prior (weight 2) so a single outlier vote cannot tank a card. */
+export function computeCardStats(pos: CardPosition, ratings: PlayerCardStats[]): { stats: PlayerCardStats; ovr: number } {
+  const base = BASE_STATS[pos];
+  if (ratings.length === 0) return { stats: { ...base }, ovr: computeOvr(base, pos) };
+  const prior = 2;
+  const total = ratings.length + prior;
+  const blend = (k: keyof PlayerCardStats) => Math.round((base[k] * prior + ratings.reduce((s, r) => s + r[k], 0)) / total);
+  const stats: PlayerCardStats = { pac: blend("pac"), sho: blend("sho"), pas: blend("pas"), dri: blend("dri"), def: blend("def"), phy: blend("phy") };
+  return { stats, ovr: computeOvr(stats, pos) };
+}
+
+

@@ -71,10 +71,14 @@ export function PeoplePage() {
           ) : (
             <ul className="flex flex-col divide-y divide-line rounded-lg border border-line bg-surface px-4" data-testid="people-list">
               {list.map((p, i) => (
-                <Stagger key={p.userId} i={i} className="flex min-h-16 items-center gap-3 py-2">
+                <Stagger key={p.userId} i={i} className="flex min-h-16 flex-wrap items-center gap-3 py-2.5 sm:flex-nowrap sm:py-2">
                   <Avatar name={p.displayName} size={44} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-base font-medium text-ink">{p.displayName}</p>
+                    <p className="truncate text-base font-medium text-ink">
+                      <Link to="/play/players/$id" params={{ id: p.userId }} className="underline-offset-4 hover:text-brand hover:underline">
+                        {p.displayName}
+                      </Link>
+                    </p>
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
                       {p.areaLabel && <span>{p.areaLabel}</span>}
                       <span className="tabular-nums">
@@ -85,9 +89,14 @@ export function PeoplePage() {
                       ))}
                     </p>
                   </div>
-                  <Button size="sm" variant="secondary" iconStart={<EnvelopeSimple size={16} />} onClick={() => setInvite(p)} data-testid="invite-person">
-                    {t("v2.people.invite")}
-                  </Button>
+                  <div className="flex basis-full items-center justify-end gap-1.5 sm:basis-auto sm:shrink-0">
+                    <Link to="/play/players/$id" params={{ id: p.userId }} className={buttonClass({ variant: "ghost", size: "sm" })} data-testid={`view-player-card-${p.userId}`}>
+                      {t("v2.card.viewCard")}
+                    </Link>
+                    <Button size="sm" variant="secondary" iconStart={<EnvelopeSimple size={16} />} onClick={() => setInvite(p)} data-testid="invite-person">
+                      {t("v2.people.invite")}
+                    </Button>
+                  </div>
                 </Stagger>
               ))}
             </ul>

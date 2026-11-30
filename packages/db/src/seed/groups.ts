@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { eq, inArray, sql } from "drizzle-orm";
 import { addDays, localDateOf, parseTime, round3, zonedWallToUtc } from "@pw/contracts";
 import type { Tx } from "../client.ts";
-import { gamePlayers, games, groupJoinRequests, groupMembers, groups, pitchFields, pitches, playerProfiles } from "../schema/index.ts";
+import { gamePlayers, games, groupJoinRequests, groupMembers, groups, pitchFields, pitches, playerProfiles, playerRatings } from "../schema/index.ts";
 
 type Pos = "GK" | "DF" | "MF" | "FW" | "ANY";
 type GroupsFile = {
@@ -55,13 +55,40 @@ export const demoGroupInviteCode = (inviteCode: (key: string) => string, key: st
 export async function seedGroupsGames(tx: Tx, ctx: GroupSeedCtx): Promise<Record<string, number>> {
   const F = loadGroupsFile(ctx.dir);
   const { now, uid } = ctx;
-  const count: Record<string, number> = { groups: 0, groupMembers: 0, groupJoinRequests: 0, games: 0, gamePlayers: 0, playerProfiles: 0 };
+  const count: Record<string, number> = { groups: 0, groupMembers: 0, groupJoinRequests: 0, games: 0, gamePlayers: 0, playerProfiles: 0, playerRatings: 0 };
   const minutesAgo = (m: number) => new Date(now.getTime() - m * 60e3);
 
   // ── play profiles ──────────────────────────────────────────────────────
+  const profileKeys = Object.keys(F.profiles);
   for (const [key, [positions, level]] of Object.entries(F.profiles)) {
-    await tx.insert(playerProfiles).values({ userId: uid(key), preferredPositions: positions, selfLevel: level, updatedAt: minutesAgo(600) });
+    const pos = positions[0] ?? "MF";
+    const goalsBase = pos === "FW" ? 9 : pos === "MF" ? 5 : pos === "DF" ? 2 : 0;
+    const goalsScored = goalsBase + (ctx.hash32(`goals:${key}`) % 7);
+    await tx.insert(playerProfiles).values({ userId: uid(key), preferredPositions: positions, selfLevel: level, goalsScored, updatedAt: minutesAgo(600) });
     count.playerProfiles!++;
+  }
+
+  // ── sample peer ratings so demo FIFA cards look varied & alive ─────────
+  for (let i = 0; i < profileKeys.length; i++) {
+    const targetKey = profileKeys[i]!;
+    const raterKey = profileKeys[(i + 1) % profileKeys.length]!;
+    if (targetKey === raterKey) continue;
+    const h = ctx.hash32(`rating:${targetKey}`);
+    const stat = (shift: number, base: number) => Math.min(95, Math.max(55, base + (((h >>> shift) & 15) - 4)));
+    await tx
+      .insert(playerRatings)
+      .values({
+        targetUserId: uid(targetKey),
+        raterUserId: uid(raterKey),
+        pac: stat(0, 74),
+        sho: stat(4, 73),
+        pas: stat(8, 75),
+        dri: stat(12, 74),
+        def: stat(16, 66),
+        phy: stat(20, 72),
+      })
+      .onConflictDoNothing();
+    count.playerRatings!++;
   }
 
   // ── groups ─────────────────────────────────────────────────────────────

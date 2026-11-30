@@ -148,7 +148,34 @@ export const playerProfiles = pgTable(
     userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
     preferredPositions: positionHint("preferred_positions").array().notNull().default(sql`'{}'::position_hint[]`),
     selfLevel: smallint("self_level"),
+    goalsScored: integer("goals_scored").notNull().default(0),
     updatedAt: ts("updated_at").notNull().defaultNow(),
   },
   (t) => [check("player_profiles_level_ck", sql`${t.selfLevel} is null or ${t.selfLevel} between 1 and 5`)],
+);
+
+/** Peer post-match ratings for a player's 6 FIFA-style attributes (40..99). One rating per (rater, target, game). */
+export const playerRatings = pgTable(
+  "player_ratings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    targetUserId: uuid("target_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    raterUserId: uuid("rater_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    gameId: uuid("game_id").references(() => games.id, { onDelete: "cascade" }),
+    pac: smallint("pac").notNull(),
+    sho: smallint("sho").notNull(),
+    pas: smallint("pas").notNull(),
+    dri: smallint("dri").notNull(),
+    def: smallint("def").notNull(),
+    phy: smallint("phy").notNull(),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("player_ratings_target_idx").on(t.targetUserId),
+    check("player_ratings_not_self_ck", sql`${t.targetUserId} <> ${t.raterUserId}`),
+    check(
+      "player_ratings_range_ck",
+      sql`${t.pac} between 40 and 99 and ${t.sho} between 40 and 99 and ${t.pas} between 40 and 99 and ${t.dri} between 40 and 99 and ${t.def} between 40 and 99 and ${t.phy} between 40 and 99`,
+    ),
+  ],
 );

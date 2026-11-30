@@ -18,6 +18,7 @@ import {
   LanguageSwitcher,
   LoadingState,
   SectionTitle,
+  Skeleton,
   ThemeToggle,
   toast,
   Toggle,
@@ -30,6 +31,8 @@ import { Page, useDocumentTitle } from "../../shell/Page.tsx";
 import { useLocaleChange } from "../../shell/TopBar.tsx";
 import { FollowingPanel } from "../following/pages.tsx";
 import { ViewPrefsForm } from "../matches/PrefsForm.tsx";
+import { usePlayerCard } from "../play/games-api.ts";
+import { PlayerCard } from "../play/PlayerCard.tsx";
 
 function errorText(t: (k: string) => string, e: unknown): string | null {
   if (!e) return null;
@@ -298,6 +301,8 @@ export function YouPage() {
           </Button>
         </Card>
 
+        <YourCardPreview userId={me.id} />
+
         <div className="grid gap-4 desk:grid-cols-2">
           <section>
             <SectionTitle>{t("you.groupsTitle")}</SectionTitle>
@@ -390,3 +395,54 @@ export function YouPage() {
 
 /** v1 export name. */
 export const SettingsPage = YouPage;
+
+function YourCardPreview({ userId }: { userId: string }) {
+  const { t } = useTranslation(["common", "play"]);
+  const q = usePlayerCard(userId);
+  if (!q.isLoading && (q.isError || !q.data)) return null;
+  return (
+    <section>
+      <SectionTitle
+        action={
+          <Link to="/play/players/$id" params={{ id: userId }} className={buttonClass({ variant: "secondary", size: "sm" })} data-testid="you-view-card">
+            {t("play:v2.card.viewCard")}
+          </Link>
+        }
+      >
+        {t("play:v2.card.yourCard")}
+      </SectionTitle>
+      <Card className="flex flex-col items-center gap-5 p-5 sm:flex-row sm:items-center desk:p-6">
+        {q.isLoading ? (
+          <Skeleton className="aspect-[3/4.2] w-full max-w-[196px]" rounded="lg" />
+        ) : q.data ? (
+          <>
+            <Link to="/play/players/$id" params={{ id: userId }} className="shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-focus">
+              <PlayerCard card={q.data} compact />
+            </Link>
+            <div className="flex min-w-0 flex-1 flex-col gap-3 text-center sm:text-start">
+              <p className="text-sm text-ink-muted">
+                {q.data.ratingsCount > 0
+                  ? t("play:v2.card.basedOnRatings", { count: q.data.ratingsCount })
+                  : t("play:v2.card.noRatingsYet")}
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 sm:justify-start">
+                <div>
+                  <span className="block text-xs text-ink-muted">{t("play:v2.card.career.gamesPlayed")}</span>
+                  <span dir="ltr" className="font-score text-2xl font-bold tabular-nums text-ink">{q.data.gamesPlayed}</span>
+                </div>
+                <div>
+                  <span className="block text-xs text-ink-muted">{t("play:v2.card.career.ratingsReceived")}</span>
+                  <span dir="ltr" className="font-score text-2xl font-bold tabular-nums text-ink">{q.data.ratingsCount}</span>
+                </div>
+                <div>
+                  <span className="block text-xs text-ink-muted">{t("play:v2.card.career.groups")}</span>
+                  <span dir="ltr" className="font-score text-2xl font-bold tabular-nums text-ink">{q.data.groupsCount}</span>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : null}
+      </Card>
+    </section>
+  );
+}

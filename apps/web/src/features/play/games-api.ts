@@ -5,7 +5,8 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { useTranslation } from "react-i18next";
 import {
   EVENT_TYPES, type CreateGameBody, type GameDetail, type GameFormat, type GameLevel, type GamePlayerDTO, type GameSummary, type GroupDetail,
-  type GroupInviteDTO, type GroupSummary, type PersonNearbyDTO, type PersonSearchDTO, type PlayProfileDTO, type PositionHint, type SplitTeamsDTO,
+  type GroupInviteDTO, type GroupSummary, type PersonNearbyDTO, type PersonSearchDTO, type PlayerCardDTO, type PlayProfileDTO, type PositionHint,
+  type RatePlayerBody, type SplitTeamsDTO,
 } from "@pw/contracts";
 import { toast } from "@pw/ui";
 import { ApiError, del, get, patch, post, put, qs } from "../../lib/api.ts";
@@ -25,6 +26,7 @@ export const gk = {
   peopleNearby: (a: Area, r: number, pos?: string) => ["play", "people", "nearby", a.lat, a.lng, r, pos ?? ""] as const,
   peopleSearch: (q: string) => ["play", "people", "search", q] as const,
   profile: ["play", "people", "profile"] as const,
+  card: (userId: string) => ["play", "card", userId] as const,
 };
 
 const LIVE = { refetchOnWindowFocus: true, staleTime: 5_000, refetchInterval: 30_000 } as const;
@@ -92,6 +94,30 @@ export const usePeopleNearby = (a: Area | null, radiusKm: number, position?: Pos
 export const usePeopleSearch = (q: string) =>
   useQuery({ queryKey: gk.peopleSearch(q), queryFn: () => get<PersonSearchDTO[]>(`/people/search${qs({ q, limit: 8 })}`), enabled: q.trim().length >= 2, staleTime: 10_000 });
 export const usePlayProfile = (enabled: boolean) => useQuery({ queryKey: gk.profile, queryFn: () => get<PlayProfileDTO>("/people/me/profile"), enabled });
+export const usePlayerCard = (userId: string, enabled = true) =>
+  useQuery({
+    queryKey: gk.card(userId),
+    queryFn: () => get<PlayerCardDTO>(`/people/${userId}/card`),
+    enabled: !!userId && enabled,
+    staleTime: 15_000,
+    refetchOnWindowFocus: true,
+    retry: (count, err) => !(err instanceof ApiError && (err.status === 404 || err.status === 400)) && count < 2,
+  });
+
+export function useRatePlayer(userId: string) {
+  const qc = useQueryClient();
+  const { t } = useTranslation("play");
+  const errorText = useErrorText();
+  return useMutation({
+    mutationFn: (b: RatePlayerBody) => post<PlayerCardDTO>(`/people/${userId}/ratings`, b),
+    onSuccess: (card) => {
+      qc.setQueryData(gk.card(userId), card);
+      void qc.invalidateQueries({ queryKey: ["play", "card", userId] });
+      toast.success(t("v2.card.ratingSaved"), { testId: "toast" });
+    },
+    onError: (e) => toast.error(errorText(e), { testId: "toast" }),
+  });
+}
 
 // ── mutations ───────────────────────────────────────────────────────────────
 export function useErrorText() {

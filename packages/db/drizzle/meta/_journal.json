@@ -29,6 +29,13 @@
       "when": 1796007670314,
       "tag": "0003_v2_match_sources",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796021000000,
+      "tag": "0004_player_ratings",
+      "breakpoints": true
     }
   ]
 }

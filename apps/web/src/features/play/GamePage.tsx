@@ -187,7 +187,9 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
                         {i + 1}
                       </span>
                       <Avatar name={p.displayName} size={36} />
-                      <span className="flex-1 truncate text-base text-ink">{p.displayName}</span>
+                      <Link to="/play/players/$id" params={{ id: p.userId }} className="flex-1 truncate text-base text-ink underline-offset-4 hover:text-brand hover:underline">
+                        {p.displayName}
+                      </Link>
                       {g.canManage && <RemoveButton g={g} p={p} />}
                     </li>
                   ))}
@@ -329,7 +331,9 @@ function PlayerRowV2({ g, p }: { g: GameDetail; p: GamePlayerDTO }) {
       <Avatar name={p.displayName} size={40} />
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-2 truncate text-base font-medium text-ink">
-          {p.displayName}
+          <Link to="/play/players/$id" params={{ id: p.userId }} className="truncate underline-offset-4 hover:text-brand hover:underline">
+            {p.displayName}
+          </Link>
           {p.isOrganizer && (
             <span className="inline-flex items-center text-warning" title={t("v2.game.organizer")}>
               <Crown aria-label={t("v2.game.organizer")} size={16} weight="fill" />
