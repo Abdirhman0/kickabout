@@ -937,7 +937,8 @@
         "goalsScored": "Goals scored",
         "goalsSoon": "Match goal logging coming soon",
         "ratingsReceived": "Peer ratings",
-        "groups": "Groups"
+        "groups": "Groups",
+        "matchRating": "Match rating"
       },
       "attributesTitle": "Attribute breakdown",
       "basedOnRatings_one": "Based on {{count}} peer rating",
@@ -961,7 +962,36 @@
       "viewCard": "View card",
       "yourCard": "Your player card",
       "rateTeammates": "Rate players",
-      "recentGames": "Recent games"
+      "recentGames": "Recent games",
+      "cardLabel": "{{name}}, overall {{ovr}}",
+      "matchRatingShort": "match rating",
+      "mr": {
+        "title": "Match rating",
+        "lead": "From post-game ratings: 20% the player's own, 80% his teammates'.",
+        "yours": "Your rating",
+        "self": "Self-rating",
+        "team": "Team rating",
+        "final": "Final",
+        "empty": "No rated games yet.",
+        "emptySelf": "Play a game and rate it to see your rating here.",
+        "games_one": "From {{count}} rated game",
+        "games_other": "From {{count}} rated games"
+      }
+    },
+    "ratings": {
+      "title": "Rate this game",
+      "lead": "Rate yourself and your teammates from 1 to 10. Your self-rating counts 20%, your teammates' 80%.",
+      "leadViewer": "Players who took part are rating each other.",
+      "closed": "Ratings for this game are closed.",
+      "you": "you",
+      "selfLabel": "self",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "noneYet": "No ratings yet",
+      "sliderLabel": "Rating for {{name}}",
+      "rate": "Rate",
+      "update": "Update",
+      "saved": "Rating saved"
     }
   }
 }

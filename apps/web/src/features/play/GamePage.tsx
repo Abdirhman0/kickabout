@@ -10,6 +10,7 @@ import i18n from "../../lib/i18n.ts";
 import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
+import { GameRatings } from "./GameRatings.tsx";
 import { gameApi, useAction, useGame, useJoinLeave, usePeopleSearch, usePlayLive } from "./games-api.ts";
 import { costText, DateStub, longDay, Perforation, PositionTag, ShareBlock, TypeBadge, vtName } from "./ui.tsx";
 import { zonedWallToUtc } from "@pw/contracts";
@@ -149,6 +150,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
             <div className="mt-4">{me ? <JoinBlock g={g} meId={me.id} /> : <LoginToJoin id={g.id} />}</div>
           </Card>
 
+          <GameRatings gameId={g.id} />
           <ExtrasZone surface="gamePage" gameId={g.id} />
 
           <section aria-labelledby="players-h">

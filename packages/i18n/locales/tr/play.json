@@ -937,7 +937,8 @@
         "goalsScored": "Atılan gol",
         "goalsSoon": "Maç golü kaydı yakında",
         "ratingsReceived": "Oyuncu puanları",
-        "groups": "Gruplar"
+        "groups": "Gruplar",
+        "matchRating": "Maç puanı"
       },
       "attributesTitle": "Özellik dağılımı",
       "basedOnRatings_one": "{{count}} oyuncu değerlendirmesine göre",
@@ -961,7 +962,36 @@
       "viewCard": "Kartı gör",
       "yourCard": "Oyuncu kartın",
       "rateTeammates": "Oyuncuları puanla",
-      "recentGames": "Son maçlar"
+      "recentGames": "Son maçlar",
+      "cardLabel": "{{name}}, genel {{ovr}}",
+      "matchRatingShort": "maç puanı",
+      "mr": {
+        "title": "Maç puanı",
+        "lead": "Maç sonrası puanlardan: %20 oyuncunun kendisi, %80 takım arkadaşları.",
+        "yours": "Senin puanın",
+        "self": "Kendi puanı",
+        "team": "Takım puanı",
+        "final": "Sonuç",
+        "empty": "Henüz puanlanmış maç yok.",
+        "emptySelf": "Bir maç oyna ve puanla, puanın burada görünsün.",
+        "games_one": "{{count}} puanlanmış maçtan",
+        "games_other": "{{count}} puanlanmış maçtan"
+      }
+    },
+    "ratings": {
+      "title": "Bu maçı puanla",
+      "lead": "Kendini ve takım arkadaşlarını 1–10 arası puanla. Kendi puanın %20, takım arkadaşlarınınki %80 sayılır.",
+      "leadViewer": "Maça katılan oyuncular birbirini puanlıyor.",
+      "closed": "Bu maçın puanlaması kapandı.",
+      "you": "sen",
+      "selfLabel": "kendi",
+      "votes_one": "{{count}} oy",
+      "votes_other": "{{count}} oy",
+      "noneYet": "Henüz puan yok",
+      "sliderLabel": "{{name}} için puan",
+      "rate": "Puanla",
+      "update": "Güncelle",
+      "saved": "Puan kaydedildi"
     }
   }
 }

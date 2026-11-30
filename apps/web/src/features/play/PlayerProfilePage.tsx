@@ -165,14 +165,33 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <StatTile label={t("v2.card.career.gamesPlayed")} value={data.gamesPlayed} />
-              <StatTile
-                label={t("v2.card.career.goalsScored")}
-                value={data.goalsScored}
-                hint={t("v2.card.career.goalsSoon")}
-              />
+              <StatTile label={t("v2.card.career.matchRating")} value={data.matchRating.average != null ? data.matchRating.average.toFixed(1) : "–"} />
               <StatTile label={t("v2.card.career.ratingsReceived")} value={data.ratingsCount} />
               <StatTile label={t("v2.card.career.groups")} value={data.groupsCount} />
             </div>
+          </Card>
+
+          {/* Match rating: self vs teammates (20% / 80%) */}
+          <Card className="p-5" data-testid="match-rating-card">
+            <h2 className="text-xl font-semibold text-ink">{t("v2.card.mr.title")}</h2>
+            <p className="mt-1 text-sm text-ink-muted">{t("v2.card.mr.lead")}</p>
+            {data.matchRating.games === 0 ? (
+              <p className="mt-4 text-sm text-ink-muted">{isSelf ? t("v2.card.mr.emptySelf") : t("v2.card.mr.empty")}</p>
+            ) : (
+              <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+                {[
+                  { label: isSelf ? t("v2.card.mr.yours") : t("v2.card.mr.self"), value: data.matchRating.selfAverage, testId: "mr-self" },
+                  { label: t("v2.card.mr.team"), value: data.matchRating.teamAverage, testId: "mr-team" },
+                  { label: t("v2.card.mr.final"), value: data.matchRating.average, testId: "mr-final" },
+                ].map((x) => (
+                  <div key={x.testId} className="rounded-xl bg-surface-2 p-3" data-testid={x.testId}>
+                    <div className="font-display text-3xl font-bold tabular-nums text-ink">{x.value != null ? x.value.toFixed(1) : "–"}</div>
+                    <div className="text-xs text-ink-muted">{x.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {data.matchRating.games > 0 && <p className="mt-2 text-xs text-ink-muted">{t("v2.card.mr.games", { count: data.matchRating.games })}</p>}
           </Card>
 
           {/* Attribute Breakdown Card */}
@@ -255,7 +274,7 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
   );
 }
 
-function StatTile({ label, value, hint }: { label: string; value: number; hint?: string }) {
+function StatTile({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-2 px-3.5 py-3">
       <span className="text-xs font-medium text-ink-muted">{label}</span>
