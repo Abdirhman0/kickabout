@@ -28,6 +28,8 @@ import { useFirstRun } from "../../lib/firstRun.ts";
 import { useTheme } from "../../lib/theme.ts";
 import { Page, useDocumentTitle } from "../../shell/Page.tsx";
 import { useLocaleChange } from "../../shell/TopBar.tsx";
+import { FollowingPanel } from "../following/pages.tsx";
+import { ViewPrefsForm } from "../matches/PrefsForm.tsx";
 
 function errorText(t: (k: string) => string, e: unknown): string | null {
   if (!e) return null;
@@ -230,6 +232,9 @@ export function YouPage() {
           options={LOCALES.map((l) => ({ code: l, label: t(`locale.${l}`) }))}
         />
       </SettingsGroup>
+      <SettingsGroup title={t("matches:prefs.title")} text={t("matches:prefs.settingsText")}>
+        <ViewPrefsForm idPrefix="settings-views" />
+      </SettingsGroup>
       <SettingsGroup title={t("settings.area")} text={t("settings.areaText")}>
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex flex-1 items-center gap-2 text-base text-ink">
@@ -311,17 +316,13 @@ export function YouPage() {
           </section>
           <section>
             <SectionTitle>{t("you.followingTitle")}</SectionTitle>
-            <Card className="h-[calc(100%-2.5rem)] p-5">
-              <EmptyState
-                className="py-0"
-                icon={<Heart size={24} weight="duotone" />}
-                text={t("you.followingText")}
-                action={
-                  <Link to="/following" className={buttonClass({ variant: "secondary", size: "sm" })}>
-                    {t("you.followingAction")}
-                  </Link>
-                }
-              />
+            <Card className="flex h-[calc(100%-2.5rem)] flex-col gap-4 p-5">
+              {/* v2 Matches UI: followed teams/leagues + push opt-in (features/following) */}
+              <FollowingPanel next="/you" />
+              <Link to="/matches" search={{ view: "mine" }} className={buttonClass({ variant: "secondary", size: "sm" })}>
+                <Heart aria-hidden size={18} />
+                {t("you.followingAction")}
+              </Link>
             </Card>
           </section>
         </div>

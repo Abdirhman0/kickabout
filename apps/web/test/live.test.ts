@@ -19,7 +19,7 @@ import {
   lodForHeight,
   prioritize,
 } from "../src/features/live/globe/lod.ts";
-import { mergeDetail, resolveView } from "../src/features/live/api.ts";
+import { mergeDetail } from "../src/features/live/api.ts";
 import { formationRows, pairStats } from "../src/features/live/drawer/tabs.tsx";
 import { pulseMarkers } from "../src/features/live/drawer/PulseTab.tsx";
 import { fetchBlock, fmtCountdown, msUntilReset } from "../src/features/dev/DevPanel.tsx";
@@ -237,12 +237,6 @@ describe("globe helpers (§11.2)", () => {
 });
 
 describe("drawer + views", () => {
-  it("resolves the globe/list view: URL > localStorage > prefs > globe", () => {
-    expect(resolveView("list", "globe", true)).toBe("list");
-    expect(resolveView(undefined, "list", true)).toBe("list");
-    expect(resolveView(undefined, null, false)).toBe("list");
-    expect(resolveView(undefined, "junk", undefined)).toBe("globe");
-  });
 
   it("merges fixture.updated deltas without duplicating events", () => {
     const base = {

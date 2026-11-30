@@ -28,7 +28,9 @@
       "ankara": "Ankara",
       "istanbul": "İstanbul",
       "kuwaitCity": "Kuveyt"
-    }
+    },
+    "region": "Küre üzerinde maçlar",
+    "summary": "Kürede {{count}} maç, {{live}} canlı. Liste görünümleri aynı maçları gösterir."
   },
   "list": {
     "empty": "Şu anda maç yok"

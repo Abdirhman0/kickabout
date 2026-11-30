@@ -1,6 +1,5 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   EVENT_TYPES,
   type EventEnvelope,
@@ -11,8 +10,7 @@ import {
   type GoalPayload,
 } from "@pw/contracts";
 import { del, get, post } from "../../lib/api.ts";
-import { useAuthActions, useMe } from "../../lib/auth.ts";
-import { safeStorage } from "../../lib/storage.ts";
+import { useMe } from "../../lib/auth.ts";
 import { realtime, SeqTracker } from "../../lib/ws.ts";
 
 export const liveKeys = {
@@ -118,34 +116,3 @@ export function isFollowing(
   return !!list?.some((f) => f.entityType === entityType && f.entityId === entityId);
 }
 
-// ── globe on/off (§11.2): URL `view` → localStorage → me.prefs.globe → globe ─────────────
-const VIEW_KEY = "pw.live.view";
-export type LiveView = "globe" | "list";
-
-export function resolveView(
-  urlView: LiveView | undefined,
-  stored: string | null,
-  prefGlobe: boolean | undefined,
-): LiveView {
-  if (urlView) return urlView;
-  if (stored === "globe" || stored === "list") return stored;
-  if (prefGlobe === false) return "list";
-  return "globe";
-}
-
-export function useLiveView(): [LiveView, (v: LiveView) => void] {
-  const search = useSearch({ from: "/matches" });
-  const navigate = useNavigate({ from: "/matches" });
-  const { data: me } = useMe();
-  const { update } = useAuthActions();
-  const view = resolveView(search.view, safeStorage.get(VIEW_KEY), me?.prefs.globe);
-  const setView = useCallback(
-    (v: LiveView) => {
-      safeStorage.set(VIEW_KEY, v);
-      if (me && me.prefs.globe !== (v === "globe")) update.mutate({ prefs: { globe: v === "globe" } });
-      void navigate({ search: (s) => ({ ...s, view: v }), replace: true });
-    },
-    [me, navigate, update],
-  );
-  return [view, setView];
-}

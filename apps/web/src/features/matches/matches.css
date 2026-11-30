@@ -1,0 +1,53 @@
+/* Match row: stacked on phones (teams on two lines, scores at the inline end), one symmetric line on desktop
+   (home · score · away). Grid areas keep one DOM for both, and flip automatically in RTL. */
+.mx-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "st home hs"
+    "st away as";
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  align-items: center;
+}
+.mx-row > .mx-st { grid-area: st; }
+.mx-row > .mx-home { grid-area: home; }
+.mx-row > .mx-away { grid-area: away; }
+.mx-row > .mx-hs { grid-area: hs; }
+.mx-row > .mx-as { grid-area: as; }
+.mx-row > .mx-dash,
+.mx-row > .mx-meta { display: none; }
+
+@media (min-width: 769px) {
+  .mx-row:not(.mx-card) {
+    grid-template-columns: 4rem minmax(0, 1fr) 2.25rem 0.75rem 2.25rem minmax(0, 1fr) minmax(0, 9rem);
+    grid-template-areas: "st home hs dash as away meta";
+    column-gap: 0.5rem;
+  }
+  .mx-row:not(.mx-card) > .mx-home { flex-direction: row-reverse; text-align: end; }
+  .mx-row:not(.mx-card) > .mx-hs { justify-content: flex-end; }
+  .mx-row:not(.mx-card) > .mx-as { justify-content: flex-start; }
+  .mx-row:not(.mx-card) > .mx-dash { display: block; grid-area: dash; }
+  .mx-row:not(.mx-card) > .mx-meta { display: flex; grid-area: meta; }
+}
+
+/* goal "tick": the scoring side's number gets a short warm wash; reduced motion → no wash, the digit still changes */
+@keyframes mx-goal {
+  0% { background-color: var(--warning-soft); }
+  70% { background-color: var(--warning-soft); }
+  100% { background-color: transparent; }
+}
+.mx-goal { animation: mx-goal 3s var(--motion-out, ease-out) both; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .mx-goal { animation: none; background-color: var(--warning-soft); }
+}
+
+/* Timeline "now" line */
+.mx-now::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--live);
+}

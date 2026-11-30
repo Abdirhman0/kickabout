@@ -82,13 +82,15 @@ const ownerRoute = createRoute({ getParentRoute: parent, path: "/owner", compone
 const ownerSectionRoute = createRoute({ getParentRoute: parent, path: "/owner/pitches/$id/$section", component: lazyRouteComponent(() => import("./features/owner/pages.tsx"), "OwnerPitchPage") });
 
 // ── Matches (pro football) ───────────────────────────────────────────────────
-/** `view`: list | globe today (Phase C adds competition | timeline | mine); `date`: YYYY-MM-DD; `fixture`: open drawer. */
+/** `view`: competition | timeline | mine | globe (v1 "list" → competition; absent = the user's primary view); `date`: YYYY-MM-DD; `fixture`: open sheet. */
+type MatchesView = "competition" | "timeline" | "mine" | "globe";
 export const matchesSearch = parser((s) => {
-  const view = s.view === "globe" || s.view === "list" ? s.view : undefined;
+  const v = s.view === "list" ? "competition" : s.view;
+  const view = v === "competition" || v === "timeline" || v === "mine" || v === "globe" ? (v as MatchesView) : undefined;
   const f = str(s.fixture);
   const d = str(s.date);
   return clean({ view, fixture: f && UUID.test(f) ? f : undefined, date: d && DAY.test(d) ? d : undefined }) as {
-    view?: "globe" | "list";
+    view?: MatchesView;
     fixture?: string;
     date?: string;
   };
@@ -99,14 +101,15 @@ const matchesRoute = createRoute({
   getParentRoute: parent,
   path: "/matches",
   validateSearch: (s: Record<string, unknown>) => matchesSearch.parse(s),
-  component: lazyRouteComponent(() => import("./features/live/pages.tsx"), "LivePage"),
+  component: lazyRouteComponent(() => import("./features/matches/MatchesPage.tsx"), "MatchesPage"),
 });
 const matchRoute = createRoute({
   getParentRoute: parent,
   path: "/matches/$id",
   beforeLoad: ({ params }) => {
-    throw redirect({ to: "/matches", search: UUID.test(params.id) ? { fixture: params.id } : {} });
+    if (!UUID.test(params.id)) throw redirect({ to: "/matches" });
   },
+  component: lazyRouteComponent(() => import("./features/matches/MatchesPage.tsx"), "MatchRoutePage"),
 });
 const liveRoute = createRoute({
   getParentRoute: parent,
@@ -116,7 +119,8 @@ const liveRoute = createRoute({
     throw redirect({ to: "/matches", search, replace: true });
   },
 });
-const followingRoute = createRoute({ getParentRoute: parent, path: "/following", component: lazyRouteComponent(() => import("./features/following/pages.tsx"), "FollowingPage") });
+// Following moved into Matches → "My matches" (and the You tab)
+const followingRoute = createRoute({ getParentRoute: parent, path: "/following", beforeLoad: () => { throw redirect({ to: "/matches", search: { view: "mine" }, replace: true }); } });
 
 // ── Discover ─────────────────────────────────────────────────────────────────
 /** `from` / `to`: player or club uuids; `hops`: max chain length 1–8 (default 6, dropped from the URL). */

@@ -70,7 +70,7 @@ function signalGoal(g: GoalPayload, source: string) {
     tone: "goal",
     title: i18n.t(source === "replay" ? "notify:goal.titleReplay" : "notify:goal.title", vars),
     body: i18n.t("notify:goal.body", vars),
-    href: `/live?fixture=${g.fixtureId}`,
+    href: `/matches/${g.fixtureId}`,
   });
 }
 
@@ -86,7 +86,12 @@ async function refetchOne(id: string) {
 
 async function poll() {
   try {
-    const list = await get<FixtureSummary[]>("/fixtures/live");
+    // v2 keeps replay rows out of the default list (`replay=1` returns only them); v1 ignores the flag → merged by id
+    const [real, replay] = await Promise.all([
+      get<FixtureSummary[]>("/fixtures/live"),
+      get<FixtureSummary[]>("/fixtures/live?replay=1").catch(() => [] as FixtureSummary[]),
+    ]);
+    const list = [...new Map([...real, ...replay].map((f) => [f.id, f])).values()];
     replaceAll(fromList(list, tracker), { status: realtime.status === "open" ? "realtime" : "polling" });
   } catch {
     useLive.setState({ loaded: true, status: realtime.status === "open" ? "realtime" : "offline" });

@@ -1,0 +1,75 @@
+{
+  "title": "Matches",
+  "liveNow_one": "live now",
+  "liveNow_other": "live now",
+  "state": { "error": "Matches couldn't load. Check your connection and try again." },
+  "view": {
+    "label": "View",
+    "competition": "By competition",
+    "timeline": "Timeline",
+    "mine": "My matches",
+    "globe": "Globe"
+  },
+  "prefs": {
+    "title": "Match views",
+    "primary": "Main view",
+    "secondary": "Second view",
+    "hint": "Matches opens on the main view. The second one is a tap away in the view switch.",
+    "settingsText": "Choose how Matches opens and which view sits one tap away."
+  },
+  "date": {
+    "label": "Day",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "pick": "Pick a day"
+  },
+  "filter": {
+    "label": "Competitions",
+    "all": "All competitions",
+    "some_one": "{{count}} competition",
+    "some_other": "{{count}} competitions",
+    "search": "Find a competition",
+    "none": "No competition matches that name",
+    "clear": "Clear filters",
+    "liveOnly": "Live only"
+  },
+  "search": {
+    "label": "Search teams and competitions",
+    "placeholder": "Search teams or competitions",
+    "clear": "Clear search"
+  },
+  "empty": {
+    "filtered": "No matches fit these filters.",
+    "day": "No matches on this day yet.",
+    "tomorrow": "See tomorrow"
+  },
+  "mine": {
+    "following": "You follow",
+    "noneToday": "None of the teams or competitions you follow play on this day. Pin a competition or follow a team from any match."
+  },
+  "row": {
+    "label": "{{home}} {{score}} {{away}}, {{status}}",
+    "liveAt": "live, {{clock}}",
+    "kickoffAt": "kicks off at {{time}}",
+    "followed": "Followed"
+  },
+  "group": {
+    "live_one": "{{count}} live",
+    "live_other": "{{count}} live",
+    "count_one": "{{count}} match",
+    "count_other": "{{count}} matches",
+    "pin": "Pin {{name}} to the top",
+    "unpin": "Unpin {{name}}"
+  },
+  "timeline": {
+    "now": "Now, {{time}}",
+    "nowShort": "Now"
+  },
+  "detail": {
+    "title": "Match",
+    "h2h": "Head-to-head",
+    "openPage": "Open full match page",
+    "back": "All matches"
+  }
+}

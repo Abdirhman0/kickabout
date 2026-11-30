@@ -1,0 +1,75 @@
+{
+  "title": "Maçlar",
+  "liveNow_one": "şu an canlı",
+  "liveNow_other": "şu an canlı",
+  "state": { "error": "Maçlar yüklenemedi. Bağlantını kontrol edip tekrar dene." },
+  "view": {
+    "label": "Görünüm",
+    "competition": "Turnuvaya göre",
+    "timeline": "Zaman çizelgesi",
+    "mine": "Maçlarım",
+    "globe": "Küre"
+  },
+  "prefs": {
+    "title": "Maç görünümleri",
+    "primary": "Ana görünüm",
+    "secondary": "İkinci görünüm",
+    "hint": "Maçlar ana görünümle açılır. İkincisi görünüm düğmesinde bir dokunuş uzakta.",
+    "settingsText": "Maçlar sayfasının nasıl açılacağını ve hangi görünümün bir dokunuş uzakta olacağını seç."
+  },
+  "date": {
+    "label": "Gün",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "tomorrow": "Yarın",
+    "pick": "Gün seç"
+  },
+  "filter": {
+    "label": "Turnuvalar",
+    "all": "Tüm turnuvalar",
+    "some_one": "{{count}} turnuva",
+    "some_other": "{{count}} turnuva",
+    "search": "Turnuva bul",
+    "none": "Bu adla eşleşen turnuva yok",
+    "clear": "Filtreleri temizle",
+    "liveOnly": "Sadece canlı"
+  },
+  "search": {
+    "label": "Takım ve turnuva ara",
+    "placeholder": "Takım veya turnuva ara",
+    "clear": "Aramayı temizle"
+  },
+  "empty": {
+    "filtered": "Bu filtrelere uyan maç yok.",
+    "day": "Bu gün için henüz maç yok.",
+    "tomorrow": "Yarına bak"
+  },
+  "mine": {
+    "following": "Takip ettiklerin",
+    "noneToday": "Takip ettiğin takım veya turnuvaların bu gün maçı yok. Bir turnuvayı sabitle ya da herhangi bir maçtan takım takip et."
+  },
+  "row": {
+    "label": "{{home}} {{score}} {{away}}, {{status}}",
+    "liveAt": "canlı, {{clock}}",
+    "kickoffAt": "başlama saati {{time}}",
+    "followed": "Takip ediliyor"
+  },
+  "group": {
+    "live_one": "{{count}} canlı",
+    "live_other": "{{count}} canlı",
+    "count_one": "{{count}} maç",
+    "count_other": "{{count}} maç",
+    "pin": "{{name}} turnuvasını üste sabitle",
+    "unpin": "{{name}} sabitlemesini kaldır"
+  },
+  "timeline": {
+    "now": "Şimdi, {{time}}",
+    "nowShort": "Şimdi"
+  },
+  "detail": {
+    "title": "Maç",
+    "h2h": "Aralarındaki maçlar",
+    "openPage": "Maç sayfasını aç",
+    "back": "Tüm maçlar"
+  }
+}
