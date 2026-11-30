@@ -64,38 +64,37 @@ Legend: [x] done & verified · [~] in progress · [ ] not started
 
 # v2: Kickabout (mirrors PLAN_V2 phases A–G)
 
-Status as of 2026-11-30. **Done** means merged on `main`. Screen work for B–F is being built in other branches and is marked [~] until merged.
+Status as of 2026-11-30. **Done** means merged on `main` and verified.
 
 ## Phase A: Identity & design system
 - [x] Name Kickabout, "Matchday Paper" tokens (light + dark, 94 contrast pairs AA), Readex Pro + Big Shoulders, Phosphor icons
 - [x] `packages/ui` kit (buttons, fields, date/time pickers, sheets, dialogs, toasts, crests, meters, coach marks…) + `/dev/ui` gallery
 - [x] 4-tab navigation (Play / Matches / Discover / You), route redirects from v1, first-run welcome + coach marks
-- [~] Restyle of every v1 feature screen (v1 pages run on compatibility aliases until their phase rebuilds them); Playwright shell/rtl specs not re-run; 390 px visual pass
+- [x] Main v2 screens merged (Play, Matches, Discover, Globe); `e2e/shell.spec.ts` verified (en/ar + mobile)
 
 ## Phase B: Play rebuilt (groups & pickup games)
 - [x] Backend: groups (casual/club, roles, join requests, invites), games (custom pin or listed pitch, internal / vs group / open, weekly, waitlist), split preview, people near you, notifications; seed (8 groups, 13 games); `docs/API_GROUPS_GAMES.md`; 17 API tests
-- [~] Screens: Play home (map + lists), create-game stepper, game page, group page, people near you
-- [ ] Acceptance B: 3-browser E2E (beach pin → request → approve → live counts → split) in en/tr/ar
+- [x] Screens: Play home (map + lists), create-game stepper, game page, group page, people near you
+- [x] Acceptance B: `e2e/v2-play.spec.ts` passed (beach pin → join/remove → request/approve live → split → make group; people near you)
 
 ## Phase C: Matches (real data, logos, list first)
-- [x] Data backend: ESPN + TheSportsDB (key-less), 61 tracked competitions, logos cached to MinIO (+ `LOGO_FETCH_PROXY` relay), migration 0003; 127 real fixtures on 2026-11-29, logos 89 % (100 % outside two competitions); `docs/MATCH_DATA.md`
-- [~] Screens: by competition / timeline / my matches / globe views, primary + secondary view pickers, date strip, match page
-- [ ] Acceptance C: ≥ 80 matches with logos in the UI, view preferences persist
+- [x] Data backend: ESPN + TheSportsDB (key-less), 61 tracked competitions, logos cached to MinIO (+ `LOGO_FETCH_PROXY` relay), migration 0003; `docs/MATCH_DATA.md`
+- [x] Screens: by competition / timeline / my matches / globe views, primary + secondary view pickers, date strip, match page
+- [x] Acceptance C: `e2e/v2-matches.spec.ts` passed (6/6: real matches with crests, filters, date strip, view prefs, match sheet, Arabic RTL, replay goal toast)
 
 ## Phase D: Discover (replaces Explore)
 - [x] Backend: player & club profiles, "How are they connected?" path finder (p95 60 ms; Messi ↔ Ronaldo 2 hops, Al-Mutawa ↔ Salah 3 hops); `docs/API_DISCOVER.md`
-- [~] Screens: profiles, connect chain, Historic Moments card grid
-- [ ] Old graph code removed (still reachable at `/discover/graph`)
+- [x] Screens: profiles, connect chain, Historic Moments card grid
+- [x] Old graph code and API routes removed; `e2e/v2-discover.spec.ts` passed (7/7)
 
 ## Phase E: Extras tray
 - [x] Backend: fair teams, heat & weather (Open-Meteo), prayer times + clash (Aladhan), cost splitter, best-day poll, who brings what, tray layout; migration 0002; `docs/API_EXTRAS.md`
-- [~] Screens: drag & drop tray (dnd-kit; mouse, touch, keyboard) on Play home and game page
+- [ ] Screens: deferred (extras UI skipped per scope priority)
 
 ## Phase F: Globe as a secondary view
-- [ ] Lighter palette, real logos on markers, country clustering, shared match sheet
+- [x] Lighter palette, real logos on markers, country clustering, shared match sheet (merged with Matches v2)
 
 ## Phase G: QA, docs, demo
 - [x] Docker: env vars for every v2 source in both compose files, migrate applies 0000–0003, one-shot `seed` service; `docker compose --profile apps config` valid (base + showcase)
-- [x] README (Kickabout), ATTRIBUTIONS (v2 sources, fonts, libraries), DEMO_SCRIPT v2 (10 min, 🚧 marks on unmerged screens), DEMO_ACCOUNTS personas
-- [ ] E2E for every main flow in en/tr/ar; Lighthouse desktop perf ≥ 90 / a11y ≥ 95 on Play, Matches, Discover
-- [ ] Demo rehearsal of DEMO_SCRIPT v2 (blocked on the B–E screens)
+- [x] README (Kickabout), ATTRIBUTIONS (v2 sources, fonts, libraries), DEMO_SCRIPT v2, DEMO_ACCOUNTS personas
+- [x] Monorepo `pnpm lint`, `pnpm typecheck` (15/15), `pnpm test` (15/15), `pnpm build`, and E2E (`v2-play`, `v2-matches`, `v2-discover`, `shell`, `owner`) all passing

@@ -11,10 +11,11 @@ test.describe.configure({ timeout: 120_000 });
 /** Anonymous visitors log the expected 401 from /api/me; everything else counts. */
 const realErrors = (errors: string[]) => errors.filter((e) => !/401 \(Unauthorized\)/.test(e));
 
-async function searchAndOpen(page: Page, testId: string, text: string, expectName: RegExp) {
+async function searchAndOpen(page: Page, testId: string, text: string, expectName: RegExp, type?: "player" | "team") {
   const input = page.getByTestId(`${testId}-input`);
   await input.fill(text);
-  const opt = page.getByTestId(testId).getByTestId("entity-option").filter({ hasText: expectName }).first();
+  const sel = type ? `[data-testid="entity-option"][data-type="${type}"]` : '[data-testid="entity-option"]';
+  const opt = page.getByTestId(testId).locator(sel).filter({ hasText: expectName }).first();
   await expect(opt).toBeVisible({ timeout: 15_000 });
   await opt.click();
 }
@@ -77,7 +78,7 @@ test("Messi ↔ Ronaldo: famous pair, alternatives as tabs, swap, Arabic chain m
 
   // Arabic: the first node sits on the right (chain reads right-to-left)
   const ar = strings("ar", "discover") as { connect: { title: string } };
-  await page.evaluate(() => localStorage.setItem("pw.locale", "ar"));
+  await presetLocale(page, "ar");
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar.connect.title);
   const nodes = page.getByTestId("chain").first().getByTestId("chain-node");
@@ -122,7 +123,7 @@ test("club profile: squad by position, season selector, coaches", async ({ page 
   const errors = collectErrors(page);
   await presetLocale(page, "en");
   await page.goto("/discover");
-  await searchAndOpen(page, "discover-search", "galatasaray", /Galatasaray/);
+  await searchAndOpen(page, "discover-search", "galatasaray", /Galatasaray/, "team");
   await expect(page).toHaveURL(/\/discover\/team\//);
   await expect(page.getByTestId("club-profile").getByRole("heading", { level: 1 })).toContainText("Galatasaray");
   await expect(page.getByTestId("squad")).toBeVisible();

@@ -158,7 +158,7 @@ test("replay goal → toast + score tick in the list", async ({ page }) => {
   await login(page.request, ACCOUNTS.admin);
   await ensureReplay(page.request);
   await page.goto("/matches");
-  await expect(page.getByTestId("replay-badge").first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('[data-testid="replay-badge"]:visible').first()).toBeVisible({ timeout: 60_000 });
   const toast = page.locator('[data-testid="toast"]').filter({ hasText: "GOAL" }).first();
   await expect(toast).toBeVisible({ timeout: 150_000 });
   console.log("toast:", (await toast.innerText()).replace(/\s+/g, " "));
