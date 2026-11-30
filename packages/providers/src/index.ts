@@ -18,6 +18,9 @@ export * from "./historical.ts";
 export * from "./devstatus.ts";
 export * from "./replay-runs.ts";
 export { fetchMedia, type FetchLike, type ProviderName } from "./http/hosts.ts";
+export * from "./http/openmeteo.ts";
+export * from "./http/aladhan.ts";
+export { localDate, roundCoord, tzOffsetMs, zonedToUtc, type KeylessClientOpts } from "./http/cached.ts";
 
 /**
  * Recommended tracked leagues (API-Football league ids, from the plan's list — VERIFY coverage once a key exists):
