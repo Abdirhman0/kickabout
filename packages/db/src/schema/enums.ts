@@ -23,7 +23,7 @@ export const teamSide = pgEnum("team_side", ["home", "away", "none"]);
 export const simClipStatus = pgEnum("sim_clip_status", ["queued", "processing", "ready", "failed"]);
 
 export const userLocale = pgEnum("user_locale", ["en", "tr", "ar"]);
-export const userRole = pgEnum("user_role", ["player", "owner", "admin"]);
+export const userRole = pgEnum("user_role", ["player", "coach", "owner", "admin"]);
 export const followEntityType = pgEnum("follow_entity_type", ["team", "league", "player", "fixture"]);
 
 export const matchFormat = pgEnum("match_format", ["F5", "F6", "F7", "F8", "F11"]);

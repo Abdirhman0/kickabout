@@ -110,3 +110,15 @@ Re-seed with `docker compose --profile apps run --rm seed` (from `infra/`) or `p
    **Confirm**. Both leaders' match cards switch to *Confirmed* (WS push, or ≤ 20 s polling fallback).
 4. Owner Console → Analytics: occupancy heatmap, KWD revenue (3 decimals), no-show rate, missed demand, top teams.
 5. Switch the UI to العربية to show the fully mirrored layout with Saturday week start and Fri–Sat weekend.
+
+## Roles (hierarchy)
+
+**Admin** can do everything (passes every role check, manages every group/game/pitch) > **Owner** (own pitches) / **Coach** (organizer powers in the groups they belong to; can't delete a group or transfer ownership) > **Captain / Vice-captain** (group organizer / co-organizer) > **Player**.
+
+| Email | Role | Groups |
+|---|---|---|
+| `coach.kuwait@demo.local` | coach | all Kuwait demo groups |
+| `coach.ankara@demo.local` | coach | all Ankara demo groups |
+| `coach.london@demo.local` | coach | all London demo groups |
+
+**Your own admin account** is not a demo account: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters) in the environment (`.env` locally, or the API service's variables on the host) and run `pnpm db:seed`. It survives demo re-seeds. `ADMIN_RESET_PASSWORD=true` resets the password on the next seed.

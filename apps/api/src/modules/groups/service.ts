@@ -1,4 +1,5 @@
 // Group helpers shared by the groups and games modules (v2 Phase B).
+import { globalRole } from "../../lib/roles.ts";
 import { randomInt } from "node:crypto";
 import { and, asc, eq, gte, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import {
@@ -68,6 +69,10 @@ export async function groupRoleOf(db: DbOrTx, groupId: string, userId: string): 
 export async function requireGroupOrganizer(db: DbOrTx, groupId: string, userId: string, ownerOnly = false): Promise<GroupRole> {
   const role = await groupRoleOf(db, groupId, userId);
   if (role === "organizer" || (!ownerOnly && role === "co_organizer")) return role;
+  // hierarchy: admin manages every group; a coach manages the groups they belong to (not owner-only actions)
+  const account = await globalRole(db, userId);
+  if (account === "admin") return "organizer";
+  if (account === "coach" && role && !ownerOnly) return "co_organizer";
   throw err("NOT_ORGANIZER", ownerOnly ? "Only the group organizer can do this" : "Only organizers can do this");
 }
 

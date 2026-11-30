@@ -6,7 +6,7 @@ import type { Db } from "./client.ts";
 export type SessionUser = {
   id: string;
   email: string;
-  role: "player" | "owner" | "admin";
+  role: "player" | "coach" | "owner" | "admin";
   locale: "en" | "tr" | "ar";
   displayName: string;
   isDemo: boolean;

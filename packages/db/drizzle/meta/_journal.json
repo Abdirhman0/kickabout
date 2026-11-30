@@ -36,6 +36,13 @@
       "when": 1796021000000,
       "tag": "0004_player_ratings",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796052672719,
+      "tag": "0005_coach_role",
+      "breakpoints": true
     }
   ]
 }

@@ -29,6 +29,10 @@ x-node-env: &node-env
   WIKIDATA_USER_AGENT: "${WIKIDATA_USER_AGENT:-PitchWorldShowcase/1.0 (contact: demo@example.com)}"
   DEV_TOOLS: ${DEV_TOOLS:-true}
   DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-pass-2026}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  ADMIN_NAME: ${ADMIN_NAME:-}
+  ADMIN_RESET_PASSWORD: ${ADMIN_RESET_PASSWORD:-false}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
   USE_REAL_CRESTS: ${USE_REAL_CRESTS:-true}
   LOG_LEVEL: ${LOG_LEVEL:-info}

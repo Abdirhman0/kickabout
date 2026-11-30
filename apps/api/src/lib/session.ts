@@ -47,6 +47,6 @@ export function requireUser(req: FastifyRequest): SessionUser {
 
 export function requireRole(req: FastifyRequest, ...roles: Role[]): SessionUser {
   const u = requireUser(req);
-  if (!roles.includes(u.role)) throw err("FORBIDDEN", "Insufficient role");
+  if (u.role !== "admin" && !roles.includes(u.role)) throw err("FORBIDDEN", "Insufficient role"); // admin passes every role gate
   return u;
 }

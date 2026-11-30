@@ -2,7 +2,8 @@ import { z } from "zod";
 
 export const Locale = z.enum(["en", "tr", "ar"]);
 export type Locale = z.infer<typeof Locale>;
-export const Role = z.enum(["player", "owner", "admin"]);
+/** Account hierarchy: admin (everything) > owner (own pitches) / coach (groups they belong to) > player. */
+export const Role = z.enum(["player", "coach", "owner", "admin"]);
 export type Role = z.infer<typeof Role>;
 
 export const RegisterBody = z.object({

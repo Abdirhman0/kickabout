@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createDb, databaseUrl } from "../client.ts";
 import { ensureDatabase, migrateUp } from "../migrate.ts";
 import { seedDemo } from "./seed.ts";
+import { ensureOperatorAdmin, seedDemoCoaches } from "./accounts.ts";
 
 /** Loads the repo-root .env without overriding variables that are already set. */
 function loadEnv() {
@@ -34,7 +35,9 @@ await migrateUp(url);
 const { db, close } = createDb(url, { max: 2 });
 try {
   const t0 = Date.now();
-  const summary = await seedDemo(db, { password });
+  const summary = await seedDemo(db, { password }) as Record<string, number>;
+  summary.coaches = await seedDemoCoaches(db, password);
+  summary.operatorAdmin = (await ensureOperatorAdmin(db)) ? 1 : 0;
   console.log(`seed ok in ${Date.now() - t0} ms → ${new URL(url).pathname.slice(1)}`);
   console.table(summary);
 } finally {

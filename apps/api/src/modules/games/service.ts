@@ -1,4 +1,5 @@
 // Game helpers (v2 Phase B): summaries/detail DTOs, join rules, waitlist promotion, audiences.
+import { globalRole } from "../../lib/roles.ts";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import {
   err, localDateOf, localTimeOf, roundDistanceKm, type GameDetail, type GamePlayerDTO, type GamePlayerStatus, type GameSummary,
@@ -29,7 +30,10 @@ export async function loadGame(db: DbOrTx, id: string, lock = false): Promise<Ga
 /** Organizer of the game, or organizer/co-organizer of its group. */
 export async function canManageGame(db: DbOrTx, g: GameRow, userId: string): Promise<boolean> {
   if (g.organizerUserId === userId) return true;
+  const account = await globalRole(db, userId);
+  if (account === "admin") return true; // admin manages every game
   if (!g.groupId) return false;
+  if (account === "coach" && (await db.select({ r: groupMembers.role }).from(groupMembers).where(and(eq(groupMembers.groupId, g.groupId), eq(groupMembers.userId, userId)))).length) return true;
   const [m] = await db
     .select({ role: groupMembers.role })
     .from(groupMembers)
