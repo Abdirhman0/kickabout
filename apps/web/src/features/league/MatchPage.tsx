@@ -1,11 +1,14 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "@phosphor-icons/react";
-import { EmptyState, TeamCrest } from "@pw/ui";
+import { EmptyState, Tabs, TeamCrest } from "@pw/ui";
+import { EventsTimeline } from "./EventsTimeline.tsx";
+import { HighlightsCard } from "./HighlightsCard.tsx";
+import { LineupsTab } from "./LineupsTab.tsx";
 import { intlLocale } from "../../lib/i18n.ts";
 import { dateText, kickoffText, teamById, useLeague } from "./data.ts";
 
-/** League match page — header now; Details + Lineups tabs arrive in step 4. */
+/** League match page: header + Details (highlights, goals timeline) | Lineups (pitch, ratings, subs). */
 export function LeagueMatchPage() {
   const { t } = useTranslation("league");
   const { id } = useParams({ strict: false }) as { id: string };
@@ -39,6 +42,28 @@ export function LeagueMatchPage() {
           {side(away)}
         </div>
       </header>
+      {m.status === "finished" ? (
+        <Tabs
+          label={t("match")}
+          defaultValue="details"
+          items={[
+            {
+              value: "details",
+              label: t("tabs.details"),
+              "data-testid": "match-tab-details",
+              content: (
+                <div className="flex flex-col gap-4">
+                  <HighlightsCard match={m} title={`${home.name} ${m.homeScore}–${m.awayScore} ${away.name}`} />
+                  <EventsTimeline match={m} />
+                </div>
+              ),
+            },
+            { value: "lineups", label: t("tabs.lineups"), "data-testid": "match-tab-lineups", content: <LineupsTab match={m} /> },
+          ]}
+        />
+      ) : (
+        <p className="rounded-2xl border border-line bg-surface p-5 text-center text-sm text-ink-muted">{t("notStarted")}</p>
+      )}
     </div>
   );
 }

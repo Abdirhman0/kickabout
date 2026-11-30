@@ -12,7 +12,9 @@
   "tabs": {
     "matches": "المباريات",
     "standings": "الترتيب",
-    "stats": "الإحصائيات"
+    "stats": "الإحصائيات",
+    "details": "التفاصيل",
+    "lineups": "التشكيلة"
   },
   "table": {
     "team": "الفريق",
@@ -69,5 +71,32 @@
   "teams_two": "فريقان",
   "teams_few": "{{count}} فرق",
   "teams_many": "{{count}} فريقًا",
-  "teams_zero": "لا فرق"
+  "teams_zero": "لا فرق",
+  "match": "المباراة",
+  "notStarted": "تظهر التفاصيل والتشكيلات بعد صافرة النهاية.",
+  "details": {
+    "highlights": "الملخص",
+    "playHighlights": "تشغيل الملخص",
+    "noHighlights": "لم يُرفع ملخص بعد",
+    "goal": "هدف",
+    "penalty": "ركلة جزاء",
+    "ownGoal": "هدف عكسي",
+    "og": "عكسي",
+    "assist": "صناعة",
+    "halfTime": "بين الشوطين",
+    "fullTime": "نهاية المباراة",
+    "noGoals": "لا أهداف في هذه المباراة"
+  },
+  "lineups": {
+    "team": "الفريق",
+    "pitchLabel": "تشكيلة {{team}}، {{formation}}",
+    "subs": "البدلاء",
+    "for": "بدلًا من",
+    "cameOn": "دخل في الدقيقة {{minute}}",
+    "subbedOff": "خرج في الدقيقة {{minute}}",
+    "captain": "القائد",
+    "rating": "التقييم {{value}}",
+    "self": "ذاتي",
+    "none": "لا توجد تشكيلة لهذا الفريق."
+  }
 }

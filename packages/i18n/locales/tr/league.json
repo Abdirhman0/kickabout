@@ -9,14 +9,41 @@
   "upcoming": "Yaklaşan",
   "backToLeague": "Lige dön",
   "matchNotFound": "Bu maçı bulamadık.",
-  "tabs": { "matches": "Maçlar", "standings": "Puan durumu", "stats": "İstatistikler" },
-  "table": {
-    "team": "Takım", "played": "O", "playedLong": "Oynanan", "won": "G", "drawn": "B", "lost": "M",
-    "goalDiff": "AV", "goalDiffLong": "Averaj", "points": "P", "form": "Form"
+  "tabs": {
+    "matches": "Maçlar",
+    "standings": "Puan durumu",
+    "stats": "İstatistikler",
+    "details": "Detaylar",
+    "lineups": "Kadrolar"
   },
-  "form": { "W": "Galibiyet", "D": "Beraberlik", "L": "Mağlubiyet" },
-  "formShort": { "W": "G", "D": "B", "L": "M" },
-  "positions": { "GK": "Kaleci", "DEF": "Defans", "MID": "Orta saha", "FWD": "Forvet" },
+  "table": {
+    "team": "Takım",
+    "played": "O",
+    "playedLong": "Oynanan",
+    "won": "G",
+    "drawn": "B",
+    "lost": "M",
+    "goalDiff": "AV",
+    "goalDiffLong": "Averaj",
+    "points": "P",
+    "form": "Form"
+  },
+  "form": {
+    "W": "Galibiyet",
+    "D": "Beraberlik",
+    "L": "Mağlubiyet"
+  },
+  "formShort": {
+    "W": "G",
+    "D": "B",
+    "L": "M"
+  },
+  "positions": {
+    "GK": "Kaleci",
+    "DEF": "Defans",
+    "MID": "Orta saha",
+    "FWD": "Forvet"
+  },
   "stats": {
     "scorers": "Gol krallığı",
     "assists": "Asist krallığı",
@@ -28,5 +55,32 @@
     "scorersCount_other": "{{count}} gol",
     "assistsCount_one": "{{count}} asist",
     "assistsCount_other": "{{count}} asist"
+  },
+  "match": "Maç",
+  "notStarted": "Detaylar ve kadrolar maç bitince görünür.",
+  "details": {
+    "highlights": "Özet",
+    "playHighlights": "Özeti oynat",
+    "noHighlights": "Henüz özet yüklenmedi",
+    "goal": "Gol",
+    "penalty": "Penaltı",
+    "ownGoal": "Kendi kalesine",
+    "og": "KK",
+    "assist": "Asist",
+    "halfTime": "Devre arası",
+    "fullTime": "Maç sonu",
+    "noGoals": "Bu maçta gol yok"
+  },
+  "lineups": {
+    "team": "Takım",
+    "pitchLabel": "{{team}} kadrosu, {{formation}}",
+    "subs": "Yedekler",
+    "for": "yerine:",
+    "cameOn": "{{minute}}. dakikada girdi",
+    "subbedOff": "{{minute}}. dakikada çıktı",
+    "captain": "kaptan",
+    "rating": "puan {{value}}",
+    "self": "kendi",
+    "none": "Bu takımın kadrosu yok."
   }
 }

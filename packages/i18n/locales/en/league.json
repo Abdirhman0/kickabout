@@ -9,14 +9,41 @@
   "upcoming": "Upcoming",
   "backToLeague": "Back to the league",
   "matchNotFound": "We couldn't find this match.",
-  "tabs": { "matches": "Matches", "standings": "Standings", "stats": "Stats" },
-  "table": {
-    "team": "Team", "played": "P", "playedLong": "Played", "won": "W", "drawn": "D", "lost": "L",
-    "goalDiff": "GD", "goalDiffLong": "Goal difference", "points": "Pts", "form": "Form"
+  "tabs": {
+    "matches": "Matches",
+    "standings": "Standings",
+    "stats": "Stats",
+    "details": "Details",
+    "lineups": "Line-ups"
   },
-  "form": { "W": "Win", "D": "Draw", "L": "Loss" },
-  "formShort": { "W": "W", "D": "D", "L": "L" },
-  "positions": { "GK": "Goalkeeper", "DEF": "Defender", "MID": "Midfielder", "FWD": "Forward" },
+  "table": {
+    "team": "Team",
+    "played": "P",
+    "playedLong": "Played",
+    "won": "W",
+    "drawn": "D",
+    "lost": "L",
+    "goalDiff": "GD",
+    "goalDiffLong": "Goal difference",
+    "points": "Pts",
+    "form": "Form"
+  },
+  "form": {
+    "W": "Win",
+    "D": "Draw",
+    "L": "Loss"
+  },
+  "formShort": {
+    "W": "W",
+    "D": "D",
+    "L": "L"
+  },
+  "positions": {
+    "GK": "Goalkeeper",
+    "DEF": "Defender",
+    "MID": "Midfielder",
+    "FWD": "Forward"
+  },
   "stats": {
     "scorers": "Top scorers",
     "assists": "Top assists",
@@ -28,5 +55,32 @@
     "scorersCount_other": "{{count}} goals",
     "assistsCount_one": "{{count}} assist",
     "assistsCount_other": "{{count}} assists"
+  },
+  "match": "Match",
+  "notStarted": "Details and line-ups appear after the final whistle.",
+  "details": {
+    "highlights": "Highlights",
+    "playHighlights": "Play highlights",
+    "noHighlights": "No highlights uploaded yet",
+    "goal": "Goal",
+    "penalty": "Penalty",
+    "ownGoal": "Own goal",
+    "og": "OG",
+    "assist": "Assist",
+    "halfTime": "Half-time",
+    "fullTime": "Full-time",
+    "noGoals": "No goals in this match"
+  },
+  "lineups": {
+    "team": "Team",
+    "pitchLabel": "{{team}} line-up, {{formation}}",
+    "subs": "Substitutes",
+    "for": "for",
+    "cameOn": "Came on in minute {{minute}}",
+    "subbedOff": "subbed off in minute {{minute}}",
+    "captain": "captain",
+    "rating": "rating {{value}}",
+    "self": "self",
+    "none": "No line-up for this team."
   }
 }
