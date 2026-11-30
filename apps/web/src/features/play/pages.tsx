@@ -403,7 +403,7 @@ function Dashboard() {
   );
 }
 
-export function PlayHomePage() {
+export function ClubPage() {
   const { t } = useTranslation("play");
   return (
     <Gate>

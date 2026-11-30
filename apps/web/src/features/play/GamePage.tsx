@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, LayoutGroup, m } from "motion/react";
-import { ArrowLeft, Check, Crown, Map as MapIcon, NotePencil, Prohibit, ShuffleAngular, Trash, UserMinus, UserPlus, UsersThree, X } from "@phosphor-icons/react";
+import { ArrowLeft, Check, Crown, MapTrifold as MapIcon, NotePencil, Prohibit, ShuffleAngular, Trash, UserMinus, UserPlus, UsersThree, X } from "@phosphor-icons/react";
 import type { GameDetail, GamePlayerDTO, GameSummary, SplitTeamsDTO } from "@pw/contracts";
 import { Avatar, Badge, Button, buttonClass, Card, cx, DatePicker, Dialog, EmptyState, ErrorState, Field, Input, ProgressMeter, Skeleton, Textarea, TimePicker, Toggle } from "@pw/ui";
 import i18n from "../../lib/i18n.ts";
