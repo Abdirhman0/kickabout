@@ -5,7 +5,7 @@ import { cx, GeneratedCrest, initials, KIT_COLOURS } from "@pw/ui";
 const STAT_KEYS: (keyof PlayerCardStats)[] = ["pac", "sho", "pas", "dri", "def", "phy"];
 
 const SHIELD_CLIP =
-  "polygon(12% 3.5%, 50% 0%, 88% 3.5%, 100% 9%, 100% 77%, 88% 85%, 50% 100%, 12% 85%, 0% 77%, 0% 9%)";
+  "polygon(10% 3%, 50% 0%, 90% 3%, 100% 7.5%, 100% 86%, 84% 92%, 50% 100%, 16% 92%, 0% 86%, 0% 7.5%)";
 
 /**
  * FIFA Ultimate Team-style shield card styled to Kickabout's Matchday Paper aesthetic:
@@ -29,8 +29,8 @@ export function PlayerCard({
     <div
       data-testid="player-card"
       className={cx(
-        "relative w-full select-none aspect-[3/4.2]",
-        compact ? "max-w-[196px]" : "max-w-[270px]",
+        "relative w-full select-none aspect-[3/4.35]",
+        compact ? "max-w-[212px]" : "max-w-[276px]",
         "drop-shadow-[0_14px_28px_rgba(22,24,26,0.22)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.55)]",
         className,
       )}
@@ -61,7 +61,7 @@ export function PlayerCard({
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
           <polygon
-            points="12,3.5 50,0 88,3.5 100,9 100,77 88,85 50,100 12,85 0,77 0,9"
+            points="10,3 50,0 90,3 100,7.5 100,86 84,92 50,100 16,92 0,86 0,7.5"
             fill="none"
             stroke="#8B6B23"
             strokeOpacity="0.45"
@@ -69,7 +69,7 @@ export function PlayerCard({
             vectorEffect="non-scaling-stroke"
           />
           <polygon
-            points="12.9,4.8 50,1.5 87.1,4.8 98.5,9.9 98.5,76.3 87.1,84 50,98.5 12.9,84 1.5,76.3 1.5,9.9"
+            points="11,4.3 50,1.5 89,4.3 98.4,8.4 98.4,85.2 83.2,90.8 50,98.4 16.8,90.8 1.6,85.2 1.6,8.4"
             fill="none"
             stroke="#0F5B3A"
             strokeOpacity="0.4"
@@ -81,7 +81,7 @@ export function PlayerCard({
         {/* Card content */}
         <div
           dir="ltr"
-          className={cx("relative z-10 flex h-full flex-col", compact ? "px-4 pt-5 pb-6" : "px-6 pt-7 pb-8")}
+          className={cx("relative z-10 flex h-full flex-col", compact ? "px-3.5 pt-4 pb-6" : "px-5 pt-6 pb-8")}
         >
           {/* Top row: OVR + Position (left) & Player Monogram Avatar (right/center) */}
           <div className={cx("flex items-center justify-between gap-2", compact ? "pt-0.5" : "pt-1")}>
@@ -91,7 +91,7 @@ export function PlayerCard({
                 data-testid="card-ovr"
                 className={cx(
                   "font-score font-extrabold leading-none tabular-nums text-[#16181A]",
-                  compact ? "text-4xl" : "text-5xl",
+                  compact ? "text-3xl" : "text-5xl",
                 )}
               >
                 {card.ovr}
@@ -111,7 +111,7 @@ export function PlayerCard({
                 aria-hidden
                 className={cx(
                   "absolute rounded-full border border-[#0F5B3A]/20 bg-[#0F5B3A]/8",
-                  compact ? "size-[62px]" : "size-[86px]",
+                  compact ? "size-[54px]" : "size-[82px]",
                 )}
               />
               <span
@@ -119,7 +119,7 @@ export function PlayerCard({
                 aria-label={card.displayName}
                 className={cx(
                   "relative inline-flex shrink-0 items-center justify-center rounded-full font-display font-extrabold tracking-wide shadow-sm ring-2 ring-[#0F5B3A]/65 rtl:tracking-normal",
-                  compact ? "size-[54px] text-2xl" : "size-[74px] text-3xl",
+                  compact ? "size-[46px] text-xl" : "size-[70px] text-3xl",
                 )}
                 style={{ backgroundColor: kitBg, color: kitFg }}
               >
@@ -129,12 +129,12 @@ export function PlayerCard({
           </div>
 
           {/* Middle banner: Name with hairline dividers */}
-          <div className={cx("flex flex-col", compact ? "my-1.5" : "my-2.5")}>
+          <div className={cx("flex flex-col", compact ? "my-1.5" : "my-2")}>
             <span aria-hidden className="h-px w-full bg-[#0F5B3A]/30" />
             <p
               className={cx(
-                "line-clamp-2 text-center font-sans font-bold leading-snug text-[#16181A]",
-                compact ? "py-0.5 text-sm" : "py-1 text-lg",
+                "line-clamp-1 text-center font-sans font-bold leading-snug text-[#16181A]",
+                compact ? "py-0.5 text-xs" : "py-1 text-base",
               )}
               title={card.displayName}
             >
@@ -144,13 +144,13 @@ export function PlayerCard({
           </div>
 
           {/* 6-Stat Grid */}
-          <div className={cx("grid grid-cols-3 text-center", compact ? "gap-x-1.5 gap-y-1" : "gap-x-2 gap-y-1.5")}>
+          <div className={cx("grid grid-cols-3 text-center", compact ? "gap-x-1 gap-y-1" : "gap-x-2 gap-y-1.5")}>
             {STAT_KEYS.map((k) => (
               <div key={k} className="flex flex-col items-center">
                 <span
                   className={cx(
                     "font-sans font-semibold uppercase tracking-wider text-[#0F5B3A] rtl:tracking-normal",
-                    compact ? "text-[9px]" : "text-[11px]",
+                    compact ? "text-[9px] leading-tight" : "text-[11px] leading-tight",
                   )}
                 >
                   {t(`v2.card.stats.${k}`)}
@@ -159,7 +159,7 @@ export function PlayerCard({
                   dir="ltr"
                   className={cx(
                     "font-score font-bold leading-none tabular-nums text-[#16181A]",
-                    compact ? "text-lg" : "text-2xl",
+                    compact ? "text-base" : "text-2xl",
                   )}
                 >
                   {card.stats[k]}
@@ -174,14 +174,14 @@ export function PlayerCard({
               <GeneratedCrest
                 seed={card.primaryGroup.crestSeed}
                 code={card.primaryGroup.shortCode}
-                size={compact ? 22 : 28}
+                size={compact ? 20 : 26}
               />
             )}
             {card.areaLabel && (
               <span
                 className={cx(
                   "truncate rounded-full border border-[#0F5B3A]/30 bg-[#0F5B3A]/12 font-sans font-medium text-[#0F5B3A]",
-                  compact ? "max-w-[72px] px-1.5 py-0.5 text-[9px]" : "max-w-[100px] px-2 py-0.5 text-[11px]",
+                  compact ? "max-w-[78px] px-1.5 py-0.5 text-[9px]" : "max-w-[110px] px-2 py-0.5 text-[11px]",
                 )}
               >
                 <bdi>{card.areaLabel}</bdi>
