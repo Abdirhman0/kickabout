@@ -25,11 +25,12 @@ import {
   type Billboard,
   type PointPrimitive,
 } from "cesium";
-import { MapPin } from "lucide-react";
+import { MapPin } from "@phosphor-icons/react";
 import "cesium/Build/Cesium/Widgets/widgets.css";
-import { colors } from "@pw/design-tokens";
 import type { FixtureSummary } from "@pw/contracts";
-import { clockLabel, Crest, cx, LiveDot } from "@pw/ui";
+import { clockLabel, cx, LiveDot, ReplayBadge, TeamCrest } from "@pw/ui";
+import { token } from "../../matches/theme.ts";
+import "../live.css";
 import { usePaletteTargets } from "../../../lib/stores.ts";
 import { markerState, type MarkerState } from "../liveState.ts";
 import { useLive } from "../store.ts";
@@ -59,6 +60,10 @@ const ION_TOKEN = (import.meta.env.VITE_CESIUM_ION_TOKEN as string | undefined) 
 const TILES_URL =
   (import.meta.env.VITE_GLOBE_TILES_URL as string | undefined) ||
   "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}";
+/** Light theme: the same Esri hillshade in its light variant (paper look). */
+const TILES_URL_LIGHT =
+  (import.meta.env.VITE_GLOBE_TILES_URL_LIGHT as string | undefined) ||
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}";
 const TILES_CREDIT =
   (import.meta.env.VITE_GLOBE_TILES_CREDIT as string | undefined) ||
   "Hillshade: Esri, USGS, NGA, NASA, CGIAR, GEBCO, N Robinson, NCEAS, NLS, OS, NMA, Geodatastyrelsen and the GIS User Community";
@@ -74,14 +79,18 @@ export const QUICK_JUMPS = [
 const SPIN_DEG_PER_S = 0.6;
 const SPIN_MS = 40_000;
 
-const COLOR: Record<MarkerState, Color> = {
-  live: Color.fromCssColorString(colors["live"]),
-  upcoming: Color.fromCssColorString(colors["text-lo"]),
-  finished: Color.fromCssColorString(colors["text-md"]).withAlpha(0.4),
-};
-const GOAL = Color.fromCssColorString(colors["goal"]);
-const OUTLINE = Color.fromCssColorString(colors["bg-0"]);
-const FOLLOWED_OUTLINE = Color.fromCssColorString(colors["text-hi"]);
+/** Marker colours from the theme tokens (read when the viewer is created; the page re-creates it on theme change). */
+let COLOR: Record<MarkerState, Color> = { live: Color.RED, upcoming: Color.GRAY, finished: Color.GRAY };
+let GOAL = Color.ORANGE;
+let OUTLINE = Color.WHITE;
+let FOLLOWED_OUTLINE = Color.BLACK;
+function readPalette() {
+  const c = (n: string, f: string) => Color.fromCssColorString(token(n, f));
+  COLOR = { live: c("live", "#CF2238"), upcoming: c("brand", "#0F5B3A"), finished: c("ink-muted", "#5D6166").withAlpha(0.55) };
+  GOAL = c("warning-fill", "#C98A12");
+  OUTLINE = c("surface", "#FFFFFF");
+  FOLLOWED_OUTLINE = c("action", "#C94A22");
+}
 const MARKER_HEIGHT = 200;
 
 /** Radial halo texture, generated once (§11.2). */
@@ -139,7 +148,9 @@ export default function GlobeView({
   followed,
   onOpen,
   onFatal,
+  theme = "light",
 }: {
+  theme?: "light" | "dark";
   fixtures: FixtureSummary[];
   followed: Set<string>;
   onOpen: (id: string) => void;
@@ -174,14 +185,12 @@ export default function GlobeView({
     const el = host.current;
     if (!el) return;
     if (ION_TOKEN) Ion.defaultAccessToken = ION_TOKEN;
+    readPalette();
+    const dark = theme === "dark";
     const viewer = new Viewer(el, {
       baseLayer: ImageryLayer.fromProviderAsync(
         TileMapServiceImageryProvider.fromUrl(buildModuleUrl("Assets/Textures/NaturalEarthII")),
-        {
-          brightness: 0.35,
-          saturation: 0.2,
-          contrast: 1.1,
-        },
+        dark ? { brightness: 0.35, saturation: 0.2, contrast: 1.1 } : { brightness: 1.08, saturation: 0.45, contrast: 0.92, gamma: 1.1 },
       ),
       animation: false,
       baseLayerPicker: false,
@@ -208,16 +217,16 @@ export default function GlobeView({
     if (TILES_URL !== "none") {
       const relief = viewer.imageryLayers.addImageryProvider(
         new UrlTemplateImageryProvider({
-          url: TILES_URL,
+          url: dark ? TILES_URL : TILES_URL_LIGHT,
           maximumLevel: 13,
           credit: new Credit(TILES_CREDIT, false),
         }),
       );
-      relief.alpha = 0.55;
-      relief.brightness = 0.6;
+      relief.alpha = dark ? 0.55 : 0.3;
+      relief.brightness = dark ? 0.6 : 1.1;
     }
     const scene = viewer.scene;
-    const bg = Color.fromCssColorString(colors["bg-0"]);
+    const bg = Color.fromCssColorString(token("bg", dark ? "#121413" : "#F5F2EA"));
     scene.backgroundColor = bg;
     scene.globe.baseColor = bg;
     scene.globe.enableLighting = false; // night side not simulated
@@ -643,7 +652,8 @@ export default function GlobeView({
   const byId = fixtureMap;
   const countryFixtures = country ? fixtures.filter((f) => f.league.countryIso2 === country.iso2) : [];
   return (
-    <div className="absolute inset-0" data-testid="globe">
+    <div className="absolute inset-0" data-testid="globe" role="region" aria-label={t("globe.region")}>
+      <p className="sr-only">{t("globe.summary", { count: fixtures.length, live: fixtures.filter((f) => markerState(f) === "live").length })}</p>
       <div ref={host} className="absolute inset-0" />
       <div className="absolute inset-0 pointer-events-none overflow-hidden" dir="ltr">
         {slots.map((s) => {
@@ -657,7 +667,7 @@ export default function GlobeView({
             if (!c) return null;
             return (
               <div key={s.key} ref={ref} className={base} data-testid="globe-cluster">
-                <span className="-translate-x-1/2 translate-y-2 inline-flex items-center gap-1 h-5 px-1.5 rounded-sm bg-bg-1 border border-line font-mono text-[12px] text-text-md">
+                <span className="-translate-x-1/2 translate-y-2 inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-surface border border-line shadow-sm text-sm font-semibold text-ink tabular-nums">
                   {c.key}
                   {c.live > 0 ? (
                     <>
@@ -683,11 +693,16 @@ export default function GlobeView({
                   type="button"
                   data-testid="globe-mini"
                   onClick={() => api.current?.flyTo(f.id)}
-                  className="pointer-events-auto -translate-x-1/2 translate-y-2.5 inline-flex items-center gap-1 h-5 px-1.5 rounded-sm bg-bg-1 border border-line font-mono text-[12px] text-text-hi whitespace-nowrap hover:border-text-lo"
+                  className="pointer-events-auto -translate-x-1/2 translate-y-2.5 inline-flex items-center gap-1.5 h-8 px-2 rounded-full bg-surface border border-line shadow-sm text-sm font-medium text-ink whitespace-nowrap hover:border-line-strong"
                 >
-                  {f.home.shortName} {f.homeGoals ?? "–"}–{f.awayGoals ?? "–"} {f.away.shortName}
-                  <span className={live ? "text-live" : "text-text-lo"}>
-                    · {clockLabel(f, i18n.language)}
+                  <TeamCrest name={f.home.name} shortName={f.home.shortName} logoUrl={f.home.logoUrl} size={18} />
+                  <span className="font-score font-bold tabular-nums">
+                    {f.homeGoals ?? "–"}–{f.awayGoals ?? "–"}
+                  </span>
+                  <TeamCrest name={f.away.name} shortName={f.away.shortName} logoUrl={f.away.logoUrl} size={18} />
+                  <span className={cx("inline-flex items-center gap-1 tabular-nums", live ? "text-live" : "text-ink-muted")}>
+                    {live && <LiveDot />}
+                    {clockLabel(f, i18n.language)}
                   </span>
                 </button>
               </div>
@@ -698,28 +713,24 @@ export default function GlobeView({
                 type="button"
                 data-testid="globe-card"
                 onClick={() => onOpen(f.id)}
-                className="pointer-events-auto -translate-x-1/2 translate-y-3 w-[208px] flex flex-col gap-1 p-2 rounded-md bg-bg-1 border border-line text-start hover:border-text-lo"
+                className="pointer-events-auto -translate-x-1/2 translate-y-3 w-[224px] flex flex-col gap-1.5 p-3 rounded-lg bg-surface border border-line shadow-md text-start hover:border-line-strong"
               >
-                <span className="flex items-center gap-1.5 font-display uppercase tracking-[0.04em] text-[14px] text-text-hi">
-                  <Crest name={f.home.name} shortName={f.home.shortName} logoUrl={f.home.logoUrl} size={16} />
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  <TeamCrest name={f.home.name} shortName={f.home.shortName} logoUrl={f.home.logoUrl} size={28} />
                   {f.home.shortName}
-                  <span className="font-mono text-[16px] mx-auto tabular-nums">
+                  <span className="font-score text-2xl font-bold mx-auto tabular-nums">
                     {f.homeGoals ?? "–"}–{f.awayGoals ?? "–"}
                   </span>
                   {f.away.shortName}
-                  <Crest name={f.away.name} shortName={f.away.shortName} logoUrl={f.away.logoUrl} size={16} />
+                  <TeamCrest name={f.away.name} shortName={f.away.shortName} logoUrl={f.away.logoUrl} size={28} />
                 </span>
-                <span className="flex items-center gap-1.5 font-mono text-[12px]">
+                <span className="flex items-center gap-1.5 text-sm tabular-nums">
                   {live && <LiveDot />}
-                  <span className={live ? "text-live" : "text-text-md"}>{clockLabel(f, i18n.language)}</span>
-                  {f.source !== "live" && (
-                    <span className="ms-auto text-warn font-display tracking-[0.08em]">
-                      {t("common:replay.badge")}
-                    </span>
-                  )}
+                  <span className={live ? "text-live font-medium" : "text-ink-muted"}>{clockLabel(f, i18n.language)}</span>
+                  {f.source !== "live" && <ReplayBadge label={t("common:replay.badge")} className="ms-auto h-5 px-2 text-[11px]" />}
                 </span>
                 {f.lastEvent && (
-                  <span className={cx("text-[12px] text-text-md truncate")} dir="auto">
+                  <span className="text-xs text-ink-muted truncate" dir="auto">
                     {f.lastEvent}
                   </span>
                 )}
@@ -729,7 +740,7 @@ export default function GlobeView({
         })}
       </div>
       <div
-        className="absolute top-3 end-3 z-10 flex flex-wrap justify-end gap-1.5 max-w-[60%]"
+        className="absolute top-3 end-3 z-10 flex flex-wrap justify-end gap-2 max-w-[70%]"
         role="group"
         aria-label={t("globe.jumpTo")}
       >
@@ -744,28 +755,28 @@ export default function GlobeView({
               setCountry(c ?? null);
               api.current?.jump(q.lat, q.lng, 450_000);
             }}
-            className="inline-flex items-center gap-1 h-7 px-2 rounded-sm border border-line bg-bg-1 text-[13px] text-text-md hover:text-text-hi hover:border-text-lo focus-visible:outline-2 focus-visible:outline-turf"
+            className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-line bg-surface shadow-sm text-sm font-medium text-ink hover:border-line-strong after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']"
           >
-            <MapPin size={14} strokeWidth={1.5} aria-hidden />
+            <MapPin size={16} weight="fill" aria-hidden className="text-action" />
             {t(`globe.city.${q.key}`)}
           </button>
         ))}
       </div>
       {country && (
         <div
-          className="absolute top-12 start-3 z-10 w-[260px] p-3 rounded-md border border-line bg-bg-1 flex flex-col gap-2"
+          className="absolute bottom-3 start-3 z-10 w-[min(300px,calc(100%-24px))] p-4 rounded-lg border border-line bg-surface shadow-md flex flex-col gap-2"
           data-testid="globe-country"
           role="region"
           aria-label={countryName(country, i18n.language)}
         >
           <div className="flex items-center gap-2">
-            <span className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi" dir="auto">
+            <span className="text-base font-semibold text-ink" dir="auto">
               {countryName(country, i18n.language)}
             </span>
-            <span className="font-mono text-[12px] text-text-lo">{country.iso2}</span>
+            <span className="text-sm text-ink-muted">{country.iso2}</span>
             <button
               type="button"
-              className="ms-auto text-[12px] text-text-lo hover:text-text-hi"
+              className="ms-auto -me-2 min-h-11 px-2 text-sm text-ink-muted hover:text-ink"
               onClick={() => {
                 setCountry(null);
                 api.current?.countries.select(null);
@@ -781,7 +792,7 @@ export default function GlobeView({
                   <button
                     type="button"
                     onClick={() => api.current?.flyTo(f.id)}
-                    className="w-full text-start font-mono text-[12px] text-text-md hover:text-text-hi"
+                    className="w-full min-h-9 text-start text-sm tabular-nums text-ink hover:text-brand"
                     dir="ltr"
                   >
                     {f.home.shortName} {f.homeGoals ?? "-"}:{f.awayGoals ?? "-"} {f.away.shortName} ·{" "}
@@ -791,13 +802,13 @@ export default function GlobeView({
               ))}
             </ul>
           ) : (
-            <p className="text-[13px] text-text-md">{t("globe.noMatchesIn")}</p>
+            <p className="text-sm text-ink-muted">{t("globe.noMatchesIn")}</p>
           )}
         </div>
       )}
       <div
         ref={credits}
-        className="pw-globe-credits absolute bottom-1 start-2 text-[10px] text-text-lo [&_a]:text-text-lo"
+        className="pw-globe-credits absolute bottom-1 end-2 text-[10px] text-ink-muted [&_a]:text-ink-muted"
       />
     </div>
   );

@@ -13,7 +13,7 @@ import {
   type Billboard,
   type Scene,
 } from "cesium";
-import { colors } from "@pw/design-tokens";
+import { token } from "../../matches/theme.ts";
 
 /** Compact Natural Earth admin-0 1:50m layer (`public/geo/countries-50m.json`, built by scripts/build-countries.ts). */
 export type Country = {
@@ -40,14 +40,23 @@ export function countryName(c: Pick<Country, "en" | "tr" | "ar">, locale: string
   return locale === "ar" ? c.ar : locale === "tr" ? c.tr : c.en;
 }
 
-const LINE = Color.fromCssColorString(colors["text-lo"]).withAlpha(0.55);
-const LINE_SELECTED = Color.fromCssColorString(colors["turf"]);
-const LABEL = Color.fromCssColorString(colors["text-md"]).withAlpha(0.75);
-const LABEL_ACTIVE = Color.fromCssColorString(colors["text-hi"]);
-const LABEL_SELECTED = Color.fromCssColorString(colors["turf"]);
+// theme-aware (read from the CSS tokens when a layer is created; the globe is re-created on theme change)
+let LINE = Color.GRAY;
+let LINE_SELECTED = Color.GREEN;
+let LABEL = Color.GRAY;
+let LABEL_ACTIVE = Color.BLACK;
+let LABEL_SELECTED = Color.GREEN;
+function readColors() {
+  const c = (n: string, f: string) => Color.fromCssColorString(token(n, f));
+  LINE = c("line-strong", "#8E877A").withAlpha(0.6);
+  LINE_SELECTED = c("brand", "#0F5B3A");
+  LABEL = c("ink-muted", "#5D6166").withAlpha(0.85);
+  LABEL_ACTIVE = c("ink", "#16181A");
+  LABEL_SELECTED = c("brand", "#0F5B3A");
+}
 
 const fontFor = (locale: string) =>
-  `500 28px ${locale === "ar" ? '"IBM Plex Sans Arabic"' : '"IBM Plex Sans"'}, sans-serif`;
+  `500 28px "Readex Pro", ${locale === "ar" ? '"Noto Sans Arabic", ' : ""}sans-serif`;
 
 /**
  * Label text drawn once into a canvas (white, tinted per billboard). Cesium's LabelCollection renders glyph by glyph,
@@ -114,6 +123,7 @@ export class CountryLayer {
   countries: Country[] = [];
 
   constructor(private scene: Scene) {
+    readColors();
     this.labels = scene.primitives.add(new BillboardCollection({ scene })) as BillboardCollection;
   }
 
