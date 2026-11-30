@@ -1,122 +1,102 @@
 import { useTranslation } from "react-i18next";
-import { ArrowLeftRight, Goal, MonitorPlay, RectangleVertical } from "lucide-react";
+import { ArrowsLeftRight, MonitorPlay, SoccerBall } from "@phosphor-icons/react";
 import type { FixtureDetail, FixtureEvent, FixtureStat, Lineup } from "@pw/contracts";
-import { cx, EmptyState, Monogram } from "@pw/ui";
+import { Avatar, cx, EmptyState, TeamCrest } from "@pw/ui";
+import { intlLocale } from "../../../lib/i18n.ts";
 
-const minuteLabel = (e: Pick<FixtureEvent, "minute" | "extra">) =>
-  e.extra ? `${e.minute}+${e.extra}'` : `${e.minute}'`;
+const minuteLabel = (e: Pick<FixtureEvent, "minute" | "extra">) => (e.extra ? `${e.minute}+${e.extra}'` : `${e.minute}'`);
 
 function EventIcon({ e }: { e: FixtureEvent }) {
-  const p = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
-  if (e.type === "goal") return <Goal {...p} className="text-goal" />;
+  if (e.type === "goal") return <SoccerBall aria-hidden size={18} weight="fill" className="text-ink" />;
   if (e.type === "card") {
     const red = /red/i.test(e.detail);
-    return <RectangleVertical {...p} className={red ? "text-live" : "text-warn"} fill="currentColor" />;
+    return <span aria-hidden className={cx("inline-block h-4 w-3 rounded-[2px]", red ? "bg-live" : "bg-warning-fill")} />;
   }
-  if (e.type === "subst") return <ArrowLeftRight {...p} className="text-text-md" />;
-  return <MonitorPlay {...p} className="text-info" />;
+  if (e.type === "subst") return <ArrowsLeftRight aria-hidden size={18} className="text-success" />;
+  return <MonitorPlay aria-hidden size={18} className="text-info" />;
 }
 
 function eventKind(t: (k: string) => string, e: FixtureEvent): string {
-  if (e.type === "goal")
-    return /own/i.test(e.detail)
-      ? t("event.ownGoal")
-      : /pen/i.test(e.detail)
-        ? t("event.penalty")
-        : t("event.goal");
+  if (e.type === "goal") return /own/i.test(e.detail) ? t("event.ownGoal") : /pen/i.test(e.detail) ? t("event.penalty") : t("event.goal");
   if (e.type === "card") return /red/i.test(e.detail) ? t("event.redCard") : t("event.yellowCard");
   if (e.type === "subst") return t("event.sub");
   return t("event.var");
 }
 
-/** Overview: timeline of goals (with assists), cards and substitutions. */
+/** Overview: facts, then the events timeline — home events on the inline-start side, away on the inline-end side. */
 export function OverviewTab({ d }: { d: FixtureDetail }) {
-  const { t } = useTranslation("live");
+  const { t, i18n } = useTranslation("live");
   const events = [...d.events].sort((a, b) => a.minute - b.minute || (a.extra ?? 0) - (b.extra ?? 0));
+  const when = new Intl.DateTimeFormat(intlLocale(i18n.language), { dateStyle: "medium", timeStyle: "short", numberingSystem: "latn" }).format(new Date(d.kickoffUtc));
   return (
-    <div className="flex flex-col gap-4">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
-        <dt className="text-text-lo">{t("drawer.kickoff")}</dt>
-        <dd className="font-mono text-text-md" dir="ltr">
-          {new Intl.DateTimeFormat("en-GB", {
-            dateStyle: "medium",
-            timeStyle: "short",
-            timeZone: "UTC",
-          }).format(new Date(d.kickoffUtc))}{" "}
-          UTC
-        </dd>
+    <div className="flex flex-col gap-6">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-base">
+        <dt className="text-ink-muted">{t("drawer.kickoff")}</dt>
+        <dd className="text-ink">{when}</dd>
         {d.venue && (
           <>
-            <dt className="text-text-lo">{t("drawer.venue")}</dt>
-            <dd className="text-text-md" dir="auto">
+            <dt className="text-ink-muted">{t("drawer.venue")}</dt>
+            <dd className="text-ink" dir="auto">
               {d.venue.name}
-              {d.venue.city ? ` · ${d.venue.city}` : ""}
-              {d.venue.capacity ? (
-                <span className="font-mono" dir="ltr">
-                  {" "}
-                  · {d.venue.capacity.toLocaleString("en-US")}
-                </span>
-              ) : null}
+              {d.venue.city ? `, ${d.venue.city}` : ""}
             </dd>
           </>
         )}
         {d.round && (
           <>
-            <dt className="text-text-lo">{t("drawer.round")}</dt>
-            <dd className="text-text-md" dir="auto">
+            <dt className="text-ink-muted">{t("drawer.round")}</dt>
+            <dd className="text-ink" dir="auto">
               {d.round}
             </dd>
           </>
         )}
       </dl>
-      <section aria-label={t("drawer.timeline")}>
-        <h3 className="font-display uppercase tracking-[0.04em] text-[14px] text-text-md border-b border-line pb-1 mb-1">
+      <section aria-labelledby="ev-h">
+        <h3 id="ev-h" className="mb-3 text-lg font-semibold text-ink">
           {t("drawer.timeline")}
         </h3>
         {!events.length ? (
-          <EmptyState text={t("drawer.noEvents")} />
+          <EmptyState className="py-2" text={t("drawer.noEvents")} />
         ) : (
-          <ol className="flex flex-col" data-testid="timeline">
+          <ol className="relative flex flex-col gap-1" data-testid="timeline">
+            <span aria-hidden className="absolute inset-y-1 start-1/2 w-px bg-line" />
             {events.map((e) => {
               const home = e.teamId === d.home.id;
               const team = home ? d.home : d.away;
-              return (
-                <li key={e.id} className="flex items-center gap-3 min-h-9 border-b border-line text-[13px]">
-                  <span className="w-12 shrink-0 font-mono text-text-md tabular-nums" dir="ltr">
-                    {minuteLabel(e)}
-                  </span>
+              const body = (
+                <span className={cx("flex min-w-0 flex-1 items-center gap-2", home ? "flex-row-reverse text-end" : "")}>
                   <EventIcon e={e} />
-                  <span
-                    className="w-10 shrink-0 font-display uppercase tracking-[0.04em] text-text-lo"
-                    dir="ltr"
-                  >
-                    {team.shortName}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="sr-only">{eventKind(t, e)}: </span>
+                  <span className="min-w-0">
+                    <span className="sr-only">
+                      {eventKind(t, e)}, {team.name}:{" "}
+                    </span>
                     {e.type === "subst" ? (
-                      <span dir="auto">
-                        <span className="text-text-hi">{e.assist?.name ?? "—"}</span>
-                        <span className="text-text-lo"> {t("event.for")} </span>
-                        <span className="text-text-md">{e.player?.name ?? "—"}</span>
+                      <span className="block truncate" dir="auto">
+                        <span className="text-ink">{e.assist?.name ?? "–"}</span>
+                        <span className="block truncate text-sm text-ink-muted">
+                          {t("event.for")} {e.player?.name ?? "–"}
+                        </span>
                       </span>
                     ) : (
-                      <span dir="auto">
-                        <span className={cx(e.type === "goal" ? "text-text-hi font-medium" : "text-text-hi")}>
-                          {e.player?.name ?? t("event.unknown")}
-                        </span>
-                        {e.type === "goal" && e.assist && (
-                          <span className="text-text-md">
-                            {" "}
-                            · {t("event.assist", { name: e.assist.name })}
+                      <span className="block truncate" dir="auto">
+                        <span className={cx("text-ink", e.type === "goal" && "font-semibold")}>{e.player?.name ?? t("event.unknown")}</span>
+                        {e.type === "goal" && (e.assist || /own|pen/i.test(e.detail)) && (
+                          <span className="block truncate text-sm text-ink-muted">
+                            {/own|pen/i.test(e.detail) ? eventKind(t, e) : t("event.assist", { name: e.assist!.name })}
                           </span>
-                        )}
-                        {e.type === "goal" && /own|pen/i.test(e.detail) && (
-                          <span className="text-text-lo"> ({eventKind(t, e)})</span>
                         )}
                       </span>
                     )}
                   </span>
+                </span>
+              );
+              return (
+                <li key={e.id} className="relative grid min-h-12 grid-cols-[1fr_auto_1fr] items-center gap-3">
+                  {home ? body : <span />}
+                  <span className={cx("relative z-[1] inline-flex h-7 min-w-11 items-center justify-center rounded-full border px-2 text-sm font-semibold tabular-nums", e.type === "goal" ? "border-ink bg-ink text-bg" : "border-line bg-surface text-ink-muted")} dir="ltr">
+                    {minuteLabel(e)}
+                  </span>
+                  {home ? <span /> : body}
                 </li>
               );
             })}
@@ -160,54 +140,51 @@ export function pairStats(stats: FixtureStat[], homeId: string, awayId: string) 
     ...STAT_ORDER.filter((k) => stats.some((s) => s.key === k)),
     ...[...new Set(stats.map((s) => s.key))].filter((k) => !(STAT_ORDER as readonly string[]).includes(k)),
   ];
-  return keys
-    .map((key) => ({ key, home: val(homeId, key), away: val(awayId, key) }))
-    .filter((r) => r.home != null || r.away != null);
+  return keys.map((key) => ({ key, home: val(homeId, key), away: val(awayId, key) })).filter((r) => r.home != null || r.away != null);
 }
 
 const fmtStat = (key: string, v: number | null) =>
-  v == null
-    ? "–"
-    : key === "ball_possession" || key === "passes_pct"
-      ? `${v}%`
-      : key === "expected_goals"
-        ? v.toFixed(2)
-        : String(v);
+  v == null ? "–" : key === "ball_possession" || key === "passes_pct" ? `${v}%` : key === "expected_goals" ? v.toFixed(2) : String(v);
 
-/** Stats: paired bars (home grows toward the start edge, away toward the end edge). */
+/** Stats: paired bars meeting in the middle; the leading side is drawn in the brand colour. Numbers stay LTR. */
 export function StatsTab({ d }: { d: FixtureDetail }) {
   const { t } = useTranslation("live");
   const rows = pairStats(d.stats, d.home.id, d.away.id);
-  if (!rows.length) return <EmptyState text={t("drawer.noStats")} />;
+  if (!rows.length) return <EmptyState className="py-2" text={t("drawer.noStats")} />;
   return (
-    <div className="flex flex-col" data-testid="stats">
-      <div
-        className="flex justify-between font-display uppercase tracking-[0.04em] text-[14px] text-text-md pb-2"
-        dir="ltr"
-      >
-        <span>{d.home.shortName}</span>
-        <span>{d.away.shortName}</span>
+    <div className="flex flex-col gap-4" data-testid="stats">
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-2">
+          <TeamCrest name={d.home.name} shortName={d.home.shortName} logoUrl={d.home.logoUrl} size={24} />
+          <span className="text-sm font-medium text-ink">{d.home.shortName}</span>
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span className="text-sm font-medium text-ink">{d.away.shortName}</span>
+          <TeamCrest name={d.away.name} shortName={d.away.shortName} logoUrl={d.away.logoUrl} size={24} />
+        </span>
       </div>
       {rows.map((r) => {
-        const total = (r.home ?? 0) + (r.away ?? 0);
-        const hp = total > 0 ? ((r.home ?? 0) / total) * 100 : 50;
+        const h = r.home ?? 0;
+        const a = r.away ?? 0;
+        const max = Math.max(h, a, 1e-9);
+        const lead = h === a ? null : h > a ? "home" : "away";
         return (
-          <div key={r.key} className="py-2 border-b border-line">
-            <div className="flex items-center text-[13px]" dir="ltr">
-              <span className="w-14 font-mono tabular-nums text-text-hi">{fmtStat(r.key, r.home)}</span>
-              <span className="flex-1 text-center text-text-md" dir="auto">
-                {t(`stat.${r.key}`, { defaultValue: r.key.replace(/_/g, " ") })}
+          <div key={r.key}>
+            <div className="flex items-baseline">
+              <span className={cx("w-14 font-score text-xl tabular-nums", lead === "home" ? "font-bold text-ink" : "text-ink-muted")} dir="ltr">
+                {fmtStat(r.key, r.home)}
               </span>
-              <span className="w-14 font-mono tabular-nums text-text-hi text-end">
+              <span className="flex-1 text-center text-sm text-ink-muted">{t(`stat.${r.key}`, { defaultValue: r.key.replace(/_/g, " ") })}</span>
+              <span className={cx("w-14 text-end font-score text-xl tabular-nums", lead === "away" ? "font-bold text-ink" : "text-ink-muted")} dir="ltr">
                 {fmtStat(r.key, r.away)}
               </span>
             </div>
-            <div className="mt-1.5 flex gap-0.5 h-1" dir="ltr" aria-hidden>
-              <div className="flex-1 flex justify-end bg-bg-2">
-                <div className="h-full bg-text-hi" style={{ width: `${hp}%` }} />
+            <div className="mt-1 flex gap-1" aria-hidden>
+              <div className="flex h-2 flex-1 justify-end overflow-hidden rounded-full bg-surface-2">
+                <div className={cx("h-full rounded-full transition-[width] duration-500", lead === "home" ? "bg-brand" : "bg-line-strong/60")} style={{ width: `${(h / max) * 100}%` }} />
               </div>
-              <div className="flex-1 bg-bg-2">
-                <div className="h-full bg-text-lo" style={{ width: `${100 - hp}%` }} />
+              <div className="flex h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+                <div className={cx("h-full rounded-full transition-[width] duration-500", lead === "away" ? "bg-brand" : "bg-line-strong/60")} style={{ width: `${(a / max) * 100}%` }} />
               </div>
             </div>
           </div>
@@ -226,48 +203,40 @@ export function formationRows(l: Lineup): Lineup["players"][] {
   const rows = new Map<number, Lineup["players"]>();
   const loose: Lineup["players"] = [];
   for (const p of starters) {
-    const m = /^(\d+):(\d+)$/.exec(p.grid ?? "");
-    if (!m) {
+    const mm = /^(\d+):(\d+)$/.exec(p.grid ?? "");
+    if (!mm) {
       loose.push(p);
       continue;
     }
-    const x = Number(m[1]);
+    const x = Number(mm[1]);
     if (!rows.has(x)) rows.set(x, []);
     rows.get(x)!.push(p);
   }
-  for (const r of rows.values())
-    r.sort((a, b) => Number(a.grid!.split(":")[1]) - Number(b.grid!.split(":")[1]));
+  for (const r of rows.values()) r.sort((a, b) => Number(a.grid!.split(":")[1]) - Number(b.grid!.split(":")[1]));
   const out = [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, r]) => r);
   if (loose.length) out.push(loose);
   return out;
 }
 
-const shortName = (n: string) => {
+const surname = (n: string) => {
   const parts = n.split(/\s+/);
   return parts.length > 1 ? parts.slice(1).join(" ") : n;
 };
 
-function TeamShape({ l, name, flip }: { l: Lineup; name: string; flip: boolean }) {
+function TeamShape({ l, name, flip, color }: { l: Lineup; name: string; flip: boolean; color: string }) {
   const rows = formationRows(l);
   const ordered = flip ? [...rows].reverse() : rows;
   return (
-    <div
-      className={cx("flex flex-col justify-around gap-1 py-2 min-h-[200px]", flip ? "" : "")}
-      aria-label={name}
-    >
+    <div className="flex min-h-[220px] flex-col justify-around gap-2 py-3" role="list" aria-label={name}>
       {ordered.map((r, i) => (
         <div key={i} className="flex justify-around" dir="ltr">
           {r.map((p) => (
-            <div key={`${p.name}-${p.number}`} className="flex flex-col items-center w-14 text-center">
-              <span className="inline-flex items-center justify-center size-6 rounded-full border border-text-md bg-bg-0 font-mono text-[12px] text-text-hi">
-                {p.number ?? "·"}
+            <div key={`${p.name}-${p.number}`} role="listitem" className="flex w-16 flex-col items-center text-center">
+              <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-pitch-line/80 font-score text-base font-bold text-white shadow-sm" style={{ background: color }}>
+                {p.number ?? ""}
               </span>
-              <span
-                className="mt-0.5 text-[11px] leading-tight text-text-md truncate w-full"
-                dir="auto"
-                title={p.name}
-              >
-                {shortName(p.name)}
+              <span className="mt-1 w-full truncate text-xs font-medium leading-tight text-pitch-line" dir="auto" title={p.name}>
+                {surname(p.name)}
               </span>
             </div>
           ))}
@@ -282,62 +251,59 @@ export function LineupsTab({ d }: { d: FixtureDetail }) {
   const { t } = useTranslation("live");
   const home = d.lineups.find((l) => l.teamId === d.home.id);
   const away = d.lineups.find((l) => l.teamId === d.away.id);
-  if (!home && !away) return <EmptyState text={t("drawer.noLineups")} />;
+  if (!home && !away) return <EmptyState className="py-2" text={t("drawer.noLineups")} />;
+  const line = "border-pitch-line/35";
   return (
-    <div className="flex flex-col gap-4" data-testid="lineups">
-      <div className="relative border border-line rounded-md bg-bg-1 overflow-hidden">
-        <div aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-line" />
-        <div
-          aria-hidden
-          className="absolute start-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border border-line"
-        />
-        <div
-          aria-hidden
-          className="absolute start-1/2 top-0 w-28 h-8 -translate-x-1/2 rtl:translate-x-1/2 border border-t-0 border-line"
-        />
-        <div
-          aria-hidden
-          className="absolute start-1/2 bottom-0 w-28 h-8 -translate-x-1/2 rtl:translate-x-1/2 border border-b-0 border-line"
-        />
-        <div className="relative">
-          <div className="flex justify-between px-3 pt-2 text-[12px]" dir="ltr">
-            <span className="font-display uppercase tracking-[0.04em] text-text-hi">{d.home.shortName}</span>
-            <span className="font-mono text-text-md">{home?.formation ?? ""}</span>
+    <div className="flex flex-col gap-5" data-testid="lineups">
+      <div className="relative overflow-hidden rounded-lg bg-pitch">
+        <div aria-hidden className="absolute inset-0 [background:repeating-linear-gradient(0deg,transparent_0_44px,rgb(255_255_255/0.035)_44px_88px)]" />
+        <div aria-hidden className={cx("absolute inset-3 rounded-sm border", line)} />
+        <div aria-hidden className={cx("absolute inset-x-3 top-1/2 border-t", line)} />
+        <div aria-hidden className={cx("absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-full border", line)} />
+        <div aria-hidden className={cx("absolute left-1/2 top-3 h-12 w-36 -translate-x-1/2 border border-t-0", line)} />
+        <div aria-hidden className={cx("absolute left-1/2 bottom-3 h-12 w-36 -translate-x-1/2 border border-b-0", line)} />
+        <div className="relative px-2">
+          <div className="flex items-center justify-between px-3 pt-4 text-sm text-pitch-line" dir="ltr">
+            <span className="font-semibold">{d.home.shortName}</span>
+            <span className="tabular-nums">{home?.formation ?? ""}</span>
           </div>
-          {home && <TeamShape l={home} name={d.home.name} flip={false} />}
-          {away && <TeamShape l={away} name={d.away.name} flip />}
-          <div className="flex justify-between px-3 pb-2 text-[12px]" dir="ltr">
-            <span className="font-display uppercase tracking-[0.04em] text-text-hi">{d.away.shortName}</span>
-            <span className="font-mono text-text-md">{away?.formation ?? ""}</span>
+          {home && <TeamShape l={home} name={d.home.name} flip={false} color={d.home.primaryColor ?? "#16181A"} />}
+          {away && <TeamShape l={away} name={d.away.name} flip color={d.away.primaryColor ?? "#C94A22"} />}
+          <div className="flex items-center justify-between px-3 pb-4 text-sm text-pitch-line" dir="ltr">
+            <span className="font-semibold">{d.away.shortName}</span>
+            <span className="tabular-nums">{away?.formation ?? ""}</span>
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-4 text-[13px]">
+      <div className="grid gap-5 sm:grid-cols-2">
         {[home, away].map((l, i) =>
           l ? (
-            <section key={l.teamId} aria-label={t("drawer.bench")}>
-              <h3 className="font-display uppercase tracking-[0.04em] text-[14px] text-text-md border-b border-line pb-1 mb-1">
-                {(i === 0 ? d.home : d.away).shortName} · {t("drawer.bench")}
+            <section key={l.teamId} aria-label={`${(i === 0 ? d.home : d.away).name}, ${t("drawer.bench")}`}>
+              <h3 className="mb-2 text-base font-semibold text-ink">
+                {(i === 0 ? d.home : d.away).name}
+                <span className="ms-2 font-normal text-ink-muted">{t("drawer.bench")}</span>
               </h3>
-              <ul className="flex flex-col gap-0.5">
+              <ul className="flex flex-col">
                 {l.players
                   .filter((p) => !p.starter)
                   .map((p) => (
-                    <li key={`${p.name}-${p.number}`} className="flex gap-2">
-                      <span className="w-6 font-mono text-text-lo text-end" dir="ltr">
+                    <li key={`${p.name}-${p.number}`} className="flex min-h-9 items-center gap-3 border-b border-line text-base">
+                      <span className="w-7 text-end font-score font-semibold tabular-nums text-ink-muted" dir="ltr">
                         {p.number ?? ""}
                       </span>
-                      <span className="text-text-md truncate" dir="auto">
+                      <span className="truncate text-ink" dir="auto">
                         {p.name}
                       </span>
                     </li>
                   ))}
               </ul>
               {l.coach && (
-                <p className="mt-2 flex items-center gap-2 text-text-md">
-                  <Monogram name={l.coach.name} size={20} />
-                  <span className="text-text-lo">{t("drawer.coach")}</span>
-                  <span dir="auto">{l.coach.name}</span>
+                <p className="mt-3 flex items-center gap-2 text-base">
+                  <Avatar name={l.coach.name} size={28} />
+                  <span className="text-ink-muted">{t("drawer.coach")}</span>
+                  <span className="text-ink" dir="auto">
+                    {l.coach.name}
+                  </span>
                 </p>
               )}
             </section>
@@ -349,3 +315,4 @@ export function LineupsTab({ d }: { d: FixtureDetail }) {
     </div>
   );
 }
+
