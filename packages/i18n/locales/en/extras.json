@@ -7,6 +7,14 @@
     "bestDayPoll": "Best-day poll",
     "whoBrings": "Who brings what"
   },
+  "moduleDesc": {
+    "fairTeams": "Split the players into two even sides, with bib colours.",
+    "weather": "Heat, wind and sunset for kick-off, plus cooler times.",
+    "prayerTimes": "Today's prayer times and a heads-up if one falls in the game.",
+    "costSplitter": "Split the pitch price and tick who has paid.",
+    "bestDayPoll": "Ask which day works before you fix the date.",
+    "whoBrings": "Ball, bibs, cones, water. Everyone claims something."
+  },
   "bib": {
     "orange": "Orange",
     "white": "White",
@@ -47,5 +55,163 @@
       "body": "The poll \"{{title}}\" is closed — open it to see the day.",
       "bodyNoWinner": "The poll \"{{title}}\" closed without a winner."
     }
+  },
+  "tray": {
+    "open": "Extras",
+    "title": "Extras",
+    "description": "Drag a card onto the page or tap Add. Drag a card back here to take it off.",
+    "available": "Add to this page",
+    "allPlaced": "Every extra is already on this page.",
+    "add": "Add",
+    "addNamed": "Add {{name}}",
+    "dropToRemove": "Drop here to take it off the page",
+    "close": "Close",
+    "reset": "Back to the default set",
+    "saveFailed": "Couldn't save your layout. Try again.",
+    "savedLocally": "Saved on this device. Sign in to keep it everywhere.",
+    "gameOnly": "Only on a game page"
+  },
+  "zone": {
+    "label": "Extras on this page",
+    "empty": "No extras here yet.",
+    "emptyCta": "Add extras",
+    "dropHere": "Drop it here",
+    "move": "Move {{name}}",
+    "remove": "Take {{name}} off the page"
+  },
+  "dnd": {
+    "instructions": "To pick up a card, press Space. Move it with the arrow keys, press Space again to drop it, or Escape to cancel.",
+    "start": "Picked up {{name}}.",
+    "overZone": "{{name}} is at position {{pos}} of {{total}} on the page.",
+    "overTray": "{{name}} is over the tray. Drop to take it off the page.",
+    "dropZone": "{{name}} placed at position {{pos}} of {{total}}.",
+    "dropTray": "{{name}} taken off the page.",
+    "cancel": "Moving {{name}} cancelled.",
+    "added": "{{name}} added to the page.",
+    "removed": "{{name}} taken off the page."
+  },
+  "state": {
+    "needGame": "Open a game to use this.",
+    "signIn": "Sign in to use this.",
+    "noArea": "Pick your area to see this.",
+    "unavailable": "Not available right now.",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "nextGame": "Your next game · {{when}}"
+  },
+  "error": {
+    "generic": "Something went wrong. Try again.",
+    "forbidden": "Only the organizer can do that.",
+    "conflict": "Someone got there first. The list is updated.",
+    "slowDown": "Too many changes at once. Wait a moment."
+  },
+  "fair": {
+    "fromGame": "From the game",
+    "manual": "Type names",
+    "namesLabel": "Players",
+    "namesHint": "One name per line, or separated by commas.",
+    "namesPlaceholder": "Ali\nSara\nOmar\nLina",
+    "reshuffle": "Reshuffle",
+    "bibs": "{{colour}} bibs",
+    "needTwo": "Add at least two players.",
+    "playerCount": "Players: {{count}}",
+    "sources": "Who's playing"
+  },
+  "weather": {
+    "feels": "Feels like {{t}}",
+    "wind": "Wind {{v}} km/h",
+    "rain": "Rain {{v}}%",
+    "sunset": "Sunset {{t}}",
+    "cooler": "Cooler times that day",
+    "atTime": "At {{time}}",
+    "now": "Now in your area",
+    "slot": "{{time}}, {{t}}"
+  },
+  "prayers": {
+    "today": "Prayer times · {{date}}",
+    "next": "Next",
+    "inTime": "in {{dur}}",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min",
+    "clash": "{{names}} falls during the game.",
+    "clear": "No prayer during the game.",
+    "method": "Method: {{name}}"
+  },
+  "cost": {
+    "notSet": "No cost set yet.",
+    "notSetPlayer": "The organizer hasn't set the cost yet.",
+    "setUp": "Set the cost",
+    "edit": "Edit",
+    "mode": {
+      "total": "Split a total",
+      "per_player": "Per player"
+    },
+    "amount": "Amount",
+    "currency": "Currency",
+    "note": "Note",
+    "notePlaceholder": "Pitch 10 KD",
+    "save": "Save",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "perPlayer": "Each pays",
+    "total": "Total",
+    "collected": "{{amount}} collected",
+    "outstanding": "{{amount}} to go",
+    "paidCount": "{{paid}} of {{count}} paid",
+    "paid": "Paid",
+    "unpaid": "Not paid",
+    "markPaid": "Mark {{name}} as paid",
+    "markUnpaid": "Mark {{name}} as not paid",
+    "cash": "Cash on the spot. Nothing is charged in the app.",
+    "noPlayers": "No confirmed players yet.",
+    "invalid": "Enter an amount."
+  },
+  "poll": {
+    "none": "No poll yet.",
+    "noneMember": "No poll yet. The organizer can start one.",
+    "create": "Start a poll",
+    "question": "Question",
+    "questionPlaceholder": "Which day works?",
+    "option": "Option {{n}}",
+    "addOption": "Add a day",
+    "removeOption": "Remove option {{n}}",
+    "send": "Send poll",
+    "cancel": "Cancel",
+    "voters": "Voters: {{count}}",
+    "votes": "{{count}}",
+    "open": "Open",
+    "closed": "Closed",
+    "close": "Close poll",
+    "delete": "Delete poll",
+    "chosen": "Chosen day",
+    "leading": "Leading",
+    "vote": "Vote for {{day}}",
+    "mine": "Your pick",
+    "needOptions": "Add at least two different days in the future.",
+    "untitled": "Which day works?"
+  },
+  "items": {
+    "none": "Nothing on the list yet.",
+    "claim": "I'll bring it",
+    "unclaim": "Undo",
+    "claimedBy": "{{name}} brings it",
+    "you": "You bring it",
+    "open": "Nobody yet",
+    "add": "Add item",
+    "kind": "Item",
+    "label": "Name",
+    "labelPlaceholder": "Speaker",
+    "quantity": "How many",
+    "remove": "Remove {{name}}",
+    "summary": "{{claimed}} of {{total}} covered",
+    "qty": "×{{n}}",
+    "needLabel": "Give the item a name."
+  },
+  "dev": {
+    "title": "Extras tray",
+    "lead": "Demo of the Extras zone. Sign in as a demo organizer to see game data.",
+    "playHome": "Play home",
+    "gamePage": "Game page",
+    "game": "Game"
   }
 }

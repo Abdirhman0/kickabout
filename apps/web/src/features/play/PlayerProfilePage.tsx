@@ -86,6 +86,8 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
   const [rateOpen, setRateOpen] = useState(false);
 
   const isSelf = me?.id === data.userId;
+  // older API versions don't send matchRating yet
+  const mr = data.matchRating ?? { average: null, selfAverage: null, teamAverage: null, games: 0 };
   const dateFmt = new Intl.DateTimeFormat(intlLocale(), { dateStyle: "medium" });
 
   return (
@@ -165,7 +167,7 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <StatTile label={t("v2.card.career.gamesPlayed")} value={data.gamesPlayed} />
-              <StatTile label={t("v2.card.career.matchRating")} value={data.matchRating.average != null ? data.matchRating.average.toFixed(1) : "–"} />
+              <StatTile label={t("v2.card.career.matchRating")} value={mr.average != null ? mr.average.toFixed(1) : "–"} />
               <StatTile label={t("v2.card.career.ratingsReceived")} value={data.ratingsCount} />
               <StatTile label={t("v2.card.career.groups")} value={data.groupsCount} />
             </div>
@@ -175,14 +177,14 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
           <Card className="p-5" data-testid="match-rating-card">
             <h2 className="text-xl font-semibold text-ink">{t("v2.card.mr.title")}</h2>
             <p className="mt-1 text-sm text-ink-muted">{t("v2.card.mr.lead")}</p>
-            {data.matchRating.games === 0 ? (
+            {mr.games === 0 ? (
               <p className="mt-4 text-sm text-ink-muted">{isSelf ? t("v2.card.mr.emptySelf") : t("v2.card.mr.empty")}</p>
             ) : (
               <div className="mt-4 grid grid-cols-3 gap-3 text-center">
                 {[
-                  { label: isSelf ? t("v2.card.mr.yours") : t("v2.card.mr.self"), value: data.matchRating.selfAverage, testId: "mr-self" },
-                  { label: t("v2.card.mr.team"), value: data.matchRating.teamAverage, testId: "mr-team" },
-                  { label: t("v2.card.mr.final"), value: data.matchRating.average, testId: "mr-final" },
+                  { label: isSelf ? t("v2.card.mr.yours") : t("v2.card.mr.self"), value: mr.selfAverage, testId: "mr-self" },
+                  { label: t("v2.card.mr.team"), value: mr.teamAverage, testId: "mr-team" },
+                  { label: t("v2.card.mr.final"), value: mr.average, testId: "mr-final" },
                 ].map((x) => (
                   <div key={x.testId} className="rounded-xl bg-surface-2 p-3" data-testid={x.testId}>
                     <div className="font-display text-3xl font-bold tabular-nums text-ink">{x.value != null ? x.value.toFixed(1) : "–"}</div>
@@ -191,7 +193,7 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
                 ))}
               </div>
             )}
-            {data.matchRating.games > 0 && <p className="mt-2 text-xs text-ink-muted">{t("v2.card.mr.games", { count: data.matchRating.games })}</p>}
+            {mr.games > 0 && <p className="mt-2 text-xs text-ink-muted">{t("v2.card.mr.games", { count: mr.games })}</p>}
           </Card>
 
           {/* Attribute Breakdown Card */}
