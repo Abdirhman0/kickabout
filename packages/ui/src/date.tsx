@@ -55,7 +55,7 @@ export function Calendar({
         weekdays: "flex",
         weekday: "w-11 text-center text-xs font-medium text-ink-muted",
         week: "flex",
-        day: "p-0",
+        day: "size-11 p-0 text-center",
         day_button:
           "inline-flex size-11 items-center justify-center rounded-full text-base tabular-nums hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-focus",
         selected: "[&>button]:bg-brand [&>button]:text-brand-ink [&>button]:font-semibold [&>button:hover]:bg-brand-strong",

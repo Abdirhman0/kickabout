@@ -27,8 +27,8 @@ const safeNext = (v: unknown) => {
 };
 
 /** First visit of the home tabs goes through the welcome flow once (deep links are never interrupted). */
-const firstRunGate = (path: string) => {
-  if (!useFirstRun.getState().onboarded) throw redirect({ to: "/welcome", search: { next: path } });
+const firstRunGate = (path?: string) => {
+  if (!useFirstRun.getState().onboarded) throw redirect({ to: "/welcome", search: path ? { next: path } : {} });
 };
 
 // ── Home & first run ─────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ const indexRoute = createRoute({
   getParentRoute: parent,
   path: "/",
   beforeLoad: () => {
-    firstRunGate("/");
+    firstRunGate();
     throw redirect({ to: homePath() });
   },
 });

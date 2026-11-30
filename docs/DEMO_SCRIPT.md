@@ -1,4 +1,4 @@
-# PitchWorld — 15-minute investor demo
+# Kickabout — 15-minute investor demo
 
 **Honesty rule (PLAN §15):** say clearly which parts are *replay* or *open datasets*. The REPLAY badge is always on and
 cannot be turned off. No live provider key is configured, so the live module runs a **historical replay** of a real match
