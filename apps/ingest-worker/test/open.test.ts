@@ -13,8 +13,6 @@ import { failingMedia, memoryStorage, okMedia, recordedOpenFetch } from "./open-
 import { silentLog } from "./helpers.ts";
 
 const comps = DEFAULT_COMPETITIONS.filter((c) => c.key === "eng.1" || c.key === "kuw.1");
-const eng1 = comps.find((c) => c.key === "eng.1")!;
-const kuw1 = comps.find((c) => c.key === "kuw.1")!;
 
 describe("open cadence (pure)", () => {
   const now = Date.parse("2026-11-29T16:45:00Z");
