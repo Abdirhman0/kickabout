@@ -1,0 +1,51 @@
+{
+  "module": {
+    "fairTeams": "Adil takımlar",
+    "weather": "Sıcaklık ve hava",
+    "prayerTimes": "Namaz vakitleri",
+    "costSplitter": "Masraf bölücü",
+    "bestDayPoll": "En iyi gün anketi",
+    "whoBrings": "Kim ne getiriyor"
+  },
+  "bib": {
+    "orange": "Turuncu",
+    "white": "Beyaz",
+    "yellow": "Sarı",
+    "blue": "Mavi",
+    "red": "Kırmızı",
+    "black": "Siyah",
+    "green": "Yeşil"
+  },
+  "item": {
+    "ball": "Top",
+    "bibs": "Yelekler",
+    "cones": "Dubalar",
+    "water": "Su",
+    "first_aid": "İlk yardım çantası",
+    "pump": "Top pompası",
+    "custom": "Diğer"
+  },
+  "heat": {
+    "none": "Rahat",
+    "caution": "Sıcak — su molası verin",
+    "danger": "Tehlikeli sıcak — daha serin bir saat seçin"
+  },
+  "prayer": {
+    "Fajr": "İmsak",
+    "Dhuhr": "Öğle",
+    "Asr": "İkindi",
+    "Maghrib": "Akşam",
+    "Isha": "Yatsı"
+  },
+  "notify": {
+    "pollCreated": {
+      "title": "Hangi gün sana uyar?",
+      "body": "{{options}} seçenek arasında oy ver: {{title}}"
+    },
+    "pollClosed": {
+      "title": "Tarih belli oldu",
+      "body": "\"{{title}}\" anketi kapandı — günü görmek için aç.",
+      "bodyNoWinner": "\"{{title}}\" anketi kazanansız kapandı."
+    }
+  }
+}

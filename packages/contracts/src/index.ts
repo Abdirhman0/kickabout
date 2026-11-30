@@ -15,3 +15,4 @@ export * from "./owner.ts";
 export * from "./money.ts";
 export * from "./groups.ts";
 export * from "./games.ts";
+export * from "./extras.ts";

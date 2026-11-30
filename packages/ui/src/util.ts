@@ -16,7 +16,9 @@ export function hash32(s: string): number {
 
 /** Up to two initials ("Ada Lovelace" → "AL"); works for Arabic/Turkish too (first code point per word). */
 export function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean).slice(0, 2);
+  // Arabic script joins letters, so two initials read as a word — use one
+  const n = /[؀-ۿ]/.test(name) ? 1 : 2;
+  const parts = name.trim().split(/\s+/).filter(Boolean).slice(0, n);
   return parts.map((p) => Array.from(p)[0]!.toLocaleUpperCase()).join("") || "?";
 }
 

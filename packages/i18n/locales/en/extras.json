@@ -1,0 +1,51 @@
+{
+  "module": {
+    "fairTeams": "Fair teams",
+    "weather": "Heat & weather",
+    "prayerTimes": "Prayer times",
+    "costSplitter": "Cost splitter",
+    "bestDayPoll": "Best-day poll",
+    "whoBrings": "Who brings what"
+  },
+  "bib": {
+    "orange": "Orange",
+    "white": "White",
+    "yellow": "Yellow",
+    "blue": "Blue",
+    "red": "Red",
+    "black": "Black",
+    "green": "Green"
+  },
+  "item": {
+    "ball": "Ball",
+    "bibs": "Bibs",
+    "cones": "Cones",
+    "water": "Water",
+    "first_aid": "First-aid kit",
+    "pump": "Ball pump",
+    "custom": "Other"
+  },
+  "heat": {
+    "none": "Comfortable",
+    "caution": "Hot — take water breaks",
+    "danger": "Dangerous heat — pick a cooler time"
+  },
+  "prayer": {
+    "Fajr": "Fajr",
+    "Dhuhr": "Dhuhr",
+    "Asr": "Asr",
+    "Maghrib": "Maghrib",
+    "Isha": "Isha"
+  },
+  "notify": {
+    "pollCreated": {
+      "title": "Which day works for you?",
+      "body": "Vote on {{options}} options: {{title}}"
+    },
+    "pollClosed": {
+      "title": "The date is set",
+      "body": "The poll \"{{title}}\" is closed — open it to see the day.",
+      "bodyNoWinner": "The poll \"{{title}}\" closed without a winner."
+    }
+  }
+}

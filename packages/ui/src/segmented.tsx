@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import * as RTabs from "@radix-ui/react-tabs";
 import { m } from "motion/react";
-import { cx } from "./util.ts";
+import { cx, useDocumentDir } from "./util.ts";
 
 export type SegmentOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; "data-testid"?: string };
 
@@ -95,7 +95,9 @@ export function SegmentedControl<T extends string>({
 export type TabItem = { value: string; label: ReactNode; content: ReactNode; "data-testid"?: string };
 
 /** Tabs (Radix): underline indicator slides between triggers; keyboard per WAI-ARIA tabs. */
-export function Tabs({ items, value, onValueChange, defaultValue, label, className }: {
+export function Tabs({ items, value, onValueChange, defaultValue, label, className, dir }: {
+  /** Reading direction; defaults to the document's (<html dir>). */
+  dir?: "ltr" | "rtl";
   items: TabItem[];
   value?: string;
   onValueChange?: (v: string) => void;
@@ -104,6 +106,7 @@ export function Tabs({ items, value, onValueChange, defaultValue, label, classNa
   className?: string;
 }) {
   const layoutId = useId();
+  const docDir = useDocumentDir();
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value ?? "");
   const cur = value ?? inner;
   const change = (v: string) => {
@@ -111,7 +114,7 @@ export function Tabs({ items, value, onValueChange, defaultValue, label, classNa
     onValueChange?.(v);
   };
   return (
-    <RTabs.Root value={cur} onValueChange={change} className={className}>
+    <RTabs.Root value={cur} onValueChange={change} className={className} dir={dir ?? docDir}>
       <RTabs.List aria-label={label} className="flex gap-1 border-b border-line overflow-x-auto [scrollbar-width:none]">
         {items.map((it) => (
           <RTabs.Trigger

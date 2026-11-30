@@ -113,7 +113,7 @@ describe("SegmentedControl", () => {
 describe("Avatars & crests", () => {
   it("initials handle Latin and Arabic names", () => {
     expect(initials("ada lovelace")).toBe("AL");
-    expect(initials("سالم العلي")).toBe("سا".slice(0, 1) + "ا");
+    expect(initials("سالم العلي")).toBe("س");
     expect(initials("  ")).toBe("?");
   });
   it("AvatarStack shows +N beyond max and labels the group", () => {

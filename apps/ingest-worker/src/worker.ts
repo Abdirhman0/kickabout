@@ -7,14 +7,15 @@ import {
 import { fixtures, follows, leagues, leagueTeams, makeEnvelope, showcaseWindows, startOutboxPublisher, teams, type Db } from "@pw/db";
 import {
   buildBudgetStatus, INGEST_KEYS, startReplayRun, LEAGUE_TIER_RANK, parseAfFixtures, saveHistoricalBundle, utcDay, type CallCtx, type ProviderFixture,
-  type Providers,
+  type OpenSources, type Providers,
 } from "@pw/providers";
 import type { Logger } from "@pw/runtime";
 import { EntityResolver } from "./entities.ts";
-import { LogoCache } from "./logos.ts";
+import { LogoCache, type LogoCacheOptions } from "./logos.ts";
 import { Normalizer } from "./normalize.ts";
 import { ReplayEngine } from "./replay/engine.ts";
 import { decideSchedule, prioritySet, type ShowcaseState } from "./scheduler.ts";
+import { OpenIngest } from "./open/ingest.ts";
 
 export type IngestDeps = {
   db: Db;
@@ -24,6 +25,10 @@ export type IngestDeps = {
   now?: () => Date;
   /** BullMQ connection options (defaults to REDIS_URL). */
   bullConnection?: { url: string };
+  /** Key-less match sources (ESPN, TheSportsDB) — v2 Phase C. Omitted → only the API-Football path runs. */
+  open?: OpenSources | null;
+  /** logo cache overrides (tests: fake fetch / storage) */
+  logos?: LogoCacheOptions;
 };
 
 /** Everything the ingest LEADER runs: auto scheduler, reference fetches, showcase windows, manual queue, replay engine, outbox. */
@@ -31,6 +36,7 @@ export class IngestWorker {
   readonly normalizer: Normalizer;
   readonly replay: ReplayEngine;
   readonly logos: LogoCache;
+  readonly open: OpenIngest | null;
   private stops: (() => void | Promise<void>)[] = [];
   private busy = false;
   private readonly now: () => Date;
@@ -39,8 +45,14 @@ export class IngestWorker {
     this.now = d.now ?? (() => new Date());
     const resolver = new EntityResolver();
     this.normalizer = new Normalizer(d.db, resolver);
-    this.logos = new LogoCache(d.db, d.redis, d.providers.configured, d.log);
+    const tsdb = d.open?.thesportsdb;
+    this.logos = new LogoCache(d.db, d.redis, d.providers.configured, d.log, {
+      searchBadge: tsdb ? (name, country) => tsdb.searchBadge(name, country) : null,
+      ...d.logos,
+    });
     resolver.onNewLogo = (kind, provider, providerId, entityId, url) => this.logos.enqueue(kind, provider, providerId, entityId, url);
+    resolver.onMissingLogo = (entityId, name, country) => this.logos.enqueueSearch(entityId, name, country);
+    this.open = d.open ? new OpenIngest({ db: d.db, redis: d.redis, sources: d.open, normalizer: this.normalizer, log: d.log, now: this.now }) : null;
     this.replay = new ReplayEngine(d.db, d.redis, this.normalizer, this.now, d.log);
   }
 
@@ -265,7 +277,7 @@ export class IngestWorker {
   }
 
   /** Starts all leader loops. */
-  start(opts: { replayTickMs?: number; schedulerMs?: number; manualQueue?: boolean } = {}): void {
+  start(opts: { replayTickMs?: number; schedulerMs?: number; manualQueue?: boolean; openTickMs?: number } = {}): void {
     if (this.busy) return;
     this.busy = true;
     this.stops.push(startOutboxPublisher(this.d.db, this.d.redis, { onError: (e) => this.d.log.error("outbox", { e: String(e) }) }));
@@ -274,6 +286,11 @@ export class IngestWorker {
       await this.referenceCheck();
     });
     this.every("replay", opts.replayTickMs ?? 1000, () => this.replay.step());
+    if (this.open && this.d.open?.enabled) {
+      const open = this.open;
+      this.every("open", opts.openTickMs ?? 5000, () => open.tick());
+      void this.logos.backfill().catch((e) => this.d.log.warn("logo backfill failed", { e: String(e) }));
+    }
     if (opts.manualQueue !== false) {
       const url = this.d.bullConnection?.url ?? process.env.REDIS_URL ?? "redis://localhost:6379";
       const worker = new Worker<IngestManualJob>(QUEUES.ingestManual, async (j: Job<IngestManualJob>) => this.handleManual(j.data), {
@@ -283,7 +300,9 @@ export class IngestWorker {
       worker.on("failed", (j, e) => this.d.log.warn("manual job failed", { id: j?.id, kind: j?.data.kind, e: String(e) }));
       this.stops.push(() => worker.close());
     }
-    this.d.log.info("ingest leader loops started", { providerConfigured: this.d.providers.configured });
+    this.d.log.info("ingest leader loops started", {
+      providerConfigured: this.d.providers.configured, openSources: this.d.open?.enabled ?? false, competitions: this.d.open?.competitions.length ?? 0,
+    });
   }
 
   async stop(): Promise<void> {
@@ -291,5 +310,6 @@ export class IngestWorker {
     this.stops = [];
     this.busy = false;
     for (const f of s) await f();
+    await this.open?.drain();
   }
 }
