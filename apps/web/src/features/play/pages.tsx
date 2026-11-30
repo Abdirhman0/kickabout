@@ -60,7 +60,7 @@ function Section({ title, action, children, className }: { title: ReactNode; act
   return (
     <Panel className={cx("p-4", className)}>
       <div className="flex items-center justify-between border-b border-line pb-2 mb-3">
-        <h2 className="font-display uppercase tracking-[0.04em] text-[16px]">{title}</h2>
+        <h2 className="font-semibold text-base">{title}</h2>
         {action}
       </div>
       {children}
@@ -70,15 +70,15 @@ function Section({ title, action, children, className }: { title: ReactNode; act
 
 function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <label className="flex items-center gap-2 text-[13px] text-text-md cursor-pointer">
+    <label className="flex items-center gap-2 text-sm text-ink-muted cursor-pointer">
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cx("relative w-9 h-5 rounded-sm border transition-colors duration-[120ms]", checked ? "bg-turf-deep border-turf" : "bg-bg-2 border-line")}
+        className={cx("relative w-9 h-5 rounded-sm border transition-colors duration-[120ms]", checked ? "bg-brand-strong border-brand" : "bg-surface-2 border-line")}
       >
-        <span className={cx("absolute top-[2px] size-3.5 rounded-sm bg-text-hi transition-[inset-inline-start] duration-[120ms]", checked ? "start-[18px]" : "start-[2px]")} />
+        <span className={cx("absolute top-[2px] size-3.5 rounded-sm bg-ink transition-[inset-inline-start] duration-[120ms]", checked ? "start-[18px]" : "start-[2px]")} />
       </button>
       {label}
     </label>
@@ -97,10 +97,10 @@ export function MatchCard({ m, compact }: { m: MatchDTO; compact?: boolean }) {
       <div className="flex items-center gap-3">
         <TeamCrest team={m.home} size={28} />
         <Link to="/play/matches/$id" params={{ id: m.id }} className="flex-1 min-w-0 hover:underline">
-          <div className="truncate text-text-hi">
-            {m.home.name} <span className="font-display uppercase text-text-lo px-1">{t("match.vs")}</span> {m.away.name}
+          <div className="truncate text-ink">
+            {m.home.name} <span className="font-medium text-ink-muted px-1">{t("match.vs")}</span> {m.away.name}
           </div>
-          <div className="text-[12px] text-text-md truncate">
+          <div className="text-xs text-ink-muted truncate">
             {whenText(m.slotStart, m.pitch.timezone)} · {m.pitch.name} · {m.field.name} <span className="font-mono" dir="ltr">{m.format}</span>
           </div>
         </Link>
@@ -126,9 +126,9 @@ export function MatchCard({ m, compact }: { m: MatchDTO; compact?: boolean }) {
           </div>
         </div>
       )}
-      {!compact && (m.locked && active ? <p className="text-[12px] text-text-lo">{t("availability.locked")}</p> : m.myTeamId && active && m.myStatus === null ? <p className="text-[12px] text-text-lo">{t("availability.noAnswer")}</p> : null)}
+      {!compact && (m.locked && active ? <p className="text-xs text-ink-muted">{t("availability.locked")}</p> : m.myTeamId && active && m.myStatus === null ? <p className="text-xs text-ink-muted">{t("availability.noAnswer")}</p> : null)}
       {!compact && open.length > 0 && (
-        <p className="text-[12px] text-warn">{open.map((s) => t("openSlots.summary", { needed: s.needed - s.accepted, hint: t(`position.${s.positionHint}`) })).join(" · ")}</p>
+        <p className="text-xs text-warning">{open.map((s) => t("openSlots.summary", { needed: s.needed - s.accepted, hint: t(`position.${s.positionHint}`) })).join(" · ")}</p>
       )}
     </article>
   );
@@ -151,10 +151,10 @@ function Onboarding() {
   return (
     <div className="p-6 grid gap-6 lg:grid-cols-[360px_1fr]">
       <form onSubmit={save} className="flex flex-col gap-4">
-        <p className="text-[14px] text-text-md">{t("onboarding.intro")}</p>
+        <p className="text-sm text-ink-muted">{t("onboarding.intro")}</p>
         <div className="flex flex-wrap gap-1.5">
           {AREAS.map((a) => (
-            <button key={a.label} type="button" onClick={() => { setHome({ lat: a.lat, lng: a.lng }); setLabel(a.label); }} className={cx("h-7 px-2 rounded-sm border text-[12px]", label === a.label ? "border-turf text-text-hi" : "border-line text-text-md hover:text-text-hi")}>
+            <button key={a.label} type="button" onClick={() => { setHome({ lat: a.lat, lng: a.lng }); setLabel(a.label); }} className={cx("h-7 px-2 rounded-sm border text-xs", label === a.label ? "border-brand text-ink" : "border-line text-ink-muted hover:text-ink")}>
               {a.label}
             </button>
           ))}
@@ -162,7 +162,7 @@ function Onboarding() {
         <Field label={t("onboarding.areaLabel")} hint={t("onboarding.privacy")}>
           <input className={inputCls} value={label} onChange={(e) => setLabel(e.target.value)} required minLength={2} maxLength={80} data-testid="home-label" />
         </Field>
-        <div className="text-[12px] text-text-lo font-mono" dir="ltr">{home ? `${home.lat.toFixed(3)}, ${home.lng.toFixed(3)}` : t("onboarding.clickMap")}</div>
+        <div className="text-xs text-ink-muted font-mono" dir="ltr">{home ? `${home.lat.toFixed(3)}, ${home.lng.toFixed(3)}` : t("onboarding.clickMap")}</div>
         <Toggle checked={guest} onChange={setGuest} label={t("onboarding.guest")} />
         <Button variant="primary" type="submit" disabled={!home || label.trim().length < 2 || update.isPending} data-testid="save-home">
           {t("onboarding.save")}
@@ -208,7 +208,7 @@ function NoTeam() {
           <Field label={t("team.bio")}>
             <input className={inputCls} value={f.bio} onChange={(e) => setF({ ...f, bio: e.target.value })} maxLength={280} />
           </Field>
-          <p className="text-[12px] text-text-lo">{t("team.homeFromProfile", { area: me?.homeLabel ?? "" })}</p>
+          <p className="text-xs text-ink-muted">{t("team.homeFromProfile", { area: me?.homeLabel ?? "" })}</p>
           <Button variant="primary" type="submit" disabled={create.isPending}>{t("team.createCta")}</Button>
         </form>
       </Section>
@@ -220,7 +220,7 @@ function NoTeam() {
           </form>
         </Section>
         <Section title={t("nav.nearby")}>
-          <p className="text-[13px] text-text-md mb-3">{t("team.browseHint")}</p>
+          <p className="text-sm text-ink-muted mb-3">{t("team.browseHint")}</p>
           <Link to="/play/teams/nearby"><Button>{t("team.browse")}</Button></Link>
         </Section>
       </div>
@@ -238,11 +238,11 @@ function ChallengeRow({ c, incoming }: { c: ChallengeDTO; incoming: boolean }) {
       <TeamCrest team={other} size={28} />
       <div className="flex-1 min-w-0">
         <div className="truncate">{other.name}</div>
-        <div className="text-[12px] text-text-md truncate">
+        <div className="text-xs text-ink-muted truncate">
           {whenText(c.slotStart, c.pitch.timezone)} · {c.pitch.name} · <span className="font-mono" dir="ltr">{c.format}</span>
         </div>
-        {c.message && <div className="text-[12px] text-text-lo truncate" dir="auto">“{c.message}”</div>}
-        <div className="text-[12px] text-text-lo">{t("challenge.expires", { when: untilText(c.expiresAt) })}</div>
+        {c.message && <div className="text-xs text-ink-muted truncate" dir="auto">“{c.message}”</div>}
+        <div className="text-xs text-ink-muted">{t("challenge.expires", { when: untilText(c.expiresAt) })}</div>
       </div>
       {incoming ? (
         <div className="flex gap-1">
@@ -280,17 +280,17 @@ function Dashboard() {
           <div className="flex items-center gap-4">
             <TeamCrest team={team} size={56} />
             <div className="min-w-0">
-              <Link to="/play/teams/$id" params={{ id: team.id }} className="font-display uppercase tracking-[0.04em] text-[20px] hover:underline truncate block">{team.name}</Link>
-              <div className="text-[13px] text-text-md flex items-center gap-2">
+              <Link to="/play/teams/$id" params={{ id: team.id }} className="font-semibold text-xl hover:underline truncate block">{team.name}</Link>
+              <div className="text-sm text-ink-muted flex items-center gap-2">
                 <span className="font-mono" dir="ltr">{team.preferredFormat}</span>· <MapPin size={12} strokeWidth={1.5} aria-hidden /> {team.homeLabel}
               </div>
             </div>
           </div>
-          {team.bio && <p className="text-[13px] text-text-md mt-3" dir="auto">{team.bio}</p>}
+          {team.bio && <p className="text-sm text-ink-muted mt-3" dir="auto">{team.bio}</p>}
           <div className="mt-4 flex items-center gap-2">
-            <span className="text-[12px] text-text-lo">{t("team.inviteCode")}</span>
-            <code className="font-mono tracking-[0.2em] text-text-hi border border-line rounded-sm px-2 h-7 inline-flex items-center" dir="ltr" data-testid="invite-code">{team.inviteCode}</code>
-            <button type="button" className="text-text-lo hover:text-text-hi" aria-label={t("team.copyCode")} onClick={() => { void navigator.clipboard?.writeText(team.inviteCode ?? "").catch(() => undefined); push({ tone: "info", title: t("team.copied") }); }}>
+            <span className="text-xs text-ink-muted">{t("team.inviteCode")}</span>
+            <code className="font-mono tracking-[0.2em] text-ink border border-line rounded-sm px-2 h-7 inline-flex items-center" dir="ltr" data-testid="invite-code">{team.inviteCode}</code>
+            <button type="button" className="text-ink-muted hover:text-ink" aria-label={t("team.copyCode")} onClick={() => { void navigator.clipboard?.writeText(team.inviteCode ?? "").catch(() => undefined); push({ tone: "info", title: t("team.copied") }); }}>
               <Copy size={16} strokeWidth={1.5} />
             </button>
           </div>
@@ -299,7 +299,7 @@ function Dashboard() {
         <Section title={<span className="flex items-center gap-2"><Users size={16} strokeWidth={1.5} aria-hidden />{t("team.members", { count: team.memberCount })}</span>}>
           <ul className="flex flex-col gap-2">
             {team.members.map((m) => (
-              <li key={m.userId} className="flex items-center gap-2 text-[14px]">
+              <li key={m.userId} className="flex items-center gap-2 text-sm">
                 <Monogram name={m.displayName} size={24} />
                 <span className="flex-1 truncate [unicode-bidi:isolate]">{m.displayName}</span>
                 {m.role === "leader" && <Chip tone="turf">{t("team.leader")}</Chip>}
@@ -311,7 +311,7 @@ function Dashboard() {
               <Label>{t("team.joinRequests")}</Label>
               <ul className="flex flex-col gap-2">
                 {team.joinRequests.map((r) => (
-                  <li key={r.id} className="flex items-center gap-2 text-[13px]">
+                  <li key={r.id} className="flex items-center gap-2 text-sm">
                     <Monogram name={r.displayName} size={22} />
                     <span className="flex-1 truncate [unicode-bidi:isolate]">{r.displayName}</span>
                     <Button size="sm" variant="primary" onClick={() => answer.mutate({ id: r.id, action: "accept" })}>{t("actions.accept")}</Button>
@@ -362,13 +362,13 @@ function Dashboard() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Section title={t("dashboard.incoming")}>
-            {data.incoming.length === 0 ? <p className="text-[13px] text-text-lo">{t("dashboard.noIncoming")}</p> : (
-              <ul className="divide-y divide-line">{data.incoming.map((c) => leader ? <ChallengeRow key={c.id} c={c} incoming /> : <li key={c.id} className="py-2 text-[13px]">{c.from.name} · {whenText(c.slotStart, c.pitch.timezone)}</li>)}</ul>
+            {data.incoming.length === 0 ? <p className="text-sm text-ink-muted">{t("dashboard.noIncoming")}</p> : (
+              <ul className="divide-y divide-line">{data.incoming.map((c) => leader ? <ChallengeRow key={c.id} c={c} incoming /> : <li key={c.id} className="py-2 text-sm">{c.from.name} · {whenText(c.slotStart, c.pitch.timezone)}</li>)}</ul>
             )}
           </Section>
           <Section title={t("dashboard.outgoing")}>
-            {data.outgoing.length === 0 ? <p className="text-[13px] text-text-lo">{t("dashboard.noOutgoing")}</p> : (
-              <ul className="divide-y divide-line">{data.outgoing.map((c) => leader ? <ChallengeRow key={c.id} c={c} incoming={false} /> : <li key={c.id} className="py-2 text-[13px]">{c.to.name} · {whenText(c.slotStart, c.pitch.timezone)}</li>)}</ul>
+            {data.outgoing.length === 0 ? <p className="text-sm text-ink-muted">{t("dashboard.noOutgoing")}</p> : (
+              <ul className="divide-y divide-line">{data.outgoing.map((c) => leader ? <ChallengeRow key={c.id} c={c} incoming={false} /> : <li key={c.id} className="py-2 text-sm">{c.to.name} · {whenText(c.slotStart, c.pitch.timezone)}</li>)}</ul>
             )}
           </Section>
         </div>
@@ -377,10 +377,10 @@ function Dashboard() {
           <Section title={t("dashboard.myRequests")}>
             <ul className="divide-y divide-line">
               {data.reservations.map((r) => (
-                <li key={r.id} className="flex items-center gap-3 py-2 text-[13px]">
+                <li key={r.id} className="flex items-center gap-3 py-2 text-sm">
                   <div className="flex-1 min-w-0">
                     <div className="truncate">{r.pitch.name} · {r.field.name}</div>
-                    <div className="text-text-md">{whenText(r.startAt, r.pitch.timezone)} · {money(r.priceMinor, r.currency)}</div>
+                    <div className="text-ink-muted">{whenText(r.startAt, r.pitch.timezone)} · {money(r.priceMinor, r.currency)}</div>
                   </div>
                   <StatusChip status={r.status} />
                   {(r.status === "requested" || r.status === "confirmed") && !r.matchId && (
@@ -467,18 +467,18 @@ function NearbyTeams() {
             {teams.data?.length === 0 && <div className="p-4"><EmptyState text={t("nearby.empty")} /></div>}
             <ul className="divide-y divide-line" data-testid="nearby-list">
               {(teams.data ?? []).map((x) => (
-                <li key={x.id} className={cx("flex items-center gap-3 px-4 py-3 cursor-pointer", selected === x.id ? "bg-bg-2" : "hover:bg-bg-1")} onClick={() => setSelected(x.id)}>
+                <li key={x.id} className={cx("flex items-center gap-3 px-4 py-3 cursor-pointer", selected === x.id ? "bg-surface-2" : "hover:bg-surface")} onClick={() => setSelected(x.id)}>
                   <TeamCrest team={x} size={36} />
                   <div className="flex-1 min-w-0">
-                    <Link to="/play/teams/$id" params={{ id: x.id }} className="block truncate text-text-hi hover:underline">{x.name}</Link>
-                    <div className="text-[12px] text-text-md flex gap-2">
+                    <Link to="/play/teams/$id" params={{ id: x.id }} className="block truncate text-ink hover:underline">{x.name}</Link>
+                    <div className="text-xs text-ink-muted flex gap-2">
                       <span className="font-mono" dir="ltr">{x.preferredFormat}</span>
                       <span>{t("team.members", { count: x.memberCount })}</span>
                       <span>{x.homeLabel}</span>
                     </div>
                   </div>
                   <div className="text-end">
-                    <div className="text-[13px] text-text-md">{x.isMine ? <Chip tone="turf">{t("nearby.yours")}</Chip> : t("units.km", { n: km(x.distanceKm ?? 0) })}</div>
+                    <div className="text-sm text-ink-muted">{x.isMine ? <Chip tone="turf">{t("nearby.yours")}</Chip> : t("units.km", { n: km(x.distanceKm ?? 0) })}</div>
                     {leader && !x.isMine && (
                       <Button size="sm" variant="primary" className="mt-1" onClick={(e) => { e.stopPropagation(); setChallenge(x); }} data-testid="challenge-button">
                         {t("nearby.challenge")}
@@ -529,17 +529,17 @@ function AmTeam() {
           <TeamCrest team={team} size={88} />
           <div className="flex flex-col gap-2 min-w-0">
             {team.deleted && <Chip>{t("team.deleted")}</Chip>}
-            <div className="text-[14px] text-text-md flex flex-wrap gap-x-4 gap-y-1">
-              <span><span className="text-text-lo">{t("team.format")}</span> <span className="font-mono" dir="ltr">{team.preferredFormat}</span></span>
-              <span><span className="text-text-lo">{t("team.area")}</span> {team.homeLabel}</span>
-              {team.distanceKm !== null && <span><span className="text-text-lo">{t("team.distance")}</span> {t("units.km", { n: km(team.distanceKm) })}</span>}
+            <div className="text-sm text-ink-muted flex flex-wrap gap-x-4 gap-y-1">
+              <span><span className="text-ink-muted">{t("team.format")}</span> <span className="font-mono" dir="ltr">{team.preferredFormat}</span></span>
+              <span><span className="text-ink-muted">{t("team.area")}</span> {team.homeLabel}</span>
+              {team.distanceKm !== null && <span><span className="text-ink-muted">{t("team.distance")}</span> {t("units.km", { n: km(team.distanceKm) })}</span>}
               <span>{t("team.members", { count: team.memberCount })}</span>
             </div>
-            {team.bio && <p className="text-[14px]" dir="auto">{team.bio}</p>}
+            {team.bio && <p className="text-sm" dir="auto">{team.bio}</p>}
             {team.members.length > 0 && (
               <ul className="flex flex-wrap gap-3 mt-2">
                 {team.members.map((m) => (
-                  <li key={m.userId} className="flex items-center gap-1.5 text-[13px]"><Monogram name={m.displayName} size={22} /><bdi>{m.displayName}</bdi></li>
+                  <li key={m.userId} className="flex items-center gap-1.5 text-sm"><Monogram name={m.displayName} size={22} /><bdi>{m.displayName}</bdi></li>
                 ))}
               </ul>
             )}
@@ -603,14 +603,14 @@ function AmMatch() {
             <div className="flex items-center justify-center gap-6" data-testid="match-status" data-status={m.status}>
               <div className="flex flex-col items-center gap-2 w-40 text-center"><TeamCrest team={m.home} size={64} /><span className="truncate w-full">{m.home.name}</span></div>
               <div className="flex flex-col items-center">
-                <span className="font-mono text-[32px] leading-none" dir="ltr">{clock(m.slotStart, m.pitch.timezone)}</span>
-                <span className="text-[12px] text-text-md mt-1">{dayLabel(localDateOf(Date.parse(m.slotStart), m.pitch.timezone), { weekday: "long", day: "numeric", month: "long" })}</span>
-                <span className="font-mono text-[12px] text-text-lo mt-1" dir="ltr">{m.format}</span>
+                <span className="font-score font-bold text-4xl tabular-nums leading-none" dir="ltr">{clock(m.slotStart, m.pitch.timezone)}</span>
+                <span className="text-xs text-ink-muted mt-1">{dayLabel(localDateOf(Date.parse(m.slotStart), m.pitch.timezone), { weekday: "long", day: "numeric", month: "long" })}</span>
+                <span className="font-mono text-xs text-ink-muted mt-1" dir="ltr">{m.format}</span>
               </div>
               <div className="flex flex-col items-center gap-2 w-40 text-center"><TeamCrest team={m.away} size={64} /><span className="truncate w-full">{m.away.name}</span></div>
             </div>
-            <div className="chalk-divider my-5" aria-hidden />
-            <p className="text-center text-[13px] text-text-md">
+            <div className="my-5 h-px bg-line" aria-hidden />
+            <p className="text-center text-sm text-ink-muted">
               {m.status === "awaiting_pitch" && t("match.awaitingNote", { when: m.reservation ? untilText(m.reservation.expiresAt) : "" })}
               {m.status === "confirmed" && t("match.confirmedNote")}
               {m.status === "cancelled" && t("match.cancelledNote")}
@@ -624,16 +624,16 @@ function AmMatch() {
                 {sides.map(({ team, side }) => (
                   <div key={team.id}>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="flex items-center gap-2"><TeamCrest team={team} size={20} /><span className="text-[13px]">{team.name}</span></span>
-                      <span className="font-mono text-[13px]" dir="ltr">{side.going}/{side.needed}</span>
+                      <span className="flex items-center gap-2"><TeamCrest team={team} size={20} /><span className="text-sm">{team.name}</span></span>
+                      <span className="font-mono text-sm" dir="ltr">{side.going}/{side.needed}</span>
                     </div>
                     <ul className="flex flex-col gap-1.5">
                       {m.roster.filter((r) => r.teamId === team.id).map((r) => (
-                        <li key={r.userId} className="flex items-center gap-2 text-[13px]">
+                        <li key={r.userId} className="flex items-center gap-2 text-sm">
                           <Monogram name={r.displayName} size={20} />
                           <span className="flex-1 truncate [unicode-bidi:isolate]">{r.displayName}</span>
                           {r.guest && <Chip tone="info">{t("match.guest")}</Chip>}
-                          <span className={r.status === "going" ? "text-turf" : "text-text-lo"}>{t(r.status === "going" ? "availability.going" : r.status === "not_going" ? "availability.notGoing" : "availability.noReply")}</span>
+                          <span className={r.status === "going" ? "text-brand" : "text-ink-muted"}>{t(r.status === "going" ? "availability.going" : r.status === "not_going" ? "availability.notGoing" : "availability.noReply")}</span>
                         </li>
                       ))}
                     </ul>
@@ -645,28 +645,28 @@ function AmMatch() {
         </div>
         <div className="flex flex-col gap-6">
           <Section title={t("match.pitch")}>
-            <Link to="/play/pitches/$id" params={{ id: m.pitch.id }} className="text-text-hi hover:underline">{m.pitch.name}</Link>
-            <div className="text-[13px] text-text-md">{m.pitch.areaLabel} · {m.field.name}</div>
+            <Link to="/play/pitches/$id" params={{ id: m.pitch.id }} className="text-ink hover:underline">{m.pitch.name}</Link>
+            <div className="text-sm text-ink-muted">{m.pitch.areaLabel} · {m.field.name}</div>
             {m.reservation && (
-              <div className="mt-3 flex items-center justify-between text-[13px]">
+              <div className="mt-3 flex items-center justify-between text-sm">
                 <span>{money(m.reservation.priceMinor, m.reservation.currency)}</span>
                 <StatusChip status={m.reservation.status} />
               </div>
             )}
-            <p className="text-[12px] text-text-lo mt-2">{t("pitch.payAtVenue")}</p>
+            <p className="text-xs text-ink-muted mt-2">{t("pitch.payAtVenue")}</p>
           </Section>
           {leader && active && (
             <Section title={t("openSlots.title")}>
               {mySlot ? (
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between text-[13px]">
+                  <div className="flex items-center justify-between text-sm">
                     <span>{t("openSlots.summary", { needed: mySlot.needed - mySlot.accepted, hint: t(`position.${mySlot.positionHint}`) })}</span>
                     <StatusChip status={mySlot.status} />
                   </div>
-                  {mySlot.applications.length === 0 ? <p className="text-[12px] text-text-lo">{t("openSlots.noApplicants")}</p> : (
+                  {mySlot.applications.length === 0 ? <p className="text-xs text-ink-muted">{t("openSlots.noApplicants")}</p> : (
                     <ul className="flex flex-col gap-2">
                       {mySlot.applications.map((a) => (
-                        <li key={a.id} className="flex items-center gap-2 text-[13px]">
+                        <li key={a.id} className="flex items-center gap-2 text-sm">
                           <Monogram name={a.displayName} size={22} />
                           <span className="flex-1 truncate [unicode-bidi:isolate]">{a.displayName}</span>
                           {a.status === "pending" ? (
@@ -683,7 +683,7 @@ function AmMatch() {
                 </div>
               ) : (
                 <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); openSlot.mutate(undefined); }}>
-                  <p className="text-[12px] text-text-lo">{t("openSlots.hint")}</p>
+                  <p className="text-xs text-ink-muted">{t("openSlots.hint")}</p>
                   <div className="grid grid-cols-2 gap-3">
                     <Field label={t("openSlots.needed")}>
                       <input type="number" min={1} max={11} className={inputCls} value={needed} onChange={(e) => setNeeded(Number(e.target.value))} dir="ltr" />
@@ -726,13 +726,13 @@ function OpenSlots() {
       <div className="p-6 flex flex-col gap-6 max-w-[1000px]">
         <Panel className="p-4 flex flex-wrap items-center gap-6">
           <Toggle checked={!!me?.availableAsGuest} onChange={(v) => update.mutate({ availableAsGuest: v })} label={t("onboarding.guest")} />
-          <label className="flex items-center gap-2 text-[13px] text-text-md">
+          <label className="flex items-center gap-2 text-sm text-ink-muted">
             {t("openSlots.radius")}
             <select className={inputCls} value={me?.guestRadiusKm ?? 10} onChange={(e) => update.mutate({ guestRadiusKm: Number(e.target.value) })}>
               {[3, 5, 10, 15, 25].map((r) => <option key={r} value={r}>{t("units.km", { n: km(r) })}</option>)}
             </select>
           </label>
-          {!me?.home && <Link to="/play" className="text-info text-[13px]">{t("onboarding.needHome")}</Link>}
+          {!me?.home && <Link to="/play" className="text-info text-sm">{t("onboarding.needHome")}</Link>}
         </Panel>
         {isLoading && <LoadingState label={t("common:state.loading")} />}
         {data && !data.availableAsGuest && <EmptyState text={t("openSlots.turnOn")} />}
@@ -742,9 +742,9 @@ function OpenSlots() {
             <li key={s.id} className="border border-line rounded-md p-3 flex items-center gap-4">
               <TeamCrest team={s.team} size={36} />
               <div className="flex-1 min-w-0">
-                <div className="truncate">{s.team.name} <span className="text-text-lo font-display uppercase px-1">{t("match.vs")}</span> {s.opponent.name}</div>
-                <div className="text-[12px] text-text-md">{whenText(s.match.slotStart, s.pitch.timezone)} · {s.pitch.name} · {t("units.km", { n: km(s.distanceKm) })} · <span className="font-mono" dir="ltr">{s.match.format}</span></div>
-                <div className="text-[12px] text-warn">{t("openSlots.summary", { needed: s.needed - s.accepted, hint: t(`position.${s.positionHint}`) })}</div>
+                <div className="truncate">{s.team.name} <span className="text-ink-muted font-medium px-1">{t("match.vs")}</span> {s.opponent.name}</div>
+                <div className="text-xs text-ink-muted">{whenText(s.match.slotStart, s.pitch.timezone)} · {s.pitch.name} · {t("units.km", { n: km(s.distanceKm) })} · <span className="font-mono" dir="ltr">{s.match.format}</span></div>
+                <div className="text-xs text-warning">{t("openSlots.summary", { needed: s.needed - s.accepted, hint: t(`position.${s.positionHint}`) })}</div>
               </div>
               {s.myApplication && s.myApplication.status !== "withdrawn" ? (
                 <div className="flex items-center gap-2">
@@ -803,7 +803,7 @@ function Pitches() {
       />
       <div className="px-6 py-3 flex gap-1 overflow-x-auto" role="tablist" aria-label={t("filters.date")}>
         {days.map((d) => (
-          <button key={d} type="button" role="tab" aria-selected={date === d} onClick={() => setDate(d)} className={cx("h-8 px-3 rounded-sm border text-[13px] whitespace-nowrap", date === d ? "border-turf text-text-hi" : "border-line text-text-md hover:text-text-hi")}>
+          <button key={d} type="button" role="tab" aria-selected={date === d} onClick={() => setDate(d)} className={cx("h-8 px-3 rounded-sm border text-sm whitespace-nowrap", date === d ? "border-brand text-ink" : "border-line text-ink-muted hover:text-ink")}>
             {d === today ? t("filters.today") : dayLabel(d)}
           </button>
         ))}
@@ -814,17 +814,17 @@ function Pitches() {
           {list.data?.length === 0 && <div className="p-4"><EmptyState text={t("pitch.empty")} /></div>}
           <ul className="divide-y divide-line" data-testid="pitch-list">
             {(list.data ?? []).map((p) => (
-              <li key={p.id} onMouseEnter={() => setSelected(p.id)} className={cx(selected === p.id && "bg-bg-1")}>
+              <li key={p.id} onMouseEnter={() => setSelected(p.id)} className={cx(selected === p.id && "bg-surface")}>
                 <Link to="/play/pitches/$id" params={{ id: p.id }} className="flex items-start gap-3 px-4 py-3">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2"><span className="truncate text-text-hi">{p.name}</span>{!p.isClaimed && <Chip>{t("pitch.unclaimed")}</Chip>}{p.hasDeal && <Chip tone="goal">{t("pitch.deal")}</Chip>}</div>
-                    <div className="text-[12px] text-text-md">{p.areaLabel} · {t("units.km", { n: km(p.distanceKm) })} · <span className="font-mono" dir="ltr">{p.formats.join(" ")}</span></div>
+                    <div className="flex items-center gap-2"><span className="truncate text-ink">{p.name}</span>{!p.isClaimed && <Chip>{t("pitch.unclaimed")}</Chip>}{p.hasDeal && <Chip tone="goal">{t("pitch.deal")}</Chip>}</div>
+                    <div className="text-xs text-ink-muted">{p.areaLabel} · {t("units.km", { n: km(p.distanceKm) })} · <span className="font-mono" dir="ltr">{p.formats.join(" ")}</span></div>
                   </div>
-                  <div className="text-end text-[12px] shrink-0">
-                    {p.freeSlotCount === null ? <span className="text-text-lo">{t("pitch.phoneOnly")}</span> : (
+                  <div className="text-end text-xs shrink-0">
+                    {p.freeSlotCount === null ? <span className="text-ink-muted">{t("pitch.phoneOnly")}</span> : (
                       <>
-                        <div className={p.freeSlotCount > 0 ? "text-turf" : "text-text-lo"}>{t("pitch.freeSlots", { count: p.freeSlotCount })}</div>
-                        {p.minPriceMinor !== null && <div className="text-text-md">{t("pitch.from", { price: money(p.minPriceMinor, p.currency) })}</div>}
+                        <div className={p.freeSlotCount > 0 ? "text-brand" : "text-ink-muted"}>{t("pitch.freeSlots", { count: p.freeSlotCount })}</div>
+                        {p.minPriceMinor !== null && <div className="text-ink-muted">{t("pitch.from", { price: money(p.minPriceMinor, p.currency) })}</div>}
                       </>
                     )}
                   </div>
@@ -844,8 +844,8 @@ function PitchPattern() {
   // photo placeholder: chalk pitch markings (no imagery)
   return (
     <svg viewBox="0 0 210 136" className="w-full h-auto block" role="img" aria-hidden>
-      <rect width="210" height="136" fill="var(--bg-1)" />
-      {Array.from({ length: 7 }, (_, i) => <rect key={i} x={i * 30} width="15" height="136" fill="var(--bg-2)" />)}
+      <rect width="210" height="136" fill="var(--surface)" />
+      {Array.from({ length: 7 }, (_, i) => <rect key={i} x={i * 30} width="15" height="136" fill="var(--surface-2)" />)}
       <g fill="none" stroke="var(--line)" strokeWidth="1">
         <rect x="5" y="5" width="200" height="126" />
         <line x1="105" y1="5" x2="105" y2="131" />
@@ -893,18 +893,18 @@ function PitchSheet() {
       <div className="p-6 grid gap-6 xl:grid-cols-[340px_1fr]">
         <div className="flex flex-col gap-6">
           <Panel className="overflow-hidden" as="div"><PitchPattern /></Panel>
-          {p.description && <p className="text-[14px] text-text-md" dir="auto">{p.description}</p>}
+          {p.description && <p className="text-sm text-ink-muted" dir="auto">{p.description}</p>}
           <Section title={t("pitch.fields")}>
-            <ul className="flex flex-col gap-1.5 text-[13px]">
+            <ul className="flex flex-col gap-1.5 text-sm">
               {p.fields.map((f) => (
-                <li key={f.id} className="flex justify-between"><span>{f.name}</span><span className="text-text-md"><span className="font-mono" dir="ltr">{f.format}</span> · {t(`surface.${f.surface}`)}</span></li>
+                <li key={f.id} className="flex justify-between"><span>{f.name}</span><span className="text-ink-muted"><span className="font-mono" dir="ltr">{f.format}</span> · {t(`surface.${f.surface}`)}</span></li>
               ))}
             </ul>
           </Section>
           <Section title={t("pitch.amenities")}><Amenities items={p.amenities} /></Section>
           <Section title={t("pitch.payment")}>
             <PaymentChips items={p.paymentMethods} />
-            <p className="text-[12px] text-text-lo mt-3">{t("pitch.payAtVenue")}</p>
+            <p className="text-xs text-ink-muted mt-3">{t("pitch.payAtVenue")}</p>
           </Section>
           <Section title={t("pitch.contact")}>
             <div className="flex flex-wrap gap-2">
@@ -916,7 +916,7 @@ function PitchSheet() {
         <div className="flex flex-col gap-6 min-w-0">
           {!p.isClaimed ? (
             <Section title={t("pitch.booking")}>
-              <p className="text-[14px] text-text-md mb-3">{t("pitch.unclaimedNote")}</p>
+              <p className="text-sm text-ink-muted mb-3">{t("pitch.unclaimedNote")}</p>
               <div className="flex gap-2">
                 {p.phone && <a href={`tel:${p.phone.replace(/\s/g, "")}`}><Button variant="primary"><Phone size={16} strokeWidth={1.5} aria-hidden />{t("pitch.call")}</Button></a>}
                 {wa && <a href={wa} target="_blank" rel="noreferrer noopener"><Button><MessageCircle size={16} strokeWidth={1.5} aria-hidden />WhatsApp</Button></a>}
@@ -929,10 +929,10 @@ function PitchSheet() {
                 <>
                   <FieldTabs fields={avail.data.fields.map((f) => f.field)} value={fieldId} onChange={(v) => { setFieldId(v); setSlot(null); }} />
                   <SlotGrid data={avail.data} fieldId={fieldId} selected={slot?.startAt} onSelect={setSlot} />
-                  <div className="flex gap-4 mt-3 text-[12px] text-text-md" aria-hidden>
+                  <div className="flex gap-4 mt-3 text-xs text-ink-muted" aria-hidden>
                     <span className="flex items-center gap-1.5"><span className="inline-block size-3 border border-line rounded-sm" />{t("slots.free")}</span>
-                    <span className="flex items-center gap-1.5"><span className="inline-block size-3 border border-warn/40 rounded-sm slot-striped" />{t("slots.pending")}</span>
-                    <span className="flex items-center gap-1.5"><span className="inline-block size-3 bg-bg-2 rounded-sm" />{t("slots.booked")}</span>
+                    <span className="flex items-center gap-1.5"><span className="inline-block size-3 border border-warning/40 rounded-sm slot-striped" />{t("slots.pending")}</span>
+                    <span className="flex items-center gap-1.5"><span className="inline-block size-3 bg-surface-2 rounded-sm" />{t("slots.booked")}</span>
                   </div>
                 </>
               )}
@@ -940,17 +940,17 @@ function PitchSheet() {
           )}
           {slot && field && (
             <Section title={t("pitch.requestTitle")}>
-              <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px] mb-3">
-                <span className="text-text-lo">{t("challenge.when")}</span><span>{whenText(slot.startAt, p.timezone)} – <span dir="ltr" className="font-mono">{clock(slot.endAt, p.timezone)}</span></span>
-                <span className="text-text-lo">{t("challenge.pitch")}</span><span>{field.name} · <span className="font-mono" dir="ltr">{field.format}</span></span>
-                <span className="text-text-lo">{t("challenge.price")}</span><span data-testid="quoted-price">{money(slot.priceMinor, slot.currency)}{slot.dealPct ? <span className="text-goal"> · {t("slots.deal", { pct: slot.dealPct })}</span> : null}</span>
+              <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm mb-3">
+                <span className="text-ink-muted">{t("challenge.when")}</span><span>{whenText(slot.startAt, p.timezone)} – <span dir="ltr" className="font-mono">{clock(slot.endAt, p.timezone)}</span></span>
+                <span className="text-ink-muted">{t("challenge.pitch")}</span><span>{field.name} · <span className="font-mono" dir="ltr">{field.format}</span></span>
+                <span className="text-ink-muted">{t("challenge.price")}</span><span data-testid="quoted-price">{money(slot.priceMinor, slot.currency)}{slot.dealPct ? <span className="text-warning"> · {t("slots.deal", { pct: slot.dealPct })}</span> : null}</span>
               </div>
               <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); request.mutate(undefined); }}>
                 {mine?.team && <Toggle checked={asTeam} onChange={setAsTeam} label={t("pitch.asTeam", { team: mine.team.name })} />}
                 <Field label={t("pitch.note")}>
                   <input className={inputCls} value={note} onChange={(e) => setNote(e.target.value)} maxLength={280} />
                 </Field>
-                <p className="text-[12px] text-text-lo">{t("pitch.requestNote")}</p>
+                <p className="text-xs text-ink-muted">{t("pitch.requestNote")}</p>
                 <Button variant="primary" type="submit" disabled={request.isPending} data-testid="request-reservation">{t("pitch.request")}</Button>
               </form>
             </Section>

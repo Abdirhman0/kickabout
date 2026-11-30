@@ -9,6 +9,7 @@ import { localDateOf, type GameSummary, type GroupSummary, type PositionHint } f
 import { Badge, Button, cx, GeneratedCrest, ProgressMeter, toast, type Tone } from "@pw/ui";
 import { intlLocale } from "../../lib/i18n.ts";
 import { money } from "./api.ts";
+import "./play.css";
 
 // ── formatting ──────────────────────────────────────────────────────────────
 const at = (date: string) => new Date(`${date}T12:00:00Z`);

@@ -1,12 +1,11 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import * as Dialog from "@radix-ui/react-dialog";
 import {
   Banknote, Car, Coffee, CreditCard, Lightbulb, Landmark, Shirt, ShowerHead, Smartphone, Volleyball, Warehouse, X, DoorOpen,
 } from "lucide-react";
 import { exponentFor, type PitchAvailabilityDTO, type PublicSlot, type SideAvailability } from "@pw/contracts";
-import { Chip, GeneratedCrest, cx } from "@pw/ui";
+import { Chip, controlClass, Dialog as KitDialog, GeneratedCrest, cx } from "@pw/ui";
 import { intlLocale, weekInfo } from "../../lib/i18n.ts";
 import { dayLabel } from "./api.ts";
 
@@ -15,32 +14,38 @@ export function TeamCrest({ team, size = 32 }: { team: { crestSeed: number; shor
 }
 
 const tabs = [
-  { to: "/play", key: "nav.myTeam" },
+  { to: "/play", key: "v2.home.title" },
+  { to: "/play/club", key: "nav.myTeam" },
   { to: "/play/teams/nearby", key: "nav.nearby" },
   { to: "/play/open-slots", key: "nav.openSlots" },
   { to: "/play/pitches", key: "nav.pitches" },
 ] as const;
 
-/** Play header: title, sub-navigation and the chalk-line divider (§12.4 pitch-markings motif). */
+/** Header for the club-team / pitch screens: sub-navigation, title, one action. */
 export function PlayHeader({ title, action, sub }: { title: ReactNode; action?: ReactNode; sub?: ReactNode }) {
   const { t } = useTranslation("play");
   return (
-    <header className="px-6 pt-4">
-      <nav aria-label={t("nav.label")} className="flex gap-4 text-[13px] mb-3">
+    <header className="mx-auto w-full max-w-[1200px] px-4 pt-5 desk:px-6 desk:pt-8">
+      <nav aria-label={t("nav.label")} className="-mx-1 mb-4 flex gap-1 overflow-x-auto">
         {tabs.map((x) => (
-          <Link key={x.to} to={x.to} activeOptions={{ exact: true }} className="text-text-md hover:text-text-hi pb-1" activeProps={{ className: "!text-text-hi border-b-2 border-turf" }}>
+          <Link
+            key={x.to}
+            to={x.to}
+            activeOptions={{ exact: true }}
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm font-medium text-ink-muted hover:bg-surface-2 hover:text-ink"
+            activeProps={{ className: "!bg-ink !text-bg" }}
+          >
             {t(x.key)}
           </Link>
         ))}
       </nav>
-      <div className="flex items-end justify-between gap-4 pb-3">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
         <div className="min-w-0">
-          <h1 className="font-display uppercase tracking-[0.04em] text-[24px] leading-[1.1] text-text-hi truncate">{title}</h1>
-          {sub && <div className="text-[13px] text-text-md mt-1">{sub}</div>}
+          <h1 className="truncate text-3xl font-semibold tracking-[-0.015em] text-ink">{title}</h1>
+          {sub && <div className="mt-1 text-base text-ink-muted">{sub}</div>}
         </div>
         {action}
       </div>
-      <div className="chalk-divider" aria-hidden />
     </header>
   );
 }
@@ -63,18 +68,18 @@ export function AvailabilityMeter({ side, label }: { side: SideAvailability; lab
   const short = side.needed - side.going;
   return (
     <div className="min-w-[140px]" data-testid="availability-meter">
-      <div className="flex items-baseline justify-between gap-2 text-[12px] text-text-md">
+      <div className="flex items-baseline justify-between gap-2 text-xs text-ink-muted">
         <span className="truncate">{label}</span>
-        <span className="font-mono text-text-hi" dir="ltr">
+        <span className="font-mono text-ink" dir="ltr">
           {side.going}/{side.needed}
         </span>
       </div>
-      <div className="h-1.5 mt-1 bg-bg-2 rounded-sm overflow-hidden" role="meter" aria-valuemin={0} aria-valuemax={side.needed} aria-valuenow={side.going} aria-label={t("availability.meter")}>
-        <div className={cx("h-full", short > 0 ? "bg-warn" : "bg-turf")} style={{ width: `${pct}%` }} />
+      <div className="h-1.5 mt-1 bg-surface-2 rounded-sm overflow-hidden" role="meter" aria-valuemin={0} aria-valuemax={side.needed} aria-valuenow={side.going} aria-label={t("availability.meter")}>
+        <div className={cx("h-full", short > 0 ? "bg-warning" : "bg-brand")} style={{ width: `${pct}%` }} />
       </div>
-      <div className={cx("text-[12px] mt-1", short > 0 ? "text-warn" : "text-turf")}>
+      <div className={cx("text-xs mt-1", short > 0 ? "text-warning" : "text-brand")}>
         {short > 0 ? t("availability.need", { count: short }) : t("availability.full")}
-        {side.guests > 0 && <span className="text-text-lo"> · {t("availability.guests", { count: side.guests })}</span>}
+        {side.guests > 0 && <span className="text-ink-muted"> · {t("availability.guests", { count: side.guests })}</span>}
       </div>
     </div>
   );
@@ -90,7 +95,7 @@ export function Amenities({ items }: { items: string[] }) {
       {items.map((a) => {
         const I = AMENITY_ICON[a] ?? Lightbulb;
         return (
-          <li key={a} className="flex items-center gap-1.5 text-[13px] text-text-md">
+          <li key={a} className="flex items-center gap-1.5 text-sm text-ink-muted">
             <I size={16} strokeWidth={1.5} aria-hidden />
             {t(`amenity.${a}`)}
           </li>
@@ -147,16 +152,16 @@ export function SlotGrid({
   }, [f]);
   if (!f) return null;
   const empty = f.days.every((d) => d.slots.length === 0);
-  if (empty) return <p className="text-[13px] text-text-md py-4">{t("slots.none")}</p>;
+  if (empty) return <p className="text-sm text-ink-muted py-4">{t("slots.none")}</p>;
   return (
     <div className="overflow-x-auto" data-testid="slot-grid">
-      <table className="border-separate border-spacing-1 text-[12px]">
+      <table className="border-separate border-spacing-1 text-xs">
         <caption className="sr-only">{t("slots.caption")}</caption>
         <thead>
           <tr>
             <th className="w-12" />
             {f.days.map((d) => (
-              <th key={d.date} scope="col" className={cx("font-medium text-text-md px-1 pb-1 text-center whitespace-nowrap", weekend.includes(d.weekday) && "text-text-hi")}>
+              <th key={d.date} scope="col" className={cx("font-medium text-ink-muted px-1 pb-1 text-center whitespace-nowrap", weekend.includes(d.weekday) && "text-ink")}>
                 {dayLabel(d.date)}
                 {weekend.includes(d.weekday) && <div className="h-[2px] mt-1 bg-line" aria-hidden />}
               </th>
@@ -166,16 +171,16 @@ export function SlotGrid({
         <tbody>
           {times.map((time) => (
             <tr key={time}>
-              <th scope="row" className="font-mono text-text-lo pe-1 text-end" dir="ltr">
+              <th scope="row" className="font-mono text-ink-muted pe-1 text-end" dir="ltr">
                 {time}
               </th>
               {f.days.map((d) => {
                 const s = d.slots.find((x) => x.localTime === time);
-                if (!s) return <td key={d.date} className={cx(weekend.includes(d.weekday) && "bg-bg-1")} />;
+                if (!s) return <td key={d.date} className={cx(weekend.includes(d.weekday) && "bg-surface")} />;
                 const isSel = selected === s.startAt;
                 const free = s.status === "free";
                 return (
-                  <td key={d.date} className={cx(weekend.includes(d.weekday) && "bg-bg-1", "rounded-sm")}>
+                  <td key={d.date} className={cx(weekend.includes(d.weekday) && "bg-surface", "rounded-sm")}>
                     <button
                       type="button"
                       disabled={!free || !onSelect}
@@ -187,21 +192,21 @@ export function SlotGrid({
                       className={cx(
                         "w-full rounded-sm border px-1.5 text-start transition-colors duration-[120ms]",
                         compact ? "h-8 min-w-[64px]" : "h-10 min-w-[76px]",
-                        isSel && "bg-turf border-turf text-bg-0",
-                        !isSel && free && "border-line text-text-hi hover:border-turf",
-                        s.status === "pending" && "border-warn/40 text-warn slot-striped cursor-not-allowed",
-                        s.status === "booked" && "border-transparent bg-bg-2 text-text-lo cursor-not-allowed",
+                        isSel && "bg-brand border-brand text-bg",
+                        !isSel && free && "border-line text-ink hover:border-brand",
+                        s.status === "pending" && "border-warning/40 text-warning slot-striped cursor-not-allowed",
+                        s.status === "booked" && "border-transparent bg-surface-2 text-ink-muted cursor-not-allowed",
                       )}
                     >
                       {free ? (
                         <span className="flex flex-col leading-tight">
                           <span className="font-mono" dir="ltr">{amount(s.priceMinor, s.currency)}</span>
-                          <span className={cx("text-[11px]", isSel ? "text-bg-0" : s.dealPct ? "text-goal" : "text-text-lo")}>
+                          <span className={cx("text-xs", isSel ? "text-bg" : s.dealPct ? "text-warning" : "text-ink-muted")}>
                             {s.dealPct ? t("slots.deal", { pct: s.dealPct }) : s.peak ? t("slots.peak") : t("slots.offPeak")}
                           </span>
                         </span>
                       ) : (
-                        <span className="text-[11px]">{t(`slots.${s.status}`)}</span>
+                        <span className="text-xs">{t(`slots.${s.status}`)}</span>
                       )}
                     </button>
                   </td>
@@ -211,7 +216,7 @@ export function SlotGrid({
           ))}
         </tbody>
       </table>
-      <p className="text-[12px] text-text-lo mt-2">{t("slots.priceNote", { currency: data.currency, tz: data.timezone })}</p>
+      <p className="text-xs text-ink-muted mt-2">{t("slots.priceNote", { currency: data.currency, tz: data.timezone })}</p>
     </div>
   );
 }
@@ -226,49 +231,35 @@ export function FieldTabs({ fields, value, onChange }: { fields: { id: string; n
           role="tab"
           aria-selected={value === f.id}
           onClick={() => onChange(f.id)}
-          className={cx("h-8 px-3 rounded-sm border text-[13px]", value === f.id ? "border-turf text-text-hi" : "border-line text-text-md hover:text-text-hi")}
+          className={cx("h-8 px-3 rounded-sm border text-sm", value === f.id ? "border-brand text-ink" : "border-line text-ink-muted hover:text-ink")}
         >
-          {f.name} <span className="font-mono text-text-lo">{f.format}</span>
+          {f.name} <span className="font-mono text-ink-muted">{f.format}</span>
         </button>
       ))}
     </div>
   );
 }
 
-/** Radix dialog with Floodlight chrome (8 px radius, hairline, no shadow). */
+/** v1 modal API on top of the kit Dialog. */
 export function Modal({ open, onOpenChange, title, children, wide }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; children: ReactNode; wide?: boolean }) {
   const { t } = useTranslation("common");
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-bg-0/80" />
-        <Dialog.Content
-          className={cx("fixed z-50 top-[8vh] start-1/2 -translate-x-1/2 rtl:translate-x-1/2 max-h-[84vh] overflow-auto bg-bg-1 border border-line rounded-lg p-5", wide ? "w-[min(960px,94vw)]" : "w-[min(520px,94vw)]")}
-          aria-describedby={undefined}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <Dialog.Title className="font-display uppercase tracking-[0.04em] text-[20px]">{title}</Dialog.Title>
-            <Dialog.Close className="text-text-lo hover:text-text-hi" aria-label={t("actions.close")}>
-              <X size={16} strokeWidth={1.5} />
-            </Dialog.Close>
-          </div>
-          {children}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <KitDialog open={open} onOpenChange={onOpenChange} title={title} closeLabel={t("actions.close")} size={wide ? "lg" : "md"} className={wide ? "!max-w-[960px]" : undefined}>
+      {children}
+    </KitDialog>
   );
 }
 
 export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
   return (
-    <label className="flex flex-col gap-1 text-[13px] text-text-md">
+    <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
       <span>{label}</span>
       {children}
-      {hint && <span className="text-[12px] text-text-lo">{hint}</span>}
+      {hint && <span className="text-sm font-normal text-ink-muted">{hint}</span>}
     </label>
   );
 }
-export const inputCls = "h-9 px-2 rounded-sm bg-bg-2 border border-line text-text-hi text-[14px] focus-visible:outline-2 focus-visible:outline-turf";
+export const inputCls = controlClass;
 
 export function useToggle(initial = false) {
   const [v, set] = useState(initial);
@@ -277,5 +268,5 @@ export function useToggle(initial = false) {
 
 /** One-line section label used inside panels. */
 export function Label({ children }: { children: ReactNode }) {
-  return <div className="text-[12px] uppercase tracking-[0.04em] text-text-lo mb-2 font-display">{children}</div>;
+  return <div className="mb-2 text-sm font-semibold text-ink">{children}</div>;
 }

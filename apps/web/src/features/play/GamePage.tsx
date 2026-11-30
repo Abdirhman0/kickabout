@@ -149,7 +149,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
             <div className="mt-4">{me ? <JoinBlock g={g} meId={me.id} /> : <LoginToJoin id={g.id} />}</div>
           </Card>
 
-          <ExtrasZone surface="gamePage" context={{ gameId: g.id }} />
+          <ExtrasZone surface="gamePage" gameId={g.id} />
 
           <section aria-labelledby="players-h">
             <div className="mb-3 flex min-h-11 flex-wrap items-center justify-between gap-2">
