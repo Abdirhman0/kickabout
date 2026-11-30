@@ -7,6 +7,10 @@ import { BudgetedClient } from "./budget/client.ts";
 import { budgetConfigFromEnv } from "./budget/ledger.ts";
 import type { FetchLike } from "./http/hosts.ts";
 import type { LiveProvider } from "./types.ts";
+import { EspnSource } from "./adapters/espn.ts";
+import { TheSportsDbSource } from "./adapters/thesportsdb.ts";
+import { OpenClient, type OpenClientOptions } from "./open/client.ts";
+import { competitionsFromEnv, type TrackedCompetition } from "./open/competitions.ts";
 
 export * from "./types.ts";
 export * from "./budget/ledger.ts";
@@ -17,10 +21,14 @@ export * from "./adapters/footballdata.ts";
 export * from "./historical.ts";
 export * from "./devstatus.ts";
 export * from "./replay-runs.ts";
-export { fetchMedia, type FetchLike, type ProviderName } from "./http/hosts.ts";
 export * from "./http/openmeteo.ts";
 export * from "./http/aladhan.ts";
 export { localDate, roundCoord, tzOffsetMs, zonedToUtc, type KeylessClientOpts } from "./http/cached.ts";
+export * from "./adapters/espn.ts";
+export * from "./adapters/thesportsdb.ts";
+export * from "./open/client.ts";
+export * from "./open/competitions.ts";
+export { fetchMedia, isPlaceholderLogo, type FetchLike, type OpenSourceName, type ProviderName } from "./http/hosts.ts";
 
 /**
  * Recommended tracked leagues (API-Football league ids, from the plan's list — VERIFY coverage once a key exists):
@@ -58,3 +66,16 @@ export function createProviders(opts: { db: Db; redis: Redis; fetchImpl?: FetchL
   return { client, ledger: client.ledger, apifootball, footballdata, primary, config, configured: client.isConfigured(config.primary) };
 }
 export type Providers = ReturnType<typeof createProviders>;
+
+/** Key-less match sources (v2 Phase C): ESPN scoreboard/summary + TheSportsDB, sharing one polite OpenClient. */
+export function createOpenSources(opts: OpenClientOptions & { competitions?: TrackedCompetition[] } = {}) {
+  const client = new OpenClient(opts);
+  return {
+    client,
+    espn: new EspnSource(client),
+    thesportsdb: new TheSportsDbSource(client),
+    competitions: opts.competitions ?? competitionsFromEnv(),
+    enabled: process.env.OPEN_SOURCES !== "off",
+  };
+}
+export type OpenSources = ReturnType<typeof createOpenSources>;
