@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Tag } from "lucide-react";
+import { CaretLeft, CaretRight, Pause, Play, Tag } from "@phosphor-icons/react";
 import { cx } from "../primitives.tsx";
 import {
   PITCH,
@@ -36,15 +36,16 @@ const SPEEDS = [0.5, 1, 2] as const;
 const DISC_PX = 18;
 const BALL_PX = 8;
 const TRAIL_S = 0.8;
+/** Matchday Paper pitch: deep pitch green with paper-white chalk (fixed in both themes, like a printed programme). */
 const C = {
-  ground: "#0E1510",
-  stripe: "rgba(31,122,74,0.09)",
-  chalk: "rgba(238,242,236,0.55)",
-  chalkHi: "#EEF2EC",
-  bg0: "#0A0D0B",
-  textMd: "#A9B4AA",
-  textLo: "#7E8A80", // = --text-lo
-  goal: "#FFC53D",
+  ground: "#0F5B3A",
+  stripe: "rgba(245,242,234,0.05)",
+  chalk: "rgba(245,242,234,0.7)",
+  chalkHi: "#F5F2EA",
+  bg0: "#16181A",
+  textMd: "#F5F2EA",
+  textLo: "rgba(245,242,234,0.55)",
+  goal: "#F2C230",
 };
 
 function prefersReducedMotion(): boolean {
@@ -252,12 +253,12 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
         ctx.stroke();
         if (e.num !== undefined) {
           ctx.fillStyle = textOn(color);
-          ctx.font = "500 10px 'IBM Plex Mono', ui-monospace, monospace";
+          ctx.font = "700 11px 'Big Shoulders Display', 'Readex Pro', system-ui, sans-serif";
           ctx.fillText(String(e.num), px, py + 0.5);
         }
         if (namesRef.current && e.name) {
           ctx.fillStyle = C.textMd;
-          ctx.font = "11px 'IBM Plex Sans', system-ui, sans-serif";
+          ctx.font = "500 11px 'Readex Pro', system-ui, sans-serif";
           ctx.fillText(e.name, px, py + r + 8);
         }
       }
@@ -389,24 +390,25 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
 
   const doc = clip.doc;
   const btn =
-    "inline-flex items-center justify-center h-8 min-w-8 px-2 rounded-sm border border-line bg-bg-2 text-text-hi text-[13px] hover:border-text-lo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turf disabled:opacity-40";
+    "inline-flex items-center justify-center h-11 min-w-11 px-3 rounded-md border border-line bg-surface text-ink text-sm font-medium transition-colors duration-[var(--dur-quick)] hover:border-line-strong disabled:opacity-40 disabled:pointer-events-none";
+  const on = "border-brand bg-brand-soft text-brand";
 
   return (
     <div className={cx("flex flex-col gap-2", className)} onKeyDown={onKey} data-testid="replay">
-      <div className="flex items-center gap-4 text-[13px] text-text-md">
+      <div className="flex flex-wrap items-center gap-4 text-sm text-ink-muted">
         {(["home", "away"] as const).map((side) => (
           <span key={side} className="inline-flex items-center gap-2">
             <span
               aria-hidden
-              className="inline-block size-3 rounded-full border border-line"
+              className="inline-block size-3.5 rounded-full ring-1 ring-line-strong/50"
               style={{ backgroundColor: doc.teams[side].color }}
             />
-            {doc.teams[side].name}
+            <bdi className="font-medium text-ink">{doc.teams[side].name}</bdi>
           </span>
         ))}
         {clip.freeze && (
           <span
-            className="ms-auto inline-flex items-center h-5 px-1.5 rounded-sm border border-line text-text-md text-[12px]"
+            className="ms-auto inline-flex h-6 items-center rounded-full bg-surface-2 px-2.5 text-xs font-medium text-ink-muted"
             data-testid="freeze-label"
           >
             {labels.freezeFrame}
@@ -415,7 +417,7 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
       </div>
       <div
         ref={wrapRef}
-        className="w-full rounded-md border border-line overflow-hidden bg-bg-0 focus-visible:outline-2 focus-visible:outline-turf"
+        className="w-full overflow-hidden rounded-lg bg-[#0F5B3A] shadow-sm"
         tabIndex={0}
         role="group"
         aria-label={labels.canvas}
@@ -431,7 +433,7 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
             aria-label={playing ? labels.pause : labels.play}
             aria-pressed={playing}
           >
-            {playing ? <Pause size={16} strokeWidth={1.5} /> : <Play size={16} strokeWidth={1.5} />}
+            {playing ? <Pause size={20} weight="fill" /> : <Play size={20} weight="fill" />}
           </button>
           <button
             type="button"
@@ -440,7 +442,7 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
             aria-label={labels.stepBack}
             disabled={uiFrame <= 0}
           >
-            <ChevronLeft size={16} strokeWidth={1.5} />
+            <CaretLeft size={18} />
           </button>
           <button
             type="button"
@@ -449,9 +451,9 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
             aria-label={labels.stepForward}
             disabled={uiFrame >= last}
           >
-            <ChevronRight size={16} strokeWidth={1.5} />
+            <CaretRight size={18} />
           </button>
-          <div className="relative flex-1 min-w-40 h-8 flex items-center">
+          <div className="relative flex h-11 min-w-40 flex-1 items-center">
             <input
               type="range"
               min={0}
@@ -464,7 +466,7 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
                 setPlaying(false);
                 seek(Number(e.target.value));
               }}
-              className="w-full accent-[var(--turf)] cursor-pointer"
+              className="w-full cursor-pointer accent-[var(--brand)]"
             />
             {doc.markers.map((m, i) => (
               <span
@@ -472,14 +474,14 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
                 aria-hidden
                 title={labels.markers[m.type] ?? m.label}
                 className={cx(
-                  "absolute top-0 h-2 w-0.5 pointer-events-none",
-                  m.type === "goal" ? "bg-goal" : "bg-text-md",
+                  "absolute top-1.5 h-2 w-0.5 pointer-events-none rounded-full",
+                  m.type === "goal" ? "bg-action" : "bg-ink-muted",
                 )}
                 style={{ insetInlineStart: `calc(${(last ? m.f / last : 0) * 100}% - 1px)` }}
               />
             ))}
           </div>
-          <span className="font-mono tabular-nums text-[12px] text-text-md w-24 text-end">
+          <span className="w-28 text-end font-score text-base font-bold text-ink tabular">
             {formatClock(uiFrame / clip.fps)} / {formatClock(clip.durationS)}
           </span>
           <div role="radiogroup" aria-label={labels.speed} className="inline-flex">
@@ -492,8 +494,8 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
                 onClick={() => setSpeed(s)}
                 className={cx(
                   btn,
-                  "rounded-none first:rounded-s-sm last:rounded-e-sm -ms-px first:ms-0 font-mono",
-                  speed === s && "border-turf text-turf",
+                  "rounded-none first:rounded-s-md last:rounded-e-md -ms-px first:ms-0 tabular",
+                  speed === s && on,
                 )}
               >
                 {s}×
@@ -502,12 +504,12 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
           </div>
           <button
             type="button"
-            className={cx(btn, names && "border-turf text-turf")}
+            className={cx(btn, names && on)}
             onClick={() => setNames((v) => !v)}
             aria-pressed={names}
           >
-            <Tag size={16} strokeWidth={1.5} />
-            <span className="ms-1">{labels.names}</span>
+            <Tag size={18} />
+            <span className="ms-1.5">{labels.names}</span>
           </button>
         </div>
       )}
@@ -515,16 +517,16 @@ export function ReplayCanvas({ clip, labels, autoPlay = true, className }: Repla
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className={cx(btn, names && "border-turf text-turf")}
+            className={cx(btn, names && on)}
             onClick={() => setNames((v) => !v)}
             aria-pressed={names}
           >
-            <Tag size={16} strokeWidth={1.5} />
-            <span className="ms-1">{labels.names}</span>
+            <Tag size={18} />
+            <span className="ms-1.5">{labels.names}</span>
           </button>
         </div>
       )}
-      <p className="text-[12px] text-text-lo" data-testid="attribution">
+      <p className="text-sm text-ink-muted" data-testid="attribution">
         {doc.attribution}
       </p>
     </div>

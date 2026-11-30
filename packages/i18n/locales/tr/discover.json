@@ -1,0 +1,132 @@
+{
+  "common": {
+    "undated": "Tarih bilinmiyor",
+    "now": "bugün",
+    "notFoundTitle": "Bu sayfayı bulamadık",
+    "notFound": "Oyuncu veya kulüp birleştirilmiş ya da kaldırılmış olabilir. Yeniden arayın.",
+    "backToSearch": "Oyuncu ve kulüp ara",
+    "errorTitle": "Yüklenemedi",
+    "error": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "retry": "Tekrar dene",
+    "backToDiscover": "Keşfet'e dön",
+    "source": "Veri: Wikidata (CC0)."
+  },
+  "search": {
+    "error": "Arama şu anda kullanılamıyor. Birazdan tekrar deneyin.",
+    "searching": "Aranıyor…",
+    "noResults": "“{{q}}” adında oyuncu veya kulüp yok. Yazımı kontrol edin ya da daha kısa bir ad deneyin.",
+    "clear": "Aramayı temizle",
+    "recent": "Son aramalar",
+    "clearRecent": "Temizle",
+    "kindClub": "Kulüp",
+    "kindPlayer": "Oyuncu"
+  },
+  "home": {
+    "docTitle": "Keşfet",
+    "title": "Herhangi bir oyuncuyu veya kulübü bulun",
+    "lead": "Bir oyuncunun tüm kariyerini, bir kulübün her sezondaki kadrosunu ve iki oyuncunun takım arkadaşları üzerinden nasıl bağlandığını görün.",
+    "searchLabel": "Oyuncu ve kulüp ara",
+    "searchPlaceholder": "Bader Al-Mutawa, Galatasaray veya Salah deneyin",
+    "toolsLabel": "Keşfet araçları",
+    "connect": {
+      "title": "Nasıl bağlantılılar?",
+      "text": "İki oyuncu seçin. Aralarındaki en kısa takım arkadaşı zincirini bulalım.",
+      "tryPair": "Nasıl bağlandıklarını gör",
+      "action": "İki oyuncuyu bağla"
+    },
+    "profiles": {
+      "title": "Oyuncu ve kulüp profilleri",
+      "text": "Kariyer zaman çizelgeleri, sezonlara göre kadrolar, gelenler ve gidenler.",
+      "action": "Bir isim ara"
+    },
+    "moments": {
+      "title": "Tarihi Anlar",
+      "text": "Ünlü golleri ve pozisyonları 2D tekrar olarak yeniden izleyin.",
+      "action": "Anlara göz at"
+    },
+    "featuredTitle": "Bir ülkeyle başlayın",
+    "featuredLead": "En bilinen kulüpler ve oyuncular; önce Kuveyt, Türkiye ve Birleşik Krallık.",
+    "featuredError": "Popüler oyuncular ve kulüpler yüklenemedi.",
+    "countriesLabel": "Ülkeler",
+    "clubsIn": "{{country}} kulüpleri",
+    "playersFrom": "{{country}} oyuncuları",
+    "starsTitle": "Bugünün tanınmış oyuncuları"
+  },
+  "player": {
+    "age": "Yaş",
+    "height": "Boy",
+    "heightValue": "{{cm}} cm",
+    "position": "Mevki",
+    "currentClub": "Şu anki kulüp",
+    "noClub": "Şu an kulübü yok",
+    "connect": "Başka bir oyuncuyla bağla",
+    "career": "Kariyer",
+    "clubs": "Kulüp",
+    "apps": "Maç",
+    "goals": "Gol",
+    "noCareer": "Bu oyuncu için henüz kariyer verisi yok.",
+    "undated": "Tarihi olmayan kulüpler"
+  },
+  "team": {
+    "founded": "Kuruluş",
+    "venue": "Stadyum",
+    "capacity": "Kapasite",
+    "coach": "Teknik direktör",
+    "season": "Sezon",
+    "olderSeason": "Önceki sezon",
+    "newerSeason": "Sonraki sezon",
+    "squad": "Kadro",
+    "squadIn": "{{season}} kadrosu",
+    "squadCount_one": "{{count}} oyuncu",
+    "squadCount_other": "{{count}} oyuncu",
+    "noSquad": "Bu sezon için kadro verisi yok. Başka bir sezon deneyin.",
+    "moves": "{{season}} sezonundan bu yana değişiklikler",
+    "arrivals": "Gelenler",
+    "departures": "Gidenler",
+    "vsPrevious": "{{season}} ile karşılaştırma",
+    "from": "geldiği kulüp",
+    "to": "gittiği kulüp",
+    "noMoves": "Değişiklik yok.",
+    "coaches": "Teknik direktör geçmişi",
+    "noCoaches": "Henüz teknik direktör geçmişi yok."
+  },
+  "connect": {
+    "title": "Nasıl bağlantılılar?",
+    "lead": "İki oyuncu veya kulüp seçin. Aynı kulüpte birlikte oynamış takım arkadaşlarından oluşan en kısa zinciri bulalım.",
+    "fromLabel": "Birinci oyuncu veya kulüp",
+    "toLabel": "İkinci oyuncu veya kulüp",
+    "pickerPlaceholder": "Oyuncu veya kulüp ara",
+    "change": "{{name}} seçimini kaldır",
+    "swap": "Yerlerini değiştir",
+    "searching": "En kısa zincir aranıyor…",
+    "error": "Zincir aranamadı. Tekrar deneyin.",
+    "hops_one": "{{count}} bağlantı uzaklıkta",
+    "hops_other": "{{count}} bağlantı uzaklıkta",
+    "and": "ve",
+    "together": "Birlikte {{years}}",
+    "share": "Bağlantıyı kopyala",
+    "shareTitle": "{{from}} ile {{to}} nasıl bağlantılı",
+    "copied": "Bağlantı kopyalandı",
+    "routes": "Zincirler",
+    "routeMain": "En kısa",
+    "routeAlt": "Zincir {{n}}",
+    "chainLabel": "{{from}} ile {{to}} arasındaki zincir",
+    "how": "Her bağlantı, aynı sezonda aynı kulüpte oynamış iki oyuncudur.",
+    "tryPairs": "Ünlü bir ikili deneyin",
+    "none": {
+      "noPath": {
+        "title": "{{hops}} adım içinde bağlantı yok",
+        "text": "Verilerimizde bu ikisini ortak bir takım arkadaşı üzerinden birleştiren kulüp yok. Daha uzağa arayın ya da başka birini seçin.",
+        "action": "8 adıma kadar ara"
+      },
+      "noData": {
+        "title": "Yeterli kariyer verisi yok",
+        "text": "Birinin verilerimizde tarihli kulübü yok, bu yüzden henüz zincir kuramıyoruz. Başka bir oyuncu seçin."
+      },
+      "same": {
+        "title": "Aynı oyuncuyu iki kez seçtiniz",
+        "text": "İki farklı oyuncu veya kulüp seçin."
+      }
+    }
+  }
+}

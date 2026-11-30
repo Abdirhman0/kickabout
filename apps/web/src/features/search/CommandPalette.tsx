@@ -3,11 +3,11 @@ import "flag-icons/css/flag-icons.min.css";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Search } from "lucide-react";
+import { MagnifyingGlass } from "@phosphor-icons/react";
 import { PREFIXES, parsePrefix, type SearchHit, type SearchResponse } from "@pw/contracts";
-import { LiveDot, Monogram, cx } from "@pw/ui";
+import { LiveDot, Monogram, TeamCrest, cx } from "@pw/ui";
 import { get, qs } from "../../lib/api.ts";
 import { usePalette, usePaletteTargets } from "../../lib/stores.ts";
 import { itemValue, nextGroupValue, resolveAction, type PaletteAction } from "./palette.ts";
@@ -43,16 +43,16 @@ function useKnownLocation() {
 }
 
 function HitIcon({ hit }: { hit: SearchHit }) {
-  if (hit.type === "country" && hit.countryIso2) return <span aria-hidden className={`fi fi-${hit.countryIso2.toLowerCase()} rounded-[2px]`} style={{ width: 20 }} />;
-  if (hit.type === "fixture") return <LiveDot className="mx-[7px]" />;
-  return <Monogram name={hit.name} size={20} />;
+  if (hit.type === "country" && hit.countryIso2) return <span aria-hidden className={`fi fi-${hit.countryIso2.toLowerCase()} rounded-[3px]`} style={{ width: 28, lineHeight: "21px" }} />;
+  if (hit.type === "fixture") return <LiveDot className="mx-[10px]" />;
+  if (hit.type === "team" || hit.type === "am_team") return <TeamCrest name={hit.name} size={28} />;
+  return <Monogram name={hit.name} size={28} />;
 }
 
 export function CommandPalette() {
   const { t } = useTranslation("search");
   const { open, setOpen } = usePalette();
   const navigate = useNavigate();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [input, setInput] = useState("");
   const [value, setValue] = useState("");
   const [data, setData] = useState<SearchResponse | null>(null);
@@ -90,15 +90,11 @@ export function CommandPalette() {
 
   const run = (hit: SearchHit) => {
     const targets = usePaletteTargets.getState();
-    const inExplore = pathname === "/explore";
-    const a: PaletteAction = resolveAction(hit, { inExplore, hasFocusGraph: !!targets.focusGraphNode, hasFlyTo: !!targets.flyToFixture });
+    const a: PaletteAction = resolveAction(hit, { hasFlyTo: !!targets.flyToFixture });
     setOpen(false);
     switch (a.kind) {
       case "flyTo":
         targets.flyToFixture?.(hit.id);
-        return;
-      case "focusGraph":
-        targets.focusGraphNode?.(hit.id);
         return;
       case "navigate":
         void navigate({ to: a.to, params: a.params, search: a.search } as never);
@@ -115,17 +111,17 @@ export function CommandPalette() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-bg-0/70 z-50" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim/45" />
         <Dialog.Content
-          className="fixed z-50 top-[12vh] start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[640px] max-w-[calc(100vw-32px)] bg-bg-1 border border-line rounded-lg"
+          className="fixed z-50 top-[10vh] start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[640px] max-w-[calc(100vw-32px)] overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-lg animate-[ka-pop_var(--dur-quick)_var(--motion-out)] motion-reduce:animate-none"
           aria-describedby={undefined}
         >
           <Dialog.Title className="sr-only">{t("title")}</Dialog.Title>
           <Command label={t("title")} shouldFilter={false} value={value} onValueChange={setValue} onKeyDown={onKeyDown} loop>
-            <div className="flex items-center gap-2 px-4 border-b border-line">
-              <Search size={16} strokeWidth={1.5} aria-hidden className="text-text-lo shrink-0" />
+            <div className="flex items-center gap-3 border-b border-line px-4">
+              <MagnifyingGlass size={22} aria-hidden className="shrink-0 text-ink-muted" />
               {prefix && (
-                <span className="shrink-0 h-5 px-1.5 rounded-sm border border-turf/40 text-turf text-[12px] inline-flex items-center" data-testid="palette-prefix">
+                <span className="inline-flex h-7 shrink-0 items-center rounded-full bg-brand-soft px-2.5 text-sm font-medium text-brand" data-testid="palette-prefix">
                   {t("filterActive", { label: t(`groups.${prefix === "p" ? "players" : prefix === "t" ? "teams" : prefix === "l" ? "leagues" : prefix === "c" ? "countries" : "moments"}`) })}
                 </span>
               )}
@@ -134,20 +130,20 @@ export function CommandPalette() {
                 value={input}
                 onValueChange={setInput}
                 placeholder={t("placeholder")}
-                className="w-full h-12 bg-transparent outline-none text-[16px]"
+                className="h-14 w-full bg-transparent text-lg text-ink outline-none placeholder:text-ink-muted/80"
                 data-testid="palette-input"
               />
             </div>
-            <Command.List className="max-h-[420px] overflow-auto p-2" data-testid="palette-list">
-              {state === "loading" && !data && <Command.Loading><p className="p-3 text-text-lo text-[13px]">{t("loading")}</p></Command.Loading>}
-              {state === "error" && <p className="p-3 text-text-md text-[13px]">{t("error")}</p>}
-              {q.trim() && state === "idle" && data && data.groups.length === 0 && <p className="p-4 text-text-md">{t("empty")}</p>}
-              {!q.trim() && <p className="p-3 text-text-lo text-[12px]">{t("prefixHint")}</p>}
+            <Command.List className="max-h-[min(460px,60vh)] overflow-auto p-2" data-testid="palette-list">
+              {state === "loading" && !data && <Command.Loading><p className="p-3 text-base text-ink-muted">{t("loading")}</p></Command.Loading>}
+              {state === "error" && <p role="alert" className="p-3 text-base text-ink">{t("error")}</p>}
+              {q.trim() && state === "idle" && data && data.groups.length === 0 && <p className="p-4 text-base text-ink-muted">{t("empty")}</p>}
+              {!q.trim() && <p className="p-3 text-sm text-ink-muted">{t("prefixHint")}</p>}
               {data?.groups.map((g) => (
                 <Command.Group
                   key={g.group}
                   heading={t(`groups.${g.group}`)}
-                  className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[12px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-text-lo"
+                  className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ink-muted"
                   data-testid={`palette-group-${g.group}`}
                 >
                   {g.hits.map((h) => (
@@ -155,15 +151,15 @@ export function CommandPalette() {
                       key={itemValue(g.group, h)}
                       value={itemValue(g.group, h)}
                       onSelect={() => run(h)}
-                      className={cx("flex items-center gap-3 h-10 px-2 rounded-sm cursor-pointer text-[14px]", "data-[selected=true]:bg-bg-2 data-[selected=true]:text-text-hi text-text-md")}
+                      className={cx("flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-2.5 text-base text-ink-muted", "data-[selected=true]:bg-surface-2 data-[selected=true]:text-ink")}
                       data-testid="palette-item"
                     >
                       <HitIcon hit={h} />
-                      <span className="truncate text-text-hi">{h.name}</span>
-                      {h.subtitle && <span className="truncate text-text-lo text-[13px]">{h.subtitle}</span>}
-                      <span className="ms-auto flex items-center gap-2 shrink-0 text-[12px] text-text-lo">
-                        {h.isLive && <span className="text-live font-display uppercase tracking-[0.08em]">{t("live")}</span>}
-                        {h.distanceKm !== null && <span className="font-mono">{t("distanceKm", { km: h.distanceKm })}</span>}
+                      <span className="truncate font-medium text-ink"><bdi>{h.name}</bdi></span>
+                      {h.subtitle && <span className="truncate text-sm text-ink-muted"><bdi>{h.subtitle}</bdi></span>}
+                      <span className="ms-auto flex shrink-0 items-center gap-2 text-sm text-ink-muted">
+                        {h.isLive && <span className="font-semibold text-live">{t("live")}</span>}
+                        {h.distanceKm !== null && <span className="tabular">{t("distanceKm", { km: h.distanceKm })}</span>}
                         {h.type === "coach" && <span>{t("types.coach")}</span>}
                       </span>
                     </Command.Item>
@@ -171,7 +167,7 @@ export function CommandPalette() {
                 </Command.Group>
               ))}
             </Command.List>
-            <div className="border-t border-line px-4 h-8 flex items-center text-[12px] text-text-lo">{t("hint")}</div>
+            <div className="hidden h-10 items-center border-t border-line px-4 text-sm text-ink-muted desk:flex">{t("hint")}</div>
           </Command>
         </Dialog.Content>
       </Dialog.Portal>

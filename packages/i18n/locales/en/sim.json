@@ -8,7 +8,8 @@
   "filters": {
     "provider": "Provider",
     "kind": "Moment type",
-    "all": "All"
+    "all": "All",
+    "reset": "Show all"
   },
   "provider": {
     "skillcorner": "SkillCorner",
@@ -60,5 +61,6 @@
   "emptyCatalog": "No historic moments yet. Run the catalog to import the open datasets.",
   "tab": {
     "empty": "No 2D moments for this match"
-  }
+  },
+  "replayBadge": "2D replay"
 }
