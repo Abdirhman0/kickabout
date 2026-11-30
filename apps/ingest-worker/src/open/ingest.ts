@@ -2,7 +2,7 @@ import { and, inArray, lt } from "drizzle-orm";
 import type { Redis } from "ioredis";
 import { FINISHED_STATUSES, LIVE_STATUSES, type EventEnvelope } from "@pw/contracts";
 import { ingestSnapshots, type Db } from "@pw/db";
-import type { OpenSources, ProviderFixture, TrackedCompetition } from "@pw/providers";
+import { FreshnessGuard, type OpenSources, type ProviderFixture, type ReadKind, type TrackedCompetition } from "@pw/providers";
 import type { Logger } from "@pw/runtime";
 import type { Normalizer } from "../normalize.ts";
 import { DEFAULT_CADENCE, fixtureKey, planOpenTasks, taskKey, type OpenCadence, type OpenFixtureState, type OpenTask } from "./cadence.ts";
@@ -35,6 +35,8 @@ export type OpenIngestStatus = {
   lastTickAt: string | null;
   lastSweepDoneAt: string | null;
   pending: number;
+  /** reads whose score / phase was held back by the freshness guard */
+  heldReads: { score: number; phase: number };
   client: OpenSources["client"]["stats"];
 };
 
@@ -58,6 +60,10 @@ export class OpenIngest {
   private lastTickAt: Date | null = null;
   private lastSweepDoneAt: Date | null = null;
   private lastPruneAt = 0;
+  /** score/status/minute never regress through a lagging read (packages/providers/src/open/freshness.ts) */
+  readonly freshness = new FreshnessGuard();
+  /** header fields held back from lagging reads (status / tests) */
+  readonly heldReads = { score: 0, phase: 0 };
 
   constructor(private readonly d: OpenIngestDeps) {
     this.now = d.now ?? (() => new Date());
@@ -119,14 +125,24 @@ export class OpenIngest {
   }
 
   /** Normalization is serialised (fetches stay concurrent): avoids two transactions creating the same new team. */
-  private applyChain: Promise<void> = Promise.resolve();
-  private apply(list: ProviderFixture[]): Promise<void> {
-    const next = this.applyChain.then(() => this.applyNow(list));
+  private applyChain: Promise<unknown> = Promise.resolve();
+  private apply(list: ProviderFixture[], read: { kind: ReadKind; fetchedAt: number; comp: TrackedCompetition; date: string | null }): Promise<ProviderFixture[]> {
+    const next = this.applyChain.then(() => this.applyNow(list, read));
     this.applyChain = next.catch(() => undefined);
     return next;
   }
 
-  private async applyNow(list: ProviderFixture[]): Promise<void> {
+  private async applyNow(raw: ProviderFixture[], read: { kind: ReadKind; fetchedAt: number; comp: TrackedCompetition; date: string | null }): Promise<ProviderFixture[]> {
+    // reconciled in apply order (serialised), so the guard sees reads in the order they reach the database
+    const list = raw.map((pf) => {
+      const r = this.freshness.apply(fixtureKey(pf.provider, pf.id), pf, read.kind, read.fetchedAt);
+      if (r.held.score) this.heldReads.score++;
+      if (r.held.phase) this.heldReads.phase++;
+      if (r.held.score || r.held.phase)
+        this.d.log.info("open read held back", { id: pf.id, kind: read.kind, stale: r.stale, read: `${pf.homeGoals}-${pf.awayGoals} ${pf.status} ${pf.elapsed}`, kept: `${r.fixture.homeGoals}-${r.fixture.awayGoals} ${r.fixture.status} ${r.fixture.elapsed}` });
+      this.track(r.fixture, read.comp, read.date);
+      return r.fixture;
+    });
     for (const pf of list) {
       try {
         this.emitted.push(...(await this.d.normalizer.apply(pf, { source: "live", replayRunId: null, now: this.now() })));
@@ -136,15 +152,17 @@ export class OpenIngest {
       }
     }
     if (this.emitted.length > 5000) this.emitted.splice(0, this.emitted.length - 5000);
+    return list;
   }
 
   private async run(t: OpenTask): Promise<void> {
     try {
+      // fetch START time: what the provider answers can only be as fresh as this
+      const fetchedAt = this.now().getTime();
       if (t.kind === "board") {
         const res = t.comp.provider === "espn" ? await this.d.sources.espn.scoreboard(t.comp, t.date) : await this.d.sources.thesportsdb.eventsDay(t.comp, t.date);
         this.counters.boards++;
-        for (const pf of res.fixtures) this.track(pf, t.comp, t.date);
-        await this.apply(res.fixtures);
+        await this.apply(res.fixtures, { kind: "board", fetchedAt, comp: t.comp, date: t.date });
       } else {
         const fk = fixtureKey(t.comp.provider, t.eventId);
         const detail = await this.d.sources.espn.summary(t.comp, t.eventId).catch((e: unknown) => {
@@ -159,9 +177,14 @@ export class OpenIngest {
           if (t.reason === "ft") await this.markFtDone(fk);
           return;
         }
-        this.track(detail, t.comp, null);
-        await this.apply([detail]);
+        await this.apply([detail], { kind: "summary", fetchedAt, comp: t.comp, date: null });
+        // the FT summary is "done" only once the summary itself says finished (a lagging header still says 2H)
         if (FINISHED_STATUSES.includes(detail.status)) await this.markFtDone(fk);
+        else if (t.reason === "ft") {
+          const n = (this.ftNotFinal.get(fk) ?? 0) + 1;
+          this.ftNotFinal.set(fk, n);
+          if (n >= 5) await this.markFtDone(fk);
+        }
       }
     } catch (e) {
       this.counters.failures++;
@@ -170,6 +193,7 @@ export class OpenIngest {
   }
 
   private readonly ftFailures = new Map<string, number>();
+  private readonly ftNotFinal = new Map<string, number>();
   private async markFtDone(k: string): Promise<void> {
     this.ftDone.add(k);
     await this.d.redis.hset(OPEN_KEYS.ftDone, k, String(this.now().getTime()));
@@ -194,7 +218,11 @@ export class OpenIngest {
     if (old.length) await this.d.redis.hdel(OPEN_KEYS.ftDone, ...old);
     for (const k of old) this.ftDone.delete(k);
     // forget fixtures that left the polled window
-    for (const [k, f] of this.fixtures) if (now - f.kickoffMs > 3 * 86400_000) this.fixtures.delete(k);
+    for (const [k, f] of this.fixtures)
+      if (now - f.kickoffMs > 3 * 86400_000) {
+        this.fixtures.delete(k);
+        this.freshness.delete(k);
+      }
     return del.length;
   }
 
@@ -212,6 +240,7 @@ export class OpenIngest {
       lastTickAt: this.lastTickAt?.toISOString() ?? null,
       lastSweepDoneAt: this.lastSweepDoneAt?.toISOString() ?? null,
       pending: this.pending.size,
+      heldReads: { ...this.heldReads },
       client: this.d.sources.client.stats,
     };
   }

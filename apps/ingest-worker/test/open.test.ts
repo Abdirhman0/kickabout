@@ -147,9 +147,14 @@ describe("open ingest pipeline (recorded ESPN + TheSportsDB day, no network)", (
     expect(seqs).toEqual([...seqs].sort((a, b) => a - b));
   });
 
-  it("a VAR-cancelled goal disappears from the provider list → pruned", async () => {
+  it("a VAR-cancelled goal: held for one scoreboard read (no flicker), removed once a second fresh read confirms", async () => {
     clock += 31_000;
     goalTick = false; // provider back to 1-1 without the 52' goal
+    await worker.open!.tick();
+    await worker.open!.drain();
+    const [held] = await t.db.select().from(fixtures).where(orm.eq(fixtures.providerFixtureId, "401878753"));
+    expect(held!.homeGoals).toBe(2); // one lower reading could be a lagging response → score kept
+    clock += 31_000;
     await worker.open!.tick();
     await worker.open!.drain();
     const [f] = await t.db.select().from(fixtures).where(orm.eq(fixtures.providerFixtureId, "401878753"));

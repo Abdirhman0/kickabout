@@ -1,0 +1,47 @@
+{
+  "_doc": "Read sequences per fixture as the open ingest applies them: kind (board 30 s | summary 60 s), fetch start offset in seconds, the provider's header (h-a status elapsed) and the header we expect to store. 'celta-villarreal' is the 2026-11-29 flicker (summary header lagged the board by one goal).",
+  "celta-villarreal": [
+    { "kind": "board", "at": 0, "read": "1-1 2H 63", "expect": "1-1 2H 63" },
+    { "kind": "summary", "at": 10, "read": "1-1 2H 63", "expect": "1-1 2H 63" },
+    { "kind": "board", "at": 30, "read": "1-2 2H 64", "expect": "1-2 2H 64" },
+    { "kind": "summary", "at": 70, "read": "1-1 2H 64", "expect": "1-2 2H 64", "held": "score" },
+    { "kind": "board", "at": 60, "read": "1-2 2H 65", "expect": "1-2 2H 65", "_note": "fetched before the summary, finished after: may only move forward" },
+    { "kind": "board", "at": 90, "read": "1-2 2H 66", "expect": "1-2 2H 66" },
+    { "kind": "summary", "at": 130, "read": "1-2 2H 66", "expect": "1-2 2H 66" }
+  ],
+  "var-disallowed": [
+    { "kind": "board", "at": 0, "read": "0-0 1H 20", "expect": "0-0 1H 20" },
+    { "kind": "board", "at": 30, "read": "1-0 1H 21", "expect": "1-0 1H 21" },
+    { "kind": "summary", "at": 40, "read": "0-0 1H 21", "expect": "1-0 1H 21", "held": "score" },
+    { "kind": "board", "at": 60, "read": "0-0 1H 22", "expect": "1-0 1H 22", "held": "score", "_note": "first board read of the lower score: pending" },
+    { "kind": "summary", "at": 70, "read": "0-0 1H 22", "expect": "1-0 1H 22", "held": "score", "_note": "summary never confirms" },
+    { "kind": "board", "at": 90, "read": "0-0 1H 23", "expect": "0-0 1H 23", "_note": "second consecutive board read confirms the VAR decision" }
+  ],
+  "board-blip": [
+    { "kind": "board", "at": 0, "read": "2-1 2H 80", "expect": "2-1 2H 80" },
+    { "kind": "board", "at": 30, "read": "2-0 2H 80", "expect": "2-1 2H 80", "held": "score" },
+    { "kind": "board", "at": 60, "read": "2-1 2H 81", "expect": "2-1 2H 81" },
+    { "kind": "board", "at": 90, "read": "2-0 2H 82", "expect": "2-1 2H 82", "held": "score", "_note": "not consecutive with the read at 30 s" }
+  ],
+  "summary-first-goal": [
+    { "kind": "board", "at": 0, "read": "0-0 2H 50", "expect": "0-0 2H 50" },
+    { "kind": "summary", "at": 10, "read": "0-1 2H 51", "expect": "0-1 2H 51", "_note": "a goal may arrive from either source" },
+    { "kind": "board", "at": 30, "read": "0-0 2H 51", "expect": "0-1 2H 51", "held": "score" },
+    { "kind": "board", "at": 60, "read": "0-1 2H 52", "expect": "0-1 2H 52" }
+  ],
+  "status-and-minute": [
+    { "kind": "board", "at": 0, "read": "1-0 HT 45", "expect": "1-0 HT 45" },
+    { "kind": "board", "at": 30, "read": "1-0 2H 46", "expect": "1-0 2H 46" },
+    { "kind": "summary", "at": 40, "read": "1-0 HT 45", "expect": "1-0 2H 46", "held": "phase" },
+    { "kind": "board", "at": 60, "read": "1-0 2H 47", "expect": "1-0 2H 47" },
+    { "kind": "summary", "at": 70, "read": "1-0 2H 46", "expect": "1-0 2H 47", "held": "phase", "_note": "minute never goes back within a status" },
+    { "kind": "board", "at": 2000, "read": "2-0 FT 90", "expect": "2-0 FT 90" },
+    { "kind": "summary", "at": 2010, "read": "1-0 2H 89", "expect": "2-0 FT 90", "held": "both" },
+    { "kind": "board", "at": 2030, "read": "2-0 PST null", "expect": "2-0 PST null", "_note": "explicit provider states are accepted" }
+  ],
+  "status-correction": [
+    { "kind": "board", "at": 0, "read": "0-0 1H 3", "expect": "0-0 1H 3" },
+    { "kind": "board", "at": 30, "read": "null-null NS null", "expect": "0-0 1H 3", "held": "both" },
+    { "kind": "board", "at": 60, "read": "null-null NS null", "expect": "0-0 NS null", "held": "score", "_note": "two board reads confirm the status; unknown goals never replace known ones" }
+  ]
+}

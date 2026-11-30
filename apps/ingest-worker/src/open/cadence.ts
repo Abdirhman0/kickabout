@@ -97,6 +97,9 @@ export function planOpenTasks(i: PlanInput): OpenTask[] {
       const last = i.summaryAt.get(fk);
       if (last === undefined || i.now - last >= c.liveSummaryMs) summaries.push({ kind: "summary", comp, eventId: f.id, reason: "live" });
     } else if (isFinished(f.status) && !i.ftDone.has(fk)) {
+      // retried at the summary cadence when the summary header still lags behind the board's FT
+      const last = i.summaryAt.get(fk);
+      if (last !== undefined && i.now - last < c.liveSummaryMs) continue;
       summaries.push({ kind: "summary", comp, eventId: f.id, reason: "ft" });
     }
   }

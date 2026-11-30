@@ -28,6 +28,7 @@ export * from "./adapters/espn.ts";
 export * from "./adapters/thesportsdb.ts";
 export * from "./open/client.ts";
 export * from "./open/competitions.ts";
+export * from "./open/freshness.ts";
 export { fetchMedia, isPlaceholderLogo, type FetchLike, type OpenSourceName, type ProviderName } from "./http/hosts.ts";
 
 /**
