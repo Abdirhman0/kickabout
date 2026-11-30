@@ -1,6 +1,6 @@
 # Attributions
 
-Third-party data, fonts, icons and libraries used by PitchWorld. One heading per workstream; append only.
+Third-party data, fonts, icons and libraries used by Kickabout (formerly PitchWorld). One heading per workstream; append only.
 
 ## Simulation (sim workstream)
 
@@ -25,3 +25,8 @@ Pitch markings are drawn from IFAB Laws of the Game dimensions (no third-party a
 | [Esri World Hillshade (Dark)](https://www.arcgis.com/home/item.html?id=1b243539f4514b6ba35e7d995890db1d) raster tiles | Globe relief layer (online, optional: `VITE_GLOBE_TILES_URL=none` disables) | Esri Terms of Use / ArcGIS Online basemap terms; attribution required; showcase only — re-check (ArcGIS Location Platform account) before any commercial launch | "Hillshade: Esri, USGS, NGA, NASA, CGIAR, GEBCO, …" in the globe credit list |
 | [three.js](https://threejs.org/) + GLTFExporter | Build-time procedural stadium models | MIT | – |
 | [StatsBomb Open Data](https://github.com/statsbomb/open-data) (historical replay bundle 2016-02-06, live backend) | Replay match day | StatsBomb open-data terms | REPLAY badge + attribution in the replay API |
+
+## v2 Phase A (design system)
+
+- Readex Pro and Big Shoulders Display (SIL OFL 1.1) via Fontsource, self-hosted.
+- Phosphor Icons (MIT), Motion (MIT), Vaul (MIT), Sonner (MIT), react-day-picker (MIT).

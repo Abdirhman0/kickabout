@@ -157,7 +157,7 @@ export function WelcomePage() {
 
   return (
     <div className="grid min-h-full desk:grid-cols-[minmax(320px,5fr)_7fr]">
-      <div className="max-desk:hidden">
+      <div className="sticky top-0 h-[100dvh] max-desk:hidden">
         <PitchPanel tagline={t("common:tagline")} name={t("common:appName")} />
       </div>
       <div className="flex min-h-full flex-col">

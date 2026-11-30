@@ -1,7 +1,11 @@
 import type { BudgetPool, FixtureStatus } from "@pw/contracts";
 
 /** Provider namespace used for entity_xref rows. */
-export type XrefProvider = "apifootball" | "footballdata" | "statsbomb";
+export type XrefProvider = "apifootball" | "footballdata" | "statsbomb" | "espn" | "thesportsdb";
+/** Key-less, not quota-limited match sources (v2 Phase C). Fixtures are keyed by (provider, provider_fixture_id). */
+export type OpenProvider = "espn" | "thesportsdb";
+export const OPEN_PROVIDERS: readonly OpenProvider[] = ["espn", "thesportsdb"];
+export const isOpenProvider = (p: string): p is OpenProvider => (OPEN_PROVIDERS as readonly string[]).includes(p);
 
 export type ProviderTeam = {
   id: string;
@@ -10,6 +14,7 @@ export type ProviderTeam = {
   logo: string | null;
   country?: string | null;
   primaryColor?: string | null;
+  secondaryColor?: string | null;
 };
 
 export type ProviderLeague = {
@@ -21,6 +26,10 @@ export type ProviderLeague = {
   round: string | null;
   /** API-Football league id when known (also for non-AF namespaces, e.g. the StatsBomb bundle). */
   afId: number | null;
+  /** Tracked-competition metadata (open sources): config key, sort priority (lower = first), kind. */
+  competitionKey?: string | null;
+  priority?: number | null;
+  kind?: "league" | "cup" | "international" | null;
 };
 
 export type ProviderVenue = {
@@ -61,10 +70,33 @@ export type ProviderFixtureSummary = {
   homeGoals: number | null;
   awayGoals: number | null;
   venue: ProviderVenue | null;
+  /** Provider's own status text ("Full Time", "First Half") and clock label ("45'+2'"), open sources only. */
+  statusLong?: string | null;
+  minuteLabel?: string | null;
+  /** Head-to-head (most recent first), when the provider has it (ESPN summary). */
+  h2h?: ProviderH2H[] | null;
+};
+
+export type ProviderH2H = {
+  id: string;
+  dateUtc: string;
+  competition: string | null;
+  homeName: string;
+  awayName: string;
+  homeLogo: string | null;
+  awayLogo: string | null;
+  homeGoals: number | null;
+  awayGoals: number | null;
 };
 
 export type ProviderFixtureDetail = ProviderFixtureSummary & {
-  details: { events: ProviderEvent[]; lineups: ProviderLineup[]; stats: ProviderStat[] };
+  details: {
+    events: ProviderEvent[];
+    lineups: ProviderLineup[];
+    stats: ProviderStat[];
+    /** Open sources: event types for which `events` is the provider's complete current list (stale ones are pruned). */
+    authoritativeTypes?: ProviderEvent["type"][];
+  };
 };
 
 export type ProviderFixture = ProviderFixtureSummary & { details?: ProviderFixtureDetail["details"] };

@@ -19,16 +19,18 @@ describe("live routes", () => {
     expect((await player.c.get("/api/fixtures/live")).json()).toEqual([]);
     const [lg] = await h.db.insert(leagues).values({ name: "Premier League", afLeagueId: 39 }).returning();
     const [a] = await h.db.insert(teams).values({ name: "Alpha", shortName: "ALP" }).returning();
+    const ko = new Date(Date.now() - 3600e3); // live rows older than 4 h are dropped from /fixtures/live (v2 guard)
+    const day = ko.toISOString().slice(0, 10);
     const [b] = await h.db.insert(teams).values({ name: "Beta", shortName: "BET" }).returning();
     const [f] = await h.db
       .insert(fixtures)
-      .values({ afFixtureId: 1, source: "live", leagueId: lg!.id, season: 2026, kickoffUtc: new Date("2026-11-28T15:00:00Z"), status: "2H", elapsed: 70, homeTeamId: a!.id, awayTeamId: b!.id, homeGoals: 1, awayGoals: 0, geom: { lat: 51.5, lng: -0.1 }, geoPrecision: "city" })
+      .values({ afFixtureId: 1, source: "live", leagueId: lg!.id, season: 2026, kickoffUtc: ko, status: "2H", elapsed: 70, homeTeamId: a!.id, awayTeamId: b!.id, homeGoals: 1, awayGoals: 0, geom: { lat: 51.5, lng: -0.1 }, geoPrecision: "city" })
       .returning();
     const live = (await player.c.get("/api/fixtures/live")).json();
     expect(live).toHaveLength(1);
     expect(live[0]).toMatchObject({ id: f!.id, source: "live", replayRunId: null, status: "2H", home: { shortName: "ALP" }, geo: { lat: 51.5, lng: -0.1, precision: "city" } });
-    expect((await player.c.get("/api/fixtures?date=2026-11-28")).json()).toHaveLength(1);
-    expect((await player.c.get(`/api/fixtures?date=2026-11-28&leagueId=${b!.id}`)).json()).toHaveLength(0);
+    expect((await player.c.get(`/api/fixtures?date=${day}`)).json()).toHaveLength(1);
+    expect((await player.c.get(`/api/fixtures?date=${day}&leagueId=${b!.id}`)).json()).toHaveLength(0);
     const d = (await player.c.get(`/api/fixtures/${f!.id}`)).json();
     expect(d).toMatchObject({ id: f!.id, season: 2026, events: [], stats: [], lineups: [], pulse: null, simSourceId: null });
     expect((await player.c.get(`/api/fixtures/${f!.id}/pulse`)).json()).toMatchObject({ approximate: true, samples: [], momentum: [] });

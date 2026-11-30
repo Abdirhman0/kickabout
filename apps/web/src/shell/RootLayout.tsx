@@ -6,9 +6,10 @@ import { usePalette, useDevPanel } from "../lib/stores.ts";
 import { useFirstRun } from "../lib/firstRun.ts";
 import { TopBar, DEV_TOOLS } from "./TopBar.tsx";
 import { TabBar } from "./nav.tsx";
-import { Toasts } from "./Toasts.tsx";
 
 const CommandPalette = lazy(() => import("../features/search/CommandPalette.tsx").then((m) => ({ default: m.CommandPalette })));
+// Sonner + the realtime toast bridge load after first paint (kept out of the entry chunk)
+const Toasts = lazy(() => import("./Toasts.tsx").then((m) => ({ default: m.Toasts })));
 const DevPanel = lazy(() => import("../features/dev/DevPanel.tsx").then((m) => ({ default: m.DevPanel })));
 
 /** Full-screen routes render without the app chrome. */
@@ -84,7 +85,9 @@ export function RootLayout() {
         {DEV_TOOLS && devOpen && <DevPanel />}
       </Suspense>
       {!bare && <NavCoach />}
-      <Toasts />
+      <Suspense fallback={null}>
+        <Toasts />
+      </Suspense>
     </div>
   );
 }

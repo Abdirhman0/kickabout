@@ -1,8 +1,12 @@
 import type { FastifyInstance } from "fastify";
+import { z } from "zod";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { err, FixturesQuery, FollowBody, PushSubscribeBody, PushUnsubscribeBody, type FollowItem } from "@pw/contracts";
+import { err, FixturesQuery, FollowBody, LiveFixturesQuery, PushSubscribeBody, PushUnsubscribeBody, type FollowItem } from "@pw/contracts";
+import { competitionsFromEnv } from "@pw/providers";
 import { fixtures, follows, leagues, players, pushSubscriptions, teams, type DbOrTx } from "@pw/db";
-import { fixtureDetail, fixturePulse, fixturesByDate, liveSummaries, summariesForRows } from "@pw/providers/readmodel";
+import {
+  competitionList, fixtureDetail, fixturePulse, fixturesByDate, liveSummaries, resolveCompetitionIds, summariesForRows, zonedToday,
+} from "@pw/providers/readmodel";
 import type { Deps } from "../../lib/deps.ts";
 import { body, IdParam, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
@@ -30,11 +34,44 @@ async function labels(db: DbOrTx, items: { entityType: string; entityId: string 
 export default async function liveRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   const ro = { useRealCrests: deps.config.useRealCrests };
 
-  app.get("/fixtures/live", async () => liveSummaries(deps.db, ro));
+  const tracked = competitionsFromEnv();
+  const tzOk = (tz: string | undefined) => {
+    if (!tz) return "UTC";
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: tz });
+      return tz;
+    } catch {
+      throw err("VALIDATION", `Unknown time zone ${tz}`);
+    }
+  };
+  /** null = no filter; [] = filter matched nothing */
+  const leagueFilter = async (competition: string | undefined, leagueId: string | undefined): Promise<string[] | null> => {
+    if (!competition && !leagueId) return null;
+    const ids = competition ? await resolveCompetitionIds(deps.db, competition) : [];
+    if (leagueId) ids.push(leagueId);
+    return ids;
+  };
+
+  // v2: real matches only; replay fixtures only with ?replay=1 (then ONLY replay rows, still tagged source="replay")
+  app.get("/fixtures/live", async (req) => {
+    const q = query(req, LiveFixturesQuery);
+    const leagueIds = await leagueFilter(q.competition, undefined);
+    if (leagueIds && !leagueIds.length) return [];
+    return liveSummaries(deps.db, { ...ro, replay: q.replay ? "only" : "exclude", leagueIds: leagueIds ?? undefined });
+  });
 
   app.get("/fixtures", async (req) => {
     const q = query(req, FixturesQuery);
-    return fixturesByDate(deps.db, q.date ?? new Date().toISOString().slice(0, 10), q.leagueId, ro);
+    const tz = tzOk(q.tz);
+    const followedBy = q.followed ? requireUser(req).id : null;
+    const leagueIds = await leagueFilter(q.competition, q.leagueId);
+    if (leagueIds && !leagueIds.length) return [];
+    return fixturesByDate(deps.db, { ...ro, date: q.date ?? zonedToday(tz), tz, leagueIds: leagueIds ?? undefined, followedBy, replay: q.replay });
+  });
+
+  app.get("/competitions", async (req) => {
+    const q = query(req, z.object({ tz: z.string().max(64).optional() }));
+    return competitionList(deps.db, tracked, { ...ro, tz: tzOk(q.tz) });
   });
 
   app.get("/fixtures/:id", async (req) => {
