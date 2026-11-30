@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, m } from "motion/react";
-import { CalendarPlus, CaretDown, MapTrifold, Plus, SoccerBall, Storefront, Sword, Trophy, UsersThree } from "@phosphor-icons/react";
+import { CalendarPlus, CaretDown, MapTrifold, Plus, Ranking, SoccerBall, Storefront, Sword, Trophy, UsersThree } from "@phosphor-icons/react";
 import type { GameFormat, GameLevel } from "@pw/contracts";
 import { Button, buttonClass, Card, Chip, cx, Dialog, EmptyState, ErrorState, Field, Input, Select, SegmentedControl, useIsMobile } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
@@ -141,6 +141,10 @@ export function PlayHomePage() {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link to="/play/league" className={buttonClass({ variant: "secondary", size: "lg" })} data-testid="open-league">
+            <Ranking aria-hidden size={22} weight="duotone" />
+            {t("league:open")}
+          </Link>
           <Link to="/play/cups" className={buttonClass({ variant: "secondary", size: "lg" })} data-testid="open-cups">
             <Trophy aria-hidden size={22} weight="duotone" />
             {t("v2.home.cups")}

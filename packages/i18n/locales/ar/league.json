@@ -1,0 +1,73 @@
+{
+  "open": "الدوري",
+  "season": "موسم {{season}}",
+  "format": "{{n}} لاعبين",
+  "teams_one": "فريق واحد",
+  "teams_other": "{{count}} فرق",
+  "round": "الجولة {{n}}",
+  "ft": "انتهت",
+  "upcoming": "قادمة",
+  "backToLeague": "العودة إلى الدوري",
+  "matchNotFound": "لم نجد هذه المباراة.",
+  "tabs": {
+    "matches": "المباريات",
+    "standings": "الترتيب",
+    "stats": "الإحصائيات"
+  },
+  "table": {
+    "team": "الفريق",
+    "played": "لعب",
+    "playedLong": "المباريات الملعوبة",
+    "won": "فاز",
+    "drawn": "تعادل",
+    "lost": "خسر",
+    "goalDiff": "الفارق",
+    "goalDiffLong": "فارق الأهداف",
+    "points": "نقاط",
+    "form": "آخر النتائج"
+  },
+  "form": {
+    "W": "فوز",
+    "D": "تعادل",
+    "L": "خسارة"
+  },
+  "formShort": {
+    "W": "ف",
+    "D": "ت",
+    "L": "خ"
+  },
+  "positions": {
+    "GK": "حارس مرمى",
+    "DEF": "مدافع",
+    "MID": "لاعب وسط",
+    "FWD": "مهاجم"
+  },
+  "stats": {
+    "scorers": "الهدافون",
+    "assists": "صانعو الأهداف",
+    "showAll": "عرض الكل",
+    "none": "لا توجد بيانات بعد.",
+    "penalties_one": "ركلة جزاء واحدة",
+    "penalties_other": "{{count}} ركلات جزاء",
+    "scorersCount_one": "هدف واحد",
+    "scorersCount_other": "{{count}} أهداف",
+    "assistsCount_one": "تمريرة حاسمة واحدة",
+    "assistsCount_other": "{{count}} تمريرات حاسمة",
+    "penalties_two": "ركلتا جزاء",
+    "penalties_few": "{{count}} ركلات جزاء",
+    "penalties_many": "{{count}} ركلة جزاء",
+    "penalties_zero": "بلا ركلات جزاء",
+    "scorersCount_two": "هدفان",
+    "scorersCount_few": "{{count}} أهداف",
+    "scorersCount_many": "{{count}} هدفًا",
+    "scorersCount_zero": "لا أهداف",
+    "assistsCount_two": "تمريرتان حاسمتان",
+    "assistsCount_few": "{{count}} تمريرات حاسمة",
+    "assistsCount_many": "{{count}} تمريرة حاسمة",
+    "assistsCount_zero": "لا تمريرات حاسمة"
+  },
+  "teams_two": "فريقان",
+  "teams_few": "{{count}} فرق",
+  "teams_many": "{{count}} فريقًا",
+  "teams_zero": "لا فرق"
+}

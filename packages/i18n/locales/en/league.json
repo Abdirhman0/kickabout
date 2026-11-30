@@ -1,0 +1,32 @@
+{
+  "open": "League",
+  "season": "Season {{season}}",
+  "format": "{{n}}-a-side",
+  "teams_one": "{{count}} team",
+  "teams_other": "{{count}} teams",
+  "round": "Round {{n}}",
+  "ft": "FT",
+  "upcoming": "Upcoming",
+  "backToLeague": "Back to the league",
+  "matchNotFound": "We couldn't find this match.",
+  "tabs": { "matches": "Matches", "standings": "Standings", "stats": "Stats" },
+  "table": {
+    "team": "Team", "played": "P", "playedLong": "Played", "won": "W", "drawn": "D", "lost": "L",
+    "goalDiff": "GD", "goalDiffLong": "Goal difference", "points": "Pts", "form": "Form"
+  },
+  "form": { "W": "Win", "D": "Draw", "L": "Loss" },
+  "formShort": { "W": "W", "D": "D", "L": "L" },
+  "positions": { "GK": "Goalkeeper", "DEF": "Defender", "MID": "Midfielder", "FWD": "Forward" },
+  "stats": {
+    "scorers": "Top scorers",
+    "assists": "Top assists",
+    "showAll": "Show all",
+    "none": "No data yet.",
+    "penalties_one": "{{count}} penalty",
+    "penalties_other": "{{count}} penalties",
+    "scorersCount_one": "{{count}} goal",
+    "scorersCount_other": "{{count}} goals",
+    "assistsCount_one": "{{count}} assist",
+    "assistsCount_other": "{{count}} assists"
+  }
+}
