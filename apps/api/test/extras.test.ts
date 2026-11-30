@@ -71,6 +71,11 @@ beforeAll(async () => {
   p1 = await person("Player One");
   p2 = await person("Player Two");
   outsider = await person("Outsider");
+  // real rows: extras tables reference games.id
+  await h.db.execute(sql`insert into groups (id, name, short_code, crest_seed, home_geom, home_label, invite_code)
+    values (${groupId}, 'Extras FC', 'EXF', 7, 'SRID=4326;POINT(48.08 29.33)', 'Salmiya', ${groupId.slice(0, 8).toUpperCase()})`);
+  await h.db.execute(sql`insert into games (id, group_id, organizer_user_id, starts_at, timezone, geom, place_name, max_players, min_players)
+    values (${gameId}, ${groupId}, ${org.id}, now() + interval '2 day', 'Asia/Kuwait', 'SRID=4326;POINT(48.08 29.33)', 'Salmiya Beach', 10, 6)`);
   access.addGame(gameId, org.id, [org.id, p1.id, p2.id]).addGroup(groupId, org.id, [p1.id]);
   configureExtras(h.deps, { access, fetchImpl, now: () => new Date("2026-11-30T03:00:00Z") });
 });
@@ -280,22 +285,10 @@ describe("tray layout", () => {
 });
 
 describe("SQL access implementation", () => {
-  it("denies everything while the games tables are absent", async () => {
-    const a = sqlExtrasAccess(h.db);
-    expect(await a.game.isParticipant(org.id, gameId)).toBe(false);
-    expect(await a.game.participantIds(gameId)).toEqual([]);
-    expect(await a.group.isMember(org.id, groupId)).toBe(false);
-  });
-
-  it("reads games / game_players / group_members once they exist", async () => {
-    // Minimal stand-ins for the v2 groups/games tables (same column names as that workstream's migration).
-    await h.db.execute(sql`create table games (id uuid primary key, group_id uuid, organizer_user_id uuid)`);
-    await h.db.execute(sql`create table game_players (game_id uuid, user_id uuid, status text, queued_at timestamptz default now(), primary key (game_id, user_id))`);
-    await h.db.execute(sql`create table group_members (group_id uuid, user_id uuid, role text, primary key (group_id, user_id))`);
-    await h.db.execute(sql`insert into games values (${gameId}, ${groupId}, ${org.id})`);
+  it("reads games / game_players / group_members", async () => {
     await h.db.execute(sql`insert into game_players (game_id, user_id, status, queued_at) values
       (${gameId}, ${p1.id}, 'in', now() - interval '2 min'), (${gameId}, ${p2.id}, 'waitlist', now()), (${gameId}, ${outsider.id}, 'left', now())`);
-    await h.db.execute(sql`insert into group_members values (${groupId}, ${org.id}, 'organizer'), (${groupId}, ${outsider.id}, 'co_organizer')`);
+    await h.db.execute(sql`insert into group_members (group_id, user_id, role) values (${groupId}, ${org.id}, 'organizer'), (${groupId}, ${outsider.id}, 'co_organizer')`);
     const a = sqlExtrasAccess(h.db);
     expect(await a.game.isOrganizer(org.id, gameId)).toBe(true);
     expect(await a.game.isOrganizer(outsider.id, gameId)).toBe(true); // group co-organizer manages the group's games
