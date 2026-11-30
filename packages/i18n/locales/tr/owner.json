@@ -4,7 +4,10 @@
     "OwnerHomePage": "Saha Yönetimi",
     "OwnerPitchPage": "Saha"
   },
-  "gate": { "login": "Saha sahibi hesabıyla giriş yapın.", "ownersOnly": "Saha Yönetimi saha sahipleri içindir." },
+  "gate": {
+    "login": "Saha sahibi hesabıyla giriş yapın.",
+    "ownersOnly": "Saha Yönetimi saha sahipleri içindir."
+  },
   "home": {
     "sub": "Sahalarınız, talepler ve programlar.",
     "create": "Saha ekle",
@@ -17,7 +20,10 @@
     "unclaimed": "Sahiplenilmemiş ilanlar",
     "unclaimedHint": "İlanlar sahibi sahiplenene kadar burada görünür. Boş saat yayınlamak ve talep almak için sahanızı sahiplenin.",
     "claim": "Sahiplen",
-    "noUnclaimed": "Sahiplenilmemiş ilan yok."
+    "noUnclaimed": "Sahiplenilmemiş ilan yok.",
+    "kpiPitches": "Sahalar",
+    "kpiFields": "Aktif sahalar",
+    "kpiPending": "Bekleyen talepler"
   },
   "sections": {
     "label": "Yönetim bölümleri",
@@ -35,11 +41,22 @@
     "next": "Sonraki hafta",
     "thisWeek": "Bu hafta",
     "dragHint": "Boş saatleri kapatmak için üzerlerinde sürükleyin (telefon rezervasyonu, bakım).",
-    "kind": { "free": "Boş", "requested": "Talep", "confirmed": "Onaylı", "block": "Kapalı", "recurring": "Sabit" },
+    "kind": {
+      "free": "Boş",
+      "requested": "Talep",
+      "confirmed": "Onaylı",
+      "block": "Kapalı",
+      "recurring": "Sabit"
+    },
     "noSchedule": "Henüz haftalık program yok.",
     "newBlock": "Saati kapat",
     "reason": "Neden",
-    "reasons": { "phone_booking": "Telefon rezervasyonu", "maintenance": "Bakım", "private_event": "Özel etkinlik", "other": "Diğer" },
+    "reasons": {
+      "phone_booking": "Telefon rezervasyonu",
+      "maintenance": "Bakım",
+      "private_event": "Özel etkinlik",
+      "other": "Diğer"
+    },
     "note": "Not",
     "createBlock": "Kapat",
     "removeBlock": "Kapatmayı kaldır"

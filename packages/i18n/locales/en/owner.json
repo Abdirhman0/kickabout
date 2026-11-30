@@ -4,7 +4,10 @@
     "OwnerHomePage": "Owner Console",
     "OwnerPitchPage": "Pitch"
   },
-  "gate": { "login": "Log in with an owner account.", "ownersOnly": "The Owner Console is for pitch owners." },
+  "gate": {
+    "login": "Log in with an owner account.",
+    "ownersOnly": "The Owner Console is for pitch owners."
+  },
   "home": {
     "sub": "Your pitches, requests and schedules.",
     "create": "Add a pitch",
@@ -17,7 +20,10 @@
     "unclaimed": "Unclaimed listings",
     "unclaimedHint": "Listings appear here until their owner claims them. Claim yours to publish free slots and accept requests.",
     "claim": "Claim",
-    "noUnclaimed": "No unclaimed listings."
+    "noUnclaimed": "No unclaimed listings.",
+    "kpiPitches": "Pitches",
+    "kpiFields": "Active fields",
+    "kpiPending": "Requests waiting"
   },
   "sections": {
     "label": "Owner sections",
@@ -35,11 +41,22 @@
     "next": "Next week",
     "thisWeek": "This week",
     "dragHint": "Drag across free slots to block them (phone bookings, maintenance).",
-    "kind": { "free": "Free", "requested": "Requested", "confirmed": "Confirmed", "block": "Blocked", "recurring": "Recurring" },
+    "kind": {
+      "free": "Free",
+      "requested": "Requested",
+      "confirmed": "Confirmed",
+      "block": "Blocked",
+      "recurring": "Recurring"
+    },
     "noSchedule": "No weekly schedule yet.",
     "newBlock": "Block time",
     "reason": "Reason",
-    "reasons": { "phone_booking": "Phone booking", "maintenance": "Maintenance", "private_event": "Private event", "other": "Other" },
+    "reasons": {
+      "phone_booking": "Phone booking",
+      "maintenance": "Maintenance",
+      "private_event": "Private event",
+      "other": "Other"
+    },
     "note": "Note",
     "createBlock": "Block",
     "removeBlock": "Remove block"

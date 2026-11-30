@@ -4,7 +4,10 @@
     "OwnerHomePage": "لوحة المالك",
     "OwnerPitchPage": "الملعب"
   },
-  "gate": { "login": "سجّل الدخول بحساب مالك.", "ownersOnly": "لوحة المالك مخصصة لأصحاب الملاعب." },
+  "gate": {
+    "login": "سجّل الدخول بحساب مالك.",
+    "ownersOnly": "لوحة المالك مخصصة لأصحاب الملاعب."
+  },
   "home": {
     "sub": "ملاعبك وطلباتك وجداولك.",
     "create": "إضافة ملعب",
@@ -25,7 +28,10 @@
     "unclaimed": "قوائم غير مُطالَب بها",
     "unclaimedHint": "تظهر القوائم هنا حتى يطالب بها مالكها. طالِب بملعبك لنشر المواعيد واستقبال الطلبات.",
     "claim": "مطالبة",
-    "noUnclaimed": "لا قوائم غير مُطالَب بها."
+    "noUnclaimed": "لا قوائم غير مُطالَب بها.",
+    "kpiPitches": "الملاعب",
+    "kpiFields": "الملاعب الفعّالة",
+    "kpiPending": "طلبات بانتظار الرد"
   },
   "sections": {
     "label": "أقسام المالك",
@@ -43,11 +49,22 @@
     "next": "الأسبوع التالي",
     "thisWeek": "هذا الأسبوع",
     "dragHint": "اسحب فوق المواعيد المتاحة لإغلاقها (حجز هاتفي، صيانة).",
-    "kind": { "free": "متاح", "requested": "مطلوب", "confirmed": "مؤكد", "block": "مغلق", "recurring": "ثابت" },
+    "kind": {
+      "free": "متاح",
+      "requested": "مطلوب",
+      "confirmed": "مؤكد",
+      "block": "مغلق",
+      "recurring": "ثابت"
+    },
     "noSchedule": "لا جدول أسبوعي بعد.",
     "newBlock": "إغلاق وقت",
     "reason": "السبب",
-    "reasons": { "phone_booking": "حجز هاتفي", "maintenance": "صيانة", "private_event": "مناسبة خاصة", "other": "أخرى" },
+    "reasons": {
+      "phone_booking": "حجز هاتفي",
+      "maintenance": "صيانة",
+      "private_event": "مناسبة خاصة",
+      "other": "أخرى"
+    },
     "note": "ملاحظة",
     "createBlock": "إغلاق",
     "removeBlock": "إزالة الإغلاق"

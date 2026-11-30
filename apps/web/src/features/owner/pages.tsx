@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Inbox } from "lucide-react";
+import { ArrowLeft, CaretLeft, CaretRight, ChartBar, CalendarBlank, Tray, Storefront } from "@phosphor-icons/react";
 import {
   addDays, localDateOf, majorToMinor, minorToMajor, weekdayOf, AMENITIES, PAYMENT_METHODS, type CalendarCell, type OwnerPitchDTO,
 } from "@pw/contracts";
-import { Button, Chip, EmptyState, ErrorState, LoadingState, Panel, cx } from "@pw/ui";
+import { Button, buttonClass, Chip, EmptyState, ErrorState, LoadingState, Panel, cx } from "@pw/ui";
 import { useMe } from "../../lib/auth.ts";
 import { weekInfo } from "../../lib/i18n.ts";
 import { api, clock, dayLabel, money, untilText, usePlayMutation, usePlaySync, weekdayName, whenText } from "../play/api.ts";
@@ -32,25 +32,24 @@ function OwnerGate({ children }: { children: ReactNode }) {
 
 function Header({ title, sub, action, nav }: { title: ReactNode; sub?: ReactNode; action?: ReactNode; nav?: ReactNode }) {
   return (
-    <header className="px-6 pt-4">
-      {nav}
-      <div className="flex items-end justify-between gap-4 pb-3">
+    <header className="mx-auto w-full max-w-6xl px-4 pt-5 md:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
         <div className="min-w-0">
-          <h1 className="font-display uppercase tracking-[0.04em] text-[24px] leading-[1.1] truncate">{title}</h1>
-          {sub && <div className="text-[13px] text-text-md mt-1">{sub}</div>}
+          <h1 className="truncate text-2xl font-semibold text-ink md:text-3xl">{title}</h1>
+          {sub && <div className="mt-1 text-sm text-ink-muted">{sub}</div>}
         </div>
         {action}
       </div>
-      <div className="chalk-divider" aria-hidden />
+      {nav}
     </header>
   );
 }
 
 function Box({ title, action, children, className }: { title: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <Panel className={cx("p-4", className)}>
-      <div className="flex items-center justify-between border-b border-line pb-2 mb-3">
-        <h2 className="font-display uppercase tracking-[0.04em] text-[16px]">{title}</h2>
+    <Panel className={cx("rounded-2xl p-4 md:p-5", className)}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -76,25 +75,38 @@ function OwnerHome() {
   return (
     <div>
       <Header title={t("title")} sub={t("home.sub")} action={<Button variant="primary" onClick={() => setCreate(true)}>{t("home.create")}</Button>} />
-      <div className="p-6 grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-10 md:px-6 xl:grid-cols-[1fr_340px]">
         <div className="flex flex-col gap-4">
+          {list && list.length > 0 && (
+            <div className="grid grid-cols-3 gap-3" data-testid="owner-summary">
+              <Kpi label={t("home.kpiPitches")} value={list.length} />
+              <Kpi label={t("home.kpiFields")} value={list.reduce((n, p) => n + p.fields.filter((f) => f.active).length, 0)} />
+              <Kpi label={t("home.kpiPending")} value={list.reduce((n, p) => n + p.pendingRequests, 0)} />
+            </div>
+          )}
           {isLoading && <LoadingState label={t("common:state.loading")} />}
           {error && <ErrorState text={t("common:state.error")} retryLabel={t("common:state.retry")} onRetry={() => void refetch()} />}
-          {list?.length === 0 && <EmptyState text={t("home.empty")} />}
+          {list?.length === 0 && <EmptyState text={t("home.empty")} action={<Button variant="primary" onClick={() => setCreate(true)}>{t("home.create")}</Button>} />}
           {(list ?? []).map((p) => (
-            <Panel key={p.id} className="p-4 flex items-center gap-4" as="article">
-              <div className="flex-1 min-w-0">
-                <Link to="/owner/pitches/$id/$section" params={{ id: p.id, section: "calendar" }} className="font-display uppercase tracking-[0.04em] text-[18px] hover:underline">{p.name}</Link>
-                <div className="text-[13px] text-text-md">{p.areaLabel} · {t("home.fields", { count: p.fields.filter((f) => f.active).length })} · <span className="font-mono" dir="ltr">{p.currency}</span> · {p.timezone}</div>
+            <Panel key={p.id} className="flex flex-col gap-4 rounded-2xl p-4 md:flex-row md:items-center md:p-5" as="article">
+              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+                <Storefront size={26} weight="duotone" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <Link to="/owner/pitches/$id/$section" params={{ id: p.id, section: "calendar" }} className="text-lg font-semibold text-ink hover:underline">{p.name}</Link>
+                <div className="text-sm text-ink-muted">{p.areaLabel} · {t("home.fields", { count: p.fields.filter((f) => f.active).length })} · <span dir="ltr">{p.currency}</span></div>
               </div>
               {p.pendingRequests > 0 ? (
-                <Link to="/owner/pitches/$id/$section" params={{ id: p.id, section: "requests" }}>
-                  <Chip tone="warn"><Inbox size={12} strokeWidth={1.5} aria-hidden />{t("home.pending", { count: p.pendingRequests })}</Chip>
+                <Link to="/owner/pitches/$id/$section" params={{ id: p.id, section: "requests" }} className="self-start md:self-center">
+                  <Chip tone="warn"><Tray size={14} aria-hidden />{t("home.pending", { count: p.pendingRequests })}</Chip>
                 </Link>
-              ) : <Chip>{t("home.noPending")}</Chip>}
-              <div className="flex gap-1">
-                {(["calendar", "requests", "analytics"] as const).map((s) => (
-                  <Link key={s} to="/owner/pitches/$id/$section" params={{ id: p.id, section: s }}><Button size="sm" variant="ghost">{t(`sections.${s}`)}</Button></Link>
+              ) : <Chip className="self-start md:self-center">{t("home.noPending")}</Chip>}
+              <div className="flex flex-wrap gap-2">
+                {([["calendar", CalendarBlank], ["requests", Tray], ["analytics", ChartBar]] as const).map(([sec, Icon]) => (
+                  <Link key={sec} to="/owner/pitches/$id/$section" params={{ id: p.id, section: sec }} className={buttonClass({ variant: "secondary", size: "sm" })}>
+                    <Icon size={16} aria-hidden />
+                    {t(`sections.${sec}`)}
+                  </Link>
                 ))}
               </div>
             </Panel>
@@ -136,20 +148,37 @@ function OwnerPitch() {
   if (isLoading) return <LoadingState label={t("common:state.loading")} />;
   if (error || !p) return <ErrorState text={t("common:state.error")} retryLabel={t("common:state.retry")} onRetry={() => void refetch()} />;
   const nav = (
-    <nav aria-label={t("sections.label")} className="flex flex-wrap gap-4 text-[13px] mb-3">
-      <Link to="/owner" className="text-text-md hover:text-text-hi">{t("title")}</Link>
-      {SECTIONS.map((k) => (
-        <Link key={k} to="/owner/pitches/$id/$section" params={{ id, section: k }} className={cx("pb-1", k === s ? "text-text-hi border-b-2 border-turf" : "text-text-md hover:text-text-hi")}>
-          {t(`sections.${k}`)}
-          {k === "requests" && p.pendingRequests > 0 && <span className="font-mono text-warn ms-1" dir="ltr">{p.pendingRequests}</span>}
-        </Link>
-      ))}
+    <nav aria-label={t("sections.label")} className="-mx-4 overflow-x-auto border-b border-line px-4 md:-mx-6 md:px-6 [scrollbar-width:none]">
+      <ul className="flex min-w-max gap-1">
+        {SECTIONS.map((k) => (
+          <li key={k}>
+            <Link
+              to="/owner/pitches/$id/$section"
+              params={{ id, section: k }}
+              aria-current={k === s ? "page" : undefined}
+              className={cx(
+                "relative flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium transition-colors",
+                k === s ? "text-ink after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand" : "text-ink-muted hover:text-ink",
+              )}
+            >
+              {t(`sections.${k}`)}
+              {k === "requests" && p.pendingRequests > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-warning-fill px-1 text-[11px] font-bold text-warning-fill-ink" dir="ltr">{p.pendingRequests}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
   return (
     <div>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
+        <Link to="/owner" className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
+          <ArrowLeft aria-hidden size={16} className="rtl:rotate-180" />
+          {t("title")}
+        </Link>
+      </div>
       <Header title={p.name} sub={`${p.areaLabel} · ${p.timezone} · ${p.currency}`} nav={nav} />
-      <div className="p-6">
+      <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-6">
         {s === "calendar" && <Calendar p={p} />}
         {s === "requests" && <Requests p={p} />}
         {s === "fields" && <Fields p={p} />}
@@ -157,7 +186,7 @@ function OwnerPitch() {
         {s === "deals" && <Deals p={p} />}
         {s === "recurring" && <Recurring p={p} />}
         {s === "analytics" && <Analytics p={p} />}
-        {s === "profile" && <Panel className="p-4 max-w-[900px]"><ProfileForm pitch={p} /></Panel>}
+        {s === "profile" && <Panel className="max-w-[900px] rounded-2xl p-4 md:p-5"><ProfileForm pitch={p} /></Panel>}
       </div>
     </div>
   );
@@ -227,9 +256,9 @@ function Calendar({ p }: { p: OwnerPitchDTO }) {
       <div className="flex flex-wrap items-center gap-3">
         <FieldTabs fields={active} value={fieldId} onChange={setFieldId} />
         <div className="ms-auto flex items-center gap-1">
-          <Button size="sm" variant="ghost" aria-label={t("calendar.prev")} onClick={() => setFrom(addDays(from, -7))}><ChevronLeft size={16} strokeWidth={1.5} className="rtl:rotate-180" /></Button>
+          <Button size="sm" variant="ghost" aria-label={t("calendar.prev")} onClick={() => setFrom(addDays(from, -7))}><CaretLeft size={16} strokeWidth={1.5} className="rtl:rotate-180" /></Button>
           <Button size="sm" onClick={() => setFrom(weekStart(today))}>{t("calendar.thisWeek")}</Button>
-          <Button size="sm" variant="ghost" aria-label={t("calendar.next")} onClick={() => setFrom(addDays(from, 7))}><ChevronRight size={16} strokeWidth={1.5} className="rtl:rotate-180" /></Button>
+          <Button size="sm" variant="ghost" aria-label={t("calendar.next")} onClick={() => setFrom(addDays(from, 7))}><CaretRight size={16} strokeWidth={1.5} className="rtl:rotate-180" /></Button>
         </div>
       </div>
       <div className="flex flex-wrap gap-4 text-[12px] text-text-md">
@@ -627,10 +656,10 @@ function Recurring({ p }: { p: OwnerPitchDTO }) {
 // ── analytics ───────────────────────────────────────────────────────────────
 function Kpi({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
-    <Panel className="p-4" as="div">
-      <div className="text-[12px] text-text-lo uppercase font-display tracking-[0.04em]">{label}</div>
-      <div className="font-mono text-[24px] mt-1">{value}</div>
-      {hint && <div className="text-[12px] text-text-lo mt-1">{hint}</div>}
+    <Panel className="rounded-2xl p-4" as="div">
+      <div className="text-xs font-medium text-ink-muted">{label}</div>
+      <div className="mt-1 font-display text-3xl font-bold tabular-nums text-ink">{value}</div>
+      {hint && <div className="mt-1 text-xs text-ink-muted">{hint}</div>}
     </Panel>
   );
 }
