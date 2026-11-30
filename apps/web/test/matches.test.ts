@@ -21,7 +21,7 @@ describe("matches model", () => {
   const ch = league("Championship", 2);
   it("derives competitions from league (v1) and prefers the v2 block", () => {
     expect(competitionOf(fx({ league: pl })).priority).toBe(10);
-    const v2 = fx({ league: pl, competition: { id: pl.id, name: "Premier League", priority: 1, country: "England" } });
+    const v2 = fx({ league: pl, competition: { id: pl.id, key: "eng.1", name: "Premier League", shortName: "PL", country: "England", countryIso2: "GB", logoUrl: null, priority: 1, kind: "league" } });
     expect(competitionOf(v2)).toMatchObject({ priority: 1, country: "England" });
   });
   it("groups: pinned first, then live, then priority; rows live → upcoming → finished", () => {

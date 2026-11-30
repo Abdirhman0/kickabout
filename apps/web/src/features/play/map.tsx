@@ -240,7 +240,6 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
       setReady(false);
     };
     // the map is created once per theme; center/zoom changes are eased below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);
 
   useEffect(() => {

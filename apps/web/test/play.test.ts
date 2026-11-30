@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StyleSpecification } from "maplibre-gl";
-import { colors } from "@pw/design-tokens";
+import { colors, themes } from "@pw/design-tokens";
 import { gridToRules, rulesToGrid } from "../src/features/owner/api.ts";
 import { floodlightStyle } from "../src/features/play/map.tsx";
 import i18n from "../src/lib/i18n.ts";
@@ -43,7 +43,7 @@ describe("floodlight map style", () => {
     const out = floodlightStyle(style).layers as unknown as { paint: Record<string, unknown>; layout?: Record<string, unknown> }[];
     expect(out[0]!.paint["background-color"]).toBe(colors["bg-0"]);
     expect(out[1]!.paint["fill-color"]).not.toBe("#ccc");
-    expect(out[2]!.paint["text-color"]).toBe(colors["text-md"]);
+    expect(out[2]!.paint["text-color"]).toBe(themes.dark.ink);
     expect(JSON.stringify(out[2]!.layout!["text-field"])).toContain("name:latin");
   });
 });

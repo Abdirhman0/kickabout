@@ -107,7 +107,6 @@ function CreateGame() {
   useEffect(() => {
     if (organized.length && !d.groupId && d.type === "open" && step < 2) setD((s) => ({ ...s, type: "internal", groupId: organized[0]!.id }));
     // run once when groups arrive
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organized.length]);
 
   const placeLoc = d.placeMode === "pitch" ? d.pitch?.location ?? null : d.pin;

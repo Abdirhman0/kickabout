@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
-  Banknote, Car, Coffee, CreditCard, Lightbulb, Landmark, Shirt, ShowerHead, Smartphone, Volleyball, Warehouse, X, DoorOpen,
+  Banknote, Car, Coffee, CreditCard, Lightbulb, Landmark, Shirt, ShowerHead, Smartphone, Volleyball, Warehouse, DoorOpen,
 } from "lucide-react";
 import { exponentFor, type PitchAvailabilityDTO, type PublicSlot, type SideAvailability } from "@pw/contracts";
 import { Chip, controlClass, Dialog as KitDialog, GeneratedCrest, cx } from "@pw/ui";
