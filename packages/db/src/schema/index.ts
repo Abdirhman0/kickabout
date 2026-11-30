@@ -6,3 +6,4 @@ export * from "./play.ts";
 export * from "./groups.ts";
 export * from "./extras.ts";
 export * from "./cups.ts";
+export * from "./ratings.ts";

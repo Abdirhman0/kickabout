@@ -13,6 +13,7 @@ import extras from "./extras/routes.ts";
 import { playJobs } from "./play/jobs.ts";
 import groups from "./groups/routes.ts";
 import cups from "./cups/routes.ts";
+import matchRatings from "./games/match-ratings.ts";
 import games from "./games/routes.ts";
 import people from "./games/people.ts";
 import { gamesJobs } from "./games/jobs.ts";
@@ -21,5 +22,5 @@ export type Module = (app: FastifyInstance, deps: Deps) => Promise<void>;
 export type Job = { name: string; everyMs: number; run: (deps: Deps) => Promise<void> };
 
 /** Each workstream owns its module folder; this list is the only shared touch point. */
-export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups];
+export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups, matchRatings];
 export const jobs: Job[] = [...playJobs, ...gamesJobs];

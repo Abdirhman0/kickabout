@@ -50,6 +50,13 @@
       "when": 1796054675701,
       "tag": "0006_cups",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796055697512,
+      "tag": "0007_match_ratings",
+      "breakpoints": true
     }
   ]
 }

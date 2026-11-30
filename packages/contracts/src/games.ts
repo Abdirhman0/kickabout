@@ -313,6 +313,28 @@ export const RatePlayerBody = z.object({
 });
 export type RatePlayerBody = z.infer<typeof RatePlayerBody>;
 
+/** Post-match rating (1–10, step 0.5). Final = 20% self + 80% teammates (see @pw/league rating.ts). */
+export const MatchRatingBody = z.object({ value: z.number().min(1).max(10).refine((v) => Number.isInteger(v * 2), "Use steps of 0.5") });
+export type MatchRatingSummary = {
+  value: number;
+  source: "combined" | "teammates" | "self" | "mock";
+  selfValue: number | null;
+  teammateAverage: number | null;
+  teammateCount: number;
+};
+export type GameRatingsDTO = {
+  gameId: string;
+  /** Rating window: opens when the game ends, closes 14 days later. */
+  opensAt: string;
+  closesAt: string;
+  open: boolean;
+  /** Can the viewer rate in this game at all (played it, window open)? */
+  canRate: boolean;
+  players: { userId: string; displayName: string; avatarSeed: number; side: "A" | "B" | null; final: MatchRatingSummary | null; myValue: number | null; canRate: boolean; isMe: boolean }[];
+};
+/** Season summary on the player card: "Your rating" (self) vs "Team rating" (teammates). */
+export type PlayerMatchRatingDTO = { average: number | null; selfAverage: number | null; teamAverage: number | null; games: number };
+
 export type PlayerCardDTO = {
   userId: string;
   displayName: string;
@@ -324,6 +346,7 @@ export type PlayerCardDTO = {
   ovr: number;
   stats: PlayerCardStats;
   ratingsCount: number;
+  matchRating: PlayerMatchRatingDTO;
   gamesPlayed: number;
   goalsScored: number;
   groupsCount: number;

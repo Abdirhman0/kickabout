@@ -13,6 +13,7 @@ import { body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
 import { pointSql } from "../play/common.ts";
 import { avatarSeed } from "../groups/service.ts";
+import { playerMatchRating, ratingWindow } from "./match-ratings.ts";
 
 const UserIdParam = z.object({ userId: z.string().uuid() });
 
@@ -175,6 +176,9 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
             eq(gamePlayers.userId, targetId),
             eq(gamePlayers.status, "in"),
             ne(games.status, "cancelled"),
+            // rating window: from the end of the game until 14 days later
+            sql`${games.startsAt} + make_interval(mins => ${games.durationMin}) <= now()`,
+            sql`${games.startsAt} + make_interval(mins => ${games.durationMin}) >= now() - interval '14 days'`,
             sql`exists(select 1 from game_players vp where vp.game_id = ${gamePlayers.gameId} and vp.user_id = ${viewerId} and vp.status = 'in')`,
           ),
         )
@@ -205,6 +209,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
       ovr,
       stats,
       ratingsCount: ratings.length,
+      matchRating: await playerMatchRating(db, targetId),
       gamesPlayed: playedGames.length,
       goalsScored: prof?.goalsScored ?? 0,
       groupsCount: visibleGroups.length,
@@ -237,10 +242,12 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
     const [target] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId));
     if (!target) throw err("NOT_FOUND", "Player not found");
 
-    // If a gameId is supplied, verify it exists, is not cancelled, and both rater & target played in it
-    if (b.gameId) {
-      const [g] = await db.select({ id: games.id, status: games.status }).from(games).where(eq(games.id, b.gameId));
+    // Skill votes need a finished game both players were in (no rating strangers, no rating before kick-off).
+    if (!b.gameId) throw err("VALIDATION", "Rate players after a game you played together");
+    {
+      const [g] = await db.select({ id: games.id, status: games.status, startsAt: games.startsAt, durationMin: games.durationMin }).from(games).where(eq(games.id, b.gameId));
       if (!g || g.status === "cancelled") throw err("NOT_FOUND", "Game not found");
+      if (!ratingWindow(g).open) throw err("INVALID_STATE", "Players can be rated from the end of the game until 14 days after");
       const participants = await db
         .select({ userId: gamePlayers.userId })
         .from(gamePlayers)
