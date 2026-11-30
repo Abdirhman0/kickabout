@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://api-production-77e01fe3.up.railway.app/api/:path*"
+      "destination": "https://api-production-77e01fe3.up.railway.app/:path*"
     },
     {
       "source": "/((?!api/|assets/|stadiums/|sw\\.js|manifest\\.webmanifest).*)",
