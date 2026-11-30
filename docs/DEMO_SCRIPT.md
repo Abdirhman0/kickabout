@@ -1,46 +1,58 @@
-# Kickabout — 15-minute investor demo
+# Kickabout v2: 10-minute demo
 
-**Honesty rule (PLAN §15):** say clearly which parts are *replay* or *open datasets*. The REPLAY badge is always on and
-cannot be turned off. No live provider key is configured, so the live module runs a **historical replay** of a real match
-day (6 Feb 2016, 20 matches in 5 countries, StatsBomb Open Data) through the exact live pipeline.
+Follows `docs/PLAN_V2.md`. Accounts are in `docs/DEMO_ACCOUNTS.md` and every password is `DEMO_PASSWORD`. App: `http://localhost:8080`.
 
-Accounts: see `docs/DEMO_ACCOUNTS.md` (all passwords = `DEMO_PASSWORD`). Open the app at `http://localhost:8080`.
+**Honesty rule:** say which data is real and where it comes from. Matches are real (ESPN public API and TheSportsDB,
+both unofficial or free and fine for a private showcase only). Careers come from Wikidata. Historic Moments use open
+tracking datasets. All people, groups and games are fictional seed data.
+
+**Status:** ✅ = the screen is on `main`. 🚧 = the backend is on `main` but the **screen is still being built in another
+branch**. Rehearse 🚧 steps only once that screen is merged, and update this script if the wording changes.
 
 ## Pre-demo checklist (T − 30 min)
 
-1. Stack up and healthy: `cd infra && docker compose --profile apps up -d`, then `docker compose --profile apps ps`
-   (every service *healthy*; `curl http://localhost:8080/api/readyz` → `{"ok":true,…}`).
-   Docker Desktop memory ≥ 6 GB.
-2. Fresh demo world: `pnpm db:seed` (open booking requests expire within 2 h — always re-seed shortly before).
-3. Budget (only if a provider key is configured): Dev Panel → budget ≥ 40 auto + 10 manual left; schedule a
-   **Showcase window** (start = demo start, 15 min). Without a key the panel says "No provider key configured" — fine.
-4. Prepare the replay: log in as `admin@demo.local` → account menu → **Dev Panel** → Replay → historical `2016-02-06`,
-   speed **6×** (a 90-minute match ≈ 16 min) → **Start** about 2 minutes before the demo so first goals land early.
-5. Warm caches: open **Explore** once (graph download), click **Historic Moments** (top-left of the graph), press
-   **Load replay** on 3 moments (first build ≈ 2 s; re-opening a clip in the same tab is instant), run one search
-   (Ctrl K → "galatasaray"). Start the replay ≥ 30 s before step 2: the search index picks up replay fixtures within
-   a few seconds.
-6. Browser windows: **A** = `leader.salmiya@demo.local` (Arabic), **B** = `leader.hawalli@demo.local`,
-   **C** = `owner.kuwait@demo.local`. Window **D** = `admin@demo.local` on Live (the main screen).
-7. Optional: in window D enable notifications on **Following** and follow one replay team, for step 6.
+1. Stack up: `cd infra && docker compose --profile apps up -d`, then `docker compose --profile apps ps`. Every service
+   should be *healthy* and `migrate` + `seed` should show *exited (0)*. `curl http://localhost:8080/api/readyz` should return `{"ok":true,…}`.
+   Docker Desktop needs ≥ 6 GB of memory.
+2. Fresh demo world: `docker compose --profile apps run --rm seed` (or `pnpm db:seed` on the host). Do it within 1 h of
+   the demo, because open requests expire and the seeded times are relative to "now".
+3. Real matches: open **Matches** once. Today should list ≥ 80 matches **with logos**. If logos are missing on this
+   network, set `LOGO_FETCH_PROXY=https://wsrv.nl/?url={url}&w=256&output=png` in `.env` and run `up -d` again.
+   `OPEN_SOURCES` must not be `off`.
+4. Warm caches: Discover → Connect once (the first path load takes about 5 s while the api builds its graph). Then run
+   Messi ↔ Ronaldo, check that the Kuwaiti player you plan to use resolves (e.g. Bader Al-Mutawa), and load 1 Historic Moment.
+5. Extras: on any Kuwait game, check that the heat check and prayer times load. These need outbound access to
+   api.open-meteo.com and api.aladhan.com. Check that the Open-Meteo and Aladhan credit lines are visible (`docs/ATTRIBUTIONS.md`).
+6. Browser windows (Chrome, separate profiles or incognito):
+   - **A** = `leader.salmiya@demo.local`, the organizer. Start in English and switch to Arabic in step 6.
+   - **B** = `guest.hawalli@demo.local`, the player asking to join.
+   - **C** = `owner.kuwait@demo.local`, the pitch owner.
+   - **D** = a fresh incognito window, not logged in, for the first run.
+7. Light theme in every window, browser zoom 100 %, notifications muted.
 
 ## Flow
 
-| # | Min | Screen | What to show / say |
-|---|---|---|---|
-| 1 | 0:00 | **Live → Globe** | Globe spins slowly; country borders + labels (Kuwait, Qatar, Bahrain visible). Replay dots across Europe, REPLAY badge. Wait for a goal: amber glow pulse + toast. Zoom in on a dot → mini scorebug → full card → stadium model. Quick-jump chip **Kuwait City**. |
-| 2 | 2:00 | **Ctrl K** | Type `gs` → Galatasaray (synonyms + typo tolerance); then type a replay team → **Live now** group → Enter → camera flies to the stadium and the match drawer opens. |
-| 3 | 3:30 | Drawer | **Overview** (goals with assists, cards, subs) → **Stats** → **Lineups** (formation grid) → **Pulse** (labelled *Approximate*: possession + momentum from real stat deltas, never fake player movement). Toggle **List** view: same data, dense scoreboard. |
-| 4 | 5:00 | **Explore → Historic Moments** (link top-left of the graph) | Filter *Metrica Sports* + *Goal* (or SkillCorner) → **Load replay** → 2D tracking of all 22 players + ball, scrub, 0.5×/2×, names on. Point at the attribution line (open datasets). StatsBomb 360 = freeze frame. |
-| 5 | 6:30 | **Explore** graph | World football graph (≈75k nodes, Wikidata CC0, 61 countries). Ctrl K → Galatasaray → Enter focuses the node (in Explore the palette focuses instead of navigating): neighbours bright, 2-hop dimmer, rest fades. Untick **All seasons** and move the **season** slider → squad and "direct connections" change. Side panel → **Open team page** (squad by season, arrivals/departures). |
-| 6 | 8:30 | **Following** | Followed team cards; a goal in the replay arrives as an in-app toast (and Web Push if enabled). |
-| 7 | 9:30 | **Play** (windows A/B/C) | A (Arabic, mirrored UI): team dashboard, availability toggle → `going/needed` meter updates in B without reload. **Nearby teams** map of Kuwait City → **Challenge** Hawalli Harbour → Night Turf Arena 3 → free slot (KWD price, 3 decimals) → send. B: toast → **Accept** → match *Awaiting pitch*. C: **Owner Console → Requests** shows it instantly → **Confirm** → A and B flip to *Confirmed* live. Mention: payment at the venue, no in-app payments, no rankings (abuse-prone). |
-| 8 | 12:30 | **Owner Console** (C) | Night Turf Arena 3 → Calendar (requested / confirmed / blocks; the weekly *Tuesday league* booking is on **Cage B**), drag over free slots → *Phone booking* → Create block, Deals "fill empty slots", **Analytics**: occupancy heatmap, revenue estimate, no-show rate, **missed demand** (searches nearby with no free slot = the upsell for owners). |
-| 9 | 14:00 | Wrap | Global by design: en / tr / ar (switch locale live), Kuwait/Turkey/UK seed. $0 data budget: free tiers + open datasets; budget ledger hard-caps provider calls at 100/day. |
+| # | Min | Window · screen | What to show / say | Status |
+|---|---|---|---|---|
+| 1 | 0:00 | D · **Welcome** | First run in 3 steps: language → pick your area on the map (Salmiya) → "What do you want to do?" → **Play**. Coach marks point at Play, Matches and Search once. Say that every empty screen tells you the next step. | ✅ |
+| 2 | 1:00 | A · **Play** home | Kuwait City map with public groups and open games as pins, plus a list ("Games near you", "Groups near you"). Filters: date, distance, format, level, free spots. | 🚧 |
+| 3 | 1:45 | A · **Create game** | 4-step stepper. **When:** tomorrow 17:30. **Where:** drop a custom pin at **Salmiya Beach** (no booking needed). **Who:** *Internal*, max **10**. **Details:** Casual, no cost, note "bring white & dark shirts" → share link. Then **Add player** 6 times from the search → **7 / 10**. | 🚧 |
+| 4 | 3:00 | B → A · **Game page** | B finds the game on the map → **Ask to join** with a short message. A sees the request appear instantly → **Approve**. The meter becomes **"8 / 10"** live in both windows, with no reload. | 🚧 |
+| 5 | 3:45 | A · Game page | **Split teams**: balanced sides by position and self-rated level, reshuffle, bib colours. | 🚧 |
+| 6 | 4:15 | A · **＋ Extras** tray | Drag in **Heat & weather check** (Open-Meteo, warns about Kuwait heat and suggests a cooler slot), then **Prayer times**. The clash flag shows when kick-off overlaps Maghrib. Move kick-off and the flag clears. Then **Who brings what**: B claims "ball" and A sees it live. Reorder a card with the keyboard. | 🚧 |
+| 7 | 5:15 | A · Game page | **Make it a group**: the game's players become a new casual group with an invite link and QR. | 🚧 |
+| 8 | 5:45 | A · **Matches** | Today's **real matches with logos**, grouped by competition, live first. Open settings and change the **primary view** to *Timeline*. The **secondary view** (Globe) is one tap away. Open a **match page**: logos, live minute, events, lineups, stats. | 🚧 |
+| 9 | 7:00 | A · **Discover** | **How are they connected?** Messi ↔ Ronaldo gives a short animated chain through shared clubs and teammates. Then a **Kuwaiti player** (e.g. Bader Al-Mutawa) ↔ a famous name. Then **Historic Moments**: open one 2D replay and point at the attribution line. | 🚧 |
+| 10 | 8:15 | C · **Owner Console** | Requests → the seeded *Jabriya Nights vs Gulf Road Rovers* request at **Gulf Breeze Five** → **Confirm**. The match flips to *Confirmed* at once, and both leaders' screens update live over the WebSocket. **Analytics**: occupancy heatmap, KWD revenue (3 decimals), no-show rate, missed demand. Payment happens at the venue. There are no in-app payments and no rankings. | ✅ (v1 console under the new theme; restyle 🚧) |
+| 11 | 9:15 | A · **You** | Switch to **العربية**: the whole layout mirrors and the week starts on Saturday. Then turn on **dark mode** (system-aware toggle). Both themes pass the AA contrast check. | ✅ (shell, You, kit) / 🚧 (feature screens) |
+| 12 | 9:45 | Wrap | Free data: open and key-less sources, with an optional paid provider kept behind a hard budget cap. en / tr / ar. Play is the home screen. | |
 
 ## If something goes wrong
 
-- **Globe fails** (WebGL lost) → the page falls back to List view automatically; press **Retry globe** or keep going in List.
-- **No goals yet** → Dev Panel → stop and restart the replay at **60×** for a quick burst, then back to 6×.
-- **Realtime down** → screens keep updating by polling (Live 30 s, Play 20 s) and show "Last updated hh:mm".
-- **A booking already expired** → `pnpm db:seed` (10 s) and reload.
+- **No live matches right now:** stay on Today. Finished and upcoming matches still show logos and names. Or use the date strip and open yesterday's match page.
+- **Logos missing:** see checklist step 3 (`LOGO_FETCH_PROXY`). Generated crests are the fallback, so nothing breaks.
+- **Realtime down:** screens fall back to polling and show "Last updated hh:mm". Reload to show the change.
+- **A request or game is in the wrong state:** run `docker compose --profile apps run --rm seed` (about 10 s) and reload.
+- **Extras show "unavailable":** outbound network is blocked. Skip step 6 and show the "who brings what" card only.
+
+The v1 15-minute script (Live globe, Explore graph, team challenges) is in git history before this commit.

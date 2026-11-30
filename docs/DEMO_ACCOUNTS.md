@@ -14,7 +14,7 @@ Re-seed shortly before a demo: open reservation requests expire after at most 2 
 | Email | Role | Locale | Use for |
 |---|---|---|---|
 | `admin@demo.local` | admin | en | Dev Panel, any Owner Console page |
-| `owner.kuwait@demo.local` | owner | ar | Owner of **Night Turf Arena 3** (Salmiya) and **Gulf Breeze Five** (Hawalli) — DEMO_SCRIPT step 7 (confirm) and 8 (analytics) |
+| `owner.kuwait@demo.local` | owner | ar | Owner of **Night Turf Arena 3** (Salmiya) and **Gulf Breeze Five** (Hawalli) — DEMO_SCRIPT window C, step 10 (confirm + analytics) |
 | `owner.ankara@demo.local` | owner | tr | Owner of Sincan Gece Sahası, Çankaya Halı Saha 7 |
 | `owner.london@demo.local` | owner | en | Owner of Northside Five, Brixton Cage Pitches |
 
@@ -90,7 +90,17 @@ Weekly games get their next occurrence created by the api job within a minute of
 `leader.salmiya` (second window) → game page → approve → both windows update; split teams; `guest.hawalli` leaves
 *Sea Park 5-a-side* → the first waitlisted player is promoted.
 
-## Personas for DEMO_SCRIPT step 7–8 (Play + Owner Console)
+## Personas for the v2 DEMO_SCRIPT
+
+- **Window A**: `leader.salmiya@demo.local` is the organizer. Creates the Salmiya Beach game, approves, splits teams,
+  uses Extras and turns the game into a group (steps 2–9, 11).
+- **Window B**: `guest.hawalli@demo.local` is the player who asks to join and claims an item (steps 4, 6).
+- **Window C**: `owner.kuwait@demo.local` is the Owner Console persona. Confirms the seeded Gulf Breeze Five request and shows analytics (step 10).
+- **Window D**: logged out, for the first-run welcome (step 1).
+
+Re-seed with `docker compose --profile apps run --rm seed` (from `infra/`) or `pnpm db:seed`.
+
+## v1 personas (team challenge flow, still supported)
 
 1. **Browser window A** — `leader.salmiya@demo.local` → Play → Nearby teams (Kuwait City) → availability toggle on the
    confirmed match → **Challenge** Hawalli Harbour → pick Night Turf Arena 3 → a free slot → send.

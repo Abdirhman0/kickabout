@@ -30,6 +30,24 @@ x-node-env: &node-env
   DEV_TOOLS: ${DEV_TOOLS:-true}
   DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-pass-2026}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  USE_REAL_CRESTS: ${USE_REAL_CRESTS:-true}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  # v2 Phase C open match sources (key-less; docs/MATCH_DATA.md). OPEN_SOURCES=off disables ESPN + TheSportsDB.
+  OPEN_SOURCES: ${OPEN_SOURCES:-on}
+  PROVIDER_USER_AGENT: "${PROVIDER_USER_AGENT:-KickaboutShowcase/0.1 (private showcase)}"
+  TRACKED_COMPETITIONS: ${TRACKED_COMPETITIONS:-}
+  ESPN_BASE: ${ESPN_BASE:-https://site.api.espn.com/apis/site/v2/sports/soccer}
+  THESPORTSDB_BASE: ${THESPORTSDB_BASE:-https://www.thesportsdb.com/api/v1/json}
+  THESPORTSDB_KEY: ${THESPORTSDB_KEY:-123}
+  FOOTBALLDATA_BASE: ${FOOTBALLDATA_BASE:-https://api.football-data.org/v4}
+  SNAPSHOT_KEEP_DAYS: ${SNAPSHOT_KEEP_DAYS:-2}
+  LOGO_DAILY_CAP: ${LOGO_DAILY_CAP:-60}
+  LOGO_DAILY_CAP_OPEN: ${LOGO_DAILY_CAP_OPEN:-3000}
+  # logo relay used only when a direct logo download fails, e.g. https://wsrv.nl/?url={url}&w=256&output=png
+  LOGO_FETCH_PROXY: ${LOGO_FETCH_PROXY:-}
+  # v2 Phase E extras (key-less): weather/heat check and prayer times
+  OPENMETEO_BASE: ${OPENMETEO_BASE:-https://api.open-meteo.com/v1}
+  ALADHAN_BASE: ${ALADHAN_BASE:-https://api.aladhan.com/v1}
 
 services:
   postgres:
@@ -74,9 +92,19 @@ services:
   migrate:
     profiles: ["apps"]
     build: { context: .., dockerfile: infra/node.Dockerfile, args: { APP: packages/db } }
+    # applies sql/pre.sql → every drizzle migration in packages/db/drizzle (0000_init … 0003_v2_match_sources, via meta/_journal.json) → sql/post.sql
     command: ["sh", "-c", "pnpm --filter @pw/db migrate"]
     environment: *node-env
     depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  # optional one-shot demo world (idempotent, replaces only is_demo rows): docker compose --profile apps run --rm seed
+  seed:
+    profiles: ["apps"]
+    build: { context: .., dockerfile: infra/node.Dockerfile, args: { APP: packages/db } }
+    command: ["sh", "-c", "cd /repo && pnpm db:seed"]
+    environment: *node-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
     restart: "no"
 
   api:
