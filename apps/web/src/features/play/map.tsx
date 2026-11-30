@@ -1,100 +1,121 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MlMap, StyleSpecification } from "maplibre-gl";
-
-type FeatureCollection = { type: "FeatureCollection"; features: { type: "Feature"; geometry: { type: "Point"; coordinates: [number, number] }; properties: Record<string, unknown> }[] };
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import { colors } from "@pw/design-tokens";
-import { hash32 } from "@pw/ui";
+import { themes } from "@pw/design-tokens";
+import { hash32, KIT_COLOURS } from "@pw/ui";
 
-/** OpenFreeMap positron (VERIFIED: HTTP 200, MapLibre style v8) recoloured to Floodlight tokens at runtime. */
+type FeatureCollection = { type: "FeatureCollection"; features: { type: "Feature"; geometry: { type: "Point"; coordinates: [number, number] }; properties: Record<string, unknown> }[] };
+
+/** OpenFreeMap positron (MapLibre style v8), recoloured to the Kickabout "Matchday Paper" tokens at runtime. */
 export const MAP_STYLE_URL: string = (import.meta.env.VITE_MAP_STYLE_URL as string | undefined) ?? "https://tiles.openfreemap.org/styles/positron";
 // MapLibre 6 loads its tile worker from a separate module; Vite pre-bundling breaks the default relative URL.
 if (typeof window !== "undefined" && typeof Worker !== "undefined") maplibregl.setWorkerUrl(workerUrl);
 
 export const OSM_ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap";
 
+export type MapTheme = "light" | "dark";
 type Layer = StyleSpecification["layers"][number];
 
-/** Pure: maps every paint colour of a light basemap onto the dark Floodlight palette (no gradients, quiet labels). */
-export function floodlightStyle(style: StyleSpecification): StyleSpecification {
+/** Map-only colours (land use, water) that sit between the semantic tokens; quiet, printed-map feel. */
+const MAP_EXTRA: Record<MapTheme, { water: string; waterway: string; park: string; building: string; road: string; roadMajor: string; casing: string; boundary: string }> = {
+  light: { water: "#CFDDE0", waterway: "#BCCFD3", park: "#E1E8D6", building: "#E6E1D4", road: "#FFFFFF", roadMajor: "#FFFFFF", casing: "#DDD7C9", boundary: "#B9B2A3" },
+  dark: { water: "#16232A", waterway: "#1B2B33", park: "#18221C", building: "#202422", road: "#2A2F2C", roadMajor: "#343A36", casing: "#1B1E1C", boundary: "#4A504B" },
+};
+
+/** Pure: maps every paint colour of a light basemap onto the Kickabout palette for a theme (no gradients, quiet labels). */
+export function kickaboutStyle(style: StyleSpecification, theme: MapTheme = "light"): StyleSpecification {
+  const c = themes[theme];
+  const x = MAP_EXTRA[theme];
   const pick = (id: string, type: string): Record<string, unknown> => {
-    if (type === "background") return { "background-color": colors["bg-0"] };
-    if (/water/.test(id) && type === "fill") return { "fill-color": "#0C1518" };
-    if (/waterway/.test(id) && type === "line") return { "line-color": "#0F1B1F" };
-    if (/park|wood|glacier|ice_shelf/.test(id) && type === "fill") return { "fill-color": "#0D130F" };
-    if (/building/.test(id) && type === "fill") return { "fill-color": colors["bg-1"], "fill-outline-color": colors["bg-2"] };
-    if (/residential|aeroway-area|pier/.test(id) && type === "fill") return { "fill-color": colors["bg-1"] };
-    if (/boundary/.test(id)) return { "line-color": "#34413A" };
-    if (/rail/.test(id)) return { "line-color": "#1A221C" };
-    if (/motorway|major/.test(id) && type === "line") return { "line-color": /casing/.test(id) ? colors["bg-1"] : "#26302A" };
-    if (type === "line") return { "line-color": /casing/.test(id) ? colors["bg-1"] : colors["bg-2"] };
-    if (type === "fill") return { "fill-color": colors["bg-1"] };
+    if (type === "background") return { "background-color": c.bg };
+    if (/water/.test(id) && type === "fill") return { "fill-color": x.water };
+    if (/waterway/.test(id) && type === "line") return { "line-color": x.waterway };
+    if (/park|wood|grass|glacier|ice_shelf/.test(id) && type === "fill") return { "fill-color": x.park };
+    if (/building/.test(id) && type === "fill") return { "fill-color": x.building, "fill-outline-color": x.casing };
+    if (/residential|aeroway-area|pier/.test(id) && type === "fill") return { "fill-color": c.bg };
+    if (/boundary/.test(id)) return { "line-color": x.boundary };
+    if (/rail/.test(id)) return { "line-color": x.casing };
+    if (/motorway|major|trunk/.test(id) && type === "line") return { "line-color": /casing/.test(id) ? x.casing : x.roadMajor };
+    if (type === "line") return { "line-color": /casing/.test(id) ? x.casing : x.road };
+    if (type === "fill") return { "fill-color": c.bg };
     return {};
   };
-  // light sprite shields clash with the dark palette; road names remain
   const layers = style.layers.filter((l) => !/shield/.test(l.id)).map((l): Layer => {
     const paint = { ...((l as { paint?: Record<string, unknown> }).paint ?? {}), ...pick(l.id, l.type) };
     if (l.type === "symbol") {
       const major = /city|country|state|town/.test(l.id);
-      Object.assign(paint, { "text-color": major ? colors["text-md"] : colors["text-lo"], "text-halo-color": colors["bg-0"], "text-halo-width": 1 });
+      Object.assign(paint, { "text-color": major ? c.ink : c["ink-muted"], "text-halo-color": c.bg, "text-halo-width": 1.2 });
       // Latin labels only (no RTL shaping plugin is loaded — see DECISIONS P-map)
       const layout = { ...((l as { layout?: Record<string, unknown> }).layout ?? {}) };
-      if (layout["text-field"] && !/shield/.test(l.id)) layout["text-field"] = ["coalesce", ["get", "name:latin"], ["get", "name_en"], ["get", "name"]];
+      if (layout["text-field"]) layout["text-field"] = ["coalesce", ["get", "name:latin"], ["get", "name_en"], ["get", "name"]];
       return { ...l, paint, layout } as Layer;
     }
     return { ...l, paint } as Layer;
   });
   return { ...style, layers };
 }
+/** v1 name, kept for the onboarding pin picker (which calls it for dark mode only). */
+export const floodlightStyle = (style: StyleSpecification): StyleSpecification => kickaboutStyle(style, "dark");
 
-let styleCache: Promise<StyleSpecification> | null = null;
-const FALLBACK_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": colors["bg-0"] } }] };
-function loadStyle(): Promise<StyleSpecification> {
-  styleCache ??= fetch(MAP_STYLE_URL)
-    .then((r) => (r.ok ? (r.json() as Promise<StyleSpecification>) : Promise.reject(new Error(String(r.status)))))
-    .then(floodlightStyle)
-    .catch(() => {
-      styleCache = null;
-      return FALLBACK_STYLE;
-    });
-  return styleCache;
+/** Resolved theme of the document right now (data-theme wins, else the OS preference). */
+export function currentTheme(): MapTheme {
+  if (typeof document === "undefined") return "light";
+  const t = document.documentElement.getAttribute("data-theme");
+  if (t === "dark" || t === "light") return t;
+  return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-const PALETTE = [colors["turf"], colors["info"], colors["graph-league"], colors["goal"], colors["warn"], colors["text-md"]];
-const SHIELD = "M16 1 L29 5 V15 C29 23 23 28.5 16 31 C9 28.5 3 23 3 15 V5 Z";
+const raw: { p: Promise<StyleSpecification> | null } = { p: null };
+const fallback = (theme: MapTheme): StyleSpecification => ({ version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": themes[theme].bg } }] });
+function loadStyle(theme: MapTheme): Promise<StyleSpecification> {
+  raw.p ??= fetch(MAP_STYLE_URL).then((r) => (r.ok ? (r.json() as Promise<StyleSpecification>) : Promise.reject(new Error(String(r.status)))));
+  return raw.p
+    .then((s) => kickaboutStyle(structuredClone(s), theme))
+    .catch(() => {
+      raw.p = null;
+      return fallback(theme);
+    });
+}
 
-/** Canvas twin of `GeneratedCrest` (same seed → same colours/pattern) for map symbol images. */
+const SHIELD = "M16 1.5 28.5 5v10.2c0 7.6-5.4 13-12.5 15.3C8.9 28.2 3.5 22.8 3.5 15.2V5Z";
+
+/** Canvas twin of the kit's `GeneratedCrest` (same seed → same kit colours and pattern) for map symbol images. */
 export function crestImage(seed: number, code: string, px = 64): ImageData | null {
   if (typeof document === "undefined") return null;
-  const c = document.createElement("canvas");
-  c.width = c.height = px;
-  const ctx = c.getContext("2d");
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = px;
+  const ctx = cv.getContext("2d");
   if (!ctx) return null;
   const h = seed >>> 0;
-  const a = PALETTE[h % PALETTE.length]!;
-  const b = PALETTE[(Math.floor(h / 7) + 1) % PALETTE.length]!;
+  const [a, ink] = KIT_COLOURS[h % KIT_COLOURS.length]!;
+  const [b] = KIT_COLOURS[(Math.floor(h / 11) + 3) % KIT_COLOURS.length]!;
+  const pattern = Math.floor(h / 7) % 4;
   ctx.scale(px / 32, px / 32);
   const shield = new Path2D(SHIELD);
   ctx.save();
   ctx.clip(shield);
-  ctx.fillStyle = colors["bg-2"];
-  ctx.fillRect(0, 0, 32, 32);
-  ctx.globalAlpha = h % 3 === 2 ? 0.25 : 0.85;
   ctx.fillStyle = a;
-  if (h % 3 === 0) ctx.fillRect(16, 0, 16, 32);
-  else if (h % 3 === 1) ctx.fillRect(0, 11, 32, 8);
-  else ctx.fillRect(0, 0, 32, 32);
+  ctx.fillRect(0, 0, 32, 32);
+  ctx.fillStyle = b;
+  if (pattern === 1) {
+    ctx.beginPath();
+    ctx.moveTo(-4, 6);
+    ctx.lineTo(10, -4);
+    ctx.lineTo(40, 26);
+    ctx.lineTo(26, 36);
+    ctx.fill();
+  } else if (pattern === 2) ctx.fillRect(16, 0, 16, 32);
+  else if (pattern === 3) ctx.fillRect(0, 20, 32, 5);
   ctx.restore();
-  ctx.globalAlpha = 1;
-  ctx.strokeStyle = b;
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = "#FFFFFF";
   ctx.stroke(shield);
-  ctx.fillStyle = colors["text-hi"];
-  ctx.font = `600 ${code.length > 3 ? 7.5 : 9}px "Barlow Condensed", sans-serif`;
+  ctx.fillStyle = pattern === 0 ? ink : "#FFFFFF";
+  ctx.font = `800 ${code.length > 2 ? 8.5 : 10}px "Big Shoulders Display", "Readex Pro", sans-serif`;
   ctx.textAlign = "center";
-  ctx.fillText(code.toUpperCase().slice(0, 4), 16, 19.5);
+  ctx.fillText(code.toUpperCase().slice(0, 3), 16, 18.6);
   return ctx.getImageData(0, 0, px, px);
 }
 
@@ -102,9 +123,12 @@ export type MapPin = {
   id: string;
   lat: number;
   lng: number;
-  kind: "team" | "pitch" | "home" | "demand";
+  /** game = pickup game, group/team = crest, pitch = listed pitch, home = your area, demand = heat dot, drop = picked spot */
+  kind: "game" | "group" | "team" | "pitch" | "home" | "demand" | "drop";
   crestSeed?: number;
   code?: string;
+  /** Short text on a game pin (free spots). */
+  label?: string;
   weight?: number; // demand points
   muted?: boolean;
 };
@@ -119,32 +143,38 @@ type Props = {
   className?: string;
   ariaLabel: string;
   fitPins?: boolean;
+  theme?: MapTheme;
 };
 
+const CLUSTERED = new Set<MapPin["kind"]>(["game", "group", "team", "pitch"]);
+const imgId = (p: MapPin) => (p.kind === "team" || p.kind === "group" ? `crest-${p.crestSeed ?? hash32(p.id)}-${p.code ?? ""}` : "");
 const toGeo = (pins: MapPin[], selectedId?: string | null): FeatureCollection => ({
   type: "FeatureCollection",
   features: pins.map((p) => ({
     type: "Feature",
     geometry: { type: "Point", coordinates: [p.lng, p.lat] },
-    properties: { id: p.id, kind: p.kind, img: p.kind === "team" ? `crest-${p.crestSeed ?? hash32(p.id)}-${p.code ?? ""}` : "", selected: p.id === selectedId ? 1 : 0, weight: p.weight ?? 1, muted: p.muted ? 1 : 0 },
+    properties: { id: p.id, kind: p.kind === "team" ? "group" : p.kind, img: imgId(p), label: p.label ?? "", selected: p.id === selectedId ? 1 : 0, weight: p.weight ?? 1, muted: p.muted ? 1 : 0 },
   })),
 });
 
 /**
- * MapLibre map with Floodlight-recoloured OpenFreeMap tiles. Team pins are generated crests (clustered),
- * pitches are turf dots, demand points are amber-free warn circles. Attribution is always visible.
+ * MapLibre map on token-recoloured OpenFreeMap tiles (light/dark). Games (kit orange discs with the free-spot count),
+ * groups (generated crests) and pitches (green dots) share one clustered source; your area, demand dots and a dropped
+ * pin sit on top unclustered. Attribution is always visible.
  */
-export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMapClick, className, ariaLabel, fitPins }: Props) {
+export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMapClick, className, ariaLabel, fitPins, theme = "light" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const handlers = useRef({ onPinClick, onMapClick });
   handlers.current = { onPinClick, onMapClick };
+  const fitted = useRef("");
 
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
-    void loadStyle().then((style) => {
+    const c = themes[theme];
+    void loadStyle(theme).then((style) => {
       if (cancelled || !ref.current) return;
       const m = new maplibregl.Map({
         container: ref.current,
@@ -154,46 +184,50 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
+        cooperativeGestures: false,
       });
       map = m;
-      m.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: OSM_ATTRIBUTION }), "bottom-right");
+      m.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: OSM_ATTRIBUTION }), "bottom-right");
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
       m.touchZoomRotate.disableRotation();
       mapRef.current = m;
       if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__pwMap = m; // debugging aid in dev only
-      map.on("load", () => {
-        if (!map) return;
-        map.addSource("pins", { type: "geojson", data: toGeo([]), cluster: true, clusterRadius: 36, clusterMaxZoom: 13 });
-        map.addSource("dots", { type: "geojson", data: toGeo([]) });
-        map.addLayer({ id: "demand", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "demand"], paint: { "circle-color": colors["warn"], "circle-opacity": 0.35, "circle-radius": ["interpolate", ["linear"], ["get", "weight"], 1, 4, 10, 12], "circle-stroke-width": 0 } });
-        map.addLayer({ id: "pitch", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "pitch"], paint: { "circle-color": ["case", ["==", ["get", "muted"], 1], colors["text-lo"], colors["turf"]], "circle-radius": ["case", ["==", ["get", "selected"], 1], 9, 6], "circle-stroke-color": colors["bg-0"], "circle-stroke-width": 2 } });
-        map.addLayer({ id: "home", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "home"], paint: { "circle-color": colors["bg-0"], "circle-radius": 7, "circle-stroke-color": colors["info"], "circle-stroke-width": 2 } });
-        map.addLayer({ id: "cluster", type: "circle", source: "pins", filter: ["has", "point_count"], paint: { "circle-color": colors["bg-2"], "circle-stroke-color": colors["turf"], "circle-stroke-width": 1, "circle-radius": ["step", ["get", "point_count"], 14, 5, 18, 10, 22] } });
-        map.addLayer({ id: "cluster-count", type: "symbol", source: "pins", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true }, paint: { "text-color": colors["text-hi"] } });
-        map.addLayer({ id: "crest", type: "symbol", source: "pins", filter: ["!", ["has", "point_count"]], layout: { "icon-image": ["get", "img"], "icon-size": ["case", ["==", ["get", "selected"], 1], 0.72, 0.5], "icon-allow-overlap": true, "icon-anchor": "bottom" } });
-        map.on("styleimagemissing", (e) => {
-          const m = /^crest-(\d+)-(.*)$/.exec(e.id);
-          if (!m || !map || map.hasImage(e.id)) return;
-          const img = crestImage(Number(m[1]), m[2] ?? "");
-          if (img) map.addImage(e.id, img, { pixelRatio: 1 });
+      m.on("load", () => {
+        m.addSource("pins", { type: "geojson", data: toGeo([]), cluster: true, clusterRadius: 40, clusterMaxZoom: 13 });
+        m.addSource("dots", { type: "geojson", data: toGeo([]) });
+        const sel = (a: number, b: number) => ["case", ["==", ["get", "selected"], 1], a, b] as unknown as number;
+        m.addLayer({ id: "demand", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "demand"], paint: { "circle-color": c["warning-fill"], "circle-opacity": 0.4, "circle-radius": ["interpolate", ["linear"], ["get", "weight"], 1, 4, 10, 12], "circle-stroke-width": 0 } });
+        m.addLayer({ id: "home", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "home"], paint: { "circle-color": c.info, "circle-opacity": 0.14, "circle-radius": 26, "circle-stroke-color": c.info, "circle-stroke-width": 1.5 } });
+        m.addLayer({ id: "cluster", type: "circle", source: "pins", filter: ["has", "point_count"], paint: { "circle-color": c.surface, "circle-stroke-color": c.ink, "circle-stroke-width": 1.5, "circle-radius": ["step", ["get", "point_count"], 15, 5, 19, 10, 23] } });
+        m.addLayer({ id: "cluster-count", type: "symbol", source: "pins", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": c.ink } });
+        m.addLayer({ id: "pitch", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "pitch"]], paint: { "circle-color": ["case", ["==", ["get", "muted"], 1], c["ink-muted"], c.brand], "circle-radius": sel(9, 6.5), "circle-stroke-color": c.surface, "circle-stroke-width": 2 } });
+        m.addLayer({ id: "crest", type: "symbol", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "group"]], layout: { "icon-image": ["get", "img"], "icon-size": sel(0.74, 0.54), "icon-allow-overlap": true, "icon-anchor": "bottom" } });
+        m.addLayer({ id: "game", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "game"]], paint: { "circle-color": ["case", ["==", ["get", "muted"], 1], c["ink-muted"], c.action], "circle-radius": sel(15, 12), "circle-stroke-color": c.surface, "circle-stroke-width": 2.5 } });
+        m.addLayer({ id: "game-label", type: "symbol", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "game"]], layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true }, paint: { "text-color": c["action-ink"] } });
+        m.addLayer({ id: "drop", type: "circle", source: "dots", filter: ["==", ["get", "kind"], "drop"], paint: { "circle-color": c.action, "circle-radius": 11, "circle-stroke-color": c.surface, "circle-stroke-width": 3 } });
+        m.on("styleimagemissing", (e) => {
+          const mm = /^crest-(\d+)-(.*)$/.exec(e.id);
+          if (!mm || m.hasImage(e.id)) return;
+          const img = crestImage(Number(mm[1]), mm[2] ?? "");
+          if (img) m.addImage(e.id, img, { pixelRatio: 2 });
         });
-        for (const layer of ["crest", "pitch"]) {
-          map.on("click", layer, (e) => {
+        for (const layer of ["crest", "pitch", "game"]) {
+          m.on("click", layer, (e) => {
             const id = e.features?.[0]?.properties?.id as string | undefined;
             if (id) handlers.current.onPinClick?.(id);
           });
-          map.on("mouseenter", layer, () => map && (map.getCanvas().style.cursor = "pointer"));
-          map.on("mouseleave", layer, () => map && (map.getCanvas().style.cursor = ""));
+          m.on("mouseenter", layer, () => (m.getCanvas().style.cursor = "pointer"));
+          m.on("mouseleave", layer, () => (m.getCanvas().style.cursor = ""));
         }
-        map.on("click", "cluster", async (e) => {
+        m.on("click", "cluster", async (e) => {
           const f = e.features?.[0];
-          if (!f || !map) return;
-          const src = map.getSource("pins") as GeoJSONSource;
+          if (!f) return;
+          const src = m.getSource("pins") as GeoJSONSource;
           const z = await src.getClusterExpansionZoom(f.properties?.cluster_id as number);
-          map.easeTo({ center: (f.geometry as unknown as { coordinates: [number, number] }).coordinates, zoom: z, duration: 200 });
+          m.easeTo({ center: (f.geometry as unknown as { coordinates: [number, number] }).coordinates, zoom: z, duration: 220 });
         });
-        map.on("click", (e) => {
-          const hits = map?.queryRenderedFeatures(e.point, { layers: ["crest", "pitch", "cluster"] }) ?? [];
+        m.on("click", (e) => {
+          const hits = m.queryRenderedFeatures(e.point, { layers: ["crest", "pitch", "game", "cluster"] });
           if (!hits.length) handlers.current.onMapClick?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
         });
         setReady(true);
@@ -205,33 +239,35 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
       mapRef.current = null;
       setReady(false);
     };
-  }, []);
+    // the map is created once per theme; center/zoom changes are eased below
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [theme]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const teams = pins.filter((p) => p.kind === "team");
-    for (const p of teams) {
-      const seed = p.crestSeed ?? hash32(p.id);
-      const id = `crest-${seed}-${p.code ?? ""}`;
-      if (map.hasImage(id)) continue;
-      const img = crestImage(seed, p.code ?? "");
-      if (img) map.addImage(id, img, { pixelRatio: 1 });
+    for (const p of pins) {
+      const id = imgId(p);
+      if (!id || map.hasImage(id)) continue;
+      const img = crestImage(p.crestSeed ?? hash32(p.id), p.code ?? "");
+      if (img) map.addImage(id, img, { pixelRatio: 2 });
     }
-    (map.getSource("pins") as GeoJSONSource | undefined)?.setData(toGeo(teams, selectedId));
-    (map.getSource("dots") as GeoJSONSource | undefined)?.setData(toGeo(pins.filter((p) => p.kind !== "team"), selectedId));
-    if (fitPins && pins.length > 1) {
+    (map.getSource("pins") as GeoJSONSource | undefined)?.setData(toGeo(pins.filter((p) => CLUSTERED.has(p.kind)), selectedId));
+    (map.getSource("dots") as GeoJSONSource | undefined)?.setData(toGeo(pins.filter((p) => !CLUSTERED.has(p.kind)), selectedId));
+    const sig = pins.map((p) => p.id).sort().join(",");
+    if (fitPins && pins.length > 1 && fitted.current !== sig) {
+      fitted.current = sig;
       const b = new maplibregl.LngLatBounds();
       for (const p of pins) b.extend([p.lng, p.lat]);
-      map.fitBounds(b, { padding: 48, maxZoom: 14, duration: 0 });
+      map.fitBounds(b, { padding: 56, maxZoom: 14, duration: 0 });
     }
   }, [pins, selectedId, ready, fitPins]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || fitPins) return;
-    map.easeTo({ center: [center.lng, center.lat], duration: 200 });
+    map.easeTo({ center: [center.lng, center.lat], duration: 220 });
   }, [center.lat, center.lng, ready, fitPins]);
 
-  return <div ref={ref} role="application" aria-label={ariaLabel} className={className} dir="ltr" data-testid="play-map" />;
+  return <div ref={ref} role="application" aria-label={ariaLabel} className={className} dir="ltr" data-testid="play-map" data-ready={ready ? "1" : "0"} />;
 }

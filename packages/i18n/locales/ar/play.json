@@ -9,24 +9,85 @@
     "PitchesPage": "الملاعب",
     "PitchPage": "الملعب"
   },
-  "nav": { "label": "أقسام العب", "myTeam": "فريقي", "nearby": "فرق قريبة", "openSlots": "مطلوب لاعبون", "pitches": "الملاعب" },
-  "auth": { "required": "سجّل الدخول لاستخدام قسم العب." },
-  "actions": { "accept": "قبول", "decline": "رفض", "cancel": "إلغاء", "withdraw": "سحب", "close": "إغلاق" },
-  "units": { "km": "{{n}} كم" },
-  "format": { "F5": "خماسي", "F6": "سداسي", "F7": "سباعي", "F8": "ثماني", "F11": "11 لاعبًا" },
-  "position": { "ANY": "أي مركز", "GK": "حارس مرمى", "DF": "مدافع", "MF": "لاعب وسط", "FW": "مهاجم" },
-  "surface": { "artificial": "عشب صناعي", "grass": "عشب طبيعي", "indoor_hard": "صالة مغلقة" },
+  "nav": {
+    "label": "أقسام العب",
+    "myTeam": "فريقي",
+    "nearby": "فرق قريبة",
+    "openSlots": "مطلوب لاعبون",
+    "pitches": "الملاعب"
+  },
+  "auth": {
+    "required": "سجّل الدخول لاستخدام قسم العب."
+  },
+  "actions": {
+    "accept": "قبول",
+    "decline": "رفض",
+    "cancel": "إلغاء",
+    "withdraw": "سحب",
+    "close": "إغلاق"
+  },
+  "units": {
+    "km": "{{n}} كم"
+  },
+  "format": {
+    "F5": "خماسي",
+    "F6": "سداسي",
+    "F7": "سباعي",
+    "F8": "ثماني",
+    "F11": "11 لاعبًا"
+  },
+  "position": {
+    "ANY": "أي مركز",
+    "GK": "حارس مرمى",
+    "DF": "مدافع",
+    "MF": "لاعب وسط",
+    "FW": "مهاجم"
+  },
+  "surface": {
+    "artificial": "عشب صناعي",
+    "grass": "عشب طبيعي",
+    "indoor_hard": "صالة مغلقة"
+  },
   "amenity": {
-    "parking": "مواقف", "showers": "دشات", "changing_rooms": "غرف تبديل", "cafe": "كافيه", "lighting": "إضاءة",
-    "indoor": "مغلق", "bibs": "صدريات", "ball_rental": "تأجير كرات"
+    "parking": "مواقف",
+    "showers": "دشات",
+    "changing_rooms": "غرف تبديل",
+    "cafe": "كافيه",
+    "lighting": "إضاءة",
+    "indoor": "مغلق",
+    "bibs": "صدريات",
+    "ball_rental": "تأجير كرات"
   },
-  "payment": { "cash": "نقدًا", "card_on_site": "بطاقة في الملعب", "bank_transfer": "تحويل بنكي", "mobile_wallet": "محفظة إلكترونية" },
+  "payment": {
+    "cash": "نقدًا",
+    "card_on_site": "بطاقة في الملعب",
+    "bank_transfer": "تحويل بنكي",
+    "mobile_wallet": "محفظة إلكترونية"
+  },
   "status": {
-    "pending": "بانتظار الرد", "accepted": "مقبول", "declined": "مرفوض", "cancelled": "ملغى", "expired": "منتهي",
-    "awaiting_pitch": "بانتظار الملعب", "confirmed": "مؤكد", "completed": "لُعبت", "requested": "مطلوب", "no_show": "لم يحضر",
-    "open": "مفتوح", "filled": "مكتمل", "closed": "مغلق", "withdrawn": "مسحوب", "free": "متاح"
+    "pending": "بانتظار الرد",
+    "accepted": "مقبول",
+    "declined": "مرفوض",
+    "cancelled": "ملغى",
+    "expired": "منتهي",
+    "awaiting_pitch": "بانتظار الملعب",
+    "confirmed": "مؤكد",
+    "completed": "لُعبت",
+    "requested": "مطلوب",
+    "no_show": "لم يحضر",
+    "open": "مفتوح",
+    "filled": "مكتمل",
+    "closed": "مغلق",
+    "withdrawn": "مسحوب",
+    "free": "متاح"
   },
-  "filters": { "radius": "النطاق", "format": "النوع", "anyFormat": "كل الأنواع", "date": "التاريخ", "today": "اليوم" },
+  "filters": {
+    "radius": "النطاق",
+    "format": "النوع",
+    "anyFormat": "كل الأنواع",
+    "date": "التاريخ",
+    "today": "اليوم"
+  },
   "onboarding": {
     "intro": "اختر منطقتك على الخريطة. نحفظها مقرّبة إلى نحو 100 متر، ولا نعرض للاعبين الآخرين سوى اسم المنطقة ومسافة تقريبية.",
     "areaLabel": "اسم المنطقة",
@@ -204,7 +265,13 @@
     "none": "لم يُنشر جدول لهذا الملعب.",
     "priceNote": "الأسعار بـ {{currency}} لكل موعد · التوقيت {{tz}}"
   },
-  "report": { "cta": "إبلاغ", "title": "الإبلاغ عن هذا الفريق", "reason": "ماذا حدث؟", "send": "إرسال البلاغ", "thanks": "شكرًا — سيراجعه فريقنا." },
+  "report": {
+    "cta": "إبلاغ",
+    "title": "الإبلاغ عن هذا الفريق",
+    "reason": "ماذا حدث؟",
+    "send": "إرسال البلاغ",
+    "thanks": "شكرًا — سيراجعه فريقنا."
+  },
   "errors": {
     "generic": "حدث خطأ ما. حاول مجددًا.",
     "VALIDATION": "يرجى مراجعة النموذج.",
@@ -223,45 +290,563 @@
     "AVAILABILITY_LOCKED": "يُقفل الحضور قبل 30 دقيقة من البداية.",
     "CHALLENGE_EXPIRED": "انتهت صلاحية هذا التحدي.",
     "INVALID_STATE": "تغيّر هذا بالفعل. جارٍ التحديث.",
-    "PITCH_UNCLAIMED": "هذا الملعب يقبل الحجز بالهاتف فقط."
+    "PITCH_UNCLAIMED": "هذا الملعب يقبل الحجز بالهاتف فقط.",
+    "NOT_ORGANIZER": "المنظّمون فقط يمكنهم ذلك.",
+    "LAST_ORGANIZER": "لا يمكن إزالة المنظّم. سلّم الدور أولًا.",
+    "ALREADY_MEMBER": "مشارك بالفعل.",
+    "ALREADY_IN_CLUB": "عضو بالفعل في فريق نادٍ آخر.",
+    "GAME_FULL": "المباراة مكتملة. ارفع الحد أو أزل أحدًا.",
+    "GAME_CLOSED": "هذه المباراة مغلقة."
   },
   "notify": {
-    "challengeReceived": { "title": "تحدٍّ جديد", "body": "تحداكم {{team}} · {{when}} في {{pitch}}" },
-    "challengeAccepted": { "title": "قُبل التحدي", "body": "قبل {{team}} · {{when}}. بانتظار تأكيد الملعب." },
-    "challengeDeclined": { "title": "رُفض التحدي", "body": "رفض {{team}} تحديكم لموعد {{when}}." },
-    "challengeCancelled": { "title": "سُحب التحدي", "body": "سحب {{team}} التحدي لموعد {{when}}." },
-    "challengeExpired": { "title": "انتهى التحدي", "body": "لم يرد {{team}} في الوقت ({{when}})." },
-    "reservationRequested": { "title": "طلب حجز جديد", "body": "{{team}} · {{when}} في {{pitch}}" },
-    "reservationConfirmed": { "title": "تأكد الحجز", "body": "أكّد {{pitch}} موعد {{when}}. الدفع في الملعب." },
-    "reservationDeclined": { "title": "رُفض الحجز", "body": "رفض {{pitch}} موعد {{when}}. أُلغيت المباراة." },
-    "reservationExpired": { "title": "انتهت مهلة طلب الحجز", "body": "لم يؤكد {{pitch}} موعد {{when}} في الوقت. أُلغيت المباراة." },
-    "reservationCancelled": { "title": "أُلغي الحجز", "body": "ألغى {{team}} موعد {{when}}." },
-    "slotApplication": { "title": "طلب لاعب ضيف", "body": "يريد {{name}} اللعب في مباراتكم." },
-    "slotAccepted": { "title": "أنت في التشكيلة", "body": "قبلك {{team}} لاعبًا ضيفًا." },
-    "slotDeclined": { "title": "رُفض الطلب", "body": "ملأ {{team}} المكان بلاعب آخر." },
-    "availabilityReminder": { "title": "هل ستلعب غدًا؟", "body": "{{home}} ضد {{away}} · {{when}}. اضغط «أنا حاضر»." },
-    "joinRequest": { "title": "طلب انضمام", "body": "يريد {{name}} الانضمام إلى {{team}}." },
-    "joinAccepted": { "title": "مرحبًا بك في الفريق", "body": "أصبحت عضوًا في {{team}}." },
-    "groupJoinRequest": { "title": "طلب انضمام", "body": "{{name}} يريد الانضمام إلى {{group}}." },
-    "groupRequestApproved": { "title": "انضممت إلى المجموعة", "body": "تم قبول طلب انضمامك إلى {{group}}." },
-    "groupRequestDeclined": { "title": "تم رفض الطلب", "body": "لم تقبل {{group}} طلبك هذه المرة." },
-    "groupAdded": { "title": "تمت إضافتك إلى مجموعة", "body": "تمت إضافتك إلى {{group}}." },
-    "groupRemoved": { "title": "تمت إزالتك من مجموعة", "body": "لم تعد عضوًا في {{group}}." },
-    "groupPromoted": { "title": "أصبحت منظمًا مساعدًا", "body": "يمكنك الآن إدارة اللاعبين والمباريات في {{group}}." },
-    "groupOwnership": { "title": "أنت منظم المجموعة الآن", "body": "أنت المنظم الجديد لـ {{group}}." },
-    "gameNew": { "title": "مباراة جديدة", "body": "{{game}} · {{when}} في {{place}}. اضغط للانضمام." },
-    "gameJoinRequest": { "title": "شخص يريد اللعب", "body": "{{name}} طلب الانضمام إلى {{game}} · {{when}}." },
-    "gameRequestApproved": { "title": "تم قبول الطلب", "body": "يمكنك لعب {{game}} · {{when}} في {{place}}." },
-    "gameRequestDeclined": { "title": "تم رفض الطلب", "body": "لم يتسع {{game}} · {{when}} لك هذه المرة." },
-    "gameAdded": { "title": "أنت ضمن اللاعبين", "body": "أضافك {{name}} إلى {{game}} · {{when}} في {{place}}." },
-    "gameRemoved": { "title": "تمت إزالتك من مباراة", "body": "لم تعد ضمن {{game}} · {{when}}." },
-    "gameInvited": { "title": "أنت مدعو", "body": "دعاك {{name}} إلى {{game}} · {{when}} في {{place}}." },
-    "gameVsGroup": { "title": "تحدٍّ لمجموعتك", "body": "{{group}} تريد اللعب ضدكم · {{when}} في {{place}}." },
-    "gameChanged": { "title": "تم تحديث المباراة", "body": "{{game}} أصبحت {{when}} في {{place}}." },
-    "gameCancelled": { "title": "أُلغيت المباراة", "body": "تم إلغاء {{game}} · {{when}}." },
-    "gameFull": { "title": "اكتمل العدد", "body": "اكتمل عدد لاعبي {{game}} · {{when}}." },
-    "gameWaitlistPromoted": { "title": "توفر مكان", "body": "انتقلت من قائمة الانتظار إلى {{game}} · {{when}}." },
-    "gameTeams": { "title": "تم تقسيم الفرق", "body": "اطّلع على فريقك في {{game}} · {{when}}." },
-    "gameReminder": { "title": "مباراتك قريبة", "body": "{{game}} · {{when}} في {{place}}. أحضر قميصًا أبيض وآخر داكنًا." }
+    "challengeReceived": {
+      "title": "تحدٍّ جديد",
+      "body": "تحداكم {{team}} · {{when}} في {{pitch}}"
+    },
+    "challengeAccepted": {
+      "title": "قُبل التحدي",
+      "body": "قبل {{team}} · {{when}}. بانتظار تأكيد الملعب."
+    },
+    "challengeDeclined": {
+      "title": "رُفض التحدي",
+      "body": "رفض {{team}} تحديكم لموعد {{when}}."
+    },
+    "challengeCancelled": {
+      "title": "سُحب التحدي",
+      "body": "سحب {{team}} التحدي لموعد {{when}}."
+    },
+    "challengeExpired": {
+      "title": "انتهى التحدي",
+      "body": "لم يرد {{team}} في الوقت ({{when}})."
+    },
+    "reservationRequested": {
+      "title": "طلب حجز جديد",
+      "body": "{{team}} · {{when}} في {{pitch}}"
+    },
+    "reservationConfirmed": {
+      "title": "تأكد الحجز",
+      "body": "أكّد {{pitch}} موعد {{when}}. الدفع في الملعب."
+    },
+    "reservationDeclined": {
+      "title": "رُفض الحجز",
+      "body": "رفض {{pitch}} موعد {{when}}. أُلغيت المباراة."
+    },
+    "reservationExpired": {
+      "title": "انتهت مهلة طلب الحجز",
+      "body": "لم يؤكد {{pitch}} موعد {{when}} في الوقت. أُلغيت المباراة."
+    },
+    "reservationCancelled": {
+      "title": "أُلغي الحجز",
+      "body": "ألغى {{team}} موعد {{when}}."
+    },
+    "slotApplication": {
+      "title": "طلب لاعب ضيف",
+      "body": "يريد {{name}} اللعب في مباراتكم."
+    },
+    "slotAccepted": {
+      "title": "أنت في التشكيلة",
+      "body": "قبلك {{team}} لاعبًا ضيفًا."
+    },
+    "slotDeclined": {
+      "title": "رُفض الطلب",
+      "body": "ملأ {{team}} المكان بلاعب آخر."
+    },
+    "availabilityReminder": {
+      "title": "هل ستلعب غدًا؟",
+      "body": "{{home}} ضد {{away}} · {{when}}. اضغط «أنا حاضر»."
+    },
+    "joinRequest": {
+      "title": "طلب انضمام",
+      "body": "يريد {{name}} الانضمام إلى {{team}}."
+    },
+    "joinAccepted": {
+      "title": "مرحبًا بك في الفريق",
+      "body": "أصبحت عضوًا في {{team}}."
+    },
+    "groupJoinRequest": {
+      "title": "طلب انضمام",
+      "body": "{{name}} يريد الانضمام إلى {{group}}."
+    },
+    "groupRequestApproved": {
+      "title": "انضممت إلى المجموعة",
+      "body": "تم قبول طلب انضمامك إلى {{group}}."
+    },
+    "groupRequestDeclined": {
+      "title": "تم رفض الطلب",
+      "body": "لم تقبل {{group}} طلبك هذه المرة."
+    },
+    "groupAdded": {
+      "title": "تمت إضافتك إلى مجموعة",
+      "body": "تمت إضافتك إلى {{group}}."
+    },
+    "groupRemoved": {
+      "title": "تمت إزالتك من مجموعة",
+      "body": "لم تعد عضوًا في {{group}}."
+    },
+    "groupPromoted": {
+      "title": "أصبحت منظمًا مساعدًا",
+      "body": "يمكنك الآن إدارة اللاعبين والمباريات في {{group}}."
+    },
+    "groupOwnership": {
+      "title": "أنت منظم المجموعة الآن",
+      "body": "أنت المنظم الجديد لـ {{group}}."
+    },
+    "gameNew": {
+      "title": "مباراة جديدة",
+      "body": "{{game}} · {{when}} في {{place}}. اضغط للانضمام."
+    },
+    "gameJoinRequest": {
+      "title": "شخص يريد اللعب",
+      "body": "{{name}} طلب الانضمام إلى {{game}} · {{when}}."
+    },
+    "gameRequestApproved": {
+      "title": "تم قبول الطلب",
+      "body": "يمكنك لعب {{game}} · {{when}} في {{place}}."
+    },
+    "gameRequestDeclined": {
+      "title": "تم رفض الطلب",
+      "body": "لم يتسع {{game}} · {{when}} لك هذه المرة."
+    },
+    "gameAdded": {
+      "title": "أنت ضمن اللاعبين",
+      "body": "أضافك {{name}} إلى {{game}} · {{when}} في {{place}}."
+    },
+    "gameRemoved": {
+      "title": "تمت إزالتك من مباراة",
+      "body": "لم تعد ضمن {{game}} · {{when}}."
+    },
+    "gameInvited": {
+      "title": "أنت مدعو",
+      "body": "دعاك {{name}} إلى {{game}} · {{when}} في {{place}}."
+    },
+    "gameVsGroup": {
+      "title": "تحدٍّ لمجموعتك",
+      "body": "{{group}} تريد اللعب ضدكم · {{when}} في {{place}}."
+    },
+    "gameChanged": {
+      "title": "تم تحديث المباراة",
+      "body": "{{game}} أصبحت {{when}} في {{place}}."
+    },
+    "gameCancelled": {
+      "title": "أُلغيت المباراة",
+      "body": "تم إلغاء {{game}} · {{when}}."
+    },
+    "gameFull": {
+      "title": "اكتمل العدد",
+      "body": "اكتمل عدد لاعبي {{game}} · {{when}}."
+    },
+    "gameWaitlistPromoted": {
+      "title": "توفر مكان",
+      "body": "انتقلت من قائمة الانتظار إلى {{game}} · {{when}}."
+    },
+    "gameTeams": {
+      "title": "تم تقسيم الفرق",
+      "body": "اطّلع على فريقك في {{game}} · {{when}}."
+    },
+    "gameReminder": {
+      "title": "مباراتك قريبة",
+      "body": "{{game}} · {{when}} في {{place}}. أحضر قميصًا أبيض وآخر داكنًا."
+    }
+  },
+  "v2": {
+    "back": {
+      "play": "العودة إلى العب"
+    },
+    "retry": "حاول مرة أخرى",
+    "optional": "اختياري",
+    "searching": "جارٍ البحث…",
+    "free": "مجاني",
+    "km": "{{n}} كم",
+    "when": {
+      "today": "اليوم",
+      "tomorrow": "غدًا"
+    },
+    "meter": {
+      "in": "مشارك",
+      "label": "{{n}} من {{max}} لاعبين مشاركون"
+    },
+    "level": {
+      "casual": "ودّي",
+      "mixed": "مختلط",
+      "competitive": "تنافسي"
+    },
+    "format": {
+      "any": "من يحضر يلعب"
+    },
+    "type": {
+      "internal": {
+        "short": "بيننا",
+        "title": "نلعب بيننا",
+        "text": "تنقسم مجموعتك إلى فريقين. يمكن للآخرين طلب الانضمام."
+      },
+      "open": {
+        "short": "مفتوحة",
+        "title": "مباراة مفتوحة",
+        "text": "يمكن لأي شخص قريب الانضمام حتى تكتمل."
+      },
+      "vs_group": {
+        "short": "ضد مجموعة",
+        "title": "ضد مجموعة أخرى",
+        "text": "مجموعتك في جهة ومجموعتهم في الجهة الأخرى."
+      }
+    },
+    "status": {
+      "cancelled": "أُلغيت",
+      "full": "مكتملة"
+    },
+    "myStatus": {
+      "in": "أنت مشارك",
+      "waitlist": "على قائمة الانتظار",
+      "requested": "تم الطلب",
+      "invited": "مدعو",
+      "declined": "مرفوض",
+      "left": "غادرت",
+      "removed": "أُزلت"
+    },
+    "role": {
+      "organizer": "المنظّم",
+      "co_organizer": "منظّم مساعد",
+      "player": "لاعب"
+    },
+    "visibility": {
+      "public": "عامة",
+      "invite_only": "بالدعوة فقط",
+      "publicHint": "يستطيع القريبون العثور عليها وطلب الانضمام.",
+      "invite_onlyHint": "مخفية من القوائم القريبة. ينضم الناس عبر رابطك."
+    },
+    "pos": {
+      "GK": "حارس مرمى",
+      "DF": "مدافع",
+      "MF": "وسط",
+      "FW": "مهاجم",
+      "ANY": "أي مركز"
+    },
+    "legend": {
+      "game": "مباراة",
+      "group": "مجموعة",
+      "pitch": "ملعب"
+    },
+    "home": {
+      "title": "العب",
+      "titleIn": "العب في {{area}}",
+      "yourArea": "منطقتك",
+      "lead": "مباريات ومجموعات قريبة منك. انضم إلى واحدة أو ابدأ مباراتك.",
+      "changeArea": "غيّر المنطقة",
+      "startGame": "ابدأ مباراة",
+      "pickArea": "اختر المنطقة التي تلعب فيها عادةً.",
+      "whereTitle": "أين تلعب؟",
+      "showMap": "اعرض الخريطة",
+      "hideMap": "أخفِ الخريطة",
+      "mapLabel": "خريطة المباريات والمجموعات والملاعب حول {{area}}",
+      "loginTitle": "اعرف من يلعب حول {{area}}",
+      "loginText": "سجّل الدخول للانضمام إلى المباريات أو طلب الانضمام إلى المجموعات أو بدء مباراتك.",
+      "login": "تسجيل الدخول",
+      "next": "مباراتك القادمة",
+      "gamesNear": "مباريات قريبة منك",
+      "groupsNear": "مجموعات قريبة منك",
+      "noGames": "لا توجد مباريات قرب {{area}} في هذه الأيام. ابدأ واحدة وسيراها القريبون منك.",
+      "onlyYours": "مباراتك هي الوحيدة حولك. ابدأ أخرى أو وسّع عوامل التصفية.",
+      "noGroups": "لا توجد مجموعات عامة قريبة بعد. أنشئ واحدة لمن تلعب معهم.",
+      "more": "طرق أخرى للعب",
+      "people": "لاعبون قريبون",
+      "peopleText": "لاعبون متاحون للانضمام",
+      "book": "احجز ملعبًا",
+      "bookText": "الأوقات المتاحة والأسعار",
+      "club": "فريق النادي والتحديات",
+      "clubText": "فريقك المسجّل ومبارياته"
+    },
+    "filters": {
+      "label": "تصفية المباريات",
+      "date": "الأيام",
+      "today": "اليوم",
+      "days3": "3 أيام",
+      "week": "أسبوع",
+      "weeks2": "أسبوعان",
+      "distance": "المسافة",
+      "within": "ضمن {{n}} كم",
+      "format": "النظام",
+      "anyFormat": "أي نظام",
+      "level": "المستوى",
+      "anyLevel": "أي مستوى",
+      "freeSpots": "أماكن متاحة"
+    },
+    "create": {
+      "title": "ابدأ مباراة",
+      "lead": "أربع خطوات سريعة. يمكنك تغيير كل شيء لاحقًا.",
+      "login": "سجّل الدخول لبدء مباراة.",
+      "stepsLabel": "إعداد المباراة",
+      "steps": {
+        "when": "متى",
+        "where": "أين",
+        "who": "من",
+        "details": "التفاصيل"
+      },
+      "submit": "أنشئ المباراة",
+      "when": {
+        "title": "متى تلعبون؟",
+        "date": "اليوم",
+        "time": "وقت البداية",
+        "pickDate": "اختر يومًا",
+        "pickTime": "اختر وقتًا",
+        "duration": "المدة",
+        "minutes": "{{n}} دقيقة",
+        "weekly": "كرّرها كل أسبوع",
+        "weeklyHint": "ننشئ مباراة الأسبوع التالي قبلها ببضعة أيام."
+      },
+      "where": {
+        "title": "أين تلتقون؟",
+        "pin": "ضع دبوسًا",
+        "pinText": "الشاطئ، حديقة، أي مكان مفتوح",
+        "pitch": "ملعب مُدرج",
+        "pitchText": "اطّلع على الأوقات المتاحة والأسعار",
+        "mapLabel": "خريطة. اضغط لتحديد نقطة اللقاء.",
+        "tapHint": "اضغط على الخريطة لتحريك الدبوس",
+        "useLocation": "استخدم موقعي",
+        "name": "سمِّ المكان",
+        "nameHint": "يرى اللاعبون هذا الاسم مع الدبوس.",
+        "namePlaceholder": "مثال: شاطئ السالمية عند العلم",
+        "noPitches": "لا توجد ملاعب قابلة للحجز قرب منطقتك. ضع دبوسًا بدلًا من ذلك.",
+        "from": "من {{price}}",
+        "slots": "الأوقات المتاحة في ذلك اليوم",
+        "noSlots": "لا أوقات في ذلك اليوم",
+        "bookHint": "اختيار الوقت لا يحجزه.",
+        "openPitch": "احجزه من صفحة الملعب"
+      },
+      "who": {
+        "title": "من يلعب؟",
+        "group": "المجموعة",
+        "newGroup": "مجموعة جديدة…",
+        "newGroupHint": "ننشئ المجموعة وتكون أنت المنظّم.",
+        "opponent": "الخصم",
+        "pickOpponent": "اختر مجموعة",
+        "format": "النظام",
+        "max": "الحد الأقصى للاعبين",
+        "less": "لاعب أقل",
+        "more": "لاعب إضافي"
+      },
+      "details": {
+        "title": "تفاصيل أخيرة",
+        "cost": "التكلفة لكل لاعب",
+        "costHint": "تُدفع في المكان. اتركها فارغة إن كانت مجانية.",
+        "gameTitle": "اسم المباراة",
+        "titlePlaceholder": "مثال: مباراة الجمعة على الشاطئ",
+        "level": "المستوى",
+        "note": "ملاحظة للاعبين",
+        "noteHint": "تظهر في صفحة المباراة.",
+        "notePlaceholder": "أحضروا قمصانًا بيضاء وداكنة",
+        "pitchPrice": "سعر الوقت: {{price}}"
+      },
+      "successTitle": "مباراتك جاهزة",
+      "successText": "يمكن للقريبين رؤيتها الآن. شارك الرابط مع جماعتك.",
+      "openGame": "افتح صفحة المباراة"
+    },
+    "share": {
+      "title": "ادعُ لاعبين",
+      "link": "الرابط",
+      "copy": "انسخ الرابط",
+      "copied": "تم نسخ الرابط",
+      "share": "مشاركة",
+      "qrGame": "رمز QR يفتح هذه المباراة",
+      "qrGroup": "رمز QR للانضمام إلى {{name}}"
+    },
+    "game": {
+      "title": "المباراة",
+      "notFound": "هذه المباراة غير موجودة أو أُزيلت.",
+      "costEach": "{{price}} للشخص",
+      "weekly": "كل أسبوع",
+      "vs": "ضد {{name}}",
+      "directions": "الاتجاهات",
+      "pitchPage": "صفحة الملعب",
+      "spotsLeft_zero": "لا أماكن متبقية",
+      "spotsLeft_one": "بقي مكان واحد",
+      "spotsLeft_two": "بقي مكانان",
+      "spotsLeft_few": "بقيت {{count}} أماكن",
+      "spotsLeft_many": "بقي {{count}} مكانًا",
+      "spotsLeft_other": "بقي {{count}} مكان",
+      "full": "مكتملة. يمكنك الانضمام إلى قائمة الانتظار.",
+      "waitlistCount_zero": "لا أحد ينتظر",
+      "waitlistCount_one": "شخص واحد ينتظر",
+      "waitlistCount_two": "شخصان ينتظران",
+      "waitlistCount_few": "{{count}} أشخاص ينتظرون",
+      "waitlistCount_many": "{{count}} شخصًا ينتظرون",
+      "waitlistCount_other": "{{count}} شخص ينتظرون",
+      "needMin_zero": "العدد مكتمل",
+      "needMin_one": "تحتاج لاعبًا واحدًا آخر",
+      "needMin_two": "تحتاج لاعبين آخرين",
+      "needMin_few": "تحتاج {{count}} لاعبين آخرين",
+      "needMin_many": "تحتاج {{count}} لاعبًا آخر",
+      "needMin_other": "تحتاج {{count}} لاعب آخر",
+      "loginToJoin": "سجّل الدخول للانضمام",
+      "cancelledText": "أُلغيت هذه المباراة.",
+      "doneText": "انتهت هذه المباراة.",
+      "youreIn": "أنت مشارك. نراك هناك.",
+      "leave": "غادر المباراة",
+      "onWaitlist": "ترتيبك {{n}} في قائمة الانتظار",
+      "leaveWaitlist": "اخرج من قائمة الانتظار",
+      "requestSent": "أُرسل الطلب. سيرد المنظّم قريبًا.",
+      "cancelRequest": "ألغِ الطلب",
+      "acceptInvite": "اقبل الدعوة",
+      "decline": "رفض",
+      "closed": "لا يقبل لاعبين",
+      "askToJoin": "اطلب الانضمام",
+      "askHint": "يوافق المنظّم على لاعبي هذه المباراة.",
+      "askTitle": "طلب الانضمام",
+      "askText": "سلّم واذكر مركزك. سيصل إشعار للمنظّم.",
+      "message": "رسالة",
+      "messagePlaceholder": "ألعب عادةً في الوسط",
+      "sendRequest": "أرسل الطلب",
+      "join": "انضم إلى المباراة",
+      "joinWaitlist": "انضم إلى قائمة الانتظار",
+      "players": "من المشاركون",
+      "waitlist": "قائمة الانتظار",
+      "noPlayers": "لا أحد بعد. كن الأول.",
+      "organizer": "المنظّم",
+      "remove": "إزالة",
+      "removeName": "أزل {{name}}"
+    },
+    "split": {
+      "button": "قسّم إلى فريقين",
+      "a": "القمصان الفاتحة",
+      "b": "القمصان الداكنة",
+      "hint": "متوازن حسب المراكز والمستويات التي حددها اللاعبون لأنفسهم.",
+      "save": "احفظ الفريقين",
+      "reshuffle": "أعد الخلط",
+      "unassigned": "بلا فريق بعد"
+    },
+    "org": {
+      "title": "أدوات المنظّم",
+      "requests": "طلبات الانضمام",
+      "noRequests": "لا طلبات الآن.",
+      "invitedCount_zero": "لا مدعوين",
+      "invitedCount_one": "مدعو واحد بانتظار الرد",
+      "invitedCount_two": "مدعوان بانتظار الرد",
+      "invitedCount_few": "{{count}} مدعوين بانتظار الرد",
+      "invitedCount_many": "{{count}} مدعوًا بانتظار الرد",
+      "invitedCount_other": "{{count}} مدعو بانتظار الرد",
+      "approve": "موافقة",
+      "decline": "رفض",
+      "add": "أضف لاعبًا",
+      "addShort": "أضف",
+      "search": "ابحث عن اللاعبين بالاسم",
+      "searchPlaceholder": "اكتب اسمًا",
+      "noMatches": "لم يُعثر على أحد. شارك رابط الدعوة بدلًا من ذلك.",
+      "invite": "رابط الدعوة",
+      "edit": "عدّل المباراة",
+      "makeGroup": "حوّلها إلى مجموعة",
+      "makeGroupText_zero": "لا يوجد لاعبون بعد.",
+      "makeGroupText_one": "يصبح اللاعب المشارك أول عضو.",
+      "makeGroupText_two": "يصبح اللاعبان المشاركان أول الأعضاء.",
+      "makeGroupText_few": "يصبح {{count}} لاعبين مشاركين أول الأعضاء.",
+      "makeGroupText_many": "يصبح {{count}} لاعبًا مشاركًا أول الأعضاء.",
+      "makeGroupText_other": "يصبح {{count}} لاعب مشارك أول الأعضاء.",
+      "includeWaitlist_zero": "لا أحد في الانتظار",
+      "includeWaitlist_one": "أضف المنتظر أيضًا",
+      "includeWaitlist_two": "أضف المنتظرَين أيضًا",
+      "includeWaitlist_few": "أضف {{count}} منتظرين أيضًا",
+      "includeWaitlist_many": "أضف {{count}} منتظرًا أيضًا",
+      "includeWaitlist_other": "أضف {{count}} منتظر أيضًا",
+      "cancel": "ألغِ المباراة",
+      "cancelTitle": "إلغاء هذه المباراة؟",
+      "cancelText_zero": "لا يوجد لاعبون لإبلاغهم.",
+      "cancelText_one": "سيُبلَّغ لاعب واحد بالإلغاء.",
+      "cancelText_two": "سيُبلَّغ لاعبان بالإلغاء.",
+      "cancelText_few": "سيُبلَّغ {{count}} لاعبين بالإلغاء.",
+      "cancelText_many": "سيُبلَّغ {{count}} لاعبًا بالإلغاء.",
+      "cancelText_other": "سيُبلَّغ {{count}} لاعب بالإلغاء.",
+      "keep": "أبقِها",
+      "reason": "السبب"
+    },
+    "group": {
+      "title": "المجموعة",
+      "notFound": "هذه المجموعة غير موجودة أو حُذفت.",
+      "members_zero": "لا أعضاء",
+      "members_one": "عضو واحد",
+      "members_two": "عضوان",
+      "members_few": "{{count}} أعضاء",
+      "members_many": "{{count}} عضوًا",
+      "members_other": "{{count}} عضو",
+      "membersTitle": "الأعضاء",
+      "club": "فريق نادٍ",
+      "newGame": "مباراة جديدة",
+      "askToJoin": "اطلب الانضمام",
+      "askTitle": "انضم إلى {{name}}",
+      "askText": "يتلقى المنظّمون طلبك وملاحظة قصيرة.",
+      "upcoming": "المباريات القادمة",
+      "noGames": "لا مباريات مخطط لها بعد.",
+      "noGamesOrg": "لا مباريات مخطط لها. حدّد المباراة التالية.",
+      "past_zero": "لم تُلعب مباريات",
+      "past_one": "لُعبت مباراة واحدة",
+      "past_two": "لُعبت مباراتان",
+      "past_few": "لُعبت {{count}} مباريات",
+      "past_many": "لُعبت {{count}} مباراة",
+      "past_other": "لُعبت {{count}} مباراة",
+      "hiddenMembers": "الأعضاء ظاهرون لأفراد المجموعة فقط.",
+      "settings": "إعدادات المجموعة",
+      "visibility": "من يمكنه العثور عليها",
+      "leave": "غادر المجموعة",
+      "delete": "احذف المجموعة",
+      "deleteTitle": "حذف هذه المجموعة؟",
+      "deleteText": "تُلغى مباريات المجموعة القادمة ويُبلَّغ الأعضاء.",
+      "manage": "إدارة {{name}}",
+      "promote": "اجعله منظّمًا مساعدًا",
+      "demote": "اجعله لاعبًا",
+      "transfer": "سلّم دور المنظّم",
+      "regenerate": "أنشئ رابطًا جديدًا",
+      "start": "أنشئ مجموعة",
+      "newTitle": "أنشئ مجموعة",
+      "newText": "لمن تلعب معهم. ودّية: يمكنك الانضمام إلى أي عدد منها.",
+      "name": "اسم المجموعة",
+      "nameHint": "من 2 إلى 40 حرفًا",
+      "namePlaceholder": "مثال: جماعة الشاطئ",
+      "create": "أنشئ المجموعة",
+      "inviteTitle": "أنت مدعو إلى مجموعة",
+      "inviteLogin": "سجّل الدخول لقبول الدعوة.",
+      "inviteBad": "رابط الدعوة هذا لم يعد يعمل. اطلب رابطًا جديدًا من المنظّم."
+    },
+    "people": {
+      "title": "لاعبون قريبون منك",
+      "lead": "لاعبون حول {{area}} قالوا إنهم متاحون للعب. المنطقة فقط، لا عناوين أبدًا.",
+      "login": "سجّل الدخول لرؤية اللاعبين القريبين.",
+      "available": "متاحون للعب",
+      "position": "المركز",
+      "anyPosition": "أي مركز",
+      "noArea": "اختر منطقتك في صفحة العب أولًا.",
+      "empty": "لم يعلن أحد قريب أنه متاح الآن. فعّل حالتك ليجدك الآخرون.",
+      "invite": "ادعُ إلى مباراة",
+      "inviteShort": "ادعُ",
+      "inviteTitle": "ادعُ {{name}} إلى…",
+      "noOwnGames": "لا تنظّم مباراة قادمة بعد.",
+      "me": "أنت",
+      "availableToggle": "أنا متاح للعب",
+      "availableHint": "يرى المنظّمون القريبون منطقتك ومراكزك ويمكنهم دعوتك.",
+      "myPositions": "مراكزي",
+      "myLevel": "مستواي (1 إلى 5)",
+      "levelPrivate": "أنت فقط ترى هذا. يُستخدم فقط لتقسيم فرق متوازنة.",
+      "save": "حفظ"
+    },
+    "toast": {
+      "saved": "تم الحفظ",
+      "join": {
+        "in": "انضممت",
+        "waitlist": "أنت على قائمة الانتظار",
+        "requested": "أُرسل الطلب",
+        "left": "غادرت المباراة"
+      },
+      "removed": "تمت إزالة {{name}}",
+      "added": "تمت إضافة {{name}}",
+      "accepted": "{{name}} انضم",
+      "declined": "تم رفض {{name}}",
+      "teamsSaved": "حُفظ الفريقان وأُبلغ اللاعبون.",
+      "cancelled": "أُلغيت المباراة",
+      "groupCreated": "أُنشئت المجموعة",
+      "groupDeleted": "حُذفت المجموعة",
+      "requestSent": "أُرسل الطلب",
+      "requestCancelled": "أُلغي الطلب",
+      "leftGroup": "غادرت المجموعة",
+      "transferred": "أصبح {{name}} منظّم المجموعة",
+      "newLink": "أُنشئ رابط دعوة جديد وتوقف القديم.",
+      "invited": "تمت دعوة {{name}}",
+      "joinedGroup": "انضممت إلى المجموعة"
+    }
   }
 }

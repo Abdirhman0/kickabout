@@ -9,24 +9,85 @@
     "PitchesPage": "Sahalar",
     "PitchPage": "Saha"
   },
-  "nav": { "label": "Oyna bölümleri", "myTeam": "Takımım", "nearby": "Yakındaki takımlar", "openSlots": "Oyuncu aranıyor", "pitches": "Sahalar" },
-  "auth": { "required": "Oyna bölümünü kullanmak için giriş yapın." },
-  "actions": { "accept": "Kabul et", "decline": "Reddet", "cancel": "İptal et", "withdraw": "Geri çek", "close": "Kapat" },
-  "units": { "km": "{{n}} km" },
-  "format": { "F5": "5'e 5", "F6": "6'ya 6", "F7": "7'ye 7", "F8": "8'e 8", "F11": "11'e 11" },
-  "position": { "ANY": "her mevki", "GK": "kaleci", "DF": "defans", "MF": "orta saha", "FW": "forvet" },
-  "surface": { "artificial": "Suni çim", "grass": "Doğal çim", "indoor_hard": "Kapalı saha" },
+  "nav": {
+    "label": "Oyna bölümleri",
+    "myTeam": "Takımım",
+    "nearby": "Yakındaki takımlar",
+    "openSlots": "Oyuncu aranıyor",
+    "pitches": "Sahalar"
+  },
+  "auth": {
+    "required": "Oyna bölümünü kullanmak için giriş yapın."
+  },
+  "actions": {
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "cancel": "İptal et",
+    "withdraw": "Geri çek",
+    "close": "Kapat"
+  },
+  "units": {
+    "km": "{{n}} km"
+  },
+  "format": {
+    "F5": "5'e 5",
+    "F6": "6'ya 6",
+    "F7": "7'ye 7",
+    "F8": "8'e 8",
+    "F11": "11'e 11"
+  },
+  "position": {
+    "ANY": "her mevki",
+    "GK": "kaleci",
+    "DF": "defans",
+    "MF": "orta saha",
+    "FW": "forvet"
+  },
+  "surface": {
+    "artificial": "Suni çim",
+    "grass": "Doğal çim",
+    "indoor_hard": "Kapalı saha"
+  },
   "amenity": {
-    "parking": "Otopark", "showers": "Duş", "changing_rooms": "Soyunma odası", "cafe": "Kafe", "lighting": "Aydınlatma",
-    "indoor": "Kapalı", "bibs": "Yelek", "ball_rental": "Top kiralama"
+    "parking": "Otopark",
+    "showers": "Duş",
+    "changing_rooms": "Soyunma odası",
+    "cafe": "Kafe",
+    "lighting": "Aydınlatma",
+    "indoor": "Kapalı",
+    "bibs": "Yelek",
+    "ball_rental": "Top kiralama"
   },
-  "payment": { "cash": "Nakit", "card_on_site": "Sahada kart", "bank_transfer": "Havale", "mobile_wallet": "Mobil cüzdan" },
+  "payment": {
+    "cash": "Nakit",
+    "card_on_site": "Sahada kart",
+    "bank_transfer": "Havale",
+    "mobile_wallet": "Mobil cüzdan"
+  },
   "status": {
-    "pending": "Bekliyor", "accepted": "Kabul edildi", "declined": "Reddedildi", "cancelled": "İptal", "expired": "Süresi doldu",
-    "awaiting_pitch": "Saha onayı bekleniyor", "confirmed": "Onaylandı", "completed": "Oynandı", "requested": "Talep edildi", "no_show": "Gelmedi",
-    "open": "Açık", "filled": "Doldu", "closed": "Kapandı", "withdrawn": "Geri çekildi", "free": "Boş"
+    "pending": "Bekliyor",
+    "accepted": "Kabul edildi",
+    "declined": "Reddedildi",
+    "cancelled": "İptal",
+    "expired": "Süresi doldu",
+    "awaiting_pitch": "Saha onayı bekleniyor",
+    "confirmed": "Onaylandı",
+    "completed": "Oynandı",
+    "requested": "Talep edildi",
+    "no_show": "Gelmedi",
+    "open": "Açık",
+    "filled": "Doldu",
+    "closed": "Kapandı",
+    "withdrawn": "Geri çekildi",
+    "free": "Boş"
   },
-  "filters": { "radius": "Yarıçap", "format": "Format", "anyFormat": "Tüm formatlar", "date": "Tarih", "today": "Bugün" },
+  "filters": {
+    "radius": "Yarıçap",
+    "format": "Format",
+    "anyFormat": "Tüm formatlar",
+    "date": "Tarih",
+    "today": "Bugün"
+  },
   "onboarding": {
     "intro": "Haritadan semtinizi seçin. Konumunuz yaklaşık 100 m'ye yuvarlanarak saklanır; diğer oyunculara yalnızca semt adı ve yuvarlanmış mesafe gösterilir.",
     "areaLabel": "Semt adı",
@@ -184,7 +245,13 @@
     "none": "Bu saha için program yayınlanmamış.",
     "priceNote": "Ücretler saat başına {{currency}} · saatler {{tz}}"
   },
-  "report": { "cta": "Şikâyet et", "title": "Bu takımı şikâyet et", "reason": "Ne oldu?", "send": "Gönder", "thanks": "Teşekkürler — ekibimiz inceleyecek." },
+  "report": {
+    "cta": "Şikâyet et",
+    "title": "Bu takımı şikâyet et",
+    "reason": "Ne oldu?",
+    "send": "Gönder",
+    "thanks": "Teşekkürler — ekibimiz inceleyecek."
+  },
   "errors": {
     "generic": "Bir şeyler ters gitti. Tekrar deneyin.",
     "VALIDATION": "Lütfen formu kontrol edin.",
@@ -203,45 +270,527 @@
     "AVAILABILITY_LOCKED": "Katılım, maçtan 30 dakika önce kilitlenir.",
     "CHALLENGE_EXPIRED": "Bu davetin süresi doldu.",
     "INVALID_STATE": "Bu zaten değişti. Yenileniyor.",
-    "PITCH_UNCLAIMED": "Bu saha yalnızca telefonla rezervasyon alıyor."
+    "PITCH_UNCLAIMED": "Bu saha yalnızca telefonla rezervasyon alıyor.",
+    "NOT_ORGANIZER": "Bunu yalnızca organizatörler yapabilir.",
+    "LAST_ORGANIZER": "Organizatör çıkarılamaz. Önce devret.",
+    "ALREADY_MEMBER": "Zaten katılıyor.",
+    "ALREADY_IN_CLUB": "Zaten başka bir kulüp takımında.",
+    "GAME_FULL": "Maç dolu. Sınırı artır ya da birini çıkar.",
+    "GAME_CLOSED": "Bu maç kapandı."
   },
   "notify": {
-    "challengeReceived": { "title": "Yeni maç daveti", "body": "{{team}} sizi davet etti · {{when}}, {{pitch}}" },
-    "challengeAccepted": { "title": "Davet kabul edildi", "body": "{{team}} kabul etti · {{when}}. Saha onayı bekleniyor." },
-    "challengeDeclined": { "title": "Davet reddedildi", "body": "{{team}}, {{when}} davetinizi reddetti." },
-    "challengeCancelled": { "title": "Davet geri çekildi", "body": "{{team}}, {{when}} davetini geri çekti." },
-    "challengeExpired": { "title": "Davetin süresi doldu", "body": "{{team}} zamanında yanıt vermedi ({{when}})." },
-    "reservationRequested": { "title": "Yeni rezervasyon talebi", "body": "{{team}} · {{when}}, {{pitch}}" },
-    "reservationConfirmed": { "title": "Rezervasyon onaylandı", "body": "{{pitch}}, {{when}} saatini onayladı. Ödeme sahada." },
-    "reservationDeclined": { "title": "Rezervasyon reddedildi", "body": "{{pitch}}, {{when}} saatini reddetti. Maç iptal." },
-    "reservationExpired": { "title": "Rezervasyon talebinin süresi doldu", "body": "{{pitch}}, {{when}} için zamanında onay vermedi. Maç iptal." },
-    "reservationCancelled": { "title": "Rezervasyon iptal edildi", "body": "{{team}}, {{when}} rezervasyonunu iptal etti." },
-    "slotApplication": { "title": "Yeni misafir başvurusu", "body": "{{name}} maçınızda oynamak istiyor." },
-    "slotAccepted": { "title": "Kadrodasınız", "body": "{{team}} sizi misafir oyuncu olarak kabul etti." },
-    "slotDeclined": { "title": "Başvuru reddedildi", "body": "{{team}} yeri başka biriyle doldurdu." },
-    "availabilityReminder": { "title": "Yarın oynuyor musunuz?", "body": "{{home}} – {{away}} · {{when}}. “Varım”a dokunun." },
-    "joinRequest": { "title": "Katılma isteği", "body": "{{name}}, {{team}} takımına katılmak istiyor." },
-    "joinAccepted": { "title": "Takıma hoş geldiniz", "body": "Artık {{team}} üyesisiniz." },
-    "groupJoinRequest": { "title": "Katılım isteği", "body": "{{name}}, {{group}} grubuna katılmak istiyor." },
-    "groupRequestApproved": { "title": "Gruba katıldınız", "body": "{{group}} katılım isteğinizi kabul etti." },
-    "groupRequestDeclined": { "title": "İstek reddedildi", "body": "{{group}} bu sefer isteğinizi kabul etmedi." },
-    "groupAdded": { "title": "Gruba eklendiniz", "body": "{{group}} grubuna eklendiniz." },
-    "groupRemoved": { "title": "Gruptan çıkarıldınız", "body": "Artık {{group}} üyesi değilsiniz." },
-    "groupPromoted": { "title": "Artık yardımcı organizatörsünüz", "body": "{{group}} grubunda oyuncuları ve maçları yönetebilirsiniz." },
-    "groupOwnership": { "title": "Grubu artık siz yönetiyorsunuz", "body": "{{group}} grubunun yeni organizatörü sizsiniz." },
-    "gameNew": { "title": "Yeni maç", "body": "{{game}} · {{when}}, {{place}}. Katılmak için dokunun." },
-    "gameJoinRequest": { "title": "Biri oynamak istiyor", "body": "{{name}}, {{game}} · {{when}} maçına katılmak istedi." },
-    "gameRequestApproved": { "title": "İstek kabul edildi", "body": "{{game}} · {{when}}, {{place}} maçında oynayabilirsiniz." },
-    "gameRequestDeclined": { "title": "İstek reddedildi", "body": "{{game}} · {{when}} bu sefer sizi alamadı." },
-    "gameAdded": { "title": "Kadrodasınız", "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına ekledi." },
-    "gameRemoved": { "title": "Maçtan çıkarıldınız", "body": "Artık {{game}} · {{when}} maçında değilsiniz." },
-    "gameInvited": { "title": "Davetlisiniz", "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına davet etti." },
-    "gameVsGroup": { "title": "Grubunuza meydan okundu", "body": "{{group}} sizinle oynamak istiyor · {{when}}, {{place}}." },
-    "gameChanged": { "title": "Maç güncellendi", "body": "{{game}} artık {{when}}, {{place}}." },
-    "gameCancelled": { "title": "Maç iptal edildi", "body": "{{game}} · {{when}} iptal edildi." },
-    "gameFull": { "title": "Maç doldu", "body": "{{game}} · {{when}} için tüm oyuncular tamam." },
-    "gameWaitlistPromoted": { "title": "Yer açıldı", "body": "Bekleme listesinden {{game}} · {{when}} maçına geçtiniz." },
-    "gameTeams": { "title": "Takımlar belli oldu", "body": "{{game}} · {{when}} için tarafınıza bakın." },
-    "gameReminder": { "title": "Maçınız yaklaşıyor", "body": "{{game}} · {{when}}, {{place}}. Beyaz ve koyu forma getirin." }
+    "challengeReceived": {
+      "title": "Yeni maç daveti",
+      "body": "{{team}} sizi davet etti · {{when}}, {{pitch}}"
+    },
+    "challengeAccepted": {
+      "title": "Davet kabul edildi",
+      "body": "{{team}} kabul etti · {{when}}. Saha onayı bekleniyor."
+    },
+    "challengeDeclined": {
+      "title": "Davet reddedildi",
+      "body": "{{team}}, {{when}} davetinizi reddetti."
+    },
+    "challengeCancelled": {
+      "title": "Davet geri çekildi",
+      "body": "{{team}}, {{when}} davetini geri çekti."
+    },
+    "challengeExpired": {
+      "title": "Davetin süresi doldu",
+      "body": "{{team}} zamanında yanıt vermedi ({{when}})."
+    },
+    "reservationRequested": {
+      "title": "Yeni rezervasyon talebi",
+      "body": "{{team}} · {{when}}, {{pitch}}"
+    },
+    "reservationConfirmed": {
+      "title": "Rezervasyon onaylandı",
+      "body": "{{pitch}}, {{when}} saatini onayladı. Ödeme sahada."
+    },
+    "reservationDeclined": {
+      "title": "Rezervasyon reddedildi",
+      "body": "{{pitch}}, {{when}} saatini reddetti. Maç iptal."
+    },
+    "reservationExpired": {
+      "title": "Rezervasyon talebinin süresi doldu",
+      "body": "{{pitch}}, {{when}} için zamanında onay vermedi. Maç iptal."
+    },
+    "reservationCancelled": {
+      "title": "Rezervasyon iptal edildi",
+      "body": "{{team}}, {{when}} rezervasyonunu iptal etti."
+    },
+    "slotApplication": {
+      "title": "Yeni misafir başvurusu",
+      "body": "{{name}} maçınızda oynamak istiyor."
+    },
+    "slotAccepted": {
+      "title": "Kadrodasınız",
+      "body": "{{team}} sizi misafir oyuncu olarak kabul etti."
+    },
+    "slotDeclined": {
+      "title": "Başvuru reddedildi",
+      "body": "{{team}} yeri başka biriyle doldurdu."
+    },
+    "availabilityReminder": {
+      "title": "Yarın oynuyor musunuz?",
+      "body": "{{home}} – {{away}} · {{when}}. “Varım”a dokunun."
+    },
+    "joinRequest": {
+      "title": "Katılma isteği",
+      "body": "{{name}}, {{team}} takımına katılmak istiyor."
+    },
+    "joinAccepted": {
+      "title": "Takıma hoş geldiniz",
+      "body": "Artık {{team}} üyesisiniz."
+    },
+    "groupJoinRequest": {
+      "title": "Katılım isteği",
+      "body": "{{name}}, {{group}} grubuna katılmak istiyor."
+    },
+    "groupRequestApproved": {
+      "title": "Gruba katıldınız",
+      "body": "{{group}} katılım isteğinizi kabul etti."
+    },
+    "groupRequestDeclined": {
+      "title": "İstek reddedildi",
+      "body": "{{group}} bu sefer isteğinizi kabul etmedi."
+    },
+    "groupAdded": {
+      "title": "Gruba eklendiniz",
+      "body": "{{group}} grubuna eklendiniz."
+    },
+    "groupRemoved": {
+      "title": "Gruptan çıkarıldınız",
+      "body": "Artık {{group}} üyesi değilsiniz."
+    },
+    "groupPromoted": {
+      "title": "Artık yardımcı organizatörsünüz",
+      "body": "{{group}} grubunda oyuncuları ve maçları yönetebilirsiniz."
+    },
+    "groupOwnership": {
+      "title": "Grubu artık siz yönetiyorsunuz",
+      "body": "{{group}} grubunun yeni organizatörü sizsiniz."
+    },
+    "gameNew": {
+      "title": "Yeni maç",
+      "body": "{{game}} · {{when}}, {{place}}. Katılmak için dokunun."
+    },
+    "gameJoinRequest": {
+      "title": "Biri oynamak istiyor",
+      "body": "{{name}}, {{game}} · {{when}} maçına katılmak istedi."
+    },
+    "gameRequestApproved": {
+      "title": "İstek kabul edildi",
+      "body": "{{game}} · {{when}}, {{place}} maçında oynayabilirsiniz."
+    },
+    "gameRequestDeclined": {
+      "title": "İstek reddedildi",
+      "body": "{{game}} · {{when}} bu sefer sizi alamadı."
+    },
+    "gameAdded": {
+      "title": "Kadrodasınız",
+      "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına ekledi."
+    },
+    "gameRemoved": {
+      "title": "Maçtan çıkarıldınız",
+      "body": "Artık {{game}} · {{when}} maçında değilsiniz."
+    },
+    "gameInvited": {
+      "title": "Davetlisiniz",
+      "body": "{{name}} sizi {{game}} · {{when}}, {{place}} maçına davet etti."
+    },
+    "gameVsGroup": {
+      "title": "Grubunuza meydan okundu",
+      "body": "{{group}} sizinle oynamak istiyor · {{when}}, {{place}}."
+    },
+    "gameChanged": {
+      "title": "Maç güncellendi",
+      "body": "{{game}} artık {{when}}, {{place}}."
+    },
+    "gameCancelled": {
+      "title": "Maç iptal edildi",
+      "body": "{{game}} · {{when}} iptal edildi."
+    },
+    "gameFull": {
+      "title": "Maç doldu",
+      "body": "{{game}} · {{when}} için tüm oyuncular tamam."
+    },
+    "gameWaitlistPromoted": {
+      "title": "Yer açıldı",
+      "body": "Bekleme listesinden {{game}} · {{when}} maçına geçtiniz."
+    },
+    "gameTeams": {
+      "title": "Takımlar belli oldu",
+      "body": "{{game}} · {{when}} için tarafınıza bakın."
+    },
+    "gameReminder": {
+      "title": "Maçınız yaklaşıyor",
+      "body": "{{game}} · {{when}}, {{place}}. Beyaz ve koyu forma getirin."
+    }
+  },
+  "v2": {
+    "back": {
+      "play": "Oyna'ya dön"
+    },
+    "retry": "Tekrar dene",
+    "optional": "isteğe bağlı",
+    "searching": "Aranıyor…",
+    "free": "Ücretsiz",
+    "km": "{{n}} km",
+    "when": {
+      "today": "Bugün",
+      "tomorrow": "Yarın"
+    },
+    "meter": {
+      "in": "katılıyor",
+      "label": "{{max}} oyuncudan {{n}} katılıyor"
+    },
+    "level": {
+      "casual": "Keyfine",
+      "mixed": "Karışık",
+      "competitive": "Rekabetçi"
+    },
+    "format": {
+      "any": "Kim gelirse"
+    },
+    "type": {
+      "internal": {
+        "short": "Kendi aramızda",
+        "title": "Kendi aramızda oynayalım",
+        "text": "Grubunuz iki takıma ayrılır. Başkaları katılmak için istek gönderebilir."
+      },
+      "open": {
+        "short": "Açık",
+        "title": "Açık maç",
+        "text": "Yakındaki herkes dolana kadar katılabilir."
+      },
+      "vs_group": {
+        "short": "Gruba karşı",
+        "title": "Başka bir gruba karşı",
+        "text": "Bir tarafta sizin grubunuz, diğer tarafta onlarınki."
+      }
+    },
+    "status": {
+      "cancelled": "İptal edildi",
+      "full": "Dolu"
+    },
+    "myStatus": {
+      "in": "Katılıyorsun",
+      "waitlist": "Yedek listesinde",
+      "requested": "İstek gönderildi",
+      "invited": "Davet edildin",
+      "declined": "Reddedildi",
+      "left": "Ayrıldın",
+      "removed": "Çıkarıldın"
+    },
+    "role": {
+      "organizer": "Organizatör",
+      "co_organizer": "Yardımcı organizatör",
+      "player": "Oyuncu"
+    },
+    "visibility": {
+      "public": "Herkese açık",
+      "invite_only": "Sadece davetle",
+      "publicHint": "Yakındakiler bulabilir ve katılmak isteyebilir.",
+      "invite_onlyHint": "Yakındaki listelerde görünmez. Bağlantınla katılırlar."
+    },
+    "pos": {
+      "GK": "Kaleci",
+      "DF": "Defans",
+      "MF": "Orta saha",
+      "FW": "Forvet",
+      "ANY": "Her mevki"
+    },
+    "legend": {
+      "game": "Maç",
+      "group": "Grup",
+      "pitch": "Saha"
+    },
+    "home": {
+      "title": "Oyna",
+      "titleIn": "{{area}} çevresinde oyna",
+      "yourArea": "bölgen",
+      "lead": "Yakındaki maçlar ve gruplar. Birine katıl ya da kendininkini başlat.",
+      "changeArea": "Bölgeyi değiştir",
+      "startGame": "Maç başlat",
+      "pickArea": "Genelde oynadığın bölgeyi seç.",
+      "whereTitle": "Nerede oynuyorsun?",
+      "showMap": "Haritayı göster",
+      "hideMap": "Haritayı gizle",
+      "mapLabel": "{{area}} çevresindeki maçlar, gruplar ve sahalar haritası",
+      "loginTitle": "{{area}} çevresinde kimler oynuyor gör",
+      "loginText": "Maçlara katılmak, gruplara istek göndermek ya da kendi maçını başlatmak için giriş yap.",
+      "login": "Giriş yap",
+      "next": "Sıradaki maçın",
+      "gamesNear": "Yakındaki maçlar",
+      "groupsNear": "Yakındaki gruplar",
+      "noGames": "Bu tarihlerde {{area}} yakınında maç yok. Bir tane başlat, yakındakiler görsün.",
+      "onlyYours": "Çevredeki tek maç seninki. Bir tane daha başlat ya da filtreleri genişlet.",
+      "noGroups": "Yakında henüz herkese açık grup yok. Birlikte oynadıkların için bir tane kur.",
+      "more": "Oynamanın diğer yolları",
+      "people": "Yakındaki oyuncular",
+      "peopleText": "Maça katılmaya hazır oyuncular",
+      "book": "Saha kirala",
+      "bookText": "Boş saatler ve fiyatlar",
+      "club": "Kulüp takımı ve meydan okumalar",
+      "clubText": "Kayıtlı takımın ve maçları"
+    },
+    "filters": {
+      "label": "Maçları filtrele",
+      "date": "Tarihler",
+      "today": "Bugün",
+      "days3": "3 gün",
+      "week": "Hafta",
+      "weeks2": "2 hafta",
+      "distance": "Mesafe",
+      "within": "{{n}} km içinde",
+      "format": "Format",
+      "anyFormat": "Her format",
+      "level": "Seviye",
+      "anyLevel": "Her seviye",
+      "freeSpots": "Boş yer var"
+    },
+    "create": {
+      "title": "Maç başlat",
+      "lead": "Dört kısa adım. Her şeyi sonra değiştirebilirsin.",
+      "login": "Maç başlatmak için giriş yap.",
+      "stepsLabel": "Maç ayarları",
+      "steps": {
+        "when": "Ne zaman",
+        "where": "Nerede",
+        "who": "Kimler",
+        "details": "Ayrıntılar"
+      },
+      "submit": "Maçı oluştur",
+      "when": {
+        "title": "Ne zaman oynuyorsunuz?",
+        "date": "Gün",
+        "time": "Başlama saati",
+        "pickDate": "Gün seç",
+        "pickTime": "Saat seç",
+        "duration": "Süre",
+        "minutes": "{{n}} dk",
+        "weekly": "Her hafta tekrarla",
+        "weeklyHint": "Gelecek haftanın maçını birkaç gün önceden senin için oluştururuz."
+      },
+      "where": {
+        "title": "Nerede buluşuyorsunuz?",
+        "pin": "Konum işaretle",
+        "pinText": "Sahil, park, herhangi bir açık alan",
+        "pitch": "Listelenmiş saha",
+        "pitchText": "Boş saatleri ve fiyatları gör",
+        "mapLabel": "Harita. Buluşma noktası için dokun.",
+        "tapHint": "İğneyi taşımak için haritaya dokun",
+        "useLocation": "Konumumu kullan",
+        "name": "Yere bir ad ver",
+        "nameHint": "Oyuncular bu adı iğneyle birlikte görür.",
+        "namePlaceholder": "örn. Gençlik Parkı çim alan",
+        "noPitches": "Bölgende kiralanabilir saha yok. Bunun yerine konum işaretle.",
+        "from": "{{price}} başlayan",
+        "slots": "O günkü boş saatler",
+        "noSlots": "O gün boş saat yok",
+        "bookHint": "Saat seçmek rezervasyon yapmaz.",
+        "openPitch": "Saha sayfasından kirala"
+      },
+      "who": {
+        "title": "Kimler oynuyor?",
+        "group": "Grup",
+        "newGroup": "Yeni grup…",
+        "newGroupHint": "Grubu seni organizatör yaparak oluştururuz.",
+        "opponent": "Rakip",
+        "pickOpponent": "Grup seç",
+        "format": "Format",
+        "max": "En fazla oyuncu",
+        "less": "Bir oyuncu az",
+        "more": "Bir oyuncu fazla"
+      },
+      "details": {
+        "title": "Son ayrıntılar",
+        "cost": "Kişi başı ücret",
+        "costHint": "Yerinde ödenir. Ücretsizse boş bırak.",
+        "gameTitle": "Maç adı",
+        "titlePlaceholder": "örn. Cuma akşamı maçı",
+        "level": "Seviye",
+        "note": "Oyunculara not",
+        "noteHint": "Maç sayfasında görünür.",
+        "notePlaceholder": "Beyaz ve koyu forma getirin",
+        "pitchPrice": "Saha saati: {{price}}"
+      },
+      "successTitle": "Maçın hazır",
+      "successText": "Yakındakiler artık görebilir. Bağlantıyı ekibinle paylaş.",
+      "openGame": "Maç sayfasını aç"
+    },
+    "share": {
+      "title": "Oyuncu davet et",
+      "link": "Bağlantı",
+      "copy": "Bağlantıyı kopyala",
+      "copied": "Bağlantı kopyalandı",
+      "share": "Paylaş",
+      "qrGame": "Bu maçı açan QR kod",
+      "qrGroup": "{{name}} grubuna katılma QR kodu"
+    },
+    "game": {
+      "title": "Maç",
+      "notFound": "Bu maç yok ya da kaldırıldı.",
+      "costEach": "Kişi başı {{price}}",
+      "weekly": "Her hafta",
+      "vs": "- {{name}}",
+      "directions": "Yol tarifi",
+      "pitchPage": "Saha sayfası",
+      "spotsLeft_one": "{{count}} yer kaldı",
+      "spotsLeft_other": "{{count}} yer kaldı",
+      "full": "Dolu. Yedek listesine girebilirsin.",
+      "waitlistCount_one": "{{count}} kişi bekliyor",
+      "waitlistCount_other": "{{count}} kişi bekliyor",
+      "needMin_one": "oynanması için {{count}} kişi daha gerek",
+      "needMin_other": "oynanması için {{count}} kişi daha gerek",
+      "loginToJoin": "Katılmak için giriş yap",
+      "cancelledText": "Bu maç iptal edildi.",
+      "doneText": "Bu maç oynandı.",
+      "youreIn": "Katılıyorsun. Orada görüşürüz.",
+      "leave": "Maçtan ayrıl",
+      "onWaitlist": "Yedek listesinde {{n}}. sıradasın",
+      "leaveWaitlist": "Yedek listesinden çık",
+      "requestSent": "İstek gönderildi. Organizatör yakında yanıtlar.",
+      "cancelRequest": "İsteği iptal et",
+      "acceptInvite": "Daveti kabul et",
+      "decline": "Reddet",
+      "closed": "Oyuncu alınmıyor",
+      "askToJoin": "Katılma isteği gönder",
+      "askHint": "Bu maça oyuncuları organizatör onaylar.",
+      "askTitle": "Katılma isteği",
+      "askText": "Merhaba de ve mevkini yaz. Organizatöre bildirim gider.",
+      "message": "Mesaj",
+      "messagePlaceholder": "Genelde orta sahada oynarım",
+      "sendRequest": "İsteği gönder",
+      "join": "Maça katıl",
+      "joinWaitlist": "Yedek listesine gir",
+      "players": "Kimler var",
+      "waitlist": "Yedek listesi",
+      "noPlayers": "Henüz kimse yok. İlk sen ol.",
+      "organizer": "Organizatör",
+      "remove": "Çıkar",
+      "removeName": "{{name}} adlı oyuncuyu çıkar"
+    },
+    "split": {
+      "button": "İki takıma ayır",
+      "a": "Açık formalar",
+      "b": "Koyu formalar",
+      "hint": "Mevkilere ve oyuncuların kendi verdiği seviyelere göre dengelenir.",
+      "save": "Takımları kaydet",
+      "reshuffle": "Yeniden karıştır",
+      "unassigned": "Henüz takımı yok"
+    },
+    "org": {
+      "title": "Organizatör araçları",
+      "requests": "Katılma istekleri",
+      "noRequests": "Şu an istek yok.",
+      "invitedCount_one": "{{count}} kişi davet edildi, yanıt bekleniyor",
+      "invitedCount_other": "{{count}} kişi davet edildi, yanıt bekleniyor",
+      "approve": "Onayla",
+      "decline": "Reddet",
+      "add": "Oyuncu ekle",
+      "addShort": "Ekle",
+      "search": "Oyuncuları ada göre ara",
+      "searchPlaceholder": "Bir ad yaz",
+      "noMatches": "Kimse bulunamadı. Bunun yerine davet bağlantısını paylaş.",
+      "invite": "Davet bağlantısı",
+      "edit": "Maçı düzenle",
+      "makeGroup": "Bundan grup oluştur",
+      "makeGroupText_one": "Katılan {{count}} oyuncu ilk üyeler olur.",
+      "makeGroupText_other": "Katılan {{count}} oyuncu ilk üyeler olur.",
+      "includeWaitlist_one": "Yedek listesindeki {{count}} kişiyi de ekle",
+      "includeWaitlist_other": "Yedek listesindeki {{count}} kişiyi de ekle",
+      "cancel": "Maçı iptal et",
+      "cancelTitle": "Bu maç iptal edilsin mi?",
+      "cancelText_one": "{{count}} oyuncuya maçın iptal olduğu bildirilecek.",
+      "cancelText_other": "{{count}} oyuncuya maçın iptal olduğu bildirilecek.",
+      "keep": "Kalsın",
+      "reason": "Neden"
+    },
+    "group": {
+      "title": "Grup",
+      "notFound": "Bu grup yok ya da silindi.",
+      "members_one": "{{count}} üye",
+      "members_other": "{{count}} üye",
+      "membersTitle": "Üyeler",
+      "club": "Kulüp takımı",
+      "newGame": "Yeni maç",
+      "askToJoin": "Katılma isteği gönder",
+      "askTitle": "{{name}} grubuna katıl",
+      "askText": "Organizatörler isteğini ve kısa notunu alır.",
+      "upcoming": "Yaklaşan maçlar",
+      "noGames": "Henüz planlanmış maç yok.",
+      "noGamesOrg": "Planlanmış maç yok. Bir sonrakini kur.",
+      "past_one": "{{count}} maç oynandı",
+      "past_other": "{{count}} maç oynandı",
+      "hiddenMembers": "Üyeleri yalnızca grup görür.",
+      "settings": "Grup ayarları",
+      "visibility": "Kimler bulabilir",
+      "leave": "Gruptan ayrıl",
+      "delete": "Grubu sil",
+      "deleteTitle": "Bu grup silinsin mi?",
+      "deleteText": "Grubun yaklaşan maçları iptal edilir ve üyelere haber verilir.",
+      "manage": "{{name}} için seçenekler",
+      "promote": "Yardımcı organizatör yap",
+      "demote": "Oyuncu yap",
+      "transfer": "Organizatörlüğü devret",
+      "regenerate": "Yeni bağlantı oluştur",
+      "start": "Grup kur",
+      "newTitle": "Grup kur",
+      "newText": "Birlikte oynadığın kişiler için. Rahat: istediğin kadar grupta olabilirsin.",
+      "name": "Grup adı",
+      "nameHint": "2 ila 40 karakter",
+      "namePlaceholder": "örn. Sahil ekibi",
+      "create": "Grubu oluştur",
+      "inviteTitle": "Bir gruba davet edildin",
+      "inviteLogin": "Daveti kabul etmek için giriş yap.",
+      "inviteBad": "Bu davet bağlantısı artık çalışmıyor. Organizatörden yenisini iste."
+    },
+    "people": {
+      "title": "Yakındaki oyuncular",
+      "lead": "{{area}} çevresinde oynamaya hazır olduğunu söyleyen oyuncular. Sadece bölge, asla adres yok.",
+      "login": "Yakındaki oyuncuları görmek için giriş yap.",
+      "available": "Oynamaya hazır",
+      "position": "Mevki",
+      "anyPosition": "Her mevki",
+      "noArea": "Önce Oyna sayfasında bölgeni seç.",
+      "empty": "Yakında şu an hazır olduğunu söyleyen kimse yok. Başkaları seni bulsun diye kendi durumunu aç.",
+      "invite": "Maça davet et",
+      "inviteShort": "Davet et",
+      "inviteTitle": "{{name}} kişisini davet et…",
+      "noOwnGames": "Henüz düzenlediğin yaklaşan bir maç yok.",
+      "me": "Sen",
+      "availableToggle": "Oynamaya hazırım",
+      "availableHint": "Yakındaki organizatörler bölgeni ve mevkilerini görüp seni davet edebilir.",
+      "myPositions": "Mevkilerim",
+      "myLevel": "Seviyem (1-5)",
+      "levelPrivate": "Bunu sadece sen görürsün. Sadece dengeli takım kurmaya yarar.",
+      "save": "Kaydet"
+    },
+    "toast": {
+      "saved": "Kaydedildi",
+      "join": {
+        "in": "Katıldın",
+        "waitlist": "Yedek listesine girdin",
+        "requested": "İstek gönderildi",
+        "left": "Maçtan ayrıldın"
+      },
+      "removed": "{{name}} çıkarıldı",
+      "added": "{{name}} eklendi",
+      "accepted": "{{name}} katıldı",
+      "declined": "{{name}} reddedildi",
+      "teamsSaved": "Takımlar kaydedildi. Oyunculara haber verildi.",
+      "cancelled": "Maç iptal edildi",
+      "groupCreated": "Grup oluşturuldu",
+      "groupDeleted": "Grup silindi",
+      "requestSent": "İstek gönderildi",
+      "requestCancelled": "İstek iptal edildi",
+      "leftGroup": "Gruptan ayrıldın",
+      "transferred": "Artık grubu {{name}} yönetiyor",
+      "newLink": "Yeni davet bağlantısı oluşturuldu. Eskisi artık çalışmıyor.",
+      "invited": "{{name}} davet edildi",
+      "joinedGroup": "Gruba katıldın"
+    }
   }
 }

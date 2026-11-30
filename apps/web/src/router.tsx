@@ -56,12 +56,14 @@ const playRoute = createRoute({
   getParentRoute: parent,
   path: "/play",
   beforeLoad: () => firstRunGate("/play"),
-  component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "PlayHomePage"),
+  component: lazyRouteComponent(() => import("./features/play/HomePage.tsx"), "PlayHomePage"),
 });
-const gameNewRoute = createRoute({ getParentRoute: parent, path: "/play/games/new", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "NewGamePage") });
-const gameRoute = createRoute({ getParentRoute: parent, path: "/play/games/$id", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "GamePage") });
-const groupRoute = createRoute({ getParentRoute: parent, path: "/play/groups/$id", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "GroupPage") });
-const peopleRoute = createRoute({ getParentRoute: parent, path: "/play/people", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "PeoplePage") });
+const gameNewRoute = createRoute({ getParentRoute: parent, path: "/play/games/new", component: lazyRouteComponent(() => import("./features/play/CreateGamePage.tsx"), "CreateGamePage") });
+const gameRoute = createRoute({ getParentRoute: parent, path: "/play/games/$id", component: lazyRouteComponent(() => import("./features/play/GamePage.tsx"), "GamePage") });
+const groupRoute = createRoute({ getParentRoute: parent, path: "/play/groups/$id", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "GroupPage") });
+const groupJoinRoute = createRoute({ getParentRoute: parent, path: "/play/groups/join/$code", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "JoinGroupPage") });
+const peopleRoute = createRoute({ getParentRoute: parent, path: "/play/people", component: lazyRouteComponent(() => import("./features/play/PeoplePage.tsx"), "PeoplePage") });
+const clubRoute = createRoute({ getParentRoute: parent, path: "/play/club", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "ClubPage") });
 const nearbyRoute = createRoute({ getParentRoute: parent, path: "/play/teams/nearby", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "NearbyTeamsPage") });
 const amTeamRoute = createRoute({ getParentRoute: parent, path: "/play/teams/$id", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "AmTeamPage") });
 const amMatchRoute = createRoute({ getParentRoute: parent, path: "/play/matches/$id", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "AmMatchPage") });
@@ -170,7 +172,7 @@ const uiKitRoute = createRoute({ getParentRoute: parent, path: "/dev/ui", compon
 
 const routeTree = rootRoute.addChildren([
   indexRoute, welcomeRoute,
-  playRoute, gameNewRoute, gameRoute, groupRoute, peopleRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
+  playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, peopleRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
   ownerRoute, ownerSectionRoute,
   matchesRoute, matchRoute, liveRoute, followingRoute,
   discoverRoute, connectRoute, discoverMomentsRoute, graphRoute, discoverPlayerRoute, discoverTeamRoute, leagueRoute, countryRoute,

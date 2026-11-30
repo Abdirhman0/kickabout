@@ -65,12 +65,12 @@ export function ChallengeComposer({ open, onOpenChange, opponent }: Props) {
   return (
     <Modal open={open} onOpenChange={onOpenChange} title={t("challenge.title")} wide>
       {!myTeam || myTeam.myRole !== "leader" ? (
-        <p className="text-text-md text-[14px]">{t("challenge.leadersOnly")}</p>
+        <p className="text-ink-muted text-sm">{t("challenge.leadersOnly")}</p>
       ) : (
         <div className="flex flex-col gap-4">
-          <ol className="flex gap-2 text-[12px]" aria-label={t("challenge.steps")}>
+          <ol className="flex gap-2 text-xs" aria-label={t("challenge.steps")}>
             {steps.map((s, i) => (
-              <li key={s} className={cx("flex items-center gap-1.5 h-7 px-2 rounded-sm border", step === i + 1 ? "border-turf text-text-hi" : step > i + 1 ? "border-line text-text-md" : "border-line text-text-lo")} aria-current={step === i + 1 ? "step" : undefined}>
+              <li key={s} className={cx("flex items-center gap-1.5 h-7 px-2 rounded-sm border", step === i + 1 ? "border-brand text-ink" : step > i + 1 ? "border-line text-ink-muted" : "border-line text-ink-muted")} aria-current={step === i + 1 ? "step" : undefined}>
                 <span className="font-mono" dir="ltr">{i + 1}</span>
                 {step > i + 1 && <Check size={12} strokeWidth={1.5} aria-hidden />}
                 {s}
@@ -84,10 +84,10 @@ export function ChallengeComposer({ open, onOpenChange, opponent }: Props) {
               <ul className="divide-y divide-line border border-line rounded-md">
                 {(nearby.data ?? []).filter((x) => !x.isMine).map((x) => (
                   <li key={x.id}>
-                    <button type="button" onClick={() => { setOpp(x); setStep(2); }} className="w-full flex items-center gap-3 px-3 h-12 hover:bg-bg-2 text-start">
+                    <button type="button" onClick={() => { setOpp(x); setStep(2); }} className="w-full flex items-center gap-3 px-3 h-12 hover:bg-surface-2 text-start">
                       <TeamCrest team={x} size={28} />
                       <span className="flex-1 truncate">{x.name}</span>
-                      <span className="text-text-md text-[12px]">{x.homeLabel} · {t("units.km", { n: km(x.distanceKm ?? 0) })}</span>
+                      <span className="text-ink-muted text-xs">{x.homeLabel} · {t("units.km", { n: km(x.distanceKm ?? 0) })}</span>
                     </button>
                   </li>
                 ))}
@@ -96,18 +96,18 @@ export function ChallengeComposer({ open, onOpenChange, opponent }: Props) {
           )}
 
           {step >= 2 && opp && (
-            <div className="flex items-center gap-3 text-[13px] text-text-md">
+            <div className="flex items-center gap-3 text-sm text-ink-muted">
               <TeamCrest team={myTeam} size={24} />
-              <span className="text-text-hi">{myTeam.name}</span>
-              <span className="font-display uppercase">{t("match.vs")}</span>
+              <span className="text-ink">{myTeam.name}</span>
+              <span className="font-medium">{t("match.vs")}</span>
               <TeamCrest team={opp} size={24} />
-              <span className="text-text-hi">{opp.name}</span>
+              <span className="text-ink">{opp.name}</span>
             </div>
           )}
 
           {step === 2 && (
             <div>
-              <p className="text-[12px] text-text-lo mb-2">{t("challenge.pitchHint")}</p>
+              <p className="text-xs text-ink-muted mb-2">{t("challenge.pitchHint")}</p>
               {pitches.isLoading && <LoadingState label={t("common:state.loading")} />}
               <ul className="divide-y divide-line border border-line rounded-md">
                 {(pitches.data ?? []).map((p) => (
@@ -116,13 +116,13 @@ export function ChallengeComposer({ open, onOpenChange, opponent }: Props) {
                       type="button"
                       disabled={!p.isClaimed}
                       onClick={() => { setPitchId(p.id); setSlot(null); setStep(3); }}
-                      className="w-full flex items-center gap-3 px-3 h-12 hover:bg-bg-2 text-start disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full flex items-center gap-3 px-3 h-12 hover:bg-surface-2 text-start disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <span className="flex-1 truncate text-text-hi">{p.name}</span>
-                      <span className="text-[12px] text-text-md">{p.areaLabel}</span>
-                      <span className="font-mono text-[12px] text-text-md" dir="ltr">{p.formats.join(" ")}</span>
-                      <span className="text-[12px] text-text-md w-16 text-end">{t("units.km", { n: km(p.distanceKm) })}</span>
-                      <span className="text-[12px] w-28 text-end">{p.isClaimed ? (p.freeSlotCount !== null ? t("pitch.freeToday", { count: p.freeSlotCount }) : "") : <span className="text-text-lo">{t("pitch.phoneOnly")}</span>}</span>
+                      <span className="flex-1 truncate text-ink">{p.name}</span>
+                      <span className="text-xs text-ink-muted">{p.areaLabel}</span>
+                      <span className="font-mono text-xs text-ink-muted" dir="ltr">{p.formats.join(" ")}</span>
+                      <span className="text-xs text-ink-muted w-16 text-end">{t("units.km", { n: km(p.distanceKm) })}</span>
+                      <span className="text-xs w-28 text-end">{p.isClaimed ? (p.freeSlotCount !== null ? t("pitch.freeToday", { count: p.freeSlotCount }) : "") : <span className="text-ink-muted">{t("pitch.phoneOnly")}</span>}</span>
                     </button>
                   </li>
                 ))}
@@ -144,15 +144,15 @@ export function ChallengeComposer({ open, onOpenChange, opponent }: Props) {
 
           {step === 4 && slot && pitch && (
             <div className="flex flex-col gap-3">
-              <div className="border border-line rounded-md p-3 text-[13px] grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                <span className="text-text-lo">{t("challenge.pitch")}</span>
+              <div className="border border-line rounded-md p-3 text-sm grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                <span className="text-ink-muted">{t("challenge.pitch")}</span>
                 <span>{pitch.name} · {avail.data?.fields.find((f) => f.field.id === fieldId)?.field.name}</span>
-                <span className="text-text-lo">{t("challenge.when")}</span>
+                <span className="text-ink-muted">{t("challenge.when")}</span>
                 <span>{whenText(slot.startAt, pitch.timezone)}</span>
-                <span className="text-text-lo">{t("challenge.price")}</span>
-                <span>{money(slot.priceMinor, slot.currency)} <span className="text-text-lo">· {t("pitch.payAtVenue")}</span></span>
+                <span className="text-ink-muted">{t("challenge.price")}</span>
+                <span>{money(slot.priceMinor, slot.currency)} <span className="text-ink-muted">· {t("pitch.payAtVenue")}</span></span>
               </div>
-              <label className="flex flex-col gap-1 text-[13px] text-text-md">
+              <label className="flex flex-col gap-1 text-sm text-ink-muted">
                 {t("challenge.message")}
                 <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={280} rows={3} className={cx(inputCls, "h-auto py-2")} placeholder={t("challenge.messagePlaceholder")} />
               </label>

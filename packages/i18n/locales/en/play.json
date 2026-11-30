@@ -9,24 +9,85 @@
     "PitchesPage": "Pitches",
     "PitchPage": "Pitch"
   },
-  "nav": { "label": "Play sections", "myTeam": "My team", "nearby": "Nearby teams", "openSlots": "Need players", "pitches": "Pitches" },
-  "auth": { "required": "Log in to use Play." },
-  "actions": { "accept": "Accept", "decline": "Decline", "cancel": "Cancel", "withdraw": "Withdraw", "close": "Close" },
-  "units": { "km": "{{n}} km" },
-  "format": { "F5": "5-a-side", "F6": "6-a-side", "F7": "7-a-side", "F8": "8-a-side", "F11": "11-a-side" },
-  "position": { "ANY": "any position", "GK": "goalkeeper", "DF": "defender", "MF": "midfielder", "FW": "forward" },
-  "surface": { "artificial": "Artificial turf", "grass": "Grass", "indoor_hard": "Indoor court" },
+  "nav": {
+    "label": "Play sections",
+    "myTeam": "My team",
+    "nearby": "Nearby teams",
+    "openSlots": "Need players",
+    "pitches": "Pitches"
+  },
+  "auth": {
+    "required": "Log in to use Play."
+  },
+  "actions": {
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancel": "Cancel",
+    "withdraw": "Withdraw",
+    "close": "Close"
+  },
+  "units": {
+    "km": "{{n}} km"
+  },
+  "format": {
+    "F5": "5-a-side",
+    "F6": "6-a-side",
+    "F7": "7-a-side",
+    "F8": "8-a-side",
+    "F11": "11-a-side"
+  },
+  "position": {
+    "ANY": "any position",
+    "GK": "goalkeeper",
+    "DF": "defender",
+    "MF": "midfielder",
+    "FW": "forward"
+  },
+  "surface": {
+    "artificial": "Artificial turf",
+    "grass": "Grass",
+    "indoor_hard": "Indoor court"
+  },
   "amenity": {
-    "parking": "Parking", "showers": "Showers", "changing_rooms": "Changing rooms", "cafe": "Café", "lighting": "Floodlights",
-    "indoor": "Indoor", "bibs": "Bibs", "ball_rental": "Ball rental"
+    "parking": "Parking",
+    "showers": "Showers",
+    "changing_rooms": "Changing rooms",
+    "cafe": "Café",
+    "lighting": "Floodlights",
+    "indoor": "Indoor",
+    "bibs": "Bibs",
+    "ball_rental": "Ball rental"
   },
-  "payment": { "cash": "Cash", "card_on_site": "Card on site", "bank_transfer": "Bank transfer", "mobile_wallet": "Mobile wallet" },
+  "payment": {
+    "cash": "Cash",
+    "card_on_site": "Card on site",
+    "bank_transfer": "Bank transfer",
+    "mobile_wallet": "Mobile wallet"
+  },
   "status": {
-    "pending": "Pending", "accepted": "Accepted", "declined": "Declined", "cancelled": "Cancelled", "expired": "Expired",
-    "awaiting_pitch": "Awaiting pitch", "confirmed": "Confirmed", "completed": "Played", "requested": "Requested", "no_show": "No-show",
-    "open": "Open", "filled": "Filled", "closed": "Closed", "withdrawn": "Withdrawn", "free": "Free"
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "cancelled": "Cancelled",
+    "expired": "Expired",
+    "awaiting_pitch": "Awaiting pitch",
+    "confirmed": "Confirmed",
+    "completed": "Played",
+    "requested": "Requested",
+    "no_show": "No-show",
+    "open": "Open",
+    "filled": "Filled",
+    "closed": "Closed",
+    "withdrawn": "Withdrawn",
+    "free": "Free"
   },
-  "filters": { "radius": "Radius", "format": "Format", "anyFormat": "Any format", "date": "Date", "today": "Today" },
+  "filters": {
+    "radius": "Radius",
+    "format": "Format",
+    "anyFormat": "Any format",
+    "date": "Date",
+    "today": "Today"
+  },
   "onboarding": {
     "intro": "Pick your home area on the map. We store it rounded to about 100 m and only ever show other players an area name and a rounded distance.",
     "areaLabel": "Area name",
@@ -184,7 +245,13 @@
     "none": "No schedule published for this field.",
     "priceNote": "Prices in {{currency}} per slot · times in {{tz}}"
   },
-  "report": { "cta": "Report", "title": "Report this team", "reason": "What happened?", "send": "Send report", "thanks": "Thanks — our team will review it." },
+  "report": {
+    "cta": "Report",
+    "title": "Report this team",
+    "reason": "What happened?",
+    "send": "Send report",
+    "thanks": "Thanks — our team will review it."
+  },
   "errors": {
     "generic": "Something went wrong. Try again.",
     "VALIDATION": "Please check the form.",
@@ -203,45 +270,527 @@
     "AVAILABILITY_LOCKED": "Availability is locked 30 minutes before kickoff.",
     "CHALLENGE_EXPIRED": "This challenge has expired.",
     "INVALID_STATE": "This has already changed. Refreshing.",
-    "PITCH_UNCLAIMED": "This pitch takes bookings by phone only."
+    "PITCH_UNCLAIMED": "This pitch takes bookings by phone only.",
+    "NOT_ORGANIZER": "Only the organizers can do that.",
+    "LAST_ORGANIZER": "The organizer can't be removed. Hand it over first.",
+    "ALREADY_MEMBER": "Already in.",
+    "ALREADY_IN_CLUB": "Already in another club team.",
+    "GAME_FULL": "The game is full. Raise the max or remove someone.",
+    "GAME_CLOSED": "This game is closed."
   },
   "notify": {
-    "challengeReceived": { "title": "New challenge", "body": "{{team}} challenged you · {{when}} at {{pitch}}" },
-    "challengeAccepted": { "title": "Challenge accepted", "body": "{{team}} accepted · {{when}}. Waiting for the pitch to confirm." },
-    "challengeDeclined": { "title": "Challenge declined", "body": "{{team}} declined your challenge for {{when}}." },
-    "challengeCancelled": { "title": "Challenge withdrawn", "body": "{{team}} withdrew the challenge for {{when}}." },
-    "challengeExpired": { "title": "Challenge expired", "body": "{{team}} did not answer in time ({{when}})." },
-    "reservationRequested": { "title": "New booking request", "body": "{{team}} · {{when}} at {{pitch}}" },
-    "reservationConfirmed": { "title": "Booking confirmed", "body": "{{pitch}} confirmed {{when}}. Pay at the venue." },
-    "reservationDeclined": { "title": "Booking declined", "body": "{{pitch}} declined {{when}}. The match is cancelled." },
-    "reservationExpired": { "title": "Booking request expired", "body": "{{pitch}} did not confirm {{when}} in time. The match is cancelled." },
-    "reservationCancelled": { "title": "Booking cancelled", "body": "{{team}} cancelled {{when}}." },
-    "slotApplication": { "title": "New guest application", "body": "{{name}} wants to play in your match." },
-    "slotAccepted": { "title": "You're in", "body": "{{team}} accepted you as a guest player." },
-    "slotDeclined": { "title": "Application declined", "body": "{{team}} filled the place with someone else." },
-    "availabilityReminder": { "title": "Are you playing tomorrow?", "body": "{{home}} vs {{away}} · {{when}}. Tap “I'm in”." },
-    "joinRequest": { "title": "Join request", "body": "{{name}} wants to join {{team}}." },
-    "joinAccepted": { "title": "Welcome to the team", "body": "You are now a member of {{team}}." },
-    "groupJoinRequest": { "title": "Join request", "body": "{{name}} wants to join {{group}}." },
-    "groupRequestApproved": { "title": "You're in the group", "body": "Your request to join {{group}} was accepted." },
-    "groupRequestDeclined": { "title": "Request declined", "body": "{{group}} did not accept your request this time." },
-    "groupAdded": { "title": "Added to a group", "body": "You were added to {{group}}." },
-    "groupRemoved": { "title": "Removed from a group", "body": "You are no longer a member of {{group}}." },
-    "groupPromoted": { "title": "You're a co-organizer", "body": "You can now manage players and games in {{group}}." },
-    "groupOwnership": { "title": "You organize the group now", "body": "You are the new organizer of {{group}}." },
-    "gameNew": { "title": "New game", "body": "{{game}} · {{when}} at {{place}}. Tap to join." },
-    "gameJoinRequest": { "title": "Someone wants to play", "body": "{{name}} asked to join {{game}} · {{when}}." },
-    "gameRequestApproved": { "title": "Request accepted", "body": "You can play {{game}} · {{when}} at {{place}}." },
-    "gameRequestDeclined": { "title": "Request declined", "body": "{{game}} · {{when}} could not take you this time." },
-    "gameAdded": { "title": "You're in", "body": "{{name}} added you to {{game}} · {{when}} at {{place}}." },
-    "gameRemoved": { "title": "Removed from a game", "body": "You are no longer in {{game}} · {{when}}." },
-    "gameInvited": { "title": "You're invited", "body": "{{name}} invited you to {{game}} · {{when}} at {{place}}." },
-    "gameVsGroup": { "title": "Your group was challenged", "body": "{{group}} wants to play you · {{when}} at {{place}}." },
-    "gameChanged": { "title": "Game updated", "body": "{{game}} is now {{when}} at {{place}}." },
-    "gameCancelled": { "title": "Game cancelled", "body": "{{game}} · {{when}} is cancelled." },
-    "gameFull": { "title": "Game full", "body": "{{game}} · {{when}} has all its players." },
-    "gameWaitlistPromoted": { "title": "A place opened up", "body": "You moved from the waitlist into {{game}} · {{when}}." },
-    "gameTeams": { "title": "Teams are out", "body": "See your side for {{game}} · {{when}}." },
-    "gameReminder": { "title": "You play soon", "body": "{{game}} · {{when}} at {{place}}. Bring white and dark shirts." }
+    "challengeReceived": {
+      "title": "New challenge",
+      "body": "{{team}} challenged you · {{when}} at {{pitch}}"
+    },
+    "challengeAccepted": {
+      "title": "Challenge accepted",
+      "body": "{{team}} accepted · {{when}}. Waiting for the pitch to confirm."
+    },
+    "challengeDeclined": {
+      "title": "Challenge declined",
+      "body": "{{team}} declined your challenge for {{when}}."
+    },
+    "challengeCancelled": {
+      "title": "Challenge withdrawn",
+      "body": "{{team}} withdrew the challenge for {{when}}."
+    },
+    "challengeExpired": {
+      "title": "Challenge expired",
+      "body": "{{team}} did not answer in time ({{when}})."
+    },
+    "reservationRequested": {
+      "title": "New booking request",
+      "body": "{{team}} · {{when}} at {{pitch}}"
+    },
+    "reservationConfirmed": {
+      "title": "Booking confirmed",
+      "body": "{{pitch}} confirmed {{when}}. Pay at the venue."
+    },
+    "reservationDeclined": {
+      "title": "Booking declined",
+      "body": "{{pitch}} declined {{when}}. The match is cancelled."
+    },
+    "reservationExpired": {
+      "title": "Booking request expired",
+      "body": "{{pitch}} did not confirm {{when}} in time. The match is cancelled."
+    },
+    "reservationCancelled": {
+      "title": "Booking cancelled",
+      "body": "{{team}} cancelled {{when}}."
+    },
+    "slotApplication": {
+      "title": "New guest application",
+      "body": "{{name}} wants to play in your match."
+    },
+    "slotAccepted": {
+      "title": "You're in",
+      "body": "{{team}} accepted you as a guest player."
+    },
+    "slotDeclined": {
+      "title": "Application declined",
+      "body": "{{team}} filled the place with someone else."
+    },
+    "availabilityReminder": {
+      "title": "Are you playing tomorrow?",
+      "body": "{{home}} vs {{away}} · {{when}}. Tap “I'm in”."
+    },
+    "joinRequest": {
+      "title": "Join request",
+      "body": "{{name}} wants to join {{team}}."
+    },
+    "joinAccepted": {
+      "title": "Welcome to the team",
+      "body": "You are now a member of {{team}}."
+    },
+    "groupJoinRequest": {
+      "title": "Join request",
+      "body": "{{name}} wants to join {{group}}."
+    },
+    "groupRequestApproved": {
+      "title": "You're in the group",
+      "body": "Your request to join {{group}} was accepted."
+    },
+    "groupRequestDeclined": {
+      "title": "Request declined",
+      "body": "{{group}} did not accept your request this time."
+    },
+    "groupAdded": {
+      "title": "Added to a group",
+      "body": "You were added to {{group}}."
+    },
+    "groupRemoved": {
+      "title": "Removed from a group",
+      "body": "You are no longer a member of {{group}}."
+    },
+    "groupPromoted": {
+      "title": "You're a co-organizer",
+      "body": "You can now manage players and games in {{group}}."
+    },
+    "groupOwnership": {
+      "title": "You organize the group now",
+      "body": "You are the new organizer of {{group}}."
+    },
+    "gameNew": {
+      "title": "New game",
+      "body": "{{game}} · {{when}} at {{place}}. Tap to join."
+    },
+    "gameJoinRequest": {
+      "title": "Someone wants to play",
+      "body": "{{name}} asked to join {{game}} · {{when}}."
+    },
+    "gameRequestApproved": {
+      "title": "Request accepted",
+      "body": "You can play {{game}} · {{when}} at {{place}}."
+    },
+    "gameRequestDeclined": {
+      "title": "Request declined",
+      "body": "{{game}} · {{when}} could not take you this time."
+    },
+    "gameAdded": {
+      "title": "You're in",
+      "body": "{{name}} added you to {{game}} · {{when}} at {{place}}."
+    },
+    "gameRemoved": {
+      "title": "Removed from a game",
+      "body": "You are no longer in {{game}} · {{when}}."
+    },
+    "gameInvited": {
+      "title": "You're invited",
+      "body": "{{name}} invited you to {{game}} · {{when}} at {{place}}."
+    },
+    "gameVsGroup": {
+      "title": "Your group was challenged",
+      "body": "{{group}} wants to play you · {{when}} at {{place}}."
+    },
+    "gameChanged": {
+      "title": "Game updated",
+      "body": "{{game}} is now {{when}} at {{place}}."
+    },
+    "gameCancelled": {
+      "title": "Game cancelled",
+      "body": "{{game}} · {{when}} is cancelled."
+    },
+    "gameFull": {
+      "title": "Game full",
+      "body": "{{game}} · {{when}} has all its players."
+    },
+    "gameWaitlistPromoted": {
+      "title": "A place opened up",
+      "body": "You moved from the waitlist into {{game}} · {{when}}."
+    },
+    "gameTeams": {
+      "title": "Teams are out",
+      "body": "See your side for {{game}} · {{when}}."
+    },
+    "gameReminder": {
+      "title": "You play soon",
+      "body": "{{game}} · {{when}} at {{place}}. Bring white and dark shirts."
+    }
+  },
+  "v2": {
+    "back": {
+      "play": "Back to Play"
+    },
+    "retry": "Try again",
+    "optional": "optional",
+    "searching": "Searching…",
+    "free": "Free",
+    "km": "{{n}} km",
+    "when": {
+      "today": "Today",
+      "tomorrow": "Tomorrow"
+    },
+    "meter": {
+      "in": "in",
+      "label": "{{n}} of {{max}} players in"
+    },
+    "level": {
+      "casual": "Casual",
+      "mixed": "Mixed",
+      "competitive": "Competitive"
+    },
+    "format": {
+      "any": "Just turn up"
+    },
+    "type": {
+      "internal": {
+        "short": "Among ourselves",
+        "title": "Play among ourselves",
+        "text": "Your group splits into two sides. Others can ask to join."
+      },
+      "open": {
+        "short": "Open",
+        "title": "Open game",
+        "text": "Anyone nearby can join until it's full."
+      },
+      "vs_group": {
+        "short": "vs a group",
+        "title": "Against another group",
+        "text": "Your group on one side, theirs on the other."
+      }
+    },
+    "status": {
+      "cancelled": "Cancelled",
+      "full": "Full"
+    },
+    "myStatus": {
+      "in": "You're in",
+      "waitlist": "On the waitlist",
+      "requested": "Requested",
+      "invited": "Invited",
+      "declined": "Declined",
+      "left": "Left",
+      "removed": "Removed"
+    },
+    "role": {
+      "organizer": "Organizer",
+      "co_organizer": "Co-organizer",
+      "player": "Player"
+    },
+    "visibility": {
+      "public": "Public",
+      "invite_only": "Invite only",
+      "publicHint": "People nearby can find it and ask to join.",
+      "invite_onlyHint": "Hidden from nearby lists. People join with your link."
+    },
+    "pos": {
+      "GK": "Goalkeeper",
+      "DF": "Defender",
+      "MF": "Midfielder",
+      "FW": "Forward",
+      "ANY": "Any position"
+    },
+    "legend": {
+      "game": "Game",
+      "group": "Group",
+      "pitch": "Pitch"
+    },
+    "home": {
+      "title": "Play",
+      "titleIn": "Play in {{area}}",
+      "yourArea": "your area",
+      "lead": "Games and groups near you. Join one, or start your own.",
+      "changeArea": "Change area",
+      "startGame": "Start a game",
+      "pickArea": "Pick the area where you usually play.",
+      "whereTitle": "Where do you play?",
+      "showMap": "Show map",
+      "hideMap": "Hide map",
+      "mapLabel": "Map of games, groups and pitches around {{area}}",
+      "loginTitle": "See who plays around {{area}}",
+      "loginText": "Log in to join games, ask groups to take you in, or start your own game.",
+      "login": "Log in",
+      "next": "Your next game",
+      "gamesNear": "Games near you",
+      "groupsNear": "Groups near you",
+      "noGames": "No games near {{area}} for these dates. Start one and people nearby will see it.",
+      "onlyYours": "Your game is the only one around. Start another or widen the filters.",
+      "noGroups": "No public groups nearby yet. Start one for the people you play with.",
+      "more": "More ways to play",
+      "people": "People near you",
+      "peopleText": "Players free to join a game",
+      "book": "Book a pitch",
+      "bookText": "Free slots and prices",
+      "club": "Club team & challenges",
+      "clubText": "Your registered team and its matches"
+    },
+    "filters": {
+      "label": "Filter games",
+      "date": "Dates",
+      "today": "Today",
+      "days3": "3 days",
+      "week": "Week",
+      "weeks2": "2 weeks",
+      "distance": "Distance",
+      "within": "Within {{n}} km",
+      "format": "Format",
+      "anyFormat": "Any format",
+      "level": "Level",
+      "anyLevel": "Any level",
+      "freeSpots": "Free spots"
+    },
+    "create": {
+      "title": "Start a game",
+      "lead": "Four quick steps. You can change everything later.",
+      "login": "Log in to start a game.",
+      "stepsLabel": "Game setup",
+      "steps": {
+        "when": "When",
+        "where": "Where",
+        "who": "Who",
+        "details": "Details"
+      },
+      "submit": "Create game",
+      "when": {
+        "title": "When do you play?",
+        "date": "Day",
+        "time": "Kick-off",
+        "pickDate": "Pick a day",
+        "pickTime": "Pick a time",
+        "duration": "How long",
+        "minutes": "{{n}} min",
+        "weekly": "Repeat every week",
+        "weeklyHint": "We create next week's game for you a few days before."
+      },
+      "where": {
+        "title": "Where do you meet?",
+        "pin": "Drop a pin",
+        "pinText": "The beach, a park, any open spot",
+        "pitch": "A listed pitch",
+        "pitchText": "See free slots and prices",
+        "mapLabel": "Map. Tap to place the meeting point.",
+        "tapHint": "Tap the map to move the pin",
+        "useLocation": "Use my location",
+        "name": "Name the spot",
+        "nameHint": "Players see this name with the pin.",
+        "namePlaceholder": "e.g. Salmiya Beach by the flag",
+        "noPitches": "No bookable pitches near your area. Drop a pin instead.",
+        "from": "from {{price}}",
+        "slots": "Free slots that day",
+        "noSlots": "No slots that day",
+        "bookHint": "Picking a slot does not book it.",
+        "openPitch": "Book it on the pitch page"
+      },
+      "who": {
+        "title": "Who plays?",
+        "group": "Group",
+        "newGroup": "New group…",
+        "newGroupHint": "We create the group with you as organizer.",
+        "opponent": "Opponent",
+        "pickOpponent": "Pick a group",
+        "format": "Format",
+        "max": "Max players",
+        "less": "One fewer player",
+        "more": "One more player"
+      },
+      "details": {
+        "title": "Last details",
+        "cost": "Cost per player",
+        "costHint": "Paid on the spot. Leave empty if free.",
+        "gameTitle": "Game name",
+        "titlePlaceholder": "e.g. Friday beach game",
+        "level": "Level",
+        "note": "Note for players",
+        "noteHint": "Shown on the game page.",
+        "notePlaceholder": "Bring white and dark shirts",
+        "pitchPrice": "Pitch slot: {{price}}"
+      },
+      "successTitle": "Your game is on",
+      "successText": "People nearby can see it now. Share the link with your crew.",
+      "openGame": "Open the game page"
+    },
+    "share": {
+      "title": "Invite players",
+      "link": "Link",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "share": "Share",
+      "qrGame": "QR code that opens this game",
+      "qrGroup": "QR code to join {{name}}"
+    },
+    "game": {
+      "title": "Game",
+      "notFound": "This game doesn't exist or was removed.",
+      "costEach": "{{price}} each",
+      "weekly": "Every week",
+      "vs": "vs {{name}}",
+      "directions": "Directions",
+      "pitchPage": "Pitch page",
+      "spotsLeft_one": "{{count}} spot left",
+      "spotsLeft_other": "{{count}} spots left",
+      "full": "Full. You can join the waitlist.",
+      "waitlistCount_one": "{{count}} waiting",
+      "waitlistCount_other": "{{count}} waiting",
+      "needMin_one": "needs {{count}} more to go ahead",
+      "needMin_other": "needs {{count}} more to go ahead",
+      "loginToJoin": "Log in to join",
+      "cancelledText": "This game was cancelled.",
+      "doneText": "This game has been played.",
+      "youreIn": "You're in. See you there.",
+      "leave": "Leave game",
+      "onWaitlist": "You're number {{n}} on the waitlist",
+      "leaveWaitlist": "Leave the waitlist",
+      "requestSent": "Request sent. The organizer will answer soon.",
+      "cancelRequest": "Cancel request",
+      "acceptInvite": "Accept invite",
+      "decline": "Decline",
+      "closed": "Not taking players",
+      "askToJoin": "Ask to join",
+      "askHint": "The organizer approves players for this game.",
+      "askTitle": "Ask to join",
+      "askText": "Say hi and your position. The organizer gets a notification.",
+      "message": "Message",
+      "messagePlaceholder": "I usually play in midfield",
+      "sendRequest": "Send request",
+      "join": "Join game",
+      "joinWaitlist": "Join the waitlist",
+      "players": "Who's in",
+      "waitlist": "Waitlist",
+      "noPlayers": "Nobody yet. Be the first.",
+      "organizer": "Organizer",
+      "remove": "Remove",
+      "removeName": "Remove {{name}}"
+    },
+    "split": {
+      "button": "Split into two sides",
+      "a": "Light shirts",
+      "b": "Dark shirts",
+      "hint": "Balanced by position and the levels players set for themselves.",
+      "save": "Save sides",
+      "reshuffle": "Reshuffle",
+      "unassigned": "No side yet"
+    },
+    "org": {
+      "title": "Organizer tools",
+      "requests": "Join requests",
+      "noRequests": "No requests right now.",
+      "invitedCount_one": "{{count}} invited, waiting for an answer",
+      "invitedCount_other": "{{count}} invited, waiting for an answer",
+      "approve": "Approve",
+      "decline": "Decline",
+      "add": "Add a player",
+      "addShort": "Add",
+      "search": "Search players by name",
+      "searchPlaceholder": "Type a name",
+      "noMatches": "Nobody found. Share the invite link instead.",
+      "invite": "Invite link",
+      "edit": "Edit game",
+      "makeGroup": "Make this a group",
+      "makeGroupText_one": "The {{count}} player who are in become its first members.",
+      "makeGroupText_other": "The {{count}} players who are in become its first members.",
+      "includeWaitlist_one": "Also add the {{count}} on the waitlist",
+      "includeWaitlist_other": "Also add the {{count}} on the waitlist",
+      "cancel": "Cancel game",
+      "cancelTitle": "Cancel this game?",
+      "cancelText_one": "{{count}} player will be told it's off.",
+      "cancelText_other": "{{count}} players will be told it's off.",
+      "keep": "Keep it",
+      "reason": "Reason"
+    },
+    "group": {
+      "title": "Group",
+      "notFound": "This group doesn't exist or was deleted.",
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "membersTitle": "Members",
+      "club": "Club team",
+      "newGame": "New game",
+      "askToJoin": "Ask to join",
+      "askTitle": "Join {{name}}",
+      "askText": "The organizers get your request and a short note.",
+      "upcoming": "Upcoming games",
+      "noGames": "No games planned yet.",
+      "noGamesOrg": "No games planned. Set the next one up.",
+      "past_one": "{{count}} game played",
+      "past_other": "{{count}} games played",
+      "hiddenMembers": "Members are visible to the group only.",
+      "settings": "Group settings",
+      "visibility": "Who can find it",
+      "leave": "Leave group",
+      "delete": "Delete group",
+      "deleteTitle": "Delete this group?",
+      "deleteText": "Upcoming games of the group are cancelled and members are told.",
+      "manage": "Manage {{name}}",
+      "promote": "Make co-organizer",
+      "demote": "Make player",
+      "transfer": "Hand over organizer",
+      "regenerate": "Make a new link",
+      "start": "Start a group",
+      "newTitle": "Start a group",
+      "newText": "For the people you play with. Casual: you can be in as many as you like.",
+      "name": "Group name",
+      "nameHint": "2 to 40 characters",
+      "namePlaceholder": "e.g. Beach crew",
+      "create": "Create group",
+      "inviteTitle": "You're invited to a group",
+      "inviteLogin": "Log in to accept the invite.",
+      "inviteBad": "This invite link no longer works. Ask the organizer for a new one."
+    },
+    "people": {
+      "title": "People near you",
+      "lead": "Players around {{area}} who said they're free to play. Areas only, never addresses.",
+      "login": "Log in to see players near you.",
+      "available": "Available to play",
+      "position": "Position",
+      "anyPosition": "Any position",
+      "noArea": "Pick your area on Play first.",
+      "empty": "Nobody nearby has said they're free right now. Turn on your own availability so others can find you.",
+      "invite": "Invite to game",
+      "inviteShort": "Invite",
+      "inviteTitle": "Invite {{name}} to…",
+      "noOwnGames": "You don't organize an upcoming game yet.",
+      "me": "You",
+      "availableToggle": "I'm available to play",
+      "availableHint": "Organizers nearby can see your area and positions and invite you.",
+      "myPositions": "My positions",
+      "myLevel": "My level (1 to 5)",
+      "levelPrivate": "Only you see this. It only helps split fair sides.",
+      "save": "Save"
+    },
+    "toast": {
+      "saved": "Saved",
+      "join": {
+        "in": "You're in",
+        "waitlist": "You're on the waitlist",
+        "requested": "Request sent",
+        "left": "You left the game"
+      },
+      "removed": "{{name}} removed",
+      "added": "{{name}} added",
+      "accepted": "{{name}} is in",
+      "declined": "Declined {{name}}",
+      "teamsSaved": "Sides saved. Players were told.",
+      "cancelled": "Game cancelled",
+      "groupCreated": "Group created",
+      "groupDeleted": "Group deleted",
+      "requestSent": "Request sent",
+      "requestCancelled": "Request cancelled",
+      "leftGroup": "You left the group",
+      "transferred": "{{name}} organizes the group now",
+      "newLink": "New invite link made. The old one stopped working.",
+      "invited": "{{name}} invited",
+      "joinedGroup": "You joined the group"
+    }
   }
 }
