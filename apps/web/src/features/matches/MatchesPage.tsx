@@ -263,7 +263,7 @@ export function MatchesPage() {
 
   const options = [primary, secondary, ...(view !== primary && view !== secondary ? [view] : [])].map((v) => {
     const I = VIEW_ICON[v];
-    return { value: v, label: <span className={cx(mobile && "sr-only")}>{t(`view.${v}`)}</span>, icon: <I size={18} />, "data-testid": `view-${v}` };
+    return { value: v, label: <span className={cx("whitespace-nowrap", mobile && "sr-only")}>{t(`view.${v}`)}</span>, icon: <I size={18} />, "data-testid": `view-${v}` };
   });
 
   const props: ViewProps = { fixtures: shown, onOpen: open, selectedId: search.fixture, follows, pinned, day };
