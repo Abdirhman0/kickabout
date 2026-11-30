@@ -10,7 +10,8 @@
   "scripts": {
     "probe": "tsx src/probe.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "capture:open": "tsx scripts/capture-open.ts"
   },
   "dependencies": {
     "@pw/contracts": "workspace:*",

@@ -38,7 +38,7 @@ function cesiumStatic(): Plugin {
 
 /** Preload the Latin UI/display fonts so they download in parallel with the CSS instead of after it (first paint). */
 function preloadCriticalFonts(): Plugin {
-  const critical = /(ibm-plex-sans-latin-(400|500)|barlow-condensed-latin-600)-normal-[\w-]+\.woff2$/;
+  const critical = /(readex-pro-latin-(400|500)|big-shoulders-display-latin-700)-normal-[\w-]+\.woff2$/;
   return {
     name: "pw-preload-critical-fonts",
     apply: "build",

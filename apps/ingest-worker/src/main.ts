@@ -3,7 +3,7 @@
 import { hostname } from "node:os";
 import { randomUUID } from "node:crypto";
 import { createDb } from "@pw/db";
-import { createProviders } from "@pw/providers";
+import { createOpenSources, createProviders } from "@pw/providers";
 import Fastify from "fastify";
 import { addHealthRoutes, checks, createRedis, env, logger, onShutdown } from "@pw/runtime";
 import { LeaderLock } from "./leader.ts";
@@ -13,7 +13,8 @@ const log = logger("ingest-worker");
 const { db, sql, close } = createDb();
 const redis = createRedis();
 const providers = createProviders({ db, redis });
-const worker = new IngestWorker({ db, redis, providers, log });
+const open = createOpenSources({ db });
+const worker = new IngestWorker({ db, redis, providers, log, open });
 const instance = `${hostname()}:${process.pid}:${randomUUID().slice(0, 8)}`;
 
 const lock = new LeaderLock(redis, instance, {
@@ -31,9 +32,12 @@ lock.start();
 const port = env.int("PORT", 3002);
 const health = Fastify({ logger: false });
 addHealthRoutes(health, { redis: checks.redis(redis), postgres: checks.postgres(sql) });
-health.get("/status", async () => ({ instance, leader: lock.leader, providerConfigured: providers.configured, primary: providers.config.primary }));
+health.get("/status", async () => ({
+  instance, leader: lock.leader, providerConfigured: providers.configured, primary: providers.config.primary,
+  open: worker.open?.status() ?? null, logos: worker.logos.stats,
+}));
 await health.listen({ port, host: "0.0.0.0" });
-log.info("started", { port, instance, providerConfigured: providers.configured });
+log.info("started", { port, instance, providerConfigured: providers.configured, openSources: open.enabled, competitions: open.competitions.length });
 
 onShutdown(async () => {
   await lock.stop();

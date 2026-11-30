@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
-  bigint, bigserial, boolean, date, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, unique, uuid, varchar,
+  bigint, bigserial, boolean, date, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, unique, uniqueIndex, uuid, varchar,
 } from "drizzle-orm/pg-core";
 import { char, geographyPoint } from "../types.ts";
 import {
@@ -41,6 +41,11 @@ export const leagues = pgTable("leagues", {
   kind: leagueKind("kind").notNull().default("league"),
   tier: integer("tier"),
   logoKey: text("logo_key"),
+  // v2 Phase C (open match sources): tracked-competition metadata + provider logo URL fallback
+  competitionKey: text("competition_key").unique(),
+  countryName: text("country_name"),
+  priority: integer("priority"),
+  logoUrl: text("logo_url"),
 });
 
 export const teams = pgTable(
@@ -56,6 +61,8 @@ export const teams = pgTable(
     isNational: boolean("is_national").notNull().default(false),
     venueId: uuid("venue_id").references(() => venues.id),
     logoKey: text("logo_key"),
+    /** Provider logo URL (fallback when the MinIO copy in logo_key is missing). */
+    logoUrl: text("logo_url"),
     primaryColor: char(7)("primary_color"),
     secondaryColor: char(7)("secondary_color"),
     notability: integer("notability").notNull().default(0),
@@ -172,9 +179,21 @@ export const fixtures = pgTable(
     geoPrecision: geoPrecision("geo_precision"),
     seq: bigint("seq", { mode: "number" }).notNull().default(0),
     updatedAt: ts("updated_at").notNull().defaultNow(),
+    // v2 Phase C: fixtures from key-less sources (ESPN, TheSportsDB) are identified by (provider, provider_fixture_id)
+    provider: xrefProvider("provider"),
+    providerFixtureId: text("provider_fixture_id"),
+    statusLong: text("status_long"),
+    minuteLabel: text("minute_label"),
+    h2h: jsonb("h2h"),
   },
   (t) => [
-    unique("fixtures_af_source_run_uq").on(t.afFixtureId, t.source, t.replayRunId).nullsNotDistinct(),
+    // v1 semantics kept for API-Football / replay rows (replay_run_id NULLs compare equal); rows without af_fixture_id are exempt.
+    uniqueIndex("fixtures_af_source_run_uq")
+      .on(t.afFixtureId, t.source, sql`coalesce(${t.replayRunId}, '00000000-0000-0000-0000-000000000000'::uuid)`)
+      .where(sql`${t.afFixtureId} is not null`),
+    uniqueIndex("fixtures_provider_source_run_uq")
+      .on(t.provider, t.providerFixtureId, t.source, sql`coalesce(${t.replayRunId}, '00000000-0000-0000-0000-000000000000'::uuid)`)
+      .where(sql`${t.providerFixtureId} is not null`),
     index("fixtures_kickoff_idx").on(t.kickoffUtc),
     index("fixtures_status_idx").on(t.status),
   ],

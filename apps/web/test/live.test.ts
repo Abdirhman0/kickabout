@@ -60,6 +60,10 @@ function fx(n: number, over: Partial<FixtureSummary> = {}): FixtureSummary {
     lastEvent: null,
     seq: 1,
     updatedAt: "2026-11-29T12:10:00Z",
+    competition: { id: uuid(201), key: null, name: "L1", shortName: null, country: null, countryIso2: "GB", logoUrl: null, priority: null, kind: "league" },
+    minuteLabel: null,
+    statusLong: "First Half",
+    provider: null,
     ...over,
   };
 }
@@ -132,6 +136,7 @@ describe("live store reducer (§3.4)", () => {
       lineups: [],
       pulse: null,
       simSourceId: null,
+      h2h: null,
     } as FixtureDetail;
     expect(Object.keys(toSummary(d))).not.toContain("events");
     expect(markerState({ status: "HT" })).toBe("live");
@@ -261,6 +266,7 @@ describe("drawer + views", () => {
       lineups: [],
       pulse: null,
       simSourceId: null,
+      h2h: null,
     } as FixtureDetail;
     const ev2 = { ...base.events[0]!, id: uuid(2), minute: 3 };
     const m = mergeDetail(base, {
