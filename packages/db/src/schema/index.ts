@@ -5,3 +5,4 @@ export * from "./sim.ts";
 export * from "./play.ts";
 export * from "./groups.ts";
 export * from "./extras.ts";
+export * from "./cups.ts";

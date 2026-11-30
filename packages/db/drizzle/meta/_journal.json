@@ -43,6 +43,13 @@
       "when": 1796052672719,
       "tag": "0005_coach_role",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796054675701,
+      "tag": "0006_cups",
+      "breakpoints": true
     }
   ]
 }

@@ -426,6 +426,10 @@
     "gameReminder": {
       "title": "You play soon",
       "body": "{{game}} · {{when}} at {{place}}. Bring white and dark shirts."
+    },
+    "cupReport": {
+      "title": "Score reported in {{cup}}",
+      "body": "A captain reported a result. Confirm or reject it."
     }
   },
   "v2": {

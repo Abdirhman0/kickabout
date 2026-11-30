@@ -426,6 +426,10 @@
     "gameReminder": {
       "title": "Maçınız yaklaşıyor",
       "body": "{{game}} · {{when}}, {{place}}. Beyaz ve koyu forma getirin."
+    },
+    "cupReport": {
+      "title": "{{cup}} için skor bildirildi",
+      "body": "Bir kaptan sonuç bildirdi. Onayla ya da reddet."
     }
   },
   "v2": {
