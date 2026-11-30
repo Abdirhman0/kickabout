@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
 import * as RMenu from "@radix-ui/react-dropdown-menu";
-import { cx } from "./util.ts";
+import { cx, useDocumentDir } from "./util.ts";
 
 // ── Menu ────────────────────────────────────────────────────────────────────
 
-export const Menu = RMenu.Root;
+/** Dropdown menu root; follows the document direction unless `dir` is given. */
+export function Menu(props: RMenu.DropdownMenuProps) {
+  const docDir = useDocumentDir();
+  return <RMenu.Root dir={docDir} {...props} />;
+}
 export const MenuTrigger = RMenu.Trigger;
 
 export function MenuContent({ children, align = "end", className }: { children: ReactNode; align?: "start" | "end" | "center"; className?: string }) {
