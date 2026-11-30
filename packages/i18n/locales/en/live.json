@@ -28,7 +28,9 @@
       "ankara": "Ankara",
       "istanbul": "Istanbul",
       "kuwaitCity": "Kuwait City"
-    }
+    },
+    "region": "Matches on a globe",
+    "summary": "{{count}} matches on the globe, {{live}} live. The list views show the same matches."
   },
   "list": {
     "empty": "No matches right now"
