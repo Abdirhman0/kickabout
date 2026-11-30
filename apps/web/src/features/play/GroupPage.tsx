@@ -310,7 +310,7 @@ function InviteCard({ g, canRegenerate }: { g: GroupDetail; canRegenerate: boole
   return (
     <Card className="p-4">
       <h2 className="mb-3 text-base font-semibold text-ink">{t("v2.org.invite")}</h2>
-      {url ? <ShareBlock url={url} title={g.name} qrLabel={t("v2.share.qrGroup", { name: g.name })} /> : <Skeleton className="h-40 w-full" />}
+      {url ? <ShareBlock url={url} title={g.name} qrLabel={t("v2.share.qrGroup", { name: g.name })} stacked /> : <Skeleton className="h-40 w-full" />}
       {canRegenerate && (
         <Button variant="ghost" size="sm" className="mt-2" loading={regen.isPending} onClick={() => regen.mutate(undefined)}>
           {t("v2.group.regenerate")}

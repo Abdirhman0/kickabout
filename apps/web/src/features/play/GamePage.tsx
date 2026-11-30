@@ -156,7 +156,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
               <h2 id="players-h" className="text-xl font-semibold text-ink">
                 {t("v2.game.players")}
               </h2>
-              {g.canManage && g.type !== "vs_group" && !closed && inPlayers.length >= 2 && (
+              {g.canManage && !split && g.type !== "vs_group" && !closed && inPlayers.length >= 2 && (
                 <SplitButton g={g} onResult={setSplit} />
               )}
             </div>
@@ -514,7 +514,7 @@ function OrganizerPanel({ g }: { g: GameDetail }) {
       )}
       <Card className="p-4">
         <h3 className="mb-3 text-base font-semibold text-ink">{t("v2.org.invite")}</h3>
-        <ShareBlock url={url} title={g.title || g.place.name} qrLabel={t("v2.share.qrGame")} />
+        <ShareBlock url={url} title={g.title || g.place.name} qrLabel={t("v2.share.qrGame")} stacked />
       </Card>
       {!closed && (
         <Card className="flex flex-col gap-1 p-2">

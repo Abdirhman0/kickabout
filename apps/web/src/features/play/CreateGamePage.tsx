@@ -203,7 +203,7 @@ function CreateGame() {
       </Card>
 
       {/* sticky action bar */}
-      <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-between gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-[2px] desk:static desk:mx-0 desk:border-0 desk:bg-transparent desk:px-0 max-desk:bottom-[calc(64px+env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-between gap-3 border-t border-line bg-bg px-4 py-3 desk:static desk:mx-0 desk:border-0 desk:bg-transparent desk:px-0">
         <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0} iconStart={<ArrowLeft size={18} className="rtl:-scale-x-100" />}>
           {t("common:actions.back")}
         </Button>
@@ -268,6 +268,7 @@ function StepWhen({ d, set, tz }: StepProps & { tz: string }) {
           label={t("v2.create.when.duration")}
           value={String(d.duration)}
           onChange={(v) => set("duration", Number(v))}
+          className="[&_button]:whitespace-nowrap"
           options={[60, 90, 120].map((n) => ({ value: String(n), label: t("v2.create.when.minutes", { n }) }))}
         />
       </div>

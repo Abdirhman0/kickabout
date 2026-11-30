@@ -105,7 +105,7 @@ export function PlayHomePage() {
 
   const pins: MapPin[] = useMemo(() => {
     const out: MapPin[] = [];
-    for (const g of games.data ?? []) out.push({ id: `g:${g.id}`, kind: "game", lat: g.place.location.lat, lng: g.place.location.lng, label: String(Math.max(0, g.counts.freeSpots)), muted: g.counts.freeSpots <= 0 });
+    for (const g of games.data ?? []) out.push({ id: `g:${g.id}`, kind: "game", lat: g.place.location.lat, lng: g.place.location.lng, label: g.counts.freeSpots > 0 ? String(g.counts.freeSpots) : "", muted: g.counts.freeSpots <= 0 });
     for (const g of groups.data ?? []) out.push({ id: `c:${g.id}`, kind: "group", lat: g.areaPoint.lat, lng: g.areaPoint.lng, crestSeed: g.crestSeed, code: g.shortCode });
     for (const p of pitches.data ?? []) out.push({ id: `p:${p.id}`, kind: "pitch", lat: p.location.lat, lng: p.location.lng });
     if (area) out.push({ id: "home", kind: "home", lat: area.lat, lng: area.lng });
@@ -218,6 +218,7 @@ export function PlayHomePage() {
                   value={String(filters.days) as "1" | "3" | "7" | "14"}
                   onChange={(v) => setF("days", Number(v) as GameFilters["days"])}
                   size="sm"
+                  className="[&_button]:whitespace-nowrap"
                   options={[
                     { value: "1", label: t("v2.filters.today") },
                     { value: "3", label: t("v2.filters.days3") },
@@ -365,7 +366,7 @@ function MoreLink({ to, icon, title, text, testId }: { to: "/play/people" | "/pl
 function MapLegend() {
   const { t } = useTranslation("play");
   return (
-    <div aria-hidden className="pointer-events-none absolute bottom-3 start-3 flex flex-wrap gap-3 rounded-md border border-line bg-surface/95 px-3 py-2 text-xs text-ink">
+    <div aria-hidden className="pointer-events-none absolute bottom-9 start-3 flex flex-wrap gap-3 rounded-md border border-line bg-surface/95 px-3 py-2 text-xs text-ink">
       <span className="inline-flex items-center gap-1.5">
         <span className="size-3 rounded-full border-2 border-surface bg-action ring-1 ring-line" />
         {t("v2.legend.game")}

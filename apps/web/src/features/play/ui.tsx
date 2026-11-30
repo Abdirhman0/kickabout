@@ -106,7 +106,7 @@ export function GameCard({ g, highlight }: { g: GameSummary; highlight?: boolean
           <MapPinIcon aria-hidden size={16} weight="duotone" className="shrink-0 text-brand" />
           <span className="truncate">{g.place.name}</span>
           {g.distanceKm !== null && (
-            <span className="shrink-0 tabular-nums" dir="ltr">
+            <span className="shrink-0 tabular-nums">
               {t("v2.km", { n: g.distanceKm })}
             </span>
           )}
@@ -170,7 +170,7 @@ export function GroupCard({ g }: { g: GroupSummary }) {
             {t("v2.group.members", { count: g.memberCount })}
           </span>
           {g.distanceKm !== null && (
-            <span className="tabular-nums" dir="ltr">
+            <span className="tabular-nums">
               {t("v2.km", { n: g.distanceKm })}
             </span>
           )}
@@ -218,7 +218,7 @@ export function QrCode({ text, size = 176, label }: { text: string; size?: numbe
   );
 }
 
-export function ShareBlock({ url, title, qrLabel }: { url: string; title: string; qrLabel: string }) {
+export function ShareBlock({ url, title, qrLabel, stacked }: { url: string; title: string; qrLabel: string; stacked?: boolean }) {
   const { t } = useTranslation("play");
   const copy = async () => {
     try {
@@ -230,7 +230,7 @@ export function ShareBlock({ url, title, qrLabel }: { url: string; title: string
   };
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div className={cx("flex flex-col gap-4", !stacked && "sm:flex-row sm:items-center")}>
       <QrCode text={url} label={qrLabel} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <label className="text-sm font-medium text-ink" htmlFor="share-url">

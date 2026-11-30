@@ -77,7 +77,7 @@ export function PeoplePage() {
                     <p className="truncate text-base font-medium text-ink">{p.displayName}</p>
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
                       {p.areaLabel && <span>{p.areaLabel}</span>}
-                      <span className="tabular-nums" dir="ltr">
+                      <span className="tabular-nums">
                         {t("v2.km", { n: p.distanceKm })}
                       </span>
                       {p.preferredPositions.map((x) => (
