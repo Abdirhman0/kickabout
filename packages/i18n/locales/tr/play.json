@@ -533,7 +533,8 @@
       "book": "Saha kirala",
       "bookText": "Boş saatler ve fiyatlar",
       "club": "Kulüp takımı ve meydan okumalar",
-      "clubText": "Kayıtlı takımın ve maçları"
+      "clubText": "Kayıtlı takımın ve maçları",
+      "cups": "Kupa turnuvası"
     },
     "filters": {
       "label": "Maçları filtrele",
@@ -791,6 +792,54 @@
       "newLink": "Yeni davet bağlantısı oluşturuldu. Eskisi artık çalışmıyor.",
       "invited": "{{name}} davet edildi",
       "joinedGroup": "Gruba katıldın"
+    },
+    "cups": {
+      "title": "Kupa turnuvası",
+      "lead": "Takımlarınla Dünya Kupası tarzında grup aşaması ve eleme tablosu düzenle.",
+      "backToPlay": "Oyna'ya dön",
+      "newCup": "Kupa düzenle",
+      "createTitle": "Yeni kupa düzenle",
+      "cupName": "Kupa adı",
+      "cupNamePlaceholder": "örn. Cuma Gecesi Kupası",
+      "format": "Format",
+      "format4": "4 takım (1 grup → Final)",
+      "format8": "8 takım (A ve B Grupları → Yarı final → Final)",
+      "teamsLabel": "Takımlar",
+      "teamPlaceholder": "Takım {{n}}",
+      "useMyGroups": "Yakındaki gruplardan doldur",
+      "create": "Kupayı oluştur",
+      "deleteCup": "Kupayı sil",
+      "tabs": {
+        "standings": "Puan durumu",
+        "matches": "Maçlar",
+        "bracket": "Eleme"
+      },
+      "group": "{{group}} Grubu",
+      "topAdvance": "İlk 2 yükselir",
+      "qualified": "Yükseldi",
+      "cols": {
+        "team": "Takım",
+        "played": "O",
+        "won": "G",
+        "drawn": "B",
+        "lost": "M",
+        "gd": "AV",
+        "pts": "P"
+      },
+      "yourTeam": "Takım vurgula",
+      "allTeams": "Tüm takımlar",
+      "nextOpponent": "{{team}} sıradaki maçı",
+      "vs": "vs",
+      "allPlayed": "Tüm grup maçları tamamlandı",
+      "round": "{{n}}. Maç günü",
+      "semis": "Yarı finaller",
+      "final": "Final",
+      "champion": "Şampiyon",
+      "tbd": "Belli değil",
+      "save": "Kaydet",
+      "simulate": "Rastgele skor",
+      "drawNotAllowed": "Eleme maçlarında kazanan olmalı (beraberlik olmaz)",
+      "waitingGroups": "Eleme tablosunu açmak için grup maçlarını tamamla."
     }
   }
 }

@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, m } from "motion/react";
-import { CalendarPlus, CaretDown, MapTrifold, Plus, SoccerBall, Storefront, Sword, UsersThree } from "@phosphor-icons/react";
+import { CalendarPlus, CaretDown, MapTrifold, Plus, SoccerBall, Storefront, Sword, Trophy, UsersThree } from "@phosphor-icons/react";
 import type { GameFormat, GameLevel } from "@pw/contracts";
 import { Button, buttonClass, Card, Chip, cx, Dialog, EmptyState, ErrorState, Field, Input, Select, SegmentedControl, useIsMobile } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
@@ -140,12 +140,18 @@ export function PlayHomePage() {
             </button>
           )}
         </div>
-        {loggedIn && (
-          <Link to="/play/games/new" className={buttonClass({ variant: "primary", size: "lg" })} data-testid="start-game">
-            <CalendarPlus aria-hidden size={22} weight="bold" />
-            {t("v2.home.startGame")}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link to="/play/cups" className={buttonClass({ variant: "secondary", size: "lg" })} data-testid="open-cups">
+            <Trophy aria-hidden size={22} weight="duotone" />
+            {t("v2.home.cups")}
           </Link>
-        )}
+          {loggedIn && (
+            <Link to="/play/games/new" className={buttonClass({ variant: "primary", size: "lg" })} data-testid="start-game">
+              <CalendarPlus aria-hidden size={22} weight="bold" />
+              {t("v2.home.startGame")}
+            </Link>
+          )}
+        </div>
       </header>
       {changeArea && (
         <Card className="mb-5 p-4">

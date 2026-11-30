@@ -533,7 +533,8 @@
       "book": "Book a pitch",
       "bookText": "Free slots and prices",
       "club": "Club team & challenges",
-      "clubText": "Your registered team and its matches"
+      "clubText": "Your registered team and its matches",
+      "cups": "Cup tournament"
     },
     "filters": {
       "label": "Filter games",
@@ -791,6 +792,54 @@
       "newLink": "New invite link made. The old one stopped working.",
       "invited": "{{name}} invited",
       "joinedGroup": "You joined the group"
+    },
+    "cups": {
+      "title": "Cup tournament",
+      "lead": "Run a World Cup-style group stage and knockout bracket with your teams.",
+      "backToPlay": "Back to Play",
+      "newCup": "Host a cup",
+      "createTitle": "Host a new cup",
+      "cupName": "Cup name",
+      "cupNamePlaceholder": "e.g. Friday Night Cup",
+      "format": "Format",
+      "format4": "4 teams (1 group → Final)",
+      "format8": "8 teams (Groups A & B → Semis → Final)",
+      "teamsLabel": "Teams",
+      "teamPlaceholder": "Team {{n}}",
+      "useMyGroups": "Fill from nearby groups",
+      "create": "Create cup",
+      "deleteCup": "Delete cup",
+      "tabs": {
+        "standings": "Leaderboard",
+        "matches": "Matches",
+        "bracket": "Knockout"
+      },
+      "group": "Group {{group}}",
+      "topAdvance": "Top 2 advance",
+      "qualified": "Advances",
+      "cols": {
+        "team": "Team",
+        "played": "P",
+        "won": "W",
+        "drawn": "D",
+        "lost": "L",
+        "gd": "GD",
+        "pts": "Pts"
+      },
+      "yourTeam": "Highlight a team",
+      "allTeams": "All teams",
+      "nextOpponent": "Next match for {{team}}",
+      "vs": "vs",
+      "allPlayed": "All group matches completed",
+      "round": "Matchday {{n}}",
+      "semis": "Semi-finals",
+      "final": "Final",
+      "champion": "Champion",
+      "tbd": "TBD",
+      "save": "Save",
+      "simulate": "Random score",
+      "drawNotAllowed": "Knockout matches need a winner (no draws)",
+      "waitingGroups": "Finish group matches to unlock the knockout bracket."
     }
   }
 }
