@@ -61,7 +61,7 @@ function ClubLink({ n, endpoint, vertical }: { n: ConnectClubNode; endpoint: boo
       >
         <ClubMark id={n.id} name={n.name} shortName={n.shortName} logoUrl={n.logoUrl} size={28} />
         <span className="min-w-0 text-start">
-          <span className="block truncate text-sm font-semibold text-ink">
+          <span className="line-clamp-2 block max-w-[13rem] text-sm font-semibold leading-snug text-ink">
             <bdi>{n.name}</bdi>
           </span>
           <span className="block font-score text-base font-bold leading-tight text-brand" aria-label={n.years ? t("connect.together", { years: n.years }) : undefined}>
@@ -84,7 +84,7 @@ function ClubLink({ n, endpoint, vertical }: { n: ConnectClubNode; endpoint: boo
     );
   }
   return (
-    <li className="relative flex min-w-44 flex-1 flex-col items-center px-2" style={{ paddingTop: AVATAR / 2 - 22 }} data-testid="chain-node" data-type="club">
+    <li className="relative flex min-w-48 flex-1 flex-col items-center px-2" style={{ paddingTop: AVATAR / 2 - 22 }} data-testid="chain-node" data-type="club">
       <m.span
         variants={drawX}
         aria-hidden

@@ -54,10 +54,13 @@ export function usePosition() {
 export function Years({ label, className }: { label: string | null; className?: string }) {
   const { t } = useTranslation("discover");
   if (!label) return <span className={cx("text-ink-muted", className)}>{t("common.undated")}</span>;
-  const text = label.endsWith("–") ? `${label}${t("common.now")}` : label;
+  if (label.endsWith("–")) {
+    const year = label.slice(0, -1);
+    return <span className={cx("tabular", className)}>{t("common.since", { year })}</span>;
+  }
   return (
     <bdi dir="ltr" className={cx("tabular", className)}>
-      {text}
+      {label}
     </bdi>
   );
 }

@@ -177,11 +177,20 @@ export function ConnectPage() {
               </>
             ) : q.isError ? (
               <div role="alert" className="flex flex-col items-start gap-3">
-                <p className="text-lg font-semibold text-ink">{t("common.errorTitle")}</p>
-                <p className="text-base text-ink-muted">{t("connect.error")}</p>
-                <Button onClick={() => void q.refetch()} iconStart={<ArrowsClockwise size={18} />}>
-                  {t("common.retry")}
-                </Button>
+                {q.error instanceof ApiError && q.error.status < 500 ? (
+                  <>
+                    <p className="text-lg font-semibold text-ink">{t("common.notFoundTitle")}</p>
+                    <p className="text-base text-ink-muted">{t("common.notFound")}</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-lg font-semibold text-ink">{t("common.errorTitle")}</p>
+                    <p className="text-base text-ink-muted">{t("connect.error")}</p>
+                    <Button onClick={() => void q.refetch()} iconStart={<ArrowsClockwise size={18} />}>
+                      {t("common.retry")}
+                    </Button>
+                  </>
+                )}
               </div>
             ) : q.data.found && paths.length ? (
               <>
@@ -259,7 +268,7 @@ export function ConnectPage() {
                       )}
                     >
                       <LinkSimple aria-hidden size={18} className="shrink-0 text-brand" />
-                      <span className="min-w-0 truncate">
+                      <span className="min-w-0">
                         <bdi className="font-medium">{displayName(p.from.name)}</bdi>
                         <span className="px-1.5 text-ink-muted" aria-hidden>
                           ↔

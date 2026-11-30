@@ -2,7 +2,10 @@
 import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { ConnectResponse, DiscoverFeatured, DiscoverPlayer, DiscoverTeam, SearchHit, SearchResponse } from "@pw/contracts";
-import { get, qs } from "../../lib/api.ts";
+import { ApiError, get, qs } from "../../lib/api.ts";
+
+/** 4xx answers (not found, bad id) are final; only retry network/server errors. */
+const retry = (n: number, e: unknown) => !(e instanceof ApiError && e.status < 500) && n < 2;
 import { safeStorage } from "../../lib/storage.ts";
 
 export const discoverKeys = {
@@ -17,13 +20,14 @@ export const discoverKeys = {
 export const FEATURED_COUNTRIES = ["KW", "TR", "GB", "ES", "DE", "IT", "FR", "SA"] as const;
 
 export const usePlayerProfile = (id: string) =>
-  useQuery({ queryKey: discoverKeys.player(id), queryFn: () => get<DiscoverPlayer>(`/discover/players/${id}`), staleTime: 5 * 60_000 });
+  useQuery({ queryKey: discoverKeys.player(id), queryFn: () => get<DiscoverPlayer>(`/discover/players/${id}`), staleTime: 5 * 60_000, retry });
 
 export const useTeamProfile = (id: string, season?: number) =>
   useQuery({
     queryKey: discoverKeys.team(id, season),
     queryFn: () => get<DiscoverTeam>(`/discover/teams/${id}${qs({ season })}`),
     staleTime: 5 * 60_000,
+    retry,
     // keep the old season on screen while the next one loads — but never another club's data
     placeholderData: (prev) => (prev && prev.id === id ? prev : undefined),
   });
@@ -41,6 +45,7 @@ export const useConnect = (from: string | undefined, to: string | undefined, max
     queryFn: () => get<ConnectResponse>(`/discover/connect${qs({ from, to, maxHops, alternatives: 2 })}`),
     enabled: !!from && !!to,
     staleTime: 10 * 60_000,
+    retry,
   });
 
 function useDebounced<T>(v: T, ms: number): T {

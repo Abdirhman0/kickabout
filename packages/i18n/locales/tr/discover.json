@@ -9,7 +9,8 @@
     "error": "Bağlantınızı kontrol edip tekrar deneyin.",
     "retry": "Tekrar dene",
     "backToDiscover": "Keşfet'e dön",
-    "source": "Veri: Wikidata (CC0)."
+    "source": "Veri: Wikidata (CC0).",
+    "since": "{{year}}'ten beri"
   },
   "search": {
     "error": "Arama şu anda kullanılamıyor. Birazdan tekrar deneyin.",
