@@ -275,10 +275,9 @@ describe("GET /discover/connect", () => {
   });
 });
 
-describe("deprecated world-graph routes", () => {
-  it("still answer but announce deprecation", async () => {
-    const r = await get(`/api/graph/neighborhood/${ids.gs}?hops=1`);
-    expect(r.statusCode).toBe(200);
-    expect(r.headers.deprecation).toBe("true");
+describe("removed world-graph routes", () => {
+  it("are gone now that the web app dropped Explore", async () => {
+    expect((await get(`/api/graph/neighborhood/${ids.gs}?hops=1`)).statusCode).toBe(404);
+    expect((await get(`/api/graph/manifest`)).statusCode).toBe(404);
   });
 });

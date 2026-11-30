@@ -70,8 +70,11 @@ test("palette: replay team → Live now → Enter → fly-to + drawer; gs → Ga
   await expect(page.getByTestId("palette-group-players")).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId("palette-item").first()).toContainText("Icardi");
   await expect(page.locator('[data-testid^="palette-group-"]')).toHaveCount(1);
-  await page.keyboard.press("Escape");
+  // a player opens the v2 Discover profile
+  await input.press("Enter");
   await expect(input).toBeHidden();
+  await expect(page).toHaveURL(/\/discover\/player\/[0-9a-f-]{36}/);
+  await expect(page.getByTestId("player-profile")).toContainText("Icardi");
 
   expect(errors).toEqual([]);
 });
