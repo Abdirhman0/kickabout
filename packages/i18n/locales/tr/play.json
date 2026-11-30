@@ -860,7 +860,50 @@
       "lockGroups": "Grup skorlarını kilitle",
       "tiebreakerNote": "Eşitlik bozma: Puan → Averaj → Atılan gol → İkili averaj",
       "qualifiedShort": "Y",
-      "eliminatedShort": "E"
+      "eliminatedShort": "E",
+      "toast": {
+        "saved": "Skor kaydedildi",
+        "reported": "Skor gönderildi — onay bekleniyor",
+        "created": "Kupa oluşturuldu",
+        "deleted": "Kupa silindi",
+        "members": "Roller güncellendi",
+        "decided": "Tamam"
+      },
+      "deleteConfirm": "Bu kupa herkes için silinsin mi?",
+      "empty": "Henüz kupa yok. Takımların için bir tane başlat.",
+      "emptyLoggedOut": "Henüz kupa yok. Başlatmak için giriş yap.",
+      "importLocal_one": "Kayıtlı kupamı paylaş",
+      "importLocal_other": "Kayıtlı {{count}} kupamı paylaş",
+      "hint": {
+        "captain": "{{team}} kaptanısın: maçlarının skorunu bildirebilirsin. Diğer kaptan ya da organizatör onaylar.",
+        "viewer": "Bu kupayı görüntülüyorsun. Skoru yalnızca organizatör, yöneticiler ve takım kaptanları girebilir."
+      },
+      "reports": {
+        "title": "Onay bekleyen skorlar",
+        "lead": "Bu sonuçları bir kaptan bildirdi. Diğer kaptan ya da organizatör onaylayınca geçerli olur.",
+        "by": "Bildiren: {{name}} ({{team}})",
+        "confirm": "Onayla",
+        "reject": "Reddet",
+        "waiting": "Bekliyor"
+      },
+      "roles": {
+        "organizer": "Organizatör",
+        "manager": "Yönetici",
+        "captain": "Kaptan"
+      },
+      "members": {
+        "title": "Skoru kim girebilir",
+        "lead": "Yöneticiler kesin skoru girer. Her takımın kaptanı kendi sonuçlarını bildirebilir.",
+        "remove": "{{name}} kişisini çıkar",
+        "noCaptain": "Henüz kaptan yok",
+        "roleLabel": "Rol",
+        "team": "Takım",
+        "search": "İsimle kişi ara",
+        "add": "Ekle",
+        "noResults": "Kimse bulunamadı",
+        "summary": "{{teams}} takımdan {{captains}} kaptan atandı"
+      },
+      "pens": "pen."
     },
     "card": {
       "title": "Oyuncu kartı",

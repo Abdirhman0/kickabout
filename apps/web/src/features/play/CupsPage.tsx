@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, Crown, DiceFive, Lock, LockOpen, Medal, Plus, Trash, Trophy } from "@phosphor-icons/react";
-import { Badge, Button, Card, Chip, cx, Dialog, Field, GeneratedCrest, Input, SegmentedControl, Tabs, toast } from "@pw/ui";
+import { Badge, Button, Card, Chip, cx, Dialog, EmptyState, Field, GeneratedCrest, Input, LoadingState, Tabs, toast } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { useArea } from "./area.ts";
 import {
@@ -11,18 +11,20 @@ import {
   cupChampion,
   cupStage,
   groupFinished,
-  loadCups,
+  clearLocalCups,
+  loadLocalCups,
   matchWinner,
   nextMatchForTeam,
-  saveCups,
-  setMatchScore,
   type Cup,
   type CupMatch,
   type CupSize,
   type CupTeam,
   type MatchForm,
 } from "./cups-model.ts";
-import { useGroupsNearby } from "./games-api.ts";
+import { useGroupsNearby, usePlayLive } from "./games-api.ts";
+import { canEnterScore, useCupDetail, useCupsList, useCupWrites } from "./cups-api.ts";
+import { CupMembersPanel, CupReportsPanel } from "./CupPanels.tsx";
+import { useMe } from "../../lib/auth.ts";
 
 function TeamBadge({ team, placeholder, size = 28, highlight }: { team?: CupTeam; placeholder?: string; size?: number; highlight?: boolean }) {
   const { t } = useTranslation("play");
@@ -388,6 +390,7 @@ function BracketMatchCard({
   teamsById,
   focusTeamId,
   highlightCrown,
+  locked = false,
   onSave,
 }: {
   match: CupMatch;
@@ -395,12 +398,13 @@ function BracketMatchCard({
   teamsById: Map<string, CupTeam>;
   focusTeamId: string | null;
   highlightCrown?: boolean;
+  locked?: boolean;
   onSave: SaveScoreFn;
 }) {
   const { t } = useTranslation("play");
   const home = match.homeId ? teamsById.get(match.homeId) : undefined;
   const away = match.awayId ? teamsById.get(match.awayId) : undefined;
-  const editor = useMatchScoreEditor(match, onSave);
+  const editor = useMatchScoreEditor(match, onSave, locked);
 
   const ready = Boolean(home && away);
   const focused = Boolean(focusTeamId && (match.homeId === focusTeamId || match.awayId === focusTeamId));
@@ -589,16 +593,24 @@ function CreateCupDialog({
 
         <div className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-ink">{t("v2.cups.format")}</span>
-          <SegmentedControl
-            label={t("v2.cups.format")}
-            value={String(size)}
-            onChange={(v) => setSize(v === "4" ? 4 : v === "6" ? 6 : 8)}
-            options={[
-              { value: "4", label: t("v2.cups.format4") },
-              { value: "6", label: t("v2.cups.format6") },
-              { value: "8", label: t("v2.cups.format8") },
-            ]}
-          />
+          <div role="radiogroup" aria-label={t("v2.cups.format")} className="grid grid-cols-3 gap-2" data-testid="cup-format">
+            {([4, 6, 8] as const).map((n) => (
+              <button
+                key={n}
+                type="button"
+                role="radio"
+                aria-checked={size === n}
+                onClick={() => setSize(n)}
+                className={cx(
+                  "flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-center transition-colors",
+                  size === n ? "border-brand bg-brand-soft text-ink" : "border-line bg-surface hover:border-line-strong",
+                )}
+              >
+                <span className="font-display text-3xl font-bold leading-none tabular-nums">{n}</span>
+                <span className="text-xs leading-snug text-ink-muted">{t(`v2.cups.format${n}`)}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -635,47 +647,84 @@ export function CupsPage() {
   const nearbyGroups = useGroupsNearby(loggedIn ? area : null, 25);
   const nearbyGroupNames = useMemo(() => (nearbyGroups.data ?? []).map((g) => g.name), [nearbyGroups.data]);
 
-  const [cups, setCups] = useState<Cup[]>(() => loadCups());
-  const [selectedId, setSelectedId] = useState<string>(() => cups[0]!.id);
+  usePlayLive(); // cup changes from other people refresh this page live
+  const { data: me } = useMe();
+  const navigate = useNavigate();
+  const search = useSearch({ strict: false }) as { cup?: string };
+  const list = useCupsList();
+  const selectedId = search.cup ?? list.data?.[0]?.id ?? null;
+  const detail = useCupDetail(selectedId);
   const [focusTeamId, setFocusTeamId] = useState<string | null>(null);
   const [selectedRound, setSelectedRound] = useState<number | "all">("all");
   const [groupsUnlocked, setGroupsUnlocked] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
+  const [localCups, setLocalCups] = useState<Cup[]>(() => loadLocalCups());
+  const writes = useCupWrites(selectedId, {
+    saved: t("v2.cups.toast.saved"),
+    reported: t("v2.cups.toast.reported"),
+    created: t("v2.cups.toast.created"),
+    deleted: t("v2.cups.toast.deleted"),
+    members: t("v2.cups.toast.members"),
+    decided: t("v2.cups.toast.decided"),
+  });
 
-  useEffect(() => {
-    saveCups(cups);
-  }, [cups]);
+  const select = (id: string | null) => {
+    void navigate({ to: "/play/cups", search: id ? { cup: id } : {}, replace: true });
+    setFocusTeamId(null);
+    setSelectedRound("all");
+    setGroupsUnlocked(false);
+  };
 
-  const cup = useMemo(() => cups.find((c) => c.id === selectedId) ?? cups[0]!, [cups, selectedId]);
-  const teamsById = useMemo(() => new Map(cup.teams.map((tm) => [tm.id, tm])), [cup.teams]);
-  const champion = useMemo(() => cupChampion(cup), [cup]);
-  const stageInfo = useMemo(() => cupStage(cup), [cup]);
-  const nextUp = useMemo(() => (focusTeamId ? nextMatchForTeam(cup, focusTeamId) : null), [cup, focusTeamId]);
-
-  const activeCupId = cup.id;
-  const handleSaveMatch: SaveScoreFn = (id, h, a, hp = null, ap = null) => {
-    setCups((prev) => prev.map((c) => (c.id === activeCupId ? setMatchScore(c, id, h, a, hp, ap) : c)));
+  const importLocal = async () => {
+    for (const c of localCups) await writes.create.mutateAsync(c);
+    clearLocalCups();
+    setLocalCups([]);
   };
 
   const handleCreate = (created: Cup) => {
-    setCups((prev) => [created, ...prev]);
-    setSelectedId(created.id);
-    setFocusTeamId(null);
-    setSelectedRound("all");
-    setGroupsUnlocked(false);
+    writes.create.mutate(created, { onSuccess: (d) => select(d.id) });
   };
 
-  const handleDelete = (id: string) => {
-    const remaining = cups.filter((c) => c.id !== id);
-    const next = remaining.length > 0 ? remaining : loadCups();
-    setCups(next);
-    setSelectedId(next[0]!.id);
-    setFocusTeamId(null);
-    setSelectedRound("all");
-    setGroupsUnlocked(false);
+  const handleDelete = () => {
+    if (!window.confirm(t("v2.cups.deleteConfirm"))) return;
+    writes.remove.mutate(undefined, { onSuccess: () => select(null) });
   };
 
-  const groupMatchesByRound = useMemo(() => {
+  if (list.isPending || (selectedId && detail.isPending)) {
+    return <div className="mx-auto w-full max-w-[1200px] px-4 pt-8"><LoadingState label={t("common:state.loading")} /></div>;
+  }
+  if (!detail.data) {
+    return (
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-4 pb-24 pt-8">
+        <h1 className="flex items-center gap-2.5 text-3xl font-semibold text-ink"><Trophy aria-hidden size={30} weight="duotone" className="text-brand" />{t("v2.cups.title")}</h1>
+        <EmptyState
+          text={me ? t("v2.cups.empty") : t("v2.cups.emptyLoggedOut")}
+          action={
+            me ? (
+              <Button size="lg" onClick={() => setCreateOpen(true)} data-testid="new-cup-btn"><Plus aria-hidden size={20} weight="bold" />{t("v2.cups.newCup")}</Button>
+            ) : (
+              <Link to="/auth/login" search={{ next: "/play/cups" }} className="text-info underline">{t("common:account.login")}</Link>
+            )
+          }
+        />
+        {me && localCups.length > 0 && (
+          <Button variant="secondary" className="self-start" onClick={() => void importLocal()} data-testid="import-local-cups">{t("v2.cups.importLocal", { count: localCups.length })}</Button>
+        )}
+        <CreateCupDialog open={createOpen} onOpenChange={setCreateOpen} nearbyGroupNames={nearbyGroupNames} onCreate={handleCreate} />
+      </div>
+    );
+  }
+  const { cup, permissions, version } = detail.data;
+  const teamsById = new Map(cup.teams.map((tm) => [tm.id, tm]));
+  const champion = cupChampion(cup);
+  const stageInfo = cupStage(cup);
+  const nextUp = focusTeamId ? nextMatchForTeam(cup, focusTeamId) : null;
+  const handleSaveMatch: SaveScoreFn = (id, h, a, hp = null, ap = null) => {
+    writes.score.mutate({ matchId: id, homeGoals: h, awayGoals: a, homePens: hp ?? null, awayPens: ap ?? null, version });
+  };
+  const lockedFor = (m: CupMatch, extra = false) => extra || !canEnterScore(permissions, m);
+
+  const groupMatchesByRound = (() => {
     const filtered = cup.matches.filter(
       (m) =>
         m.stage === "group" &&
@@ -683,11 +732,11 @@ export function CupsPage() {
         (!focusTeamId || m.homeId === focusTeamId || m.awayId === focusTeamId),
     );
     return [1, 2, 3].map((r) => ({ round: r, matches: filtered.filter((m) => m.round === r) })).filter((g) => g.matches.length > 0);
-  }, [cup.matches, focusTeamId, selectedRound]);
+  })();
 
-  const semis = useMemo(() => cup.matches.filter((m) => m.stage === "semi"), [cup.matches]);
-  const thirdMatch = useMemo(() => cup.matches.find((m) => m.stage === "third"), [cup.matches]);
-  const finalMatch = useMemo(() => cup.matches.find((m) => m.stage === "final"), [cup.matches]);
+  const semis = cup.matches.filter((m) => m.stage === "semi");
+  const thirdMatch = cup.matches.find((m) => m.stage === "third");
+  const finalMatch = cup.matches.find((m) => m.stage === "final");
   const groupsComplete = groupFinished(cup, "A") && (cup.size === 4 || groupFinished(cup, "B"));
   const groupLocked = stageInfo.knockoutStarted && !groupsUnlocked;
 
@@ -708,32 +757,32 @@ export function CupsPage() {
           </div>
           <p className="mt-1.5 text-lg text-ink-muted">{t("v2.cups.lead")}</p>
         </div>
-        <Button size="lg" onClick={() => setCreateOpen(true)} data-testid="new-cup-btn">
-          <Plus aria-hidden size={20} weight="bold" />
-          {t("v2.cups.newCup")}
-        </Button>
+        {me && (
+          <div className="flex flex-wrap gap-2">
+            {localCups.length > 0 && (
+              <Button size="lg" variant="secondary" onClick={() => void importLocal()} data-testid="import-local-cups">
+                {t("v2.cups.importLocal", { count: localCups.length })}
+              </Button>
+            )}
+            <Button size="lg" onClick={() => setCreateOpen(true)} data-testid="new-cup-btn">
+              <Plus aria-hidden size={20} weight="bold" />
+              {t("v2.cups.newCup")}
+            </Button>
+          </div>
+        )}
       </header>
 
       {/* Cup switcher */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          {cups.map((c) => (
-            <Chip
-              key={c.id}
-              selected={c.id === cup.id}
-              onClick={() => {
-                setSelectedId(c.id);
-                setFocusTeamId(null);
-                setSelectedRound("all");
-                setGroupsUnlocked(false);
-              }}
-            >
+          {(list.data ?? []).map((c) => (
+            <Chip key={c.id} selected={c.id === cup.id} onClick={() => select(c.id)}>
               {c.name}
             </Chip>
           ))}
         </div>
-        {cups.length > 1 && (
-          <Button size="sm" variant="ghost" onClick={() => handleDelete(cup.id)}>
+        {permissions.canEdit && (
+          <Button size="sm" variant="ghost" onClick={handleDelete} data-testid="delete-cup">
             <Trash aria-hidden size={16} />
             {t("v2.cups.deleteCup")}
           </Button>
@@ -742,6 +791,14 @@ export function CupsPage() {
 
       {/* Stage Stepper */}
       <StageStepper cup={cup} />
+
+      {!permissions.canScore && (
+        <p className="mb-4 rounded-lg bg-surface-2 px-3 py-2 text-sm text-ink-muted" data-testid="cup-role-hint">
+          {permissions.captainOf ? t("v2.cups.hint.captain", { team: teamsById.get(permissions.captainOf)?.name ?? "" }) : t("v2.cups.hint.viewer")}
+        </p>
+      )}
+      <CupReportsPanel detail={detail.data} writes={writes} />
+      <CupMembersPanel detail={detail.data} writes={writes} />
 
       {/* Champion banner */}
       {champion && (
@@ -852,7 +909,7 @@ export function CupsPage() {
                           match={m}
                           teamsById={teamsById}
                           focusTeamId={focusTeamId}
-                          locked={groupLocked}
+                          locked={lockedFor(m, groupLocked)}
                           onSave={handleSaveMatch}
                         />
                       ))}
@@ -884,6 +941,7 @@ export function CupsPage() {
                             title={m.label ?? t("v2.cups.semis")}
                             teamsById={teamsById}
                             focusTeamId={focusTeamId}
+                            locked={lockedFor(m)}
                             onSave={handleSaveMatch}
                           />
                         ))}
@@ -913,6 +971,7 @@ export function CupsPage() {
                             teamsById={teamsById}
                             focusTeamId={focusTeamId}
                             highlightCrown
+                            locked={lockedFor(finalMatch)}
                             onSave={handleSaveMatch}
                           />
                         </div>
@@ -929,6 +988,7 @@ export function CupsPage() {
                             title={t("v2.cups.thirdPlace")}
                             teamsById={teamsById}
                             focusTeamId={focusTeamId}
+                            locked={lockedFor(thirdMatch)}
                             onSave={handleSaveMatch}
                           />
                         </div>
@@ -949,7 +1009,8 @@ export function CupsPage() {
                         teamsById={teamsById}
                         focusTeamId={focusTeamId}
                         highlightCrown
-                        onSave={handleSaveMatch}
+                        locked={lockedFor(finalMatch)}
+                            onSave={handleSaveMatch}
                       />
                     </section>
                   )

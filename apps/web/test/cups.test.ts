@@ -6,7 +6,7 @@ import {
   createDemoCup,
   cupChampion,
   cupStage,
-  loadCups,
+  loadLocalCups,
   matchLoser,
   matchWinner,
   nextMatchForTeam,
@@ -284,7 +284,7 @@ describe("cups-model", () => {
     expect(setMatchScore(cup, matchId, 1, 1, -1, 4)).toBe(cup);
   });
 
-  it("loadCups falls back cleanly to demo cup when localStorage is corrupted or has invalid shape", () => {
+  it("loadLocalCups ignores corrupted or invalid browser data (nothing to import)", () => {
     const store = new Map<string, string>();
     Object.defineProperty(globalThis, "localStorage", {
       value: {
@@ -309,13 +309,11 @@ describe("cups-model", () => {
       JSON.stringify([{ id: "x", name: "No Matches", size: 4, teams: [] }]),
     ];
 
+    store.set(STORAGE_KEY, JSON.stringify([createDemoCup()]));
+    expect(loadLocalCups()).toHaveLength(1);
     for (const raw of malformedValues) {
       store.set(STORAGE_KEY, raw);
-      const loaded = loadCups();
-      expect(loaded).toHaveLength(1);
-      expect(loaded[0]!.name).toBe("Salmiya Night Cup");
-      expect(loaded[0]!.size).toBe(8);
-      expect(loaded[0]!.teams).toHaveLength(8);
+      expect(loadLocalCups()).toEqual([]);
     }
   });
 });

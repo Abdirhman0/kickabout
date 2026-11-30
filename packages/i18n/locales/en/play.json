@@ -860,7 +860,50 @@
       "lockGroups": "Lock group scores",
       "tiebreakerNote": "Tiebreakers: Points → Goal difference → Goals for → Head-to-head",
       "qualifiedShort": "Q",
-      "eliminatedShort": "E"
+      "eliminatedShort": "E",
+      "toast": {
+        "saved": "Score saved",
+        "reported": "Score sent — waiting for confirmation",
+        "created": "Cup created",
+        "deleted": "Cup deleted",
+        "members": "Roles updated",
+        "decided": "Done"
+      },
+      "deleteConfirm": "Delete this cup for everyone?",
+      "empty": "No cups yet. Start one for your teams.",
+      "emptyLoggedOut": "No cups yet. Log in to start one.",
+      "importLocal_one": "Share my saved cup",
+      "importLocal_other": "Share my {{count}} saved cups",
+      "hint": {
+        "captain": "You captain {{team}}: you can report scores for its matches. The other captain or the organizer confirms them.",
+        "viewer": "You're viewing this cup. Only its organizer, managers and team captains can enter scores."
+      },
+      "reports": {
+        "title": "Scores waiting for confirmation",
+        "lead": "A captain reported these results. They count once the other captain or the organizer confirms.",
+        "by": "Reported by {{name}} ({{team}})",
+        "confirm": "Confirm",
+        "reject": "Reject",
+        "waiting": "Waiting"
+      },
+      "roles": {
+        "organizer": "Organizer",
+        "manager": "Manager",
+        "captain": "Captain"
+      },
+      "members": {
+        "title": "Who can enter scores",
+        "lead": "Managers enter final scores. Each team's captain can report its own results.",
+        "remove": "Remove {{name}}",
+        "noCaptain": "No captain yet",
+        "roleLabel": "Role",
+        "team": "Team",
+        "search": "Search people by name",
+        "add": "Add",
+        "noResults": "Nobody found",
+        "summary": "{{captains}} of {{teams}} captains set"
+      },
+      "pens": "pens"
     },
     "card": {
       "title": "Player card",

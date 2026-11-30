@@ -13,6 +13,8 @@ const realErrors = (errors: string[]) => errors.filter((e) => !/401 \(Unauthoriz
 test("cup v2: create 4-team cup, score groups, tied final goes to penalties, crowns champion (en + ar RTL + mobile)", async ({ page }) => {
   const errors = collectErrors(page);
   await presetLocale(page, "en");
+  // cups are shared on the server now: creating one needs an account (the creator becomes its organizer)
+  await login(page.request, "leader.salmiya@demo.local");
   await page.goto("/play/cups");
 
   // Stage stepper must NOT show raw {{done}}/{{total}}
