@@ -4,11 +4,12 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ClockCounterClockwise, FilmSlate, IdentificationCard, LinkSimple } from "@phosphor-icons/react";
 import type { FeaturedCountry, FeaturedPlayer, TeamLite } from "@pw/contracts";
-import { cx, Skeleton, Tabs } from "@pw/ui";
+import { Skeleton, Tabs } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { displayName, FEATURED_COUNTRIES, pushRecent, readRecent, useFeatured, type RecentEntity } from "./api.ts";
 import { EntitySearch, type PickedEntity } from "./EntitySearch.tsx";
 import { ClubMark, Flag, PlayerMark, usePosition } from "./ui.tsx";
+import { LeagueFamousPlayers, LeagueHighlights, TeamOfTheRound } from "../league/DiscoverLeague.tsx";
 
 function useOpenEntity() {
   const navigate = useNavigate();
@@ -207,7 +208,16 @@ export function DiscoverHome() {
         </Link>
       </section>
 
-      {/* featured by country */}
+      {/* league (brief §6): highlights, team of the round, famous players — from the league data */}
+      <div className="mt-14 flex flex-col gap-12">
+        <LeagueHighlights />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,24rem)_1fr]">
+          <TeamOfTheRound />
+          <LeagueFamousPlayers />
+        </div>
+      </div>
+
+      {/* featured by country (pro football, Wikidata) */}
       <section className="mt-14" aria-labelledby="featured-h" data-testid="featured">
         <h2 id="featured-h" className="text-2xl font-semibold text-ink">
           {t("home.featuredTitle")}
@@ -242,20 +252,6 @@ export function DiscoverHome() {
         </div>
       </section>
 
-      {featured.data && featured.data.players.length > 0 && (
-        <section className="mt-12" aria-labelledby="stars-h">
-          <h2 id="stars-h" className="text-2xl font-semibold text-ink">
-            {t("home.starsTitle")}
-          </h2>
-          <ul className={cx("mt-3 grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3")}>
-            {featured.data.players.map((p) => (
-              <li key={p.id}>
-                <PlayerLink p={p} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

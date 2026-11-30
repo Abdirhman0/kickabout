@@ -82,5 +82,23 @@
     "rating": "puan {{value}}",
     "self": "kendi",
     "none": "Bu takımın kadrosu yok."
+  },
+  "playerNotFound": "Bu oyuncuyu bulamadık.",
+  "discover": {
+    "highlights": "Lig özetleri",
+    "famous": "Ligin yıldızları",
+    "famousLead": "Bu sezon en yüksek maç puanı ortalaması.",
+    "totr": "Haftanın takımı",
+    "totrLead": "{{n}}. haftanın en yüksek puanlı 7 oyuncusu.",
+    "totrPitch": "{{n}}. haftanın takımı"
+  },
+  "player": {
+    "matches": "Maç",
+    "goals": "Gol",
+    "assists": "Asist",
+    "avgRating": "Ort. puan",
+    "ratingsByMatch": "Maç maç puanlar",
+    "vs": "{{team}} karşısında",
+    "noMatches": "Henüz maç oynamadı."
   }
 }

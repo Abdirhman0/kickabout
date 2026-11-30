@@ -70,6 +70,7 @@ const amLeagueRoute = createRoute({
   validateSearch: (s: Record<string, unknown>) => (typeof s.tab === "string" ? { tab: s.tab } : {}) as { tab?: string },
   component: lazyRouteComponent(() => import("./features/league/LeaguePage.tsx"), "LeaguePage"),
 });
+const amLeaguePlayerRoute = createRoute({ getParentRoute: parent, path: "/play/league/players/$id", component: lazyRouteComponent(() => import("./features/league/PlayerPage.tsx"), "LeaguePlayerPage") });
 const amLeagueMatchRoute = createRoute({ getParentRoute: parent, path: "/play/league/matches/$id", component: lazyRouteComponent(() => import("./features/league/MatchPage.tsx"), "LeagueMatchPage") });
 const cupsRoute = createRoute({ getParentRoute: parent, path: "/play/cups", component: lazyRouteComponent(() => import("./features/play/CupsPage.tsx"), "CupsPage") });
 const clubRoute = createRoute({ getParentRoute: parent, path: "/play/club", component: lazyRouteComponent(() => import("./features/play/pages.tsx"), "ClubPage") });
@@ -193,7 +194,7 @@ const uiKitRoute = createRoute({ getParentRoute: parent, path: "/dev/ui", compon
 
 const routeTree = rootRoute.addChildren([
   indexRoute, welcomeRoute,
-  playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, peopleRoute, playPlayerRoute, cupsRoute, amLeagueRoute, amLeagueMatchRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
+  playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, peopleRoute, playPlayerRoute, cupsRoute, amLeagueRoute, amLeagueMatchRoute, amLeaguePlayerRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
   ownerRoute, ownerSectionRoute,
   matchesRoute, matchRoute, liveRoute, followingRoute,
   discoverRoute, connectRoute, discoverMomentsRoute, graphRoute, discoverPlayerRoute, discoverTeamRoute, leagueRoute, countryRoute,

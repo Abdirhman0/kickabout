@@ -82,5 +82,23 @@
     "rating": "rating {{value}}",
     "self": "self",
     "none": "No line-up for this team."
+  },
+  "playerNotFound": "We couldn't find this player.",
+  "discover": {
+    "highlights": "League highlights",
+    "famous": "League stars",
+    "famousLead": "Best average match rating this season.",
+    "totr": "Team of the Round",
+    "totrLead": "The 7 best-rated players of round {{n}}.",
+    "totrPitch": "Team of round {{n}}"
+  },
+  "player": {
+    "matches": "Matches",
+    "goals": "Goals",
+    "assists": "Assists",
+    "avgRating": "Avg rating",
+    "ratingsByMatch": "Ratings by match",
+    "vs": "vs {{team}}",
+    "noMatches": "No matches played yet."
   }
 }
