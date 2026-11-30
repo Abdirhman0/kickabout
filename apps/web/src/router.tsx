@@ -119,33 +119,41 @@ const liveRoute = createRoute({
 const followingRoute = createRoute({ getParentRoute: parent, path: "/following", component: lazyRouteComponent(() => import("./features/following/pages.tsx"), "FollowingPage") });
 
 // ── Discover ─────────────────────────────────────────────────────────────────
-export const exploreSearch = parser((s) => {
+/** `from` / `to`: player or club uuids; `hops`: max chain length 1–8 (default 6, dropped from the URL). */
+export const connectSearch = parser((s) => {
+  const f = str(s.from);
+  const t = str(s.to);
+  const h = num(s.hops);
+  return clean({
+    from: f && UUID.test(f) ? f : undefined,
+    to: t && UUID.test(t) ? t : undefined,
+    hops: h !== undefined && Number.isInteger(h) && h >= 1 && h <= 8 && h !== 6 ? h : undefined,
+  }) as { from?: string; to?: string; hops?: number };
+});
+export const teamSearch = parser((s) => {
   const season = num(s.season);
-  return clean({ focus: str(s.focus), season: season !== undefined && Number.isInteger(season) ? season : undefined }) as { focus?: string; season?: number };
+  return clean({ season: season !== undefined && Number.isInteger(season) && season > 1850 && season < 2100 ? season : undefined }) as { season?: number };
 });
-const discoverRoute = createRoute({ getParentRoute: parent, path: "/discover", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "DiscoverPage") });
-const connectRoute = createRoute({ getParentRoute: parent, path: "/discover/connect", component: lazyRouteComponent(() => import("./shell/placeholders.tsx"), "ConnectPage") });
-const discoverMomentsRoute = createRoute({ getParentRoute: parent, path: "/discover/moments", component: lazyRouteComponent(() => import("./features/moments/pages.tsx"), "MomentsPage") });
-const graphRoute = createRoute({
+const discoverRoute = createRoute({ getParentRoute: parent, path: "/discover", component: lazyRouteComponent(() => import("./features/discover/DiscoverHome.tsx"), "DiscoverHome") });
+const connectRoute = createRoute({
   getParentRoute: parent,
-  path: "/discover/graph",
-  validateSearch: (s: Record<string, unknown>) => exploreSearch.parse(s),
-  component: lazyRouteComponent(() => import("./features/explore/pages.tsx"), "ExplorePage"),
+  path: "/discover/connect",
+  validateSearch: (s: Record<string, unknown>) => connectSearch.parse(s),
+  component: lazyRouteComponent(() => import("./features/discover/ConnectPage.tsx"), "ConnectPage"),
 });
-const discoverPlayerRoute = createRoute({ getParentRoute: parent, path: "/discover/player/$id", component: lazyRouteComponent(() => import("./features/entities/pages.tsx"), "PlayerPage") });
-const discoverTeamRoute = createRoute({ getParentRoute: parent, path: "/discover/team/$id", component: lazyRouteComponent(() => import("./features/entities/pages.tsx"), "TeamPage") });
+const discoverMomentsRoute = createRoute({ getParentRoute: parent, path: "/discover/moments", component: lazyRouteComponent(() => import("./features/moments/pages.tsx"), "MomentsPage") });
+const discoverPlayerRoute = createRoute({ getParentRoute: parent, path: "/discover/player/$id", component: lazyRouteComponent(() => import("./features/discover/PlayerProfile.tsx"), "PlayerProfilePage") });
+const discoverTeamRoute = createRoute({
+  getParentRoute: parent,
+  path: "/discover/team/$id",
+  validateSearch: (s: Record<string, unknown>) => teamSearch.parse(s),
+  component: lazyRouteComponent(() => import("./features/discover/ClubProfile.tsx"), "ClubProfilePage"),
+});
 const leagueRoute = createRoute({ getParentRoute: parent, path: "/league/$id", component: lazyRouteComponent(() => import("./features/entities/pages.tsx"), "LeaguePage") });
 const countryRoute = createRoute({ getParentRoute: parent, path: "/country/$iso2", component: lazyRouteComponent(() => import("./features/entities/pages.tsx"), "CountryPage") });
-// v1 paths → v2
-const exploreRoute = createRoute({
-  getParentRoute: parent,
-  path: "/explore",
-  validateSearch: (s: Record<string, unknown>) => exploreSearch.parse(s),
-  beforeLoad: ({ search }) => {
-    if (search.focus || search.season !== undefined) throw redirect({ to: "/discover/graph", search, replace: true });
-    throw redirect({ to: "/discover", replace: true });
-  },
-});
+// v1 paths → v2 (the world-graph Explore page is gone; every old Explore link lands on Discover)
+const exploreRoute = createRoute({ getParentRoute: parent, path: "/explore", beforeLoad: () => { throw redirect({ to: "/discover", replace: true }); } });
+const graphRoute = createRoute({ getParentRoute: parent, path: "/discover/graph", beforeLoad: () => { throw redirect({ to: "/discover", replace: true }); } });
 const momentsRoute = createRoute({ getParentRoute: parent, path: "/explore/moments", beforeLoad: () => { throw redirect({ to: "/discover/moments", replace: true }); } });
 const playerRoute = createRoute({ getParentRoute: parent, path: "/player/$id", beforeLoad: ({ params }) => { throw redirect({ to: "/discover/player/$id", params, replace: true }); } });
 const teamRoute = createRoute({ getParentRoute: parent, path: "/team/$id", beforeLoad: ({ params }) => { throw redirect({ to: "/discover/team/$id", params, replace: true }); } });

@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { Play, X } from "@phosphor-icons/react";
 import type { SimMoment, SimSource } from "@pw/contracts";
-import { Button, Chip, cx, ReplayCanvas, type ReplayLabels } from "@pw/ui";
+import { Badge, Button, IconButton, ReplayBadge, ReplayCanvas, type ReplayLabels } from "@pw/ui";
 import { useReplayLoader, type LoadState, type OpenReplay } from "./useReplayLoader.ts";
 
 export const simKeys = {
@@ -12,11 +12,11 @@ export const simKeys = {
 };
 
 const KIND_TONE = {
-  goal: "goal",
-  shot: "default",
+  goal: "action",
+  shot: "neutral",
   chance: "info",
-  highlight: "info",
-  freeze_frame: "default",
+  highlight: "brand",
+  freeze_frame: "neutral",
 } as const;
 
 export function useReplayLabels(): ReplayLabels {
@@ -58,13 +58,13 @@ function LoadButton({
   if (s.status === "queued" || s.status === "processing" || s.status === "fetching") {
     return (
       <span
-        className="inline-flex items-center gap-2 h-7 text-[13px] text-warn"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-warning"
         role="status"
         aria-live="polite"
       >
         <span
           aria-hidden
-          className="inline-block size-1.5 rounded-full bg-warn animate-pulse motion-reduce:animate-none"
+          className="inline-block size-2 rounded-full bg-warning-fill animate-pulse motion-reduce:animate-none"
         />
         {t(`build.${s.status}`)}
       </span>
@@ -73,7 +73,7 @@ function LoadButton({
   if (s.status === "failed") {
     return (
       <span className="inline-flex items-center gap-2">
-        <span className="text-[12px] text-live" role="alert">
+        <span className="text-sm text-danger" role="alert">
           {t("build.failed")}
         </span>
         <Button size="sm" onClick={onLoad}>
@@ -83,7 +83,7 @@ function LoadButton({
     );
   }
   return (
-    <Button size="sm" variant="secondary" onClick={onLoad} data-testid="load-replay">
+    <Button size="sm" variant="brand" onClick={onLoad} data-testid="load-replay" iconStart={<Play size={16} weight="fill" />}>
       {t(moment.clip?.status === "ready" ? "build.open" : "build.load")}
     </Button>
   );
@@ -100,20 +100,17 @@ export function MomentCard({
 }) {
   const { t } = useTranslation("sim");
   return (
-    <li
-      className="flex items-center gap-3 border-b border-line last:border-b-0 py-2 min-h-11"
-      data-testid="moment-card"
-    >
-      <Chip tone={KIND_TONE[moment.kind]} className="shrink-0">
-        {t(`kind.${moment.kind}`)}
-      </Chip>
-      <div className="min-w-0 flex-1">
-        <p className="text-[14px] text-text-hi truncate">
+    <li className="flex min-h-36 flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-4 shadow-sm" data-testid="moment-card">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <Badge tone={KIND_TONE[moment.kind]}>{t(`kind.${moment.kind}`)}</Badge>
+          <span className="text-sm text-ink-muted">
+            {t("moment.half", { n: moment.period })}
+            {moment.teamSide !== "none" && <> / {t(`side.${moment.teamSide}`)}</>}
+          </span>
+        </div>
+        <p className="line-clamp-2 text-base font-medium text-ink">
           <bdi>{moment.label}</bdi>
-        </p>
-        <p className="text-[12px] text-text-lo">
-          {t("moment.half", { n: moment.period })}
-          {moment.teamSide !== "none" && <> · {t(`side.${moment.teamSide}`)}</>}
         </p>
       </div>
       <LoadButton moment={moment} state={state} onLoad={onLoad} />
@@ -127,9 +124,9 @@ export function ReplayDialog({ open, onClose }: { open: OpenReplay | null; onClo
   return (
     <Dialog.Root open={!!open} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-bg-0/80 z-40" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-scrim/55" />
         <Dialog.Content
-          className="fixed z-50 top-1/2 start-1/2 -translate-y-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 w-[min(1000px,calc(100vw-32px))] max-h-[calc(100vh-32px)] overflow-auto bg-bg-1 border border-line rounded-lg p-4"
+          className="fixed z-50 top-1/2 start-1/2 -translate-y-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 w-[min(1040px,calc(100vw-16px))] max-h-[calc(100dvh-16px)] overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-lg desk:p-6 animate-[ka-pop_var(--dur-base)_var(--motion-out)] motion-reduce:animate-none"
           aria-describedby={undefined}
           data-load-ms={open?.loadMs}
         >
@@ -137,21 +134,20 @@ export function ReplayDialog({ open, onClose }: { open: OpenReplay | null; onClo
             <>
               <div className="flex items-start gap-3 mb-3">
                 <div className="min-w-0 flex-1">
-                  <Dialog.Title className="font-display uppercase tracking-[0.04em] text-[20px] text-text-hi truncate">
+                  <Dialog.Title className="flex items-center gap-2 truncate text-xl font-semibold text-ink">
+                    <ReplayBadge label={t("replayBadge")} />
                     <bdi>{open.moment.sourceTitle}</bdi>
                   </Dialog.Title>
-                  <p className="text-[13px] text-text-md">
-                    {t(`kind.${open.moment.kind}`)} · <bdi>{open.moment.label}</bdi>
+                  <p className="mt-1 text-base text-ink-muted">
+                    {t(`kind.${open.moment.kind}`)}: <bdi>{open.moment.label}</bdi>
                   </p>
                 </div>
                 <Dialog.Close asChild>
-                  <Button size="sm" variant="ghost" aria-label={t("player.close")}>
-                    <X size={16} strokeWidth={1.5} />
-                  </Button>
+                  <IconButton label={t("player.close")} icon={<X size={20} />} className="-me-2 -mt-1" />
                 </Dialog.Close>
               </div>
               <ReplayCanvas clip={open.clip} labels={labels} />
-              {!open.clip.freeze && <p className="mt-2 text-[12px] text-text-lo">{t("player.shortcuts")}</p>}
+              {!open.clip.freeze && <p className="mt-3 hidden text-sm text-ink-muted desk:block">{t("player.shortcuts")}</p>}
             </>
           )}
         </Dialog.Content>
@@ -179,39 +175,23 @@ export function MomentGroups({ sources, moments }: { sources: SimSource[]; momen
   const visible = sources.filter((s) => bySource.has(s.id));
   return (
     <>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-10">
         {visible.map((s) => (
-          <section
-            key={s.id}
-            className="bg-bg-1 border border-line rounded-md"
-            aria-labelledby={`src-${s.id}`}
-          >
-            <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 border-b border-line">
-              <h2
-                id={`src-${s.id}`}
-                className="font-display uppercase tracking-[0.04em] text-[16px] text-text-hi"
-              >
+          <section key={s.id} aria-labelledby={`src-${s.id}`}>
+            <header className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b-2 border-ink pb-2">
+              <h2 id={`src-${s.id}`} className="text-xl font-semibold text-ink">
                 <bdi>{s.title}</bdi>
               </h2>
-              <span className="text-[12px] text-text-md">{t(`provider.${s.provider}`)}</span>
-              <span className="text-[12px] text-text-lo">
-                {s.matchDate ? fmt.format(new Date(`${s.matchDate}T12:00:00Z`)) : t("moment.undated")}
-              </span>
-              <span className="ms-auto text-[12px] text-text-lo">
-                {t("moment.momentCount", { count: bySource.get(s.id)?.length ?? 0 })}
-              </span>
+              <span className="text-sm text-ink-muted">{t(`provider.${s.provider}`)}</span>
+              <span className="text-sm text-ink-muted">{s.matchDate ? fmt.format(new Date(`${s.matchDate}T12:00:00Z`)) : t("moment.undated")}</span>
+              <span className="ms-auto text-sm text-ink-muted">{t("moment.momentCount", { count: bySource.get(s.id)?.length ?? 0 })}</span>
             </header>
-            <ul className={cx("px-4")}>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(bySource.get(s.id) ?? []).map((m) => (
-                <MomentCard
-                  key={m.id}
-                  moment={m}
-                  state={loader.states[m.id]}
-                  onLoad={() => void loader.load(m)}
-                />
+                <MomentCard key={m.id} moment={m} state={loader.states[m.id]} onLoad={() => void loader.load(m)} />
               ))}
             </ul>
-            <p className="px-4 py-2 border-t border-line text-[12px] text-text-lo">
+            <p className="mt-3 text-sm text-ink-muted">
               {t("moment.licence")}: {s.licenseNote}
             </p>
           </section>

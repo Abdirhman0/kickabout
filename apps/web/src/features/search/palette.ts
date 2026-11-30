@@ -12,37 +12,33 @@ export function nextGroupValue(groups: Array<{ group: SearchGroup; hits: SearchH
   return itemValue(next.group, next.hits[0]!);
 }
 
-export type PaletteAction =
-  | { kind: "flyTo" }
-  | { kind: "focusGraph" }
-  | { kind: "navigate"; to: string; params?: Record<string, string>; search?: Record<string, unknown> };
+export type PaletteAction = { kind: "flyTo" } | { kind: "navigate"; to: string; params?: Record<string, string>; search?: Record<string, unknown> };
 
 /**
- * Live fixture → registered globe fly-to, else the Live list with the drawer open.
- * In Explore (with the graph mounted) → focus the node. Otherwise → entity page.
+ * Live fixture → registered globe fly-to, else the Matches list with the drawer open.
+ * Players and clubs → the Discover profiles (v2 Phase D); coaches have no profile, so Discover home.
  */
-export function resolveAction(hit: SearchHit, ctx: { inExplore: boolean; hasFocusGraph: boolean; hasFlyTo: boolean }): PaletteAction {
-  if (hit.type === "fixture") return ctx.hasFlyTo ? { kind: "flyTo" } : { kind: "navigate", to: "/live", search: { fixture: hit.id } };
-  const graphable = hit.type === "team" || hit.type === "player" || hit.type === "coach" || hit.type === "league" || hit.type === "country";
-  if (graphable && ctx.inExplore && ctx.hasFocusGraph) return { kind: "focusGraph" };
+export function resolveAction(hit: SearchHit, ctx: { hasFlyTo: boolean }): PaletteAction {
   switch (hit.type) {
+    case "fixture":
+      return ctx.hasFlyTo ? { kind: "flyTo" } : { kind: "navigate", to: "/matches", search: { fixture: hit.id } };
     case "team":
-      return { kind: "navigate", to: "/team/$id", params: { id: hit.id } };
+      return { kind: "navigate", to: "/discover/team/$id", params: { id: hit.id } };
     case "player":
-      return { kind: "navigate", to: "/player/$id", params: { id: hit.id } };
+      return { kind: "navigate", to: "/discover/player/$id", params: { id: hit.id } };
     case "league":
       return { kind: "navigate", to: "/league/$id", params: { id: hit.id } };
     case "country":
       return { kind: "navigate", to: "/country/$iso2", params: { iso2: hit.id.toLowerCase() } };
     case "coach":
-      return { kind: "navigate", to: "/explore", search: { focus: hit.id } };
+      return { kind: "navigate", to: "/discover" };
     case "moment":
-      return { kind: "navigate", to: "/explore/moments" };
+      return { kind: "navigate", to: "/discover/moments" };
     case "pitch":
       return { kind: "navigate", to: "/play/pitches/$id", params: { id: hit.id } };
     case "am_team":
       return { kind: "navigate", to: "/play/teams/$id", params: { id: hit.id } };
     default:
-      return { kind: "navigate", to: "/live" };
+      return { kind: "navigate", to: "/matches" };
   }
 }

@@ -1,0 +1,133 @@
+{
+  "common": {
+    "undated": "Dates unknown",
+    "now": "now",
+    "notFoundTitle": "We couldn't find that page",
+    "notFound": "The player or club may have been merged or removed. Search for them again.",
+    "backToSearch": "Search players and clubs",
+    "errorTitle": "This didn't load",
+    "error": "Check your connection and try again.",
+    "retry": "Try again",
+    "backToDiscover": "Back to Discover",
+    "source": "Data: Wikidata (CC0).",
+    "since": "since {{year}}"
+  },
+  "search": {
+    "error": "Search isn't available right now. Try again in a moment.",
+    "searching": "Searching…",
+    "noResults": "No player or club called “{{q}}”. Check the spelling or try a shorter name.",
+    "clear": "Clear search",
+    "recent": "Recent",
+    "clearRecent": "Clear",
+    "kindClub": "Club",
+    "kindPlayer": "Player"
+  },
+  "home": {
+    "docTitle": "Discover",
+    "title": "Look up any player or club",
+    "lead": "See a player's whole career, a club's squad in any season, and how two players are linked through their team-mates.",
+    "searchLabel": "Search players and clubs",
+    "searchPlaceholder": "Try Bader Al-Mutawa, Galatasaray or Salah",
+    "toolsLabel": "Discover tools",
+    "connect": {
+      "title": "How are they connected?",
+      "text": "Pick any two players. We find the shortest chain of team-mates between them.",
+      "tryPair": "See how they connect",
+      "action": "Connect two players"
+    },
+    "profiles": {
+      "title": "Player and club profiles",
+      "text": "Career timelines, squads by season, arrivals and departures.",
+      "action": "Search a name"
+    },
+    "moments": {
+      "title": "Historic Moments",
+      "text": "Watch famous goals and chances again as 2D replays.",
+      "action": "Browse moments"
+    },
+    "featuredTitle": "Start with a country",
+    "featuredLead": "The best-known clubs and players, Kuwait, Turkey and the UK first.",
+    "featuredError": "Popular players and clubs didn't load.",
+    "countriesLabel": "Countries",
+    "clubsIn": "Clubs in {{country}}",
+    "playersFrom": "Players from {{country}}",
+    "starsTitle": "Well-known players today"
+  },
+  "player": {
+    "age": "Age",
+    "height": "Height",
+    "heightValue": "{{cm}} cm",
+    "position": "Position",
+    "currentClub": "Current club",
+    "noClub": "No current club",
+    "connect": "Connect with another player",
+    "career": "Career",
+    "clubs": "Clubs",
+    "apps": "Apps",
+    "goals": "Goals",
+    "noCareer": "No career data for this player yet.",
+    "undated": "Clubs without dates"
+  },
+  "team": {
+    "founded": "Founded",
+    "venue": "Stadium",
+    "capacity": "Capacity",
+    "coach": "Coach",
+    "season": "Season",
+    "olderSeason": "Earlier season",
+    "newerSeason": "Later season",
+    "squad": "Squad",
+    "squadIn": "Squad in {{season}}",
+    "squadCount_one": "{{count}} player",
+    "squadCount_other": "{{count}} players",
+    "noSquad": "No squad data for this season. Try another season.",
+    "moves": "Changes since {{season}}",
+    "arrivals": "Arrivals",
+    "departures": "Departures",
+    "vsPrevious": "Compared with {{season}}",
+    "from": "from",
+    "to": "to",
+    "noMoves": "No changes.",
+    "coaches": "Coach history",
+    "noCoaches": "No coach history yet."
+  },
+  "connect": {
+    "title": "How are they connected?",
+    "lead": "Pick two players or clubs. We find the shortest chain of team-mates who played together at the same club.",
+    "fromLabel": "First player or club",
+    "toLabel": "Second player or club",
+    "pickerPlaceholder": "Search a player or club",
+    "change": "Remove {{name}}",
+    "swap": "Swap the two",
+    "searching": "Finding the shortest chain…",
+    "error": "We couldn't search for a chain. Try again.",
+    "hops_one": "{{count}} link apart",
+    "hops_other": "{{count}} links apart",
+    "and": "and",
+    "together": "Together {{years}}",
+    "share": "Copy link",
+    "shareTitle": "How {{from}} and {{to}} are connected",
+    "copied": "Link copied",
+    "routes": "Chains",
+    "routeMain": "Shortest",
+    "routeAlt": "Chain {{n}}",
+    "chainLabel": "Chain from {{from}} to {{to}}",
+    "how": "Each link is two players at the same club in the same season.",
+    "tryPairs": "Try a famous pair",
+    "none": {
+      "noPath": {
+        "title": "No connection within {{hops}} steps",
+        "text": "These two never shared a club with a common team-mate in our data. Search further, or pick someone else.",
+        "action": "Search up to 8 steps"
+      },
+      "noData": {
+        "title": "Not enough career data",
+        "text": "One of them has no dated clubs in our data, so we can't build a chain yet. Pick another player."
+      },
+      "same": {
+        "title": "That's the same player twice",
+        "text": "Pick two different players or clubs."
+      }
+    }
+  }
+}

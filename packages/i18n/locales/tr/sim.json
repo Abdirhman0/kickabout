@@ -8,7 +8,8 @@
   "filters": {
     "provider": "Sağlayıcı",
     "kind": "An türü",
-    "all": "Tümü"
+    "all": "Tümü",
+    "reset": "Hepsini göster"
   },
   "provider": {
     "skillcorner": "SkillCorner",
@@ -60,5 +61,6 @@
   "emptyCatalog": "Henüz tarihi an yok. Açık veri setlerini içe aktarmak için kataloğu çalıştırın.",
   "tab": {
     "empty": "Bu maç için 2B an yok"
-  }
+  },
+  "replayBadge": "2D tekrar"
 }
