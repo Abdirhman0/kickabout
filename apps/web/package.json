@@ -19,6 +19,7 @@
     "@pw/contracts": "workspace:*",
     "@pw/design-tokens": "workspace:*",
     "@pw/i18n": "workspace:*",
+    "@pw/league": "workspace:*",
     "@pw/ui": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",

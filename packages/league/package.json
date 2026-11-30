@@ -1,0 +1,9 @@
+{
+  "name": "@pw/league",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "generate": "tsx scripts/generate.ts", "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
+  "devDependencies": { "@pw/config": "workspace:*", "@types/node": "^22.18.0", "tsx": "^4.20.0", "vitest": "^3.2.4" }
+}
