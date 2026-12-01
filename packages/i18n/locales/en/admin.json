@@ -55,8 +55,37 @@
       "pitch": "Pitch",
       "team": "Team",
       "user": "Person",
-      "match": "Match"
+      "match": "Match",
+      "clip": "Clip"
     }
+  },
+  "clips": {
+    "title": "Clips",
+    "text": "Players' clips wait here until 3 likes or an approval. Reported clips show up too.",
+    "filter": "Show clips",
+    "filters": {
+      "pending": "Waiting",
+      "reported": "Reported",
+      "hidden": "Hidden"
+    },
+    "empty": {
+      "pending": "No clips waiting for approval.",
+      "reported": "No reported clips.",
+      "hidden": "No hidden clips."
+    },
+    "status": {
+      "pending": "Waiting",
+      "public": "Public",
+      "hidden": "Hidden"
+    },
+    "reports_one": "{{count}} report",
+    "reports_other": "{{count}} reports",
+    "classic": "Classic",
+    "by": "Added by {{name}}",
+    "likes_one": "{{count}} like",
+    "likes_other": "{{count}} likes",
+    "approve": "Approve",
+    "approved": "Clip is public"
   },
   "content": {
     "title": "Content",

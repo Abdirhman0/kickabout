@@ -9,11 +9,13 @@ import { Avatar } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { useMe } from "../../lib/auth.ts";
 import { FeedHeading, highlightMatches, LeagueHighlights, LeagueTopPlayers, monthlyLeaders, TeamOfTheRound } from "../league/DiscoverLeague.tsx";
-import { useLeague } from "../league/data.ts";
+import { teamById, useLeague } from "../league/data.ts";
 import { useArea } from "../play/area.ts";
 import { useGamesNearby, useGroupsNearby } from "../play/games-api.ts";
 import { GameCard, GroupCard } from "../play/ui.tsx";
 import { displayName, useFeatured, usePlayedWith } from "./api.ts";
+import { useClips } from "../social/api.ts";
+import { ClipStrip } from "../social/clips.tsx";
 import { FollowButton } from "./FollowButton.tsx";
 
 /** Looks like a search field; opens /discover/search (its own URL, so Back closes it). */
@@ -42,7 +44,6 @@ function PersonCard({ p }: { p: PlayedWithDTO }) {
         <span className="-mt-1.5 w-full truncate text-sm text-ink-muted">{t("feed.playedWith.games", { count: p.gamesTogether })}</span>
         {p.areaLabel && <span className="-mt-1.5 w-full truncate text-xs text-ink-muted"><bdi>{p.areaLabel}</bdi></span>}
       </Link>
-      {/* follow-people slot: renders nothing until that feature ships */}
       <FollowButton userId={p.userId} displayName={p.displayName} size="sm" />
     </li>
   );
@@ -117,6 +118,41 @@ function NearbySection() {
   );
 }
 
+/** Highlights: real public clips when there are any; otherwise the league's match cards (no video yet). */
+function Highlights() {
+  const { t } = useTranslation("social");
+  const d = useLeague();
+  const q = useClips({ scope: "public" });
+  if (q.isLoading) return null;
+  const items = q.data?.items ?? [];
+  if (!items.length) return <LeagueHighlights />;
+  const label = (c: (typeof items)[number]) => {
+    const m = c.leagueMatchId ? d.matches.find((x) => x.id === c.leagueMatchId) : undefined;
+    if (m) return `${teamById(d, m.homeTeamId).name} – ${teamById(d, m.awayTeamId).name}`;
+    return c.game?.title || c.createdBy?.displayName || "";
+  };
+  return (
+    <section aria-labelledby="feed-clips" data-testid="clip-highlights">
+      <FeedHeading id="feed-clips" title={t("discover.highlights")} lead={t("discover.highlightsLead")} />
+      <ClipStrip clips={items} label={label} />
+    </section>
+  );
+}
+
+/** Classic clips picked by admins (historic moments). */
+function ClassicClips() {
+  const { t } = useTranslation("social");
+  const q = useClips({ scope: "classic" });
+  const items = q.data?.items ?? [];
+  if (!items.length) return null;
+  return (
+    <section aria-labelledby="feed-classic" data-testid="classic-clips">
+      <FeedHeading id="feed-classic" title={t("discover.classics")} lead={t("discover.classicsLead")} />
+      <ClipStrip clips={items} />
+    </section>
+  );
+}
+
 /** The two Discover tools, in their original look: a big green "How are they connected?" card and Historic Moments. */
 function MoreTools() {
   const { t } = useTranslation("discover");
@@ -179,13 +215,14 @@ export function DiscoverHome() {
       </header>
       <MoreTools />
       {!hasLeague && <NearbySection />}
-      <LeagueHighlights />
+      <Highlights />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
         <TeamOfTheRound />
         <LeagueTopPlayers />
       </div>
       <PlayedWithSection enabled={!!me} />
       {hasLeague && <NearbySection />}
+      <ClassicClips />
     </div>
   );
 }

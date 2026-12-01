@@ -63,8 +63,45 @@
       "pitch": "ملعب",
       "team": "فريق",
       "user": "شخص",
-      "match": "مواجهة"
+      "match": "مواجهة",
+      "clip": "مقطع"
     }
+  },
+  "clips": {
+    "title": "المقاطع",
+    "text": "تنتظر مقاطع اللاعبين هنا حتى تحصل على 3 إعجابات أو على الاعتماد. وتظهر هنا أيضًا المقاطع المُبلَّغ عنها.",
+    "filter": "عرض المقاطع",
+    "filters": {
+      "pending": "بانتظار الاعتماد",
+      "reported": "مُبلَّغ عنها",
+      "hidden": "مخفية"
+    },
+    "empty": {
+      "pending": "لا مقاطع بانتظار الاعتماد.",
+      "reported": "لا مقاطع مُبلَّغ عنها.",
+      "hidden": "لا مقاطع مخفية."
+    },
+    "status": {
+      "pending": "بانتظار الاعتماد",
+      "public": "عام",
+      "hidden": "مخفي"
+    },
+    "reports_zero": "لا بلاغات",
+    "reports_one": "بلاغ واحد",
+    "reports_two": "بلاغان",
+    "reports_few": "{{count}} بلاغات",
+    "reports_many": "{{count}} بلاغًا",
+    "reports_other": "{{count}} بلاغ",
+    "classic": "كلاسيكي",
+    "by": "أضافه {{name}}",
+    "likes_zero": "لا إعجابات",
+    "likes_one": "إعجاب واحد",
+    "likes_two": "إعجابان",
+    "likes_few": "{{count}} إعجابات",
+    "likes_many": "{{count}} إعجابًا",
+    "likes_other": "{{count}} إعجاب",
+    "approve": "اعتماد",
+    "approved": "المقطع أصبح عامًا"
   },
   "content": {
     "title": "المحتوى",

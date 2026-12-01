@@ -35,6 +35,9 @@ export const ErrorCode = z.enum([
   "GAME_CLOSED",
   // admin
   "LAST_ADMIN",
+  // social
+  "FOLLOW_NOT_ALLOWED",
+  "BLOCKED",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;
 
@@ -73,6 +76,8 @@ export const httpStatusFor: Partial<Record<ErrorCode, number>> = {
   GAME_FULL: 409,
   GAME_CLOSED: 409,
   LAST_ADMIN: 409,
+  FOLLOW_NOT_ALLOWED: 403,
+  BLOCKED: 403,
   RATE_LIMITED: 429,
   BUDGET_EXHAUSTED: 429,
   UNAVAILABLE: 503,

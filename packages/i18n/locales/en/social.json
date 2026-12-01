@@ -1,0 +1,150 @@
+{
+  "follow": {
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow",
+    "followName": "Follow {{name}}",
+    "unfollowName": "Unfollow {{name}}",
+    "followsYou": "Follows you",
+    "signInTitle": "Sign in to follow",
+    "signInText": "Follow {{name}} to see their games, ratings and clips in your Locker.",
+    "privacyNote": "Only people who have played with this player can follow them.",
+    "errors": {
+      "FOLLOW_NOT_ALLOWED": "{{name}} only accepts followers they have played with.",
+      "BLOCKED": "You can't follow {{name}}.",
+      "UNAUTHENTICATED": "Sign in to follow people.",
+      "generic": "Couldn't update. Try again."
+    }
+  },
+  "counts": {
+    "followers_one": "follower",
+    "followers_other": "followers",
+    "following_one": "following",
+    "following_other": "following",
+    "listLabel": "Followers or following",
+    "followersTab": "Followers",
+    "followingTab": "Following"
+  },
+  "lists": {
+    "noFollowers": "No followers yet.",
+    "noFollowing": "Not following anyone yet.",
+    "removeName": "Remove {{name}} from your followers",
+    "removed": "{{name}} no longer follows you"
+  },
+  "menu": {
+    "more": "More options"
+  },
+  "block": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blocked": "{{name}} is blocked",
+    "unblocked": "{{name}} is unblocked",
+    "confirmTitle": "Block {{name}}?",
+    "confirmText": "They'll be removed from your followers and can't follow you again. You'll stop following them too. They aren't told.",
+    "listTitle": "Blocked people",
+    "none": "You haven't blocked anyone."
+  },
+  "privacy": {
+    "title": "Who can follow you",
+    "text": "Everyone, or only people you've played with",
+    "label": "Who can follow you",
+    "everyone": "Everyone",
+    "playedWith": "People I played with",
+    "everyoneHint": "Anyone signed in can follow you and see your games and clips in their feed.",
+    "playedWithHint": "Only people who were in a finished game with you can follow you. Current followers stay.",
+    "saved": "Saved"
+  },
+  "locker": {
+    "title": "Your people"
+  },
+  "feed": {
+    "title": "Feed",
+    "more": "Show more",
+    "and": " and ",
+    "andOthers_one": "{{name}} and {{count}} other",
+    "andOthers_other": "{{name}} and {{count}} others",
+    "played": "{{names}} played {{game}}",
+    "rated": "{{name}} got a match rating in {{game}}",
+    "ratingLabel": "Rating {{value}}",
+    "clip": "New clip from {{name}}",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "Follow players you meet on the pitch to see their games, ratings and clips here.",
+    "findPeople": "Find people in Discover"
+  },
+  "teammates": {
+    "title": "Follow your teammates?",
+    "lead": "See their next games, ratings and clips in your Locker.",
+    "notNow": "Not now"
+  },
+  "clips": {
+    "title": "Clips",
+    "empty": "No clips yet. Got a video of a great goal? Add the link.",
+    "openOn": "Watch on {{provider}}",
+    "openLink": "Open video",
+    "play": "Play {{title}}",
+    "menu": "Clip options",
+    "approve": "Approve",
+    "unhide": "Show again",
+    "approved": "Clip is public",
+    "hide": "Hide",
+    "hidden": "Clip hidden",
+    "markClassic": "Mark as classic",
+    "unmarkClassic": "Remove from classics",
+    "classicOn": "Added to historic moments",
+    "classicOff": "Removed from historic moments",
+    "delete": "Delete clip",
+    "deleteTitle": "Delete this clip?",
+    "deleteText": "The link is removed with its likes. The video itself stays where it is hosted.",
+    "deleted": "Clip deleted",
+    "like_one": "Like ({{count}} like)",
+    "like_other": "Like ({{count}} likes)",
+    "unlike_one": "Remove like ({{count}} like)",
+    "unlike_other": "Remove like ({{count}} likes)",
+    "likeSignIn": "Sign in to like clips",
+    "withNames": "With {{names}}",
+    "pendingBadge_one": "Waiting for approval or {{count}} like",
+    "pendingBadge_other": "Waiting for approval or {{count}} likes",
+    "hiddenBadge": "Hidden",
+    "classicBadge": "Classic",
+    "report": {
+      "action": "Report",
+      "title": "Report this clip",
+      "text": "Tell us what's wrong. An admin will take a look.",
+      "reason": "Reason",
+      "send": "Send report",
+      "sent": "Thanks, we'll take a look"
+    },
+    "errors": {
+      "FORBIDDEN": "You can't do that with this clip.",
+      "INVALID_STATE": "Clips can be added once the game has finished.",
+      "VALIDATION": "Check the link and the title.",
+      "NOT_FOUND": "This clip is gone.",
+      "generic": "Something went wrong. Try again."
+    },
+    "add": {
+      "open": "Add clip",
+      "title": "Add a clip",
+      "leadPublic": "Paste a link to a video. It's public straight away.",
+      "leadPending_one": "Paste a link to a video. Players of this game see it now; it goes public after {{count}} like or a coach's approval.",
+      "leadPending_other": "Paste a link to a video. Players of this game see it now; it goes public after {{count}} likes or a coach's approval.",
+      "submit": "Add clip",
+      "url": "Video link",
+      "urlHint": "YouTube, TikTok, Instagram or any other link",
+      "badUrl": "Enter a link that starts with https://",
+      "embeds": "{{provider}} link: it will play right here",
+      "linkOnly": "This link opens in a new tab",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Volley from the edge of the box",
+      "tag": "Who's in it?",
+      "addedPublic": "Clip added",
+      "addedPending_one": "Clip added. It goes public after {{count}} like or approval.",
+      "addedPending_other": "Clip added. It goes public after {{count}} likes or approval."
+    }
+  },
+  "discover": {
+    "highlights": "Highlights",
+    "highlightsLead": "Clips from games and the league",
+    "classics": "Historic moments",
+    "classicsLead": "Classic clips picked by the team"
+  }
+}

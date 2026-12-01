@@ -11,6 +11,8 @@ import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { GameRatings } from "./GameRatings.tsx";
+import { ClipsSection } from "../social/clips.tsx";
+import { FollowTeammatesPrompt } from "../social/components.tsx";
 import { gameApi, useAction, useGame, useJoinLeave, usePeopleSearch, usePlayLive } from "./games-api.ts";
 import { costText, DateStub, longDay, Perforation, PositionTag, ShareBlock, TypeBadge, vtName } from "./ui.tsx";
 import { zonedWallToUtc } from "@pw/contracts";
@@ -69,6 +71,8 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
   const inPlayers = g.players.filter((p) => p.status === "in");
   const wait = g.players.filter((p) => p.status === "waitlist");
   const hasSides = inPlayers.some((p) => p.side);
+  // over: marked done, or past its end and not cancelled (clips and "follow your teammates" open then)
+  const finished = g.status === "done" || (g.status !== "cancelled" && Date.parse(g.startsAt) + g.durationMin * 60e3 <= Date.now());
   return (
     <div className="mx-auto w-full max-w-[1040px] px-4 pb-24 pt-5 desk:px-6 desk:pt-8" data-testid="game-page" data-game-id={g.id}>
       <Link to="/play" className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink">
@@ -151,6 +155,12 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
           </Card>
 
           <GameRatings gameId={g.id} />
+          {finished && !loadingDetail && (
+            <>
+              <FollowTeammatesPrompt players={inPlayers} />
+              <ClipsSection gameId={g.id} taggable={inPlayers.map((p) => ({ userId: p.userId, displayName: p.displayName, avatarSeed: p.avatarSeed }))} />
+            </>
+          )}
           <ExtrasZone surface="gamePage" gameId={g.id} />
 
           <section aria-labelledby="players-h">

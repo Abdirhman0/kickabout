@@ -3,12 +3,12 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { and, asc, count, desc, eq, gte, ilike, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import {
-  AdminGroupsQuery, AdminReportsQuery, AdminUsersQuery, CoachGroupBody, ContentParams, DeleteDemoBody, HideContentBody, PatchAppSettingsBody,
+  AdminClipsQuery, AdminGroupsQuery, AdminReportsQuery, AdminUsersQuery, CoachGroupBody, ContentParams, DeleteDemoBody, HideContentBody, PatchAppSettingsBody,
   SetUserRoleBody, err, type AdminGroupRef, type AdminReportDTO, type AdminUserDTO, type AdminUsersPage, type AdminUserGroupDTO, type AppSettingsDTO,
-  type ContentType, type DemoCountsDTO,
+  type AdminClipDTO, type ContentType, type DemoCountsDTO,
 } from "@pw/contracts";
 import {
-  amTeams, games, groupJoinRequests, groupMembers, groups, pitches, places, reports, users, type DbOrTx,
+  amTeams, clips, games, groupJoinRequests, groupMembers, groups, pitches, places, reports, users, type DbOrTx,
 } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
@@ -17,6 +17,7 @@ import { requireRole } from "../../lib/session.ts";
 import { hideDemo, setHideDemo } from "../../lib/settings.ts";
 import { retryTx } from "../../lib/tx.ts";
 import { assignCoach, groupMemberIds, groupRoleOf, liveGroup, userRefs } from "../groups/service.ts";
+import { ClipAccess, toClipDTOs } from "../social/service.ts";
 import { z } from "zod";
 
 const admin = (req: FastifyRequest) => requireRole(req, "admin");
@@ -44,6 +45,7 @@ export async function demoCounts(db: DbOrTx, me: string): Promise<DemoCountsDTO>
  * kept: their references are nulled by the schema (set null) or, for memberships, cascade away.
  */
 export async function deleteDemoContent(tx: DbOrTx, me: string): Promise<void> {
+  await tx.delete(clips).where(eq(clips.isDemo, true));
   await tx.delete(games).where(eq(games.isDemo, true));
   await tx.delete(groups).where(eq(groups.isDemo, true));
   await tx.delete(places).where(eq(places.isDemo, true));
@@ -72,7 +74,13 @@ export async function deleteDemoContent(tx: DbOrTx, me: string): Promise<void> {
 const contentPath = (type: string, id: string): string | null =>
   ({ game: `/play/games/${id}`, group: `/play/groups/${id}`, pitch: `/play/pitches/${id}`, team: `/play/teams/${id}`, user: `/play/players/${id}`, match: `/play/matches/${id}` })[type] ?? null;
 
-async function contentInfo(db: DbOrTx, type: ContentType, id: string): Promise<{ label: string; hidden: boolean } | null> {
+async function contentInfo(db: DbOrTx, type: ContentType, id: string): Promise<{ label: string; hidden: boolean; path?: string | null } | null> {
+  if (type === "clip") {
+    const [c] = await db.select({ title: clips.title, status: clips.status, gameId: clips.gameId, leagueMatchId: clips.leagueMatchId }).from(clips).where(eq(clips.id, id));
+    if (!c) return null;
+    const path = c.gameId ? `/play/games/${c.gameId}` : c.leagueMatchId ? `/play/league/matches/${c.leagueMatchId}` : null;
+    return { label: c.title, hidden: c.status === "hidden", path };
+  }
   if (type === "game") {
     const [g] = await db.select({ title: games.title, place: games.placeName, hidden: games.hidden }).from(games).where(eq(games.id, id));
     return g ? { label: g.title || g.place, hidden: g.hidden } : null;
@@ -202,7 +210,7 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
           label: info?.label ?? null,
           exists: ct.success ? !!info : true,
           hidden: info?.hidden ?? null,
-          path: ct.success && !info ? null : ct.success && ct.data === "place" ? null : contentPath(r.targetType, r.targetId),
+          path: info?.path !== undefined ? info.path : ct.success && !info ? null : ct.success && ct.data === "place" ? null : contentPath(r.targetType, r.targetId),
         },
       });
     }
@@ -213,6 +221,11 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
     admin(req);
     const p = params(req, ContentParams);
     const { hidden } = body(req, HideContentBody);
+    if (p.type === "clip") {
+      const done = await db.update(clips).set({ status: hidden ? "hidden" : "public" }).where(eq(clips.id, p.id)).returning({ id: clips.id });
+      if (!done.length) throw err("NOT_FOUND", "Not found");
+      return { id: p.id, type: p.type, hidden };
+    }
     const table = p.type === "game" ? games : p.type === "group" ? groups : places;
     const done = await db.update(table).set({ hidden }).where(eq(table.id, p.id)).returning({ id: table.id });
     if (!done.length) throw err("NOT_FOUND", "Not found");
@@ -238,12 +251,41 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
           .set({ status: "cancelled", updatedAt: new Date() })
           .where(and(eq(games.groupId, g.id), inArray(games.status, ["scheduled", "full"]), gte(games.startsAt, new Date())));
         await emitPlay(tx, { kind: "group.deleted", userIds: members, groupIds: [g.id] });
+      } else if (p.type === "clip") {
+        const done = await tx.delete(clips).where(eq(clips.id, p.id)).returning({ id: clips.id });
+        if (!done.length) throw err("NOT_FOUND", "Clip not found");
       } else {
         const done = await tx.delete(places).where(eq(places.id, p.id)).returning({ id: places.id });
         if (!done.length) throw err("NOT_FOUND", "Place not found");
       }
     });
     return { deleted: true, type: p.type, id: p.id };
+  });
+
+  // ── clips queue ───────────────────────────────────────────────────────────
+  /** pending: waiting for approval · reported: has reports and is not hidden · hidden · all */
+  app.get("/admin/clips", async (req): Promise<AdminClipDTO[]> => {
+    const me = admin(req);
+    const q = query(req, AdminClipsQuery);
+    const reported = sql`exists(select 1 from reports r where r.target_type = 'clip' and r.target_id = ${clips.id}::text)`;
+    const where =
+      q.filter === "pending" ? eq(clips.status, "pending")
+      : q.filter === "hidden" ? eq(clips.status, "hidden")
+      : q.filter === "reported" ? and(reported, ne(clips.status, "hidden"))
+      : undefined;
+    const rows = await db.select().from(clips).where(where).orderBy(desc(clips.createdAt)).limit(q.limit);
+    const dtos = await toClipDTOs(db, rows, new ClipAccess(db, { id: me.id, role: me.role }));
+    const reps = rows.length
+      ? await db
+          .select({ id: reports.targetId, reason: reports.reason, at: reports.createdAt })
+          .from(reports)
+          .where(and(eq(reports.targetType, "clip"), inArray(reports.targetId, rows.map((r) => r.id))))
+          .orderBy(desc(reports.createdAt))
+      : [];
+    return dtos.map((d) => {
+      const mine = reps.filter((r) => r.id === d.id);
+      return { ...d, reports: mine.length, lastReportReason: mine[0]?.reason ?? null };
+    });
   });
 
   // ── settings & demo content ───────────────────────────────────────────────

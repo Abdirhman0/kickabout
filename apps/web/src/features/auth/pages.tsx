@@ -33,6 +33,7 @@ import { FollowingPanel } from "../following/pages.tsx";
 import { ViewPrefsForm } from "../matches/PrefsForm.tsx";
 import { usePlayerCard } from "../play/games-api.ts";
 import { PlayerCard } from "../play/PlayerCard.tsx";
+import { FeedSection, FollowCounts, FollowPrivacySettings } from "../social/components.tsx";
 
 function errorText(t: (k: string) => string, e: unknown): string | null {
   if (!e) return null;
@@ -341,6 +342,19 @@ export function YouPage() {
 
         <YourCardPreview userId={me.id} />
 
+        <section aria-labelledby="you-people" data-testid="you-people">
+          <SectionTitle>
+            <span id="you-people">{t("social:locker.title")}</span>
+          </SectionTitle>
+          <Card className="flex flex-col gap-4 p-4">
+            <FollowCounts userId={me.id} displayName={me.displayName} />
+            <div>
+              <h3 className="mb-2 text-base font-semibold text-ink">{t("social:feed.title")}</h3>
+              <FeedSection />
+            </div>
+          </Card>
+        </section>
+
         <section>
           <SectionTitle>{t("you.followingTitle")}</SectionTitle>
           <Card className="p-4">
@@ -359,6 +373,10 @@ export function YouPage() {
           <Toggle checked={me.prefs.playUpdates} onChange={(v) => update.mutate({ prefs: { playUpdates: v } })} label={t("settings.playUpdates")} />
           <Toggle checked={me.prefs.replayNotifications} onChange={(v) => update.mutate({ prefs: { replayNotifications: v } })} label={t("settings.replayNotifications")} />
           <Toggle checked={me.prefs.globe} onChange={(v) => update.mutate({ prefs: { globe: v } })} label={t("settings.globe")} />
+        </SettingsGroup>
+
+        <SettingsGroup title={t("social:privacy.title")} text={t("social:privacy.text")}>
+          <FollowPrivacySettings />
         </SettingsGroup>
 
         <SettingsGroup title={t("settings.data")} text={t("settings.dataText")}>

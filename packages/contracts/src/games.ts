@@ -3,6 +3,7 @@ import { z } from "zod";
 import { LatLng } from "./auth.ts";
 import { PositionHint, type FieldRef, type PitchRef } from "./play.ts";
 import { PlayVisibility, type GroupRef, type UserRef } from "./groups.ts";
+import type { PersonSocialDTO } from "./social.ts";
 
 const uuid = z.string().uuid();
 const isoDateTime = z.string().datetime({ offset: true });
@@ -357,6 +358,8 @@ export type PlayerCardDTO = {
   alreadyRated: boolean;
   eligibleGameId: string | null;
   recentGames: { id: string; title: string; startsAt: string; placeName: string }[];
+  /** followers / following counts and the viewer's relationship with this person */
+  social: PersonSocialDTO;
 };
 
 export function toCardPosition(positions: PositionHint[]): CardPosition {

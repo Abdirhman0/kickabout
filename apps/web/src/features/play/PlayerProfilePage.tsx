@@ -9,6 +9,8 @@ import { intlLocale } from "../../lib/i18n.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { useErrorText, usePlayerCard, useRatePlayer } from "./games-api.ts";
 import { PlayerCard } from "./PlayerCard.tsx";
+import { FollowButton } from "../discover/FollowButton.tsx";
+import { FollowCounts, PersonMenu } from "../social/components.tsx";
 
 const STAT_KEYS: (keyof PlayerCardStats)[] = ["pac", "sho", "pas", "dri", "def", "phy"];
 
@@ -114,6 +116,19 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
               ? t("v2.card.basedOnRatings", { count: data.ratingsCount })
               : t("v2.card.noRatingsYet")}
           </p>
+
+          <div className="flex w-full max-w-[270px] flex-col items-center gap-2" data-testid="profile-social">
+            <FollowCounts userId={data.userId} displayName={data.displayName} social={data.social} className="flex justify-center" />
+            {!isSelf && (
+              <div className="flex w-full items-center gap-2">
+                <FollowButton userId={data.userId} displayName={data.displayName} size="md" block className="flex-1" />
+                {me && data.social && <PersonMenu userId={data.userId} displayName={data.displayName} social={data.social} />}
+              </div>
+            )}
+            {me && !isSelf && data.social?.followBlockedReason === "privacy" && !data.social.isFollowing && (
+              <p className="text-center text-xs text-ink-muted">{t("social:follow.privacyNote")}</p>
+            )}
+          </div>
 
           <div className="flex w-full max-w-[270px] flex-col items-center gap-2">
             {!me ? (

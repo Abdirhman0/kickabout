@@ -15,6 +15,7 @@ import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { pointSql } from "../play/common.ts";
 import { avatarSeed } from "../groups/service.ts";
 import { playerMatchRating, ratingWindow } from "./match-ratings.ts";
+import { personSocial } from "../social/service.ts";
 
 const UserIdParam = z.object({ userId: z.string().uuid() });
 
@@ -228,6 +229,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
         startsAt: g.startsAt.toISOString(),
         placeName: g.placeName ?? "",
       })),
+      social: await personSocial(db, targetId, viewerId),
     };
   }
 

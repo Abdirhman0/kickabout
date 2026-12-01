@@ -24,7 +24,9 @@ export const simClipStatus = pgEnum("sim_clip_status", ["queued", "processing", 
 
 export const userLocale = pgEnum("user_locale", ["en", "tr", "ar"]);
 export const userRole = pgEnum("user_role", ["player", "coach", "owner", "admin"]);
-export const followEntityType = pgEnum("follow_entity_type", ["team", "league", "player", "fixture"]);
+/** "Who can follow me": anyone, or only people who shared a finished game with me. */
+export const followPrivacy = pgEnum("follow_privacy", ["everyone", "played_with"]);
+export const followEntityType =pgEnum("follow_entity_type", ["team", "league", "player", "fixture"]);
 
 export const matchFormat = pgEnum("match_format", ["F5", "F6", "F7", "F8", "F11"]);
 export const memberRole = pgEnum("member_role", ["leader", "member"]);
