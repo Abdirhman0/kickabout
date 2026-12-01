@@ -177,6 +177,7 @@ export async function loadGameSummaries(db: DbOrTx, ids: string[], viewerId: str
       localTime: localTimeOf(g.startsAt.getTime(), g.timezone),
       place: {
         kind: g.pitchFieldId || f ? "pitch" : "custom",
+        placeId: g.placeId ?? null,
         name: g.placeName,
         location: { lat: g.geom.lat, lng: g.geom.lng },
         pitch: f ? stripPitch(f.pitch) : null,

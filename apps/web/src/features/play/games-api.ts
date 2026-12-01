@@ -226,6 +226,7 @@ export const groupApi = {
   answer: (id: string, requestId: string, action: "accept" | "decline") => post<GroupDetail>(`/groups/${id}/join-requests/${requestId}`, { action }),
   add: (id: string, userId: string) => post<GroupDetail>(`/groups/${id}/members`, { userId }),
   removeMember: (id: string, userId: string) => del<GroupDetail>(`/groups/${id}/members/${userId}`),
+  coach: (id: string, userId: string) => post<GroupDetail>(`/groups/${id}/coaches`, { userId }),
   role: (id: string, userId: string, role: "co_organizer" | "player") => patch<GroupDetail>(`/groups/${id}/members/${userId}`, { role }),
   transfer: (id: string, userId: string) => post<GroupDetail>(`/groups/${id}/transfer-ownership`, { userId }),
   leave: (id: string) => post<{ left: boolean; groupDeleted: boolean }>(`/groups/${id}/leave`, {}),

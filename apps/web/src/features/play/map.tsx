@@ -123,8 +123,8 @@ export type MapPin = {
   id: string;
   lat: number;
   lng: number;
-  /** game = pickup game, group/team = crest, pitch = listed pitch, home = your area, demand = heat dot, drop = picked spot */
-  kind: "game" | "group" | "team" | "pitch" | "home" | "demand" | "drop";
+  /** game = pickup game, group/team = crest, pitch = listed pitch, place = user-added place, home = your area, demand = heat dot, drop = picked spot */
+  kind: "game" | "group" | "team" | "pitch" | "place" | "home" | "demand" | "drop";
   crestSeed?: number;
   code?: string;
   /** Short text on a game pin (free spots). */
@@ -146,7 +146,7 @@ type Props = {
   theme?: MapTheme;
 };
 
-const CLUSTERED = new Set<MapPin["kind"]>(["game", "group", "team", "pitch"]);
+const CLUSTERED = new Set<MapPin["kind"]>(["game", "group", "team", "pitch", "place"]);
 const imgId = (p: MapPin) => (p.kind === "team" || p.kind === "group" ? `crest-${p.crestSeed ?? hash32(p.id)}-${p.code ?? ""}` : "");
 const toGeo = (pins: MapPin[], selectedId?: string | null): FeatureCollection => ({
   type: "FeatureCollection",
@@ -201,6 +201,9 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
         m.addLayer({ id: "cluster", type: "circle", source: "pins", filter: ["has", "point_count"], paint: { "circle-color": c.surface, "circle-stroke-color": c.ink, "circle-stroke-width": 1.5, "circle-radius": ["step", ["get", "point_count"], 15, 5, 19, 10, 23] } });
         m.addLayer({ id: "cluster-count", type: "symbol", source: "pins", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": c.ink } });
         m.addLayer({ id: "pitch", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "pitch"]], paint: { "circle-color": ["case", ["==", ["get", "muted"], 1], c["ink-muted"], c.brand], "circle-radius": sel(9, 6.5), "circle-stroke-color": c.surface, "circle-stroke-width": 2 } });
+        // user-added places: an info-blue disc with an ink ring, set apart from listed (green) pitches
+        m.addLayer({ id: "place", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "place"]], paint: { "circle-color": c.info, "circle-radius": sel(9, 7), "circle-stroke-color": c.surface, "circle-stroke-width": 2.5 } });
+        m.addLayer({ id: "place-ring", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "place"]], paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": sel(12, 10), "circle-stroke-color": c.info, "circle-stroke-width": 1.5 } });
         m.addLayer({ id: "crest", type: "symbol", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "group"]], layout: { "icon-image": ["get", "img"], "icon-size": sel(0.74, 0.54), "icon-allow-overlap": true, "icon-anchor": "bottom" } });
         m.addLayer({ id: "game", type: "circle", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "game"]], paint: { "circle-color": ["case", ["==", ["get", "muted"], 1], c["ink-muted"], c.action], "circle-radius": sel(15, 12), "circle-stroke-color": c.surface, "circle-stroke-width": 2.5 } });
         m.addLayer({ id: "game-label", type: "symbol", source: "pins", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "game"]], layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true }, paint: { "text-color": c["action-ink"] } });
@@ -211,7 +214,7 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
           const img = crestImage(Number(mm[1]), mm[2] ?? "");
           if (img) m.addImage(e.id, img, { pixelRatio: 2 });
         });
-        for (const layer of ["crest", "pitch", "game"]) {
+        for (const layer of ["crest", "pitch", "place", "game"]) {
           m.on("click", layer, (e) => {
             const id = e.features?.[0]?.properties?.id as string | undefined;
             if (id) handlers.current.onPinClick?.(id);
@@ -227,7 +230,7 @@ export function PlayMap({ center, zoom = 12, pins, selectedId, onPinClick, onMap
           m.easeTo({ center: (f.geometry as unknown as { coordinates: [number, number] }).coordinates, zoom: z, duration: 220 });
         });
         m.on("click", (e) => {
-          const hits = m.queryRenderedFeatures(e.point, { layers: ["crest", "pitch", "game", "cluster"] });
+          const hits = m.queryRenderedFeatures(e.point, { layers: ["crest", "pitch", "place", "game", "cluster"] });
           if (!hits.length) handlers.current.onMapClick?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
         });
         setReady(true);

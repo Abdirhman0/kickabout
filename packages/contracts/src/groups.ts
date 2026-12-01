@@ -66,7 +66,7 @@ export type GroupSummary = GroupRef & {
   myRole: GroupRole | null;
   nextGameAt: string | null;
 };
-export type GroupMemberDTO = UserRef & { role: GroupRole; joinedAt: string; positions: PositionHint[] };
+export type GroupMemberDTO = UserRef & { role: GroupRole; joinedAt: string; positions: PositionHint[]; /** account role is coach */ isCoach: boolean };
 export type GroupJoinRequestDTO = UserRef & { id: string; message: string; createdAt: string };
 export type GroupDetail = GroupSummary & {
   description: string;

@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, m } from "motion/react";
-import { CalendarPlus, CaretDown, MapTrifold, Plus, Ranking, SoccerBall, Storefront, Sword, Trophy, UsersThree } from "@phosphor-icons/react";
+import { CalendarPlus, CaretDown, MapPinPlus, MapTrifold, Plus, Ranking, SoccerBall, Storefront, Sword, Trophy, UsersThree } from "@phosphor-icons/react";
 import type { GameFormat, GameLevel } from "@pw/contracts";
 import { Button, buttonClass, Card, Chip, cx, Dialog, EmptyState, ErrorState, Field, Input, Select, SegmentedControl, useIsMobile } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
@@ -11,6 +11,7 @@ import { useArea, useQuickAreas } from "./area.ts";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { groupApi, useAction, useGamesNearby, useGroupsNearby, useMyGames, usePlayLive, type GameFilters } from "./games-api.ts";
 import { PlayMap, type MapPin } from "./LazyMap.tsx";
+import { AddPlaceDialog, PlaceSheet, usePlaces } from "./places.tsx";
 import { GameCard, GameCardSkeleton, GroupCard, GroupCardSkeleton, Section, Stagger } from "./ui.tsx";
 
 const FORMATS: GameFormat[] = ["F5", "F6", "F7", "F8", "F11"];
@@ -99,6 +100,10 @@ export function PlayHomePage() {
   const groups = useGroupsNearby(on, filters.radiusKm);
   const mine = useMyGames(loggedIn);
   const pitches = usePitches(on, Math.min(filters.radiusKm, 15));
+  const places = usePlaces(on, Math.max(filters.radiusKm, 25));
+  const [placeId, setPlaceId] = useState<string | null>(null);
+  const [addPlace, setAddPlace] = useState(false);
+  const openPlace = (places.data ?? []).find((p) => p.id === placeId) ?? null;
 
   const next = useMemo(() => (mine.data ?? []).filter((g) => g.myStatus === "in" && g.status !== "cancelled" && Date.parse(g.endsAt) > Date.now()).sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0], [mine.data]);
   const nearbyGames = (games.data ?? []).filter((g) => g.id !== next?.id);
@@ -108,15 +113,17 @@ export function PlayHomePage() {
     for (const g of games.data ?? []) out.push({ id: `g:${g.id}`, kind: "game", lat: g.place.location.lat, lng: g.place.location.lng, label: g.counts.freeSpots > 0 ? String(g.counts.freeSpots) : "", muted: g.counts.freeSpots <= 0 });
     for (const g of groups.data ?? []) out.push({ id: `c:${g.id}`, kind: "group", lat: g.areaPoint.lat, lng: g.areaPoint.lng, crestSeed: g.crestSeed, code: g.shortCode });
     for (const p of pitches.data ?? []) out.push({ id: `p:${p.id}`, kind: "pitch", lat: p.location.lat, lng: p.location.lng });
+    for (const p of places.data ?? []) out.push({ id: `l:${p.id}`, kind: "place", lat: p.location.lat, lng: p.location.lng });
     if (area) out.push({ id: "home", kind: "home", lat: area.lat, lng: area.lng });
     return out;
-  }, [games.data, groups.data, pitches.data, area]);
+  }, [games.data, groups.data, pitches.data, places.data, area]);
 
   const onPin = (id: string) => {
     const [k, v] = [id.slice(0, 1), id.slice(2)];
     if (k === "g") void navigate({ to: "/play/games/$id", params: { id: v } });
     else if (k === "c") void navigate({ to: "/play/groups/$id", params: { id: v } });
     else if (k === "p") void navigate({ to: "/play/pitches/$id", params: { id: v } });
+    else if (k === "l") setPlaceId(v);
   };
 
   const map = area ? (
@@ -197,11 +204,21 @@ export function PlayHomePage() {
                   </m.div>
                 )}
               </AnimatePresence>
+              {loggedIn && mapOpen && (
+                <Button variant="ghost" size="sm" className="mt-2" iconStart={<MapPinPlus size={18} />} onClick={() => setAddPlace(true)} data-testid="add-place">
+                  {t("v2.places.add")}
+                </Button>
+              )}
             </div>
           ) : (
             <div className="relative mb-5 h-[340px] overflow-hidden rounded-lg border border-line bg-surface-2">
               {map}
               <MapLegend />
+              {loggedIn && (
+                <Button variant="secondary" size="sm" className="absolute end-3 top-3 z-10 me-10" iconStart={<MapPinPlus size={18} />} onClick={() => setAddPlace(true)} data-testid="add-place">
+                  {t("v2.places.add")}
+                </Button>
+              )}
             </div>
           )}
 
@@ -355,6 +372,8 @@ export function PlayHomePage() {
         </>
       )}
       <NewGroupDialog open={newGroup} onOpenChange={setNewGroup} />
+      {area && <AddPlaceDialog open={addPlace} onOpenChange={setAddPlace} center={area} />}
+      <PlaceSheet place={openPlace} onOpenChange={(o) => !o && setPlaceId(null)} />
     </div>
   );
 }
@@ -388,6 +407,10 @@ function MapLegend() {
       <span className="inline-flex items-center gap-1.5">
         <span className="size-2.5 rounded-full bg-brand" />
         {t("v2.legend.pitch")}
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="size-3 rounded-full border-2 border-surface bg-info ring-1 ring-info" />
+        {t("v2.legend.place")}
       </span>
     </div>
   );

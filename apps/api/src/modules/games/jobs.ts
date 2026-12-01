@@ -53,7 +53,7 @@ export async function createNextOccurrences(deps: Deps, now = new Date()): Promi
         .insert(games)
         .values({
           id: nextId, groupId: g.groupId, opponentGroupId: g.opponentGroupId, organizerUserId: g.organizerUserId, title: g.title, startsAt,
-          durationMin: g.durationMin, timezone: g.timezone, pitchFieldId: g.pitchFieldId, reservationId: null, geom: g.geom, placeName: g.placeName,
+          durationMin: g.durationMin, timezone: g.timezone, placeId: g.placeId, pitchFieldId: g.pitchFieldId, reservationId: null, geom: g.geom, placeName: g.placeName,
           format: g.format, maxPlayers: g.maxPlayers, minPlayers: g.minPlayers, costPerPlayerMinor: g.costPerPlayerMinor, currency: g.currency,
           level: g.level, type: g.type, visibility: g.visibility, status: "scheduled", recurrence: "weekly", recurrenceUntil: g.recurrenceUntil,
           seriesId: g.seriesId ?? g.id, nextCreated: false, note: g.note, isDemo: g.isDemo,

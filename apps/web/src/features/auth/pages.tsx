@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { CaretDown, Eye, EyeSlash, Heart, IdentificationCard, MapPinArea, PencilSimple, SignIn, UsersThree } from "@phosphor-icons/react";
+import { CaretDown, Eye, EyeSlash, Heart, IdentificationCard, MapPinArea, PencilSimple, ShieldCheck, SignIn, UsersThree } from "@phosphor-icons/react";
 import { LOCALES } from "@pw/i18n";
 import {
   Avatar,
@@ -325,13 +325,14 @@ export function YouPage() {
           </details>
         </Card>
 
-        <nav aria-label={t("you.title")} className="grid grid-cols-3 gap-2">
+        <nav aria-label={t("you.title")} className={me.role === "admin" ? "grid grid-cols-2 gap-2 sm:grid-cols-4" : "grid grid-cols-3 gap-2"}>
           {[
-            { to: "/play/players/$id" as const, params: { id: me.id }, icon: <IdentificationCard size={24} weight="duotone" />, label: t("you.tileCard") },
-            { to: "/play" as const, icon: <UsersThree size={24} weight="duotone" />, label: t("you.tileGroups") },
-            { to: "/matches" as const, search: { view: "mine" }, icon: <Heart size={24} weight="duotone" />, label: t("you.tileFollowing") },
+            { to: "/play/players/$id" as const, params: { id: me.id }, icon: <IdentificationCard size={24} />, label: t("you.tileCard") },
+            { to: "/play" as const, icon: <UsersThree size={24} />, label: t("you.tileGroups") },
+            { to: "/matches" as const, search: { view: "mine" }, icon: <Heart size={24} />, label: t("you.tileFollowing") },
+            ...(me.role === "admin" ? [{ to: "/you/admin" as const, icon: <ShieldCheck size={24} />, label: t("admin:tile"), testId: "you-admin" }] : []),
           ].map((x) => (
-            <Link key={x.label} to={x.to} params={x.params as never} search={x.search as never} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface p-3 text-center text-sm font-semibold text-ink hover:bg-surface-2">
+            <Link key={x.label} data-testid={"testId" in x ? x.testId : undefined} to={x.to} params={("params" in x ? x.params : undefined) as never} search={("search" in x ? x.search : undefined) as never} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface p-3 text-center text-sm font-semibold text-ink hover:bg-surface-2">
               <span aria-hidden className="text-brand">{x.icon}</span>
               {x.label}
             </Link>

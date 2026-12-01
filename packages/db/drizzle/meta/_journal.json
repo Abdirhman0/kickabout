@@ -57,6 +57,13 @@
       "when": 1796055697512,
       "tag": "0007_match_ratings",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796139506514,
+      "tag": "0008_admin_places",
+      "breakpoints": true
     }
   ]
 }

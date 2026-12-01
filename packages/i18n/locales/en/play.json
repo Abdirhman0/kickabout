@@ -490,7 +490,8 @@
     "role": {
       "organizer": "Organizer",
       "co_organizer": "Co-organizer",
-      "player": "Player"
+      "player": "Player",
+      "coach": "Coach"
     },
     "visibility": {
       "public": "Public",
@@ -508,7 +509,8 @@
     "legend": {
       "game": "Game",
       "group": "Group",
-      "pitch": "Pitch"
+      "pitch": "Pitch",
+      "place": "Place"
     },
     "home": {
       "title": "Play",
@@ -992,6 +994,44 @@
       "rate": "Rate",
       "update": "Update",
       "saved": "Rating saved"
+    },
+    "coach": {
+      "title": "Add a coach",
+      "text": "A coach helps run this group: games, members and requests."
+    },
+    "places": {
+      "add": "Add a place",
+      "addTitle": "Add a place",
+      "addText": "A beach, a park, a court: any spot people can meet to play. Everyone will see it on the map.",
+      "mapLabel": "Map. Tap to place the new spot.",
+      "name": "Name",
+      "namePlaceholder": "e.g. Marina Beach, north end",
+      "kindLabel": "What is it?",
+      "kind": {
+        "beach": "Beach",
+        "park": "Park",
+        "pitch": "Pitch",
+        "court": "Court",
+        "other": "Other spot"
+      },
+      "address": "Address or directions",
+      "save": "Add place",
+      "added": "{{name}} is on the map",
+      "removed": "{{name}} was removed",
+      "remove": "Remove",
+      "removeTitle": "Remove {{name}}?",
+      "removeText": "It disappears from the map. Games that already meet here keep their pin.",
+      "userAdded": "Added by players",
+      "addedBy": "Added by {{name}}",
+      "noAddress": "No address given",
+      "startHere": "Start a game",
+      "search": "Search saved places",
+      "searchPlaceholder": "Search places, e.g. beach",
+      "nearby": "Saved places",
+      "noMatches": "No saved places match. Drop a pin instead.",
+      "clear": "Change",
+      "saveAsPlace": "Also save this spot as a place",
+      "saveAsPlaceHint": "Others can then find it and start games here too."
     }
   }
 }
