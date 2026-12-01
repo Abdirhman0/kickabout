@@ -158,6 +158,17 @@ function Group({ g }: { g: GroupDetail }) {
               <AddPlayer onPick={(userId) => groupApi.add(g.id, userId)} groupId={g.id} exclude={g.members.map((x) => x.userId)} />
             </Card>
           )}
+          {org && (
+            <Card className="p-4" data-testid="group-coach">
+              <h2 className="text-base font-semibold text-ink">{t("v2.coach.title")}</h2>
+              <p className="mb-2 text-sm text-ink-muted">{t("v2.coach.text")}</p>
+              <AddPlayer
+                onPick={(userId) => groupApi.coach(g.id, userId)}
+                groupId={g.id}
+                exclude={g.members.filter((x) => x.role !== "player" || x.isCoach).map((x) => x.userId)}
+              />
+            </Card>
+          )}
           {g.myRole && <InviteCard g={g} canRegenerate={org} />}
           {g.myRole && (
             <Card className="flex flex-col gap-3 p-4">
@@ -254,7 +265,8 @@ function MemberRow({ g, mb, meId }: { g: GroupDetail; mb: GroupMemberDTO; meId?:
           ))}
         </div>
       </div>
-      {mb.role !== "player" && <Badge tone={mb.role === "organizer" ? "action" : "brand"}>{t(`v2.role.${mb.role}`)}</Badge>}
+      {mb.isCoach && <Badge tone="info">{t("v2.role.coach")}</Badge>}
+      {mb.role !== "player" && !(mb.isCoach && mb.role === "co_organizer") && <Badge tone={mb.role === "organizer" ? "action" : "brand"}>{t(`v2.role.${mb.role}`)}</Badge>}
       {menu && (
         <Menu>
           <MenuTrigger asChild>

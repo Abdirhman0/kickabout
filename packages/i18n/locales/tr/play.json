@@ -490,7 +490,8 @@
     "role": {
       "organizer": "Organizatör",
       "co_organizer": "Yardımcı organizatör",
-      "player": "Oyuncu"
+      "player": "Oyuncu",
+      "coach": "Antrenör"
     },
     "visibility": {
       "public": "Herkese açık",
@@ -508,7 +509,8 @@
     "legend": {
       "game": "Maç",
       "group": "Grup",
-      "pitch": "Saha"
+      "pitch": "Saha",
+      "place": "Mekân"
     },
     "home": {
       "title": "Oyna",
@@ -992,6 +994,44 @@
       "rate": "Puanla",
       "update": "Güncelle",
       "saved": "Puan kaydedildi"
+    },
+    "coach": {
+      "title": "Antrenör ekle",
+      "text": "Antrenör bu grubu yönetmeye yardım eder: maçlar, üyeler ve istekler."
+    },
+    "places": {
+      "add": "Mekân ekle",
+      "addTitle": "Mekân ekle",
+      "addText": "Bir plaj, bir park, bir saha: insanların buluşup oynayabileceği her yer. Herkes haritada görecek.",
+      "mapLabel": "Harita. Yeni yeri işaretlemek için dokun.",
+      "name": "Ad",
+      "namePlaceholder": "ör. Moda Sahili, kuzey ucu",
+      "kindLabel": "Burası ne?",
+      "kind": {
+        "beach": "Plaj",
+        "park": "Park",
+        "pitch": "Saha",
+        "court": "Kort",
+        "other": "Başka bir yer"
+      },
+      "address": "Adres veya yol tarifi",
+      "save": "Mekânı ekle",
+      "added": "{{name}} haritada",
+      "removed": "{{name}} kaldırıldı",
+      "remove": "Kaldır",
+      "removeTitle": "{{name}} kaldırılsın mı?",
+      "removeText": "Haritadan kaybolur. Burada buluşan maçlar konumlarını korur.",
+      "userAdded": "Oyuncular ekledi",
+      "addedBy": "{{name}} ekledi",
+      "noAddress": "Adres yok",
+      "startHere": "Maç başlat",
+      "search": "Kayıtlı mekânlarda ara",
+      "searchPlaceholder": "Mekân ara, ör. plaj",
+      "nearby": "Kayıtlı mekânlar",
+      "noMatches": "Eşleşen mekân yok. Bunun yerine bir iğne bırak.",
+      "clear": "Değiştir",
+      "saveAsPlace": "Bu yeri mekân olarak da kaydet",
+      "saveAsPlaceHint": "Böylece başkaları da bulup burada maç başlatabilir."
     }
   }
 }

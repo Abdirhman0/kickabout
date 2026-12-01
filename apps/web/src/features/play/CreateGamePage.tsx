@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, m } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Crosshair, MapPin, Minus, Plus, Storefront, UsersThree } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Check, Crosshair, MagnifyingGlass, MapPin, Minus, Plus, Storefront, UsersThree, X } from "@phosphor-icons/react";
 import {
-  addDays, defaultMaxPlayers, localDateOf, zonedWallToUtc, type CreateGameBody, type GameDetail, type GameFormat, type GameLevel, type GameType, type PitchSummaryDTO, type PublicSlot,
+  PLACE_KINDS, addDays, defaultMaxPlayers, localDateOf, zonedWallToUtc, type CreateGameBody, type PlaceKind, type GameDetail, type GameFormat, type GameLevel, type GameType, type PitchSummaryDTO, type PublicSlot,
 } from "@pw/contracts";
 import { Badge, Button, buttonClass, Card, cx, DatePicker, EmptyState, Field, Input, Select, SegmentedControl, Skeleton, Stepper, Textarea, TimePicker, Toggle } from "@pw/ui";
 import i18n from "../../lib/i18n.ts";
@@ -14,6 +14,7 @@ import { money, useAvailability, usePitches } from "./api.ts";
 import { currencyFor, minorFactor, timezoneFor, useArea } from "./area.ts";
 import { gameApi, groupApi, useErrorText, useGroupsNearby, useMyGroups } from "./games-api.ts";
 import { PlayMap } from "./LazyMap.tsx";
+import { placeApi, usePlaces } from "./places.tsx";
 import { DateStub, Perforation, ShareBlock } from "./ui.tsx";
 
 type PlaceMode = "custom" | "pitch";
@@ -25,6 +26,9 @@ type Draft = {
   placeMode: PlaceMode;
   pin: { lat: number; lng: number } | null;
   pinName: string;
+  placeId: string | null; // a user-added place picked from the list
+  savePlace: boolean; // also add the dropped pin as a place for everyone
+  placeKind: PlaceKind;
   pitch: PitchSummaryDTO | null;
   fieldId: string | null;
   slotPrice: { minor: number; currency: string } | null;
@@ -88,6 +92,9 @@ function CreateGame() {
     placeMode: "custom",
     pin: { lat: center.lat, lng: center.lng },
     pinName: "",
+    placeId: null,
+    savePlace: false,
+    placeKind: "park",
     pitch: null,
     fieldId: null,
     slotPrice: null,
@@ -138,13 +145,17 @@ function CreateGame() {
         const g = await groupApi.create({ name: d.newGroupName.trim(), visibility: "public" });
         groupId = g.id;
       }
+      let placeId = d.placeMode === "custom" ? d.placeId : null;
+      if (d.placeMode === "custom" && !placeId && d.savePlace && d.pin) {
+        placeId = (await placeApi.create({ kind: d.placeKind, name: d.pinName.trim(), location: { lat: d.pin.lat, lng: d.pin.lng } })).id;
+      }
       const costMajor = d.cost.trim() === "" ? null : Number(d.cost.replace(",", "."));
       const body: CreateGameBody = {
         title: d.title.trim(),
         startsAt: new Date(utc).toISOString(),
         durationMin: d.duration,
         timezone: tz,
-        place: d.placeMode === "pitch" ? { kind: "pitch", fieldId: d.fieldId! } : { kind: "custom", location: { lat: Math.round(d.pin!.lat * 1e4) / 1e4, lng: Math.round(d.pin!.lng * 1e4) / 1e4 }, name: d.pinName.trim() },
+        place: d.placeMode === "pitch" ? { kind: "pitch", fieldId: d.fieldId! } : placeId ? { kind: "place", placeId } : { kind: "custom", location: { lat: Math.round(d.pin!.lat * 1e4) / 1e4, lng: Math.round(d.pin!.lng * 1e4) / 1e4 }, name: d.pinName.trim() },
         format: d.format,
         maxPlayers: d.maxPlayers,
         level: d.level,
@@ -279,12 +290,16 @@ function StepWhen({ d, set, tz }: StepProps & { tz: string }) {
 function StepWhere({ d, set, setD, center }: StepProps & { setD: (fn: (s: Draft) => Draft) => void; center: { lat: number; lng: number; label: string } }) {
   const { t } = useTranslation("play");
   const [locating, setLocating] = useState(false);
+  const [search, setSearch] = useState("");
+  const places = usePlaces(center, search.trim() ? 200 : 50, search);
+  const pick = (x: { id: string; name: string; location: { lat: number; lng: number } }) =>
+    setD((s) => ({ ...s, placeId: x.id, pinName: x.name, pin: { lat: x.location.lat, lng: x.location.lng }, savePlace: false }));
   const useMine = () => {
     if (!navigator.geolocation) return;
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        set("pin", { lat: p.coords.latitude, lng: p.coords.longitude });
+        setD((s) => ({ ...s, pin: { lat: p.coords.latitude, lng: p.coords.longitude }, placeId: null }));
         setLocating(false);
       },
       () => setLocating(false),
@@ -300,12 +315,46 @@ function StepWhere({ d, set, setD, center }: StepProps & { setD: (fn: (s: Draft)
       </div>
       {d.placeMode === "custom" ? (
         <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <div className="relative">
+              <MagnifyingGlass aria-hidden size={18} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-muted" />
+              <Input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("v2.places.searchPlaceholder")} aria-label={t("v2.places.search")} className="ps-10" data-testid="place-search" />
+            </div>
+            {(places.data?.length ?? 0) > 0 ? (
+              <ul className="flex gap-2 overflow-x-auto pb-1" aria-label={t("v2.places.nearby")}>
+                {places.data!.slice(0, 12).map((x) => (
+                  <li key={x.id} className="shrink-0">
+                    <button
+                      type="button"
+                      aria-pressed={d.placeId === x.id}
+                      onClick={() => pick(x)}
+                      className={cx("flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm", d.placeId === x.id ? "border-ink bg-surface-2 font-semibold text-ink" : "border-line text-ink hover:border-line-strong")}
+                      data-testid="place-choice"
+                    >
+                      <MapPin aria-hidden size={16} className="text-info" />
+                      <span className="max-w-[14rem] truncate">{x.name}</span>
+                      <span className="text-xs text-ink-muted">{t(`v2.places.kind.${x.kind}`)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              search.trim() && !places.isLoading && <p className="text-sm text-ink-muted">{t("v2.places.noMatches")}</p>
+            )}
+          </div>
           <div className="relative h-[300px] overflow-hidden rounded-md border border-line">
             <PlayMap
               center={d.pin ?? center}
               zoom={13}
-              pins={d.pin ? [{ id: "drop", kind: "drop", lat: d.pin.lat, lng: d.pin.lng }] : []}
-              onMapClick={(p) => set("pin", p)}
+              pins={[
+                ...(places.data ?? []).filter((x) => x.id !== d.placeId).map((x) => ({ id: x.id, kind: "place" as const, lat: x.location.lat, lng: x.location.lng })),
+                ...(d.pin ? [{ id: "drop", kind: "drop" as const, lat: d.pin.lat, lng: d.pin.lng }] : []),
+              ]}
+              onPinClick={(id) => {
+                const x = places.data?.find((pl) => pl.id === id);
+                if (x) pick(x);
+              }}
+              onMapClick={(p) => setD((s) => ({ ...s, pin: p, placeId: null }))}
               ariaLabel={t("v2.create.where.mapLabel")}
               className="h-full w-full"
             />
@@ -314,9 +363,33 @@ function StepWhere({ d, set, setD, center }: StepProps & { setD: (fn: (s: Draft)
           <Button variant="ghost" size="sm" className="self-start" iconStart={<Crosshair size={18} />} loading={locating} onClick={useMine}>
             {t("v2.create.where.useLocation")}
           </Button>
-          <Field label={t("v2.create.where.name")} hint={t("v2.create.where.nameHint")}>
-            <Input value={d.pinName} onChange={(e) => set("pinName", e.target.value)} maxLength={80} placeholder={t("v2.create.where.namePlaceholder")} data-testid="place-name" />
-          </Field>
+          {d.placeId ? (
+            <div className="flex min-h-12 items-center gap-3 rounded-md border border-line bg-surface-2 px-3" data-testid="picked-place">
+              <MapPin aria-hidden size={20} className="text-info" />
+              <span className="min-w-0 flex-1 truncate text-base font-semibold text-ink">{d.pinName}</span>
+              <Button variant="ghost" size="sm" iconStart={<X size={16} />} onClick={() => setD((s) => ({ ...s, placeId: null }))}>
+                {t("v2.places.clear")}
+              </Button>
+            </div>
+          ) : (
+            <>
+              <Field label={t("v2.create.where.name")} hint={t("v2.create.where.nameHint")}>
+                <Input value={d.pinName} onChange={(e) => set("pinName", e.target.value)} maxLength={80} placeholder={t("v2.create.where.namePlaceholder")} data-testid="place-name" />
+              </Field>
+              <Toggle checked={d.savePlace} onChange={(v) => set("savePlace", v)} label={t("v2.places.saveAsPlace")} description={t("v2.places.saveAsPlaceHint")} />
+              {d.savePlace && (
+                <Field label={t("v2.places.kindLabel")}>
+                  <Select value={d.placeKind} onChange={(e) => set("placeKind", e.target.value as PlaceKind)}>
+                    {PLACE_KINDS.map((k) => (
+                      <option key={k} value={k}>
+                        {t(`v2.places.kind.${k}`)}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              )}
+            </>
+          )}
         </div>
       ) : (
         <PitchPicker d={d} setD={setD} center={center} />
