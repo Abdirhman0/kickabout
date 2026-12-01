@@ -86,9 +86,9 @@ function NearbySection() {
           </Link>
         }
       />
-      <div className="mt-3 grid gap-6 desk:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-6 desk:grid-cols-2">
         {g.length > 0 && (
-          <div>
+          <div className="min-w-0">
             <h3 className="mb-2 text-base font-medium text-ink-muted">{t("feed.nearby.games")}</h3>
             <ul className="flex flex-col gap-3">
               {g.map((x) => (
@@ -100,7 +100,7 @@ function NearbySection() {
           </div>
         )}
         {gr.length > 0 && (
-          <div>
+          <div className="min-w-0">
             <h3 className="mb-2 text-base font-medium text-ink-muted">{t("feed.nearby.groups")}</h3>
             <ul className="flex flex-col gap-3">
               {gr.map((x) => (

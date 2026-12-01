@@ -179,7 +179,7 @@ export function DiscoverSearchPage() {
           >
             <ArrowLeft aria-hidden size={22} className="rtl:-scale-x-100" />
           </button>
-          <div className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full border border-line-strong/60 bg-surface px-4 focus-within:border-focus">
+          <div className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full border border-line-strong/60 bg-surface px-4 focus-within:border-focus focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--focus)_22%,transparent)]">
             <MagnifyingGlass aria-hidden size={20} className="shrink-0 text-ink-muted" />
             <label htmlFor={`${id}-input`} className="sr-only">
               {t(`find.label.${tab}`)}
@@ -201,6 +201,7 @@ export function DiscoverSearchPage() {
               onKeyDown={onKey}
               data-testid="discover-search-input"
               className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted/80"
+              style={{ outline: "none" }} // the field around it shows focus (the global :focus-visible ring is unlayered)
             />
             {text && (
               <button
