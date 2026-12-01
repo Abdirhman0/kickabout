@@ -26,12 +26,12 @@ export function LeagueHighlights() {
           const away = teamById(d, m.awayTeamId);
           return (
             <li key={m.id}>
-              <Link to="/play/league/matches/$id" params={{ id: m.id }} className="group block overflow-hidden rounded-xl border border-line bg-surface hover:border-line-strong" data-testid="league-highlight">
+              <Link to="/play/league/matches/$id" params={{ id: m.id }} className="group block overflow-hidden rounded-lg border border-line bg-surface hover:border-line-strong" data-testid="league-highlight">
                 <span className="relative flex aspect-[16/7] items-center justify-center bg-pitch">
                   <span className="grid size-11 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-105">
                     {m.highlightUrl ? <Play aria-hidden size={20} weight="fill" /> : <VideoCamera aria-hidden size={20} weight="duotone" />}
                   </span>
-                  {!m.highlightUrl && <span className="absolute bottom-1.5 start-2 text-[11px] text-pitch-line/80">{t("details.noHighlights")}</span>}
+                  {!m.highlightUrl && <span className="absolute bottom-1.5 start-2 text-xs text-pitch-line/80">{t("details.noHighlights")}</span>}
                 </span>
                 <span className="flex items-center gap-2 p-3">
                   <TeamCrest name={home.name} shortName={home.shortName} logoUrl={home.logo} size={22} useReal={false} />
@@ -95,7 +95,7 @@ export function TeamOfTheRound() {
                   <Avatar name={s.player.name} src={s.player.photo} size={38} className="ring-2 ring-pitch-line/80" />
                   <RatingBadge rating={asRating(s.rating)} className="absolute -top-2 -end-3" />
                 </span>
-                <span className="mt-1 max-w-full truncate rounded bg-black/35 px-1 text-[10px] leading-4 text-white"><bdi>{s.player.name.split(" ").at(-1)}</bdi></span>
+                <span className="mt-1 max-w-full truncate rounded bg-black/35 px-1 text-xs leading-4 text-white"><bdi>{s.player.name.split(" ").at(-1)}</bdi></span>
               </Link>
             </PitchSpot>
           ))}

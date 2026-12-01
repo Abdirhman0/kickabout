@@ -140,18 +140,18 @@ export function PlayHomePage() {
             </button>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 desk:flex desk:flex-wrap desk:items-center">
           <Link to="/play/league" className={buttonClass({ variant: "secondary", size: "lg" })} data-testid="open-league">
-            <Ranking aria-hidden size={22} weight="duotone" />
+            <Ranking aria-hidden size={22} />
             {t("league:open")}
           </Link>
           <Link to="/play/cups" className={buttonClass({ variant: "secondary", size: "lg" })} data-testid="open-cups">
-            <Trophy aria-hidden size={22} weight="duotone" />
+            <Trophy aria-hidden size={22} />
             {t("v2.home.cups")}
           </Link>
           {loggedIn && (
-            <Link to="/play/games/new" className={buttonClass({ variant: "primary", size: "lg" })} data-testid="start-game">
-              <CalendarPlus aria-hidden size={22} weight="bold" />
+            <Link to="/play/games/new" className={cx(buttonClass({ variant: "primary", size: "lg" }), "order-first col-span-2 desk:order-last")} data-testid="start-game">
+              <CalendarPlus aria-hidden size={22} />
               {t("v2.home.startGame")}
             </Link>
           )}

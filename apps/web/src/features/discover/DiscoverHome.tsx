@@ -153,7 +153,7 @@ export function DiscoverHome() {
         <Link
           to="/discover/connect"
           search={pair ? { from: pair.from.id, to: pair.to.id } : {}}
-          className="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-brand p-6 text-brand-ink shadow-md transition-transform active:scale-[0.99] motion-reduce:active:scale-100 desk:row-span-2 desk:p-8"
+          className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-brand p-6 text-brand-ink transition-transform active:scale-[0.99] motion-reduce:active:scale-100 desk:row-span-2 desk:p-8"
           data-testid="tool-connect"
         >
           <div>
@@ -183,7 +183,7 @@ export function DiscoverHome() {
             document.getElementById("discover-search")?.scrollIntoView({ block: "center", behavior: "smooth" });
             (document.querySelector("[data-testid=discover-search-input]") as HTMLInputElement | null)?.focus({ preventScroll: true });
           }}
-          className="group flex items-start gap-4 rounded-xl border border-line bg-surface p-6 text-start shadow-sm transition-[border-color,box-shadow] hover:border-line-strong/50 hover:shadow-md"
+          className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 text-start transition-[border-color,box-shadow] hover:border-line-strong/50"
           data-testid="tool-profiles"
         >
           <IdentificationCard aria-hidden size={30} weight="duotone" className="mt-0.5 shrink-0 text-brand" />
@@ -196,7 +196,7 @@ export function DiscoverHome() {
 
         <Link
           to="/discover/moments"
-          className="group flex items-start gap-4 rounded-xl border border-line bg-surface p-6 shadow-sm transition-[border-color,box-shadow] hover:border-line-strong/50 hover:shadow-md"
+          className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 transition-[border-color,box-shadow] hover:border-line-strong/50"
           data-testid="tool-moments"
         >
           <FilmSlate aria-hidden size={30} weight="duotone" className="mt-0.5 shrink-0 text-action" />
@@ -223,7 +223,7 @@ export function DiscoverHome() {
           {t("home.featuredTitle")}
         </h2>
         <p className="mt-1 text-base text-ink-muted">{t("home.featuredLead")}</p>
-        <div className="mt-4 rounded-xl border border-line bg-surface p-3 shadow-sm desk:p-5">
+        <div className="mt-4 rounded-lg border border-line bg-surface p-3 desk:p-5">
           {featured.isPending ? (
             <FeaturedSkeleton />
           ) : featured.isError ? (

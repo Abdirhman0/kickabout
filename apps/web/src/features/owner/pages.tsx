@@ -47,7 +47,7 @@ function Header({ title, sub, action, nav }: { title: ReactNode; sub?: ReactNode
 
 function Box({ title, action, children, className }: { title: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <Panel className={cx("rounded-2xl p-4 md:p-5", className)}>
+    <Panel className={cx("rounded-lg p-4 md:p-5", className)}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-ink">{title}</h2>
         {action}
@@ -88,8 +88,8 @@ function OwnerHome() {
           {error && <ErrorState text={t("common:state.error")} retryLabel={t("common:state.retry")} onRetry={() => void refetch()} />}
           {list?.length === 0 && <EmptyState text={t("home.empty")} action={<Button variant="primary" onClick={() => setCreate(true)}>{t("home.create")}</Button>} />}
           {(list ?? []).map((p) => (
-            <Panel key={p.id} className="flex flex-col gap-4 rounded-2xl p-4 md:flex-row md:items-center md:p-5" as="article">
-              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+            <Panel key={p.id} className="flex flex-col gap-4 rounded-lg p-4 md:flex-row md:items-center md:p-5" as="article">
+              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
                 <Storefront size={26} weight="duotone" />
               </span>
               <div className="min-w-0 flex-1">
@@ -162,7 +162,7 @@ function OwnerPitch() {
               )}
             >
               {t(`sections.${k}`)}
-              {k === "requests" && p.pendingRequests > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-warning-fill px-1 text-[11px] font-bold text-warning-fill-ink" dir="ltr">{p.pendingRequests}</span>}
+              {k === "requests" && p.pendingRequests > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-warning-fill px-1 text-xs font-semibold text-warning-fill-ink" dir="ltr">{p.pendingRequests}</span>}
             </Link>
           </li>
         ))}
@@ -186,7 +186,7 @@ function OwnerPitch() {
         {s === "deals" && <Deals p={p} />}
         {s === "recurring" && <Recurring p={p} />}
         {s === "analytics" && <Analytics p={p} />}
-        {s === "profile" && <Panel className="max-w-[900px] rounded-2xl p-4 md:p-5"><ProfileForm pitch={p} /></Panel>}
+        {s === "profile" && <Panel className="max-w-[900px] rounded-lg p-4 md:p-5"><ProfileForm pitch={p} /></Panel>}
       </div>
     </div>
   );
@@ -494,7 +494,7 @@ function Pricing({ p }: { p: OwnerPitchDTO }) {
         <span className="text-[12px] text-text-lo">{t("pricing.hint")}</span>
       </Panel>
       <div className="overflow-x-auto select-none">
-        <table className="border-separate border-spacing-[2px] text-[11px]" data-testid="pricing-grid">
+        <table className="border-separate border-spacing-[2px] text-xs" data-testid="pricing-grid">
           <thead>
             <tr>
               <th />
@@ -656,7 +656,7 @@ function Recurring({ p }: { p: OwnerPitchDTO }) {
 // ── analytics ───────────────────────────────────────────────────────────────
 function Kpi({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
-    <Panel className="rounded-2xl p-4" as="div">
+    <Panel className="rounded-lg p-4" as="div">
       <div className="text-xs font-medium text-ink-muted">{label}</div>
       <div className="mt-1 font-display text-3xl font-bold tabular-nums text-ink">{value}</div>
       {hint && <div className="mt-1 text-xs text-ink-muted">{hint}</div>}
@@ -684,7 +684,7 @@ function Analytics({ p }: { p: OwnerPitchDTO }) {
       </div>
       <Box title={t("analytics.heatmap")}>
         <div className="overflow-x-auto">
-          <table className="border-separate border-spacing-[2px] text-[11px]" data-testid="heatmap">
+          <table className="border-separate border-spacing-[2px] text-xs" data-testid="heatmap">
             <thead><tr><th />{hours.map((h) => <th key={h} scope="col" className="font-mono font-normal text-text-lo w-9" dir="ltr">{String(h).padStart(2, "0")}</th>)}</tr></thead>
             <tbody>
               {days.map((d) => (

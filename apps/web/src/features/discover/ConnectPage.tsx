@@ -54,7 +54,7 @@ function SlotCard({ slot, onClear, side }: { slot: Slot; onClear: () => void; si
       layout
       initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex h-16 items-center gap-3 rounded-lg border border-line-strong/60 bg-surface px-3 shadow-sm"
+      className="flex h-16 items-center gap-3 rounded-lg border border-line-strong/60 bg-surface px-3"
       data-testid={`connect-slot-${side}`}
     >
       {slot.type === "player" ? <PlayerMark id={slot.id} name={slot.name} size={40} /> : <ClubMark id={slot.id} name={slot.name} logoUrl={slot.logoUrl} size={36} />}

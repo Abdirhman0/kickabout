@@ -13,7 +13,7 @@ export function HighlightsCard({ match, title }: { match: Match; title: string }
   const has = !!match.highlightUrl;
   if (has && playing) {
     return (
-      <video className="aspect-video w-full rounded-2xl bg-black" src={match.highlightUrl} controls autoPlay playsInline aria-label={t("details.highlights")} />
+      <video className="aspect-video w-full rounded-lg bg-black" src={match.highlightUrl} controls autoPlay playsInline aria-label={t("details.highlights")} />
     );
   }
   return (
@@ -21,7 +21,7 @@ export function HighlightsCard({ match, title }: { match: Match; title: string }
       type="button"
       disabled={!has}
       onClick={() => setPlaying(true)}
-      className="group relative flex aspect-[21/9] max-h-52 w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-pitch text-start disabled:cursor-default"
+      className="group relative flex aspect-[21/9] max-h-52 w-full items-center justify-center overflow-hidden rounded-lg border border-line bg-pitch text-start disabled:cursor-default"
       data-testid="highlights-card"
       aria-label={has ? t("details.playHighlights") : t("details.noHighlights")}
     >

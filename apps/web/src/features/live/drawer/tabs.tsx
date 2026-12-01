@@ -171,11 +171,11 @@ export function StatsTab({ d }: { d: FixtureDetail }) {
         return (
           <div key={r.key}>
             <div className="flex items-baseline">
-              <span className={cx("w-14 font-score text-xl tabular-nums", lead === "home" ? "font-bold text-ink" : "text-ink-muted")} dir="ltr">
+              <span className={cx("w-14 font-score text-xl tabular-nums", lead === "home" ? "font-semibold text-ink" : "text-ink-muted")} dir="ltr">
                 {fmtStat(r.key, r.home)}
               </span>
               <span className="flex-1 text-center text-sm text-ink-muted">{t(`stat.${r.key}`, { defaultValue: r.key.replace(/_/g, " ") })}</span>
-              <span className={cx("w-14 text-end font-score text-xl tabular-nums", lead === "away" ? "font-bold text-ink" : "text-ink-muted")} dir="ltr">
+              <span className={cx("w-14 text-end font-score text-xl tabular-nums", lead === "away" ? "font-semibold text-ink" : "text-ink-muted")} dir="ltr">
                 {fmtStat(r.key, r.away)}
               </span>
             </div>
@@ -232,7 +232,7 @@ function TeamShape({ l, name, flip, color }: { l: Lineup; name: string; flip: bo
         <div key={i} className="flex justify-around" dir="ltr">
           {r.map((p) => (
             <div key={`${p.name}-${p.number}`} role="listitem" className="flex w-16 flex-col items-center text-center">
-              <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-pitch-line/80 font-score text-base font-bold text-white shadow-sm" style={{ background: color }}>
+              <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-pitch-line/80 font-score text-base font-bold text-white" style={{ background: color }}>
                 {p.number ?? ""}
               </span>
               <span className="mt-1 w-full truncate text-xs font-medium leading-tight text-pitch-line" dir="auto" title={p.name}>

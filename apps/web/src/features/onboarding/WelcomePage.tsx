@@ -30,7 +30,7 @@ function PitchPanel({ tagline, name }: { tagline: string; name: string }) {
       </svg>
       <m.span
         aria-hidden
-        className="absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E4572E] shadow-lg"
+        className="absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-action shadow-lg"
         initial={{ scale: 0, y: -60 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.25 }}

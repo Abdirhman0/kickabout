@@ -100,7 +100,7 @@ export function MomentCard({
 }) {
   const { t } = useTranslation("sim");
   return (
-    <li className="flex min-h-36 flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-4 shadow-sm" data-testid="moment-card">
+    <li className="flex min-h-36 flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-4" data-testid="moment-card">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <Badge tone={KIND_TONE[moment.kind]}>{t(`kind.${moment.kind}`)}</Badge>

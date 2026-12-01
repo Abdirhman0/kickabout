@@ -25,7 +25,7 @@ function ModuleCard({ id, surface, gameId, placed, onAdd, onRemove }: { id: Modu
     <li
       ref={s.setNodeRef}
       style={{ transform: CSS.Transform.toString(s.transform), transition: s.transition }}
-      className={cx("rounded-2xl border border-line bg-surface", s.isDragging && "opacity-40", placed ? "p-4" : "p-3")}
+      className={cx("rounded-lg border border-line bg-surface", s.isDragging && "opacity-40", placed ? "p-4" : "p-3")}
       data-testid={placed ? `extra-${id}` : `tray-${id}`}
     >
       <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ function ModuleCard({ id, surface, gameId, placed, onAdd, onRemove }: { id: Modu
 function DropList({ id, children, className }: { id: "zone" | "tray"; children: React.ReactNode; className?: string }) {
   const { setNodeRef, isOver } = useDroppable({ id });
   return (
-    <ul ref={setNodeRef} className={cx(className, isOver && "rounded-2xl ring-2 ring-brand/50")} data-dropzone={id}>
+    <ul ref={setNodeRef} className={cx(className, isOver && "rounded-lg ring-2 ring-brand/50")} data-dropzone={id}>
       {children}
     </ul>
   );
@@ -136,7 +136,7 @@ export function ExtrasZone({ surface, gameId }: ExtrasZoneProps) {
       </div>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onStart} onDragOver={onOver} onDragEnd={onEnd} onDragCancel={() => { setActive(null); setDrag(null); }} accessibility={{ announcements }}>
         {trayOpen && (
-          <div className="rounded-2xl border border-dashed border-line-strong bg-surface-2 p-3" data-testid="extras-tray">
+          <div className="rounded-lg border border-dashed border-line-strong bg-surface-2 p-3" data-testid="extras-tray">
             <p className="mb-2 text-xs text-ink-muted">{view.tray.length ? t("tray.description") : t("tray.allPlaced")}</p>
             <SortableContext id="tray" items={view.tray} strategy={rectSortingStrategy}>
               <DropList id="tray" className="grid min-h-14 gap-2 sm:grid-cols-2">
@@ -153,13 +153,13 @@ export function ExtrasZone({ surface, gameId }: ExtrasZoneProps) {
               <ModuleCard key={id} id={id} surface={surface} gameId={gameId} placed onAdd={() => add(id)} onRemove={() => remove(id)} />
             ))}
             {!view.zone.length && (
-              <li className="col-span-full rounded-2xl border border-dashed border-line p-5 text-center text-sm text-ink-muted">
+              <li className="col-span-full rounded-lg border border-dashed border-line p-5 text-center text-sm text-ink-muted">
                 {trayOpen ? t("zone.dropHere") : t("zone.empty")}
               </li>
             )}
           </DropList>
         </SortableContext>
-        <DragOverlay>{active ? <div className="rounded-2xl border border-brand bg-surface p-3 text-sm font-semibold shadow-lg">{t(`module.${active}`)}</div> : null}</DragOverlay>
+        <DragOverlay>{active ? <div className="rounded-lg border border-brand bg-surface p-3 text-sm font-semibold shadow-lg">{t(`module.${active}`)}</div> : null}</DragOverlay>
       </DndContext>
     </section>
   );

@@ -20,12 +20,12 @@ export function PlayerBubble({ player, rating, flags }: { player: Player; rating
         <Avatar name={player.name} src={player.photo} size={44} className="ring-2 ring-pitch-line/80" />
         {rating && <RatingBadge rating={rating} selfLabel={t("lineups.self")} className="absolute -top-2 -end-3" />}
         {flags.captain && (
-          <span className="absolute -top-1 -start-2 grid size-5 place-items-center rounded-full bg-warning-fill text-[10px] font-bold text-warning-fill-ink">C</span>
+          <span className="absolute -top-1 -start-2 grid size-5 place-items-center rounded-full bg-warning-fill text-xs font-semibold text-warning-fill-ink">C</span>
         )}
         {flags.goals > 0 && (
           <span className="absolute -bottom-1 -start-2 flex items-center rounded-full bg-surface px-0.5 text-ink">
             <SoccerBall aria-hidden size={14} weight="fill" />
-            {flags.goals > 1 && <span className="font-display text-[10px] font-bold" dir="ltr">×{flags.goals}</span>}
+            {flags.goals > 1 && <span className="font-display text-xs font-bold" dir="ltr">×{flags.goals}</span>}
           </span>
         )}
         {flags.subbedOff != null && (
@@ -34,7 +34,7 @@ export function PlayerBubble({ player, rating, flags }: { player: Player; rating
           </span>
         )}
       </div>
-      <span className="mt-1 flex max-w-full items-center gap-1 rounded bg-black/35 px-1 text-[11px] leading-4 text-white">
+      <span className="mt-1 flex max-w-full items-center gap-1 rounded bg-black/35 px-1 text-xs leading-4 text-white">
         <span className="font-display font-bold tabular-nums">{player.number}</span>
         <bdi className="truncate">{player.name.split(" ").at(-1)}</bdi>
       </span>

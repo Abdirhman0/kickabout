@@ -31,7 +31,7 @@ function TeamBadge({ team, placeholder, size = 28, highlight }: { team?: CupTeam
   if (!team) {
     return (
       <span className="inline-flex min-w-0 items-center gap-2 text-sm text-ink-muted">
-        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-line-strong text-[10px] font-semibold">
+        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-line-strong text-xs font-semibold">
           {placeholder ?? "?"}
         </span>
         <span className="truncate">{placeholder ?? t("v2.cups.tbd")}</span>
@@ -88,7 +88,7 @@ function StageStepper({ cup }: { cup: Cup }) {
               >
                 <span
                   className={cx(
-                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
                     isComplete && "bg-brand text-brand-ink",
                     isActive && "bg-brand-ink/20 text-brand-ink",
                     !isComplete && !isActive && "bg-surface text-ink-muted",
@@ -152,7 +152,7 @@ function StandingsTable({ cup, group, focusTeamId }: { cup: Cup; group: "A" | "B
       <div className="overflow-x-auto">
         <table className="w-full text-start text-sm">
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-line text-xs text-ink-muted">
               <th className="w-9 px-3 py-2.5 text-center">#</th>
               <th className="px-2 py-2.5 text-start">{t("v2.cups.cols.team")}</th>
               <th className="w-9 px-2 py-2.5 text-center">{t("v2.cups.cols.played")}</th>
@@ -180,12 +180,12 @@ function StandingsTable({ cup, group, focusTeamId }: { cup: Cup; group: "A" | "B
                         <TeamBadge team={r.team} size={26} highlight={focused} />
                       </div>
                       {r.status === "Q" && (
-                        <Badge tone="success" className="h-5 px-1.5 text-[10px] font-bold">
+                        <Badge tone="success" className="h-5 px-1.5 text-xs font-semibold">
                           {t("v2.cups.qualifiedShort")}
                         </Badge>
                       )}
                       {r.status === "E" && (
-                        <Badge tone="danger" className="h-5 px-1.5 text-[10px] font-bold">
+                        <Badge tone="danger" className="h-5 px-1.5 text-xs font-semibold">
                           {t("v2.cups.eliminatedShort")}
                         </Badge>
                       )}
@@ -330,7 +330,7 @@ function MatchRow({
               <div className={cx("min-w-0", winnerId && winnerId !== match.homeId && "opacity-60")}>
                 <TeamBadge team={home} placeholder={match.homePlaceholder} highlight={focusTeamId === match.homeId} />
               </div>
-              <span className="text-xs font-semibold uppercase text-ink-muted">{t("v2.cups.vs")}</span>
+              <span className="text-xs font-semibold text-ink-muted">{t("v2.cups.vs")}</span>
               <div className={cx("min-w-0 justify-self-end", winnerId && winnerId !== match.awayId && "opacity-60")}>
                 <TeamBadge team={away} placeholder={match.awayPlaceholder} highlight={focusTeamId === match.awayId} />
               </div>
@@ -423,11 +423,11 @@ function BracketMatchCard({
         <div className="flex items-center gap-1.5">
           {highlightCrown && <Trophy aria-hidden size={15} weight="duotone" className="text-brand" />}
           {match.stage === "third" && <Medal aria-hidden size={15} weight="duotone" className="text-ink-muted" />}
-          <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{title}</span>
+          <span className="text-xs font-semibold text-ink-muted">{title}</span>
         </div>
         <div className="flex items-center gap-2">
           {hasSavedPens && (
-            <Badge tone="brand" className="h-5 px-2 text-[11px] font-semibold">
+            <Badge tone="brand" className="h-5 px-2 text-xs font-semibold">
               {t("v2.cups.penalties")}: <span dir="ltr">({match.homePens}–{match.awayPens})</span>
             </Badge>
           )}
@@ -481,7 +481,7 @@ function BracketMatchCard({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface-2/70 px-2.5 py-2">
           <div className="flex flex-col">
             <span className="text-xs font-semibold text-ink">{t("v2.cups.penalties")}</span>
-            <span className="text-[11px] text-ink-muted">{t("v2.cups.penaltiesHint")}</span>
+            <span className="text-xs text-ink-muted">{t("v2.cups.penaltiesHint")}</span>
           </div>
           <div className="flex items-center gap-1.5" dir="ltr">
             <input
@@ -492,9 +492,9 @@ function BracketMatchCard({
               aria-label={`${home?.name ?? "Home"} penalties`}
               value={editor.hpStr}
               onChange={(e) => editor.setHpStr(e.target.value)}
-              className="h-8 w-11 rounded-md border border-line-strong bg-surface text-center font-mono text-sm font-bold tabular-nums text-ink focus:border-focus focus:outline-none"
+              className="h-8 w-11 rounded-md border border-line-strong bg-surface text-center font-mono text-sm font-semibold tabular-nums text-ink focus:border-focus focus:outline-none"
             />
-            <span className="font-mono text-sm font-bold text-ink-muted">–</span>
+            <span className="font-mono text-sm font-semibold text-ink-muted">–</span>
             <input
               type="number"
               inputMode="numeric"
@@ -503,7 +503,7 @@ function BracketMatchCard({
               aria-label={`${away?.name ?? "Away"} penalties`}
               value={editor.apStr}
               onChange={(e) => editor.setApStr(e.target.value)}
-              className="h-8 w-11 rounded-md border border-line-strong bg-surface text-center font-mono text-sm font-bold tabular-nums text-ink focus:border-focus focus:outline-none"
+              className="h-8 w-11 rounded-md border border-line-strong bg-surface text-center font-mono text-sm font-semibold tabular-nums text-ink focus:border-focus focus:outline-none"
             />
           </div>
         </div>
@@ -602,7 +602,7 @@ function CreateCupDialog({
                 aria-checked={size === n}
                 onClick={() => setSize(n)}
                 className={cx(
-                  "flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 text-center transition-colors",
+                  "flex min-h-24 flex-col items-center justify-center gap-1 rounded-lg border px-2 py-3 text-center transition-colors",
                   size === n ? "border-brand bg-brand-soft text-ink" : "border-line bg-surface hover:border-line-strong",
                 )}
               >
@@ -808,7 +808,7 @@ export function CupsPage() {
               <Crown aria-hidden size={26} weight="fill" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand">{t("v2.cups.champion")}</p>
+              <p className="text-xs font-semiboldr text-brand">{t("v2.cups.champion")}</p>
               <div className="mt-1 flex min-w-0 items-center gap-2.5">
                 <GeneratedCrest seed={champion.seed} code={champion.code} size={32} />
                 <span className="min-w-0 truncate font-display text-3xl font-bold text-ink">{champion.name}</span>
@@ -841,7 +841,7 @@ export function CupsPage() {
             {nextUp ? (
               <div className="flex min-w-0 max-w-full items-center gap-2.5 text-sm font-semibold text-ink">
                 <TeamBadge team={nextUp.homeId ? teamsById.get(nextUp.homeId) : undefined} placeholder={nextUp.homePlaceholder} size={22} />
-                <span className="shrink-0 text-xs uppercase text-ink-muted">{t("v2.cups.vs")}</span>
+                <span className="shrink-0 text-xs text-ink-muted">{t("v2.cups.vs")}</span>
                 <TeamBadge team={nextUp.awayId ? teamsById.get(nextUp.awayId) : undefined} placeholder={nextUp.awayPlaceholder} size={22} />
               </div>
             ) : (

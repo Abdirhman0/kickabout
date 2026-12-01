@@ -30,7 +30,7 @@ export function LeagueMatchPage() {
         <ArrowLeft aria-hidden size={16} className="rtl:rotate-180" />
         {t("backToLeague")}
       </Link>
-      <header className="rounded-2xl border border-line bg-surface p-5" data-testid="league-match-header">
+      <header className="rounded-lg border border-line bg-surface p-5" data-testid="league-match-header">
         <p className="mb-4 text-center text-sm text-ink-muted">
           {t("round", { n: m.round })} · {dateText(m.date, locale)} · {m.status === "finished" ? t("ft") : t("upcoming")}
         </p>
@@ -62,7 +62,7 @@ export function LeagueMatchPage() {
           ]}
         />
       ) : (
-        <p className="rounded-2xl border border-line bg-surface p-5 text-center text-sm text-ink-muted">{t("notStarted")}</p>
+        <p className="rounded-lg border border-line bg-surface p-5 text-center text-sm text-ink-muted">{t("notStarted")}</p>
       )}
     </div>
   );

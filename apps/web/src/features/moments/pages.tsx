@@ -51,7 +51,7 @@ export function MomentsPage() {
 
   return (
     <Page title={t("pages.MomentsPage")} lead={t("subtitle")} width="lg" back={{ to: "/discover", label: td("common.backToDiscover") }}>
-      <div className="mb-8 flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 shadow-sm desk:p-5">
+      <div className="mb-8 flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 desk:p-5">
         <FilterRow
           label={t("filters.provider")}
           value={provider}

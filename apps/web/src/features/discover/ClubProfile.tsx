@@ -107,7 +107,7 @@ function TeamView({ team, onSeason, updating }: { team: DiscoverTeam; onSeason: 
     <article data-testid="club-profile">
       <header className="flex flex-col gap-6">
         <div className="flex flex-col gap-5 desk:flex-row desk:items-center">
-          <span className="inline-flex size-24 shrink-0 items-center justify-center rounded-full border border-line bg-surface shadow-sm">
+          <span className="inline-flex size-24 shrink-0 items-center justify-center rounded-full border border-line bg-surface">
             <ClubMark id={team.id} name={team.name} shortName={team.shortName} logoUrl={team.logoUrl} size={64} shared />
           </span>
           <div className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ function TeamView({ team, onSeason, updating }: { team: DiscoverTeam; onSeason: 
             </p>
           </div>
         </div>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border border-line bg-surface p-4 shadow-sm desk:grid-cols-4 desk:p-5">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border border-line bg-surface p-4 desk:grid-cols-4 desk:p-5">
           <Fact label={t("team.founded")}>{team.founded !== null ? <span className="tabular">{team.founded}</span> : "–"}</Fact>
           <Fact label={t("team.venue")}>{team.venue ? <bdi>{team.venue.name}</bdi> : "–"}</Fact>
           <Fact label={t("team.capacity")}>{team.venue?.capacity ? <span className="tabular">{new Intl.NumberFormat("en-US").format(team.venue.capacity)}</span> : "–"}</Fact>

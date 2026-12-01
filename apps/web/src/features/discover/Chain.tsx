@@ -55,7 +55,7 @@ function ClubLink({ n, endpoint, vertical }: { n: ConnectClubNode; endpoint: boo
         to="/discover/team/$id"
         params={{ id: n.id }}
         className={cx(
-          "inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-md border bg-surface px-3 py-1.5 shadow-sm transition-colors hover:border-line-strong",
+          "inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-md border bg-surface px-3 py-1.5 transition-colors hover:border-line-strong",
           endpoint ? "border-brand" : "border-line",
         )}
       >

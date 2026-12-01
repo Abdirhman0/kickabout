@@ -76,7 +76,7 @@ export function MatchDetailBody({ d, page }: { d: Detail; page?: boolean }) {
   ];
   return (
     <div className="flex flex-col gap-5">
-      <div className={cx("flex flex-col gap-4", page && "rounded-xl border border-line bg-surface p-5 shadow-sm desk:p-8")}>
+      <div className={cx("flex flex-col gap-4", page && "rounded-lg border border-line bg-surface p-5 desk:p-8")}>
         <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
           <TeamCrest name={comp.name} logoUrl={comp.logoUrl} size={20} />
           <span dir="auto">{comp.name}</span>

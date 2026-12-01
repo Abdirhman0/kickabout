@@ -12,7 +12,7 @@ const BAND = {
 export function RatingBadge({ rating, selfLabel, className }: { rating: FinalRating; selfLabel?: string; className?: string }) {
   return (
     <span
-      className={cx("inline-flex items-center gap-0.5 rounded-full px-1.5 py-px font-display text-[11px] font-bold leading-4 tabular-nums", BAND[ratingBand(rating.value)], className)}
+      className={cx("inline-flex items-center gap-0.5 rounded-full px-1.5 py-px font-display text-xs font-bold leading-4 tabular-nums", BAND[ratingBand(rating.value)], className)}
       dir="ltr"
       data-testid="rating-badge"
       data-band={ratingBand(rating.value)}

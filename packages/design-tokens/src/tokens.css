@@ -42,7 +42,7 @@
   --graph-coach: #8A5C00;
   --elev-sm: 0 1px 2px rgb(22 24 26 / 0.06);
   --elev-md: 0 6px 16px -8px rgb(22 24 26 / 0.22);
-  --elev-lg: 0 18px 44px -16px rgb(22 24 26 / 0.32);
+  --elev-lg: 0 8px 24px rgb(22 24 26 / 0.08);
   --bg-0: var(--bg);
   --bg-1: var(--surface);
   --bg-2: var(--surface-2);

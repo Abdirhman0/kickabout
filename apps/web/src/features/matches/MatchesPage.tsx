@@ -185,7 +185,7 @@ function GlobePane({ fixtures, follows, onOpen }: { fixtures: MatchFixture[]; fo
       </Button>
     </div>
   );
-  const frame = "relative h-[min(68dvh,720px)] min-h-[360px] overflow-hidden rounded-xl border border-line bg-surface-2";
+  const frame = "relative h-[min(68dvh,720px)] min-h-[360px] overflow-hidden rounded-lg border border-line bg-surface-2";
   if (error)
     return notice(() => {
       setError(null);
@@ -198,7 +198,7 @@ function GlobePane({ fixtures, follows, onOpen }: { fixtures: MatchFixture[]; fo
           <GlobeView key={`${theme}-${key}`} theme={theme} fixtures={fixtures} followed={followed} onOpen={onOpen} onFatal={setError} />
           {fixtures.some((f) => f.source !== "live") && (
             <div className="pointer-events-none absolute top-3 start-3 z-10" data-testid="globe-replay-badge">
-              <span className="inline-flex h-7 items-center rounded-full bg-warning-soft px-3 text-xs font-semibold text-warning shadow-sm">{t("common:replay.badge")}</span>
+              <span className="inline-flex h-7 items-center rounded-full bg-warning-soft px-3 text-xs font-semibold text-warning">{t("common:replay.badge")}</span>
             </div>
           )}
         </Suspense>

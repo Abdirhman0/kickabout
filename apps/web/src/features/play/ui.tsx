@@ -89,8 +89,8 @@ export function GameCard({ g, highlight }: { g: GameSummary; highlight?: boolean
       data-testid="game-card"
       data-game-id={g.id}
       className={cx(
-        "group relative flex overflow-hidden rounded-lg border bg-surface shadow-sm outline-none transition-[box-shadow,border-color] duration-[var(--dur-base)]",
-        "hover:border-line-strong/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-focus",
+        "group relative flex overflow-hidden rounded-lg border bg-surface outline-none transition-[box-shadow,border-color] duration-[var(--dur-base)]",
+        "hover:border-line-strong/50 focus-visible:outline-2 focus-visible:outline-focus",
         highlight ? "border-action/60" : "border-line",
         g.status === "cancelled" && "opacity-60",
       )}
@@ -158,7 +158,7 @@ export function GroupCard({ g }: { g: GroupSummary }) {
       to="/play/groups/$id"
       params={{ id: g.id }}
       data-testid="group-card"
-      className="flex min-h-20 items-center gap-3 rounded-lg border border-line bg-surface p-3 shadow-sm outline-none transition-[box-shadow,border-color] duration-[var(--dur-base)] hover:border-line-strong/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-focus"
+      className="flex min-h-20 items-center gap-3 rounded-lg border border-line bg-surface p-3 outline-none transition-[box-shadow,border-color] duration-[var(--dur-base)] hover:border-line-strong/50 focus-visible:outline-2 focus-visible:outline-focus"
     >
       <GeneratedCrest seed={g.crestSeed} code={g.shortCode} size={48} />
       <div className="min-w-0 flex-1">

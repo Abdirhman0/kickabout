@@ -667,7 +667,7 @@ export default function GlobeView({
             if (!c) return null;
             return (
               <div key={s.key} ref={ref} className={base} data-testid="globe-cluster">
-                <span className="-translate-x-1/2 translate-y-2 inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-surface border border-line shadow-sm text-sm font-semibold text-ink tabular-nums">
+                <span className="-translate-x-1/2 translate-y-2 inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-surface border border-line text-sm font-semibold text-ink tabular-nums">
                   {c.key}
                   {c.live > 0 ? (
                     <>
@@ -693,7 +693,7 @@ export default function GlobeView({
                   type="button"
                   data-testid="globe-mini"
                   onClick={() => api.current?.flyTo(f.id)}
-                  className="pointer-events-auto -translate-x-1/2 translate-y-2.5 inline-flex items-center gap-1.5 h-8 px-2 rounded-full bg-surface border border-line shadow-sm text-sm font-medium text-ink whitespace-nowrap hover:border-line-strong"
+                  className="pointer-events-auto -translate-x-1/2 translate-y-2.5 inline-flex items-center gap-1.5 h-8 px-2 rounded-full bg-surface border border-line text-sm font-medium text-ink whitespace-nowrap hover:border-line-strong"
                 >
                   <TeamCrest name={f.home.name} shortName={f.home.shortName} logoUrl={f.home.logoUrl} size={18} />
                   <span className="font-score font-bold tabular-nums">
@@ -713,7 +713,7 @@ export default function GlobeView({
                 type="button"
                 data-testid="globe-card"
                 onClick={() => onOpen(f.id)}
-                className="pointer-events-auto -translate-x-1/2 translate-y-3 w-[224px] flex flex-col gap-1.5 p-3 rounded-lg bg-surface border border-line shadow-md text-start hover:border-line-strong"
+                className="pointer-events-auto -translate-x-1/2 translate-y-3 w-[224px] flex flex-col gap-1.5 p-3 rounded-lg bg-surface border border-line text-start hover:border-line-strong"
               >
                 <span className="flex items-center gap-2 text-sm font-semibold text-ink">
                   <TeamCrest name={f.home.name} shortName={f.home.shortName} logoUrl={f.home.logoUrl} size={28} />
@@ -727,7 +727,7 @@ export default function GlobeView({
                 <span className="flex items-center gap-1.5 text-sm tabular-nums">
                   {live && <LiveDot />}
                   <span className={live ? "text-live font-medium" : "text-ink-muted"}>{clockLabel(f, i18n.language)}</span>
-                  {f.source !== "live" && <ReplayBadge label={t("common:replay.badge")} className="ms-auto h-5 px-2 text-[11px]" />}
+                  {f.source !== "live" && <ReplayBadge label={t("common:replay.badge")} className="ms-auto h-5 px-2 text-xs" />}
                 </span>
                 {f.lastEvent && (
                   <span className="text-xs text-ink-muted truncate" dir="auto">
@@ -755,7 +755,7 @@ export default function GlobeView({
               setCountry(c ?? null);
               api.current?.jump(q.lat, q.lng, 450_000);
             }}
-            className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-line bg-surface shadow-sm text-sm font-medium text-ink hover:border-line-strong after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']"
+            className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-line bg-surface text-sm font-medium text-ink hover:border-line-strong after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']"
           >
             <MapPin size={16} weight="fill" aria-hidden className="text-action" />
             {t(`globe.city.${q.key}`)}
@@ -764,7 +764,7 @@ export default function GlobeView({
       </div>
       {country && (
         <div
-          className="absolute bottom-3 start-3 z-10 w-[min(300px,calc(100%-24px))] p-4 rounded-lg border border-line bg-surface shadow-md flex flex-col gap-2"
+          className="absolute bottom-3 start-3 z-10 w-[min(300px,calc(100%-24px))] p-4 rounded-lg border border-line bg-surface flex flex-col gap-2"
           data-testid="globe-country"
           role="region"
           aria-label={countryName(country, i18n.language)}
@@ -808,7 +808,7 @@ export default function GlobeView({
       )}
       <div
         ref={credits}
-        className="pw-globe-credits absolute bottom-1 end-2 text-[10px] text-ink-muted [&_a]:text-ink-muted"
+        className="pw-globe-credits absolute bottom-1 end-2 text-xs text-ink-muted [&_a]:text-ink-muted"
       />
     </div>
   );

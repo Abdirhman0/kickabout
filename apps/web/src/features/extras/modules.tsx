@@ -117,7 +117,7 @@ function Prayers({ gameId }: ModuleCtx) {
       <ul className="grid grid-cols-5 gap-1 text-center">
         {times.data.times.map((p) => (
           <li key={p.name} className={`rounded-md px-1 py-1.5 ${nxt?.name === p.name ? "bg-brand-soft" : "bg-surface-2"}`}>
-            <div className="text-[11px] text-ink-muted">{t(`prayer.${p.name}`)}</div>
+            <div className="text-xs text-ink-muted">{t(`prayer.${p.name}`)}</div>
             <div className="font-display text-sm font-bold tabular-nums" dir="ltr">{p.local}</div>
           </li>
         ))}

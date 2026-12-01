@@ -186,7 +186,7 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
                   { label: t("v2.card.mr.team"), value: mr.teamAverage, testId: "mr-team" },
                   { label: t("v2.card.mr.final"), value: mr.average, testId: "mr-final" },
                 ].map((x) => (
-                  <div key={x.testId} className="rounded-xl bg-surface-2 p-3" data-testid={x.testId}>
+                  <div key={x.testId} className="rounded-lg bg-surface-2 p-3" data-testid={x.testId}>
                     <div className="font-display text-3xl font-bold tabular-nums text-ink">{x.value != null ? x.value.toFixed(1) : "–"}</div>
                     <div className="text-xs text-ink-muted">{x.label}</div>
                   </div>
@@ -283,7 +283,7 @@ function StatTile({ label, value, hint }: { label: string; value: number | strin
       <span dir="ltr" className="font-score text-3xl font-extrabold leading-none tabular-nums text-ink">
         {value}
       </span>
-      {hint && <span className="text-[11px] leading-tight text-ink-muted">{hint}</span>}
+      {hint && <span className="text-xs leading-tight text-ink-muted">{hint}</span>}
     </div>
   );
 }

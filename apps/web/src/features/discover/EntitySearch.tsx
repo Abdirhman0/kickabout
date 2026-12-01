@@ -120,7 +120,7 @@ export function EntitySearch({
         className={cx(
           "flex items-center gap-3 rounded-lg border bg-surface transition-[border-color,box-shadow] duration-[var(--dur-quick)]",
           "border-line-strong/60 focus-within:border-focus focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--focus)_22%,transparent)]",
-          lg ? "h-16 px-5 shadow-md" : "h-12 px-3.5",
+          lg ? "h-16 px-5" : "h-12 px-3.5",
         )}
       >
         {leading ?? <MagnifyingGlass aria-hidden size={lg ? 24 : 20} className="shrink-0 text-ink-muted" />}

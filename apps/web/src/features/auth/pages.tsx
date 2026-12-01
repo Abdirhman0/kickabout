@@ -331,7 +331,7 @@ export function YouPage() {
             { to: "/play" as const, icon: <UsersThree size={24} weight="duotone" />, label: t("you.tileGroups") },
             { to: "/matches" as const, search: { view: "mine" }, icon: <Heart size={24} weight="duotone" />, label: t("you.tileFollowing") },
           ].map((x) => (
-            <Link key={x.label} to={x.to} params={x.params as never} search={x.search as never} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface p-3 text-center text-sm font-semibold text-ink hover:bg-surface-2">
+            <Link key={x.label} to={x.to} params={x.params as never} search={x.search as never} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface p-3 text-center text-sm font-semibold text-ink hover:bg-surface-2">
               <span aria-hidden className="text-brand">{x.icon}</span>
               {x.label}
             </Link>

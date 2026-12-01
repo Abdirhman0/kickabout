@@ -81,7 +81,7 @@ export const MatchCard = memo(function MatchCard({
       className={cx(
         "mx-row w-full min-h-16 px-4 py-2.5 text-start transition-colors duration-[var(--dur-quick)]",
         "hover:bg-surface-2 active:bg-surface-3 focus-visible:-outline-offset-2",
-        variant === "card" && "mx-card rounded-lg border border-line bg-surface shadow-sm px-3",
+        variant === "card" && "mx-card rounded-lg border border-line bg-surface px-3",
         selected && "bg-surface-2",
       )}
     >
@@ -90,7 +90,7 @@ export const MatchCard = memo(function MatchCard({
           {live && <LiveDot />}
           {clock}
         </span>
-        {f.source !== "live" && variant === "row" && <ReplayBadge label={t("common:replay.badge")} className="h-5 px-1.5 text-[11px] desk:hidden" />}
+        {f.source !== "live" && variant === "row" && <ReplayBadge label={t("common:replay.badge")} className="h-5 px-1.5 text-xs desk:hidden" />}
         {followed && <span className="sr-only">{t("row.followed")}</span>}
       </span>
       {name(f.home, win(f.homeGoals, f.awayGoals), "mx-home")}

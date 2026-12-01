@@ -167,7 +167,7 @@ export function TimelineView({ fixtures, onOpen, selectedId, follows, day }: Vie
           {[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => (
             <span key={h} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${(h / 24) * 100}%` }}>
               <span className="h-2 w-px bg-line-strong/60" />
-              <span className="mt-0.5 text-[11px] tabular-nums text-ink-muted">{String(h % 24).padStart(2, "0")}</span>
+              <span className="mt-0.5 text-xs tabular-nums text-ink-muted">{String(h % 24).padStart(2, "0")}</span>
             </span>
           ))}
           {slots.map((s) => {

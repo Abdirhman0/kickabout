@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export function LineupPitch({ formation, children, label }: { formation: string; children: ReactNode; label: string }) {
   return (
-    <div className="relative mx-auto aspect-[68/90] w-full max-w-md overflow-hidden rounded-2xl bg-pitch" dir="ltr" role="group" aria-label={label} data-testid="lineup-pitch">
+    <div className="relative mx-auto aspect-[68/90] w-full max-w-md overflow-hidden rounded-lg bg-pitch" dir="ltr" role="group" aria-label={label} data-testid="lineup-pitch">
       <svg aria-hidden viewBox="0 0 68 90" className="absolute inset-0 size-full" preserveAspectRatio="none">
         {Array.from({ length: 6 }, (_, i) => (
           <rect key={i} x="0" y={i * 15} width="68" height="7.5" fill="var(--color-pitch-line)" opacity="0.04" />

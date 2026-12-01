@@ -46,7 +46,7 @@ export function StandingsTab() {
               <td className="px-2 py-2.5">
                 <span className="flex gap-1" aria-label={r.form.map((f) => t(`form.${f}`)).join(", ")}>
                   {r.form.map((f, k) => (
-                    <span key={k} aria-hidden className={cx("grid size-5 place-items-center rounded-full text-[11px] font-semibold", formTone[f])}>
+                    <span key={k} aria-hidden className={cx("grid size-5 place-items-center rounded-full text-xs font-semibold", formTone[f])}>
                       {t(`formShort.${f}`)}
                     </span>
                   ))}

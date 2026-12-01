@@ -18,7 +18,7 @@ export function PlayerCard({ card, compact = false, className }: { card: PlayerC
     <article
       data-testid="player-card"
       aria-label={t("v2.card.cardLabel", { name: card.displayName, ovr: card.ovr })}
-      className={cx("w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-sm", compact ? "max-w-[220px]" : "max-w-[300px]", className)}
+      className={cx("w-full overflow-hidden rounded-lg border border-line bg-surface", compact ? "max-w-[220px]" : "max-w-[300px]", className)}
     >
       {/* header band */}
       <div className={cx("relative bg-pitch text-pitch-line", compact ? "px-3 pb-8 pt-3" : "px-4 pb-10 pt-4")}>
@@ -32,10 +32,10 @@ export function PlayerCard({ card, compact = false, className }: { card: PlayerC
         <div className="relative flex items-start justify-between">
           <div className="flex flex-col items-start" data-testid="card-ovr">
             <span className={cx("font-display font-extrabold leading-none tabular-nums", compact ? "text-4xl" : "text-5xl")}>{card.ovr}</span>
-            <span className="mt-1 rounded bg-pitch-line/15 px-1.5 py-0.5 text-[11px] font-semibold">{t(`v2.card.positions.${card.position}`)}</span>
+            <span className="mt-1 rounded bg-pitch-line/15 px-1.5 py-0.5 text-xs font-semibold">{t(`v2.card.positions.${card.position}`)}</span>
           </div>
           {mr != null && (
-            <span className="flex flex-col items-end gap-0.5 text-[10px] opacity-90">
+            <span className="flex flex-col items-end gap-0.5 text-xs opacity-90">
               <RatingBadge rating={{ value: mr, source: "combined", selfValue: null, teammateAverage: null, teammateCount: 0 }} className="text-xs" />
               {t("v2.card.matchRatingShort")}
             </span>
@@ -65,7 +65,7 @@ export function PlayerCard({ card, compact = false, className }: { card: PlayerC
           {STAT_KEYS.map((k) => (
             <div key={k} className="flex flex-col gap-1">
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[11px] font-medium text-ink-muted">{t(`v2.card.stats.${k}`)}</dt>
+                <dt className="text-xs font-medium text-ink-muted">{t(`v2.card.stats.${k}`)}</dt>
                 <dd className="font-display text-base font-bold tabular-nums text-ink">{card.stats[k]}</dd>
               </div>
               <span aria-hidden className="h-1 overflow-hidden rounded-full bg-surface-3">

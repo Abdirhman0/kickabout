@@ -22,7 +22,7 @@ export function LeaguePlayerPage() {
   const rows = playerMatchRows(d, id);
   const locale = intlLocale();
   const stat = (label: string, value: string | number) => (
-    <div className="rounded-xl bg-surface-2 p-3 text-center">
+    <div className="rounded-lg bg-surface-2 p-3 text-center">
       <div className="font-display text-2xl font-bold tabular-nums text-ink">{value}</div>
       <div className="text-xs text-ink-muted">{label}</div>
     </div>
@@ -40,7 +40,7 @@ export function LeaguePlayerPage() {
           <p className="flex items-center gap-2 text-sm text-ink-muted">
             <TeamCrest name={team.name} shortName={team.shortName} logoUrl={team.logo} size={20} useReal={false} />
             {team.name} · {t(`positions.${p.position}`)} · #{p.number}
-            {team.captainId === p.id && <span className="rounded bg-warning-fill px-1 text-[11px] font-bold text-warning-fill-ink">C</span>}
+            {team.captainId === p.id && <span className="rounded bg-warning-fill px-1 text-xs font-semibold text-warning-fill-ink">C</span>}
           </p>
         </div>
       </header>

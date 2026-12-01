@@ -25,11 +25,11 @@ export function Card({
     <As
       className={cx(
         "rounded-lg border",
-        tone === "default" && "bg-surface border-line shadow-sm",
+        tone === "default" && "bg-surface border-line",
         tone === "sunk" && "bg-surface-2 border-transparent",
         tone === "brand" && "bg-brand text-brand-ink border-transparent",
         interactive &&
-          "transition-[box-shadow,transform,border-color] duration-[var(--dur-base)] ease-[var(--motion-out)] hover:shadow-md hover:border-line-strong/50 active:scale-[0.99] motion-reduce:active:scale-100",
+          "transition-[box-shadow,transform,border-color] duration-[var(--dur-base)] ease-[var(--motion-out)] hover:border-line-strong/50 active:scale-[0.99] motion-reduce:active:scale-100",
         className,
       )}
       {...rest}

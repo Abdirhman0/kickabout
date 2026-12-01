@@ -10,7 +10,7 @@ function GoalIcon({ type }: { type: Ev["goal"]["type"] }) {
   const { t } = useTranslation("league");
   if (type === "penalty")
     return (
-      <span className="grid size-6 place-items-center rounded-full bg-ink text-[11px] font-bold text-surface" title={t("details.penalty")} aria-label={t("details.penalty")}>
+      <span className="grid size-6 place-items-center rounded-full bg-ink text-xs font-semibold text-surface" title={t("details.penalty")} aria-label={t("details.penalty")}>
         P
       </span>
     );
@@ -41,7 +41,7 @@ function EventRow({ ev }: { ev: Ev }) {
       <div className="flex min-w-0 items-center justify-end gap-2">{home && <>{text}<GoalIcon type={ev.goal.type} /></>}</div>
       <div className="flex w-14 flex-col items-center">
         <span className="font-display text-sm font-semibold tabular-nums text-ink" dir="ltr">{ev.goal.minute}'</span>
-        <span className="font-display text-[11px] tabular-nums text-ink-muted" dir="ltr">{ev.score[0]}–{ev.score[1]}</span>
+        <span className="font-display text-xs tabular-nums text-ink-muted" dir="ltr">{ev.score[0]}–{ev.score[1]}</span>
       </div>
       <div className="flex min-w-0 items-center gap-2">{!home && <><GoalIcon type={ev.goal.type} />{text}</>}</div>
     </li>

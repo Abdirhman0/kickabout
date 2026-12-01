@@ -309,7 +309,7 @@ function StepWhere({ d, set, setD, center }: StepProps & { setD: (fn: (s: Draft)
               ariaLabel={t("v2.create.where.mapLabel")}
               className="h-full w-full"
             />
-            <p className="pointer-events-none absolute start-3 top-3 rounded-md bg-surface/95 px-2.5 py-1.5 text-sm text-ink shadow-sm">{t("v2.create.where.tapHint")}</p>
+            <p className="pointer-events-none absolute start-3 top-3 rounded-md bg-surface/95 px-2.5 py-1.5 text-sm text-ink">{t("v2.create.where.tapHint")}</p>
           </div>
           <Button variant="ghost" size="sm" className="self-start" iconStart={<Crosshair size={18} />} loading={locating} onClick={useMine}>
             {t("v2.create.where.useLocation")}
@@ -530,7 +530,7 @@ function Success({ g, onOpen }: { g: GameDetail; onOpen: () => void }) {
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}>
         <h1 className="text-3xl font-semibold tracking-[-0.015em] text-ink desk:text-4xl">{t("v2.create.successTitle")}</h1>
         <p className="mt-2 text-lg text-ink-muted">{t("v2.create.successText")}</p>
-        <div className="mt-6 flex overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+        <div className="mt-6 flex overflow-hidden rounded-lg border border-line bg-surface">
           <DateStub date={g.localDate} time={g.localTime} tz={g.timezone} size="lg" className="bg-surface-2" />
           <Perforation />
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 p-5">

@@ -77,7 +77,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
       </Link>
 
       {/* the ticket */}
-      <article className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-sm sm:flex-row" style={{ viewTransitionName: vtName(g.id) }}>
+      <article className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface sm:flex-row" style={{ viewTransitionName: vtName(g.id) }}>
         <DateStub date={g.localDate} time={g.localTime} tz={g.timezone} size="lg" className="bg-surface-2 max-sm:w-full max-sm:flex-row max-sm:justify-start max-sm:gap-3 max-sm:px-5 max-sm:py-3" />
         <span className="hidden sm:contents">
           <Perforation />

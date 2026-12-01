@@ -151,7 +151,7 @@ function PlayerView({ p }: { p: DiscoverPlayer }) {
           )}
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border border-line bg-surface p-4 shadow-sm desk:grid-cols-4 desk:p-5">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border border-line bg-surface p-4 desk:grid-cols-4 desk:p-5">
           <Fact label={t("player.age")} testId="fact-age">
             {p.age !== null ? (
               <>
