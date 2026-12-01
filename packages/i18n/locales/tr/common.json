@@ -140,5 +140,8 @@
     "gotIt": "Anladım",
     "done": "Tamam",
     "open": "Aç"
+  },
+  "offline": {
+    "banner": "Çevrimdışısın · {{time}} itibarıyla yüklenenler gösteriliyor"
   }
 }

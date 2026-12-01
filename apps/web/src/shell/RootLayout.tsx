@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { OfflineBanner } from "./OfflineBanner.tsx";
 import { Outlet, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { CoachMark, useIsMobile } from "@pw/ui";
@@ -76,6 +77,7 @@ export function RootLayout() {
         {t("skip")}
       </a>
       {!bare && <TopBar />}
+      <OfflineBanner />
       <main id="main" className="relative min-h-0 flex-1 overflow-auto">
         <Outlet />
       </main>

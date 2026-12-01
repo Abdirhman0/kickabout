@@ -140,5 +140,8 @@
     "gotIt": "Got it",
     "done": "Done",
     "open": "Open"
+  },
+  "offline": {
+    "banner": "You're offline · showing what was loaded at {{time}}"
   }
 }
