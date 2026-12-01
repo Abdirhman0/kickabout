@@ -32,5 +32,10 @@
   "fallback": {
     "title": "Güncelleme",
     "body": "Bir şey değişti. Açmak için dokun."
+  },
+  "chat": {
+    "title": "{{room}} içinde yeni mesajlar",
+    "body_one": "{{count}} yeni mesaj. Okumak için dokun.",
+    "body_other": "{{count}} yeni mesaj. Okumak için dokun."
   }
 }

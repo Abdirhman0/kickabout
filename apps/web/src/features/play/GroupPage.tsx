@@ -7,6 +7,7 @@ import { Avatar, Badge, Button, buttonClass, Card, Dialog, EmptyState, ErrorStat
 import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { AddPlayer } from "./GamePage.tsx";
+import { ChatPanel } from "../chat/ChatPanel.tsx";
 import { groupApi, useAction, useGroup, useGroupInvite, usePlayLive } from "./games-api.ts";
 import { GameCard, PositionTag, Section, ShareBlock, Stagger } from "./ui.tsx";
 
@@ -95,6 +96,7 @@ function Group({ g }: { g: GroupDetail }) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-8">
+          {g.myRole && <ChatPanel kind="group" id={g.id} />}
           <Section title={t("v2.group.upcoming")} id="g-up" count={g.upcomingGames.length}>
             {g.upcomingGames.length === 0 ? (
               <Card tone="sunk" className="px-5">

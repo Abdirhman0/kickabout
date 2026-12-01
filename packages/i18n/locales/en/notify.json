@@ -32,5 +32,10 @@
   "fallback": {
     "title": "Update",
     "body": "Something changed. Tap to open."
+  },
+  "chat": {
+    "title": "New messages in {{room}}",
+    "body_one": "{{count}} new message. Tap to read.",
+    "body_other": "{{count}} new messages. Tap to read."
   }
 }

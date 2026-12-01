@@ -146,5 +146,26 @@
     "highlightsLead": "Clips from games and the league",
     "classics": "Historic moments",
     "classicsLead": "Classic clips picked by the team"
+  },
+  "chat": {
+    "gameTitle": "Game chat",
+    "groupTitle": "Group chat",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "empty": "No messages yet. Say hello.",
+    "older": "Show older messages",
+    "deleted": "Message deleted",
+    "someone": "Former player",
+    "messageMenu": "Message options",
+    "delete": "Delete message",
+    "report": "Report message",
+    "reportTitle": "Report this message",
+    "reportText": "Tell us what is wrong. Admins will look at it.",
+    "reason": "Reason",
+    "reported": "Thanks, the message was reported.",
+    "tooFast": "You're sending messages too fast. Wait a moment.",
+    "error": "That didn't work. Try again.",
+    "loadError": "The chat could not be loaded.",
+    "retry": "Try again"
   }
 }

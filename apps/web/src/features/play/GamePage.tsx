@@ -12,6 +12,7 @@ import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { GameRatings } from "./GameRatings.tsx";
 import { ClipsSection } from "../social/clips.tsx";
+import { ChatPanel } from "../chat/ChatPanel.tsx";
 import { FollowTeammatesPrompt } from "../social/components.tsx";
 import { gameApi, useAction, useGame, useJoinLeave, usePeopleSearch, usePlayLive } from "./games-api.ts";
 import { costText, DateStub, longDay, Perforation, PositionTag, ShareBlock, TypeBadge, vtName } from "./ui.tsx";
@@ -154,6 +155,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
             <div className="mt-4">{me ? <JoinBlock g={g} meId={me.id} /> : <LoginToJoin id={g.id} />}</div>
           </Card>
 
+          {me && !loadingDetail && (g.myStatus === "in" || g.myStatus === "waitlist" || g.canManage) && <ChatPanel kind="game" id={g.id} />}
           <GameRatings gameId={g.id} />
           {finished && !loadingDetail && (
             <>

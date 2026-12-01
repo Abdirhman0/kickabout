@@ -22,6 +22,11 @@ describe("i18n parity", () => {
     expect(translate("common:greeting", "en", { name: "Ada" })).toBe("Hello, Ada");
     expect(translate("greeting", "xx", { name: "Ada" })).toBe("Hello, Ada");
   });
+  it("server translate picks plural forms from vars.count", () => {
+    expect(translate("notify:chat.body", "en", { count: 1 })).toBe("1 new message. Tap to read.");
+    expect(translate("notify:chat.body", "en", { count: 3 })).toBe("3 new messages. Tap to read.");
+    expect(translate("notify:chat.body", "ar", { count: 2 })).toBe(translate("notify:chat.body_two", "ar"));
+  });
   it("browser glob loader sees the same namespaces", () => {
     expect(Object.keys(enResources).sort()).toEqual(Object.keys(res.en).sort());
   });
