@@ -111,6 +111,8 @@
     }
   },
   "feed": {
+    "scrollPrev": "Scroll back",
+    "scrollNext": "Scroll forward",
     "title": "Discover",
     "searchLabel": "Search people, clubs, leagues and groups",
     "searchPlaceholder": "Search people, clubs, leagues, groups",

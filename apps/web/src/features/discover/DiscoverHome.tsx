@@ -3,6 +3,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CaretRight, FilmSlate, LinkSimple, MagnifyingGlass } from "@phosphor-icons/react";
+import { ScrollRow } from "./ScrollRow.tsx";
 import type { PlayedWithDTO } from "@pw/contracts";
 import { Avatar } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
@@ -54,11 +55,11 @@ function PlayedWithSection({ enabled }: { enabled: boolean }) {
   return (
     <section aria-labelledby="feed-played" data-testid="played-with">
       <FeedHeading id="feed-played" title={t("feed.playedWith.title")} lead={t("feed.playedWith.lead")} />
-      <ul className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] desk:-mx-6 desk:scroll-px-6 desk:px-6">
+      <ScrollRow>
         {q.data.map((p) => (
           <PersonCard key={p.userId} p={p} />
         ))}
-      </ul>
+      </ScrollRow>
     </section>
   );
 }
@@ -122,8 +123,8 @@ function MoreTools() {
   const row = "group flex min-h-16 items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 outline-none hover:border-line-strong focus-visible:outline-2 focus-visible:outline-focus";
   return (
     <section aria-labelledby="feed-more">
-      <FeedHeading id="feed-more" title={t("feed.more")} />
-      <div className="mt-3 grid gap-3 desk:grid-cols-2">
+      <h2 id="feed-more" className="sr-only">{t("feed.more")}</h2>
+      <div className="grid gap-3 desk:grid-cols-2">
         <Link to="/discover/connect" className={row} data-testid="tool-connect">
           <LinkSimple aria-hidden size={24} className="shrink-0 text-brand" />
           <span className="min-w-0 flex-1">
@@ -160,6 +161,7 @@ export function DiscoverHome() {
         <h1 className="text-2xl font-semibold tracking-[-0.01em] text-ink desk:text-3xl">{t("feed.title")}</h1>
         <SearchPill />
       </header>
+      <MoreTools />
       {!hasLeague && <NearbySection />}
       <LeagueHighlights />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
@@ -168,7 +170,6 @@ export function DiscoverHome() {
       </div>
       <PlayedWithSection enabled={!!me} />
       {hasLeague && <NearbySection />}
-      <MoreTools />
     </div>
   );
 }

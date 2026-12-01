@@ -111,6 +111,8 @@
     }
   },
   "feed": {
+    "scrollPrev": "Geri kaydır",
+    "scrollNext": "İleri kaydır",
     "title": "Keşfet",
     "searchLabel": "Kişi, kulüp, lig ve grup ara",
     "searchPlaceholder": "Kişi, kulüp, lig, grup ara",

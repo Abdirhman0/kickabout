@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Play, VideoCamera } from "@phosphor-icons/react";
+import { ScrollRow } from "../discover/ScrollRow.tsx";
 import {
   averageRatings, latestFinishedRound, leagueBetween, matchRating, mostAppearances, recentWindow, teamOfTheRound, topScorers,
   type LeagueData, type Player, type Team,
@@ -44,7 +45,7 @@ export function LeagueHighlights() {
   return (
     <section aria-labelledby="lg-hl" data-testid="league-highlights">
       <FeedHeading id="lg-hl" title={t("discover.highlights")} />
-      <ul className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] desk:-mx-6 desk:scroll-px-6 desk:px-6">
+      <ScrollRow>
         {items.map((m) => {
           const home = teamById(d, m.homeTeamId);
           const away = teamById(d, m.awayTeamId);
@@ -80,7 +81,7 @@ export function LeagueHighlights() {
             </li>
           );
         })}
-      </ul>
+      </ScrollRow>
     </section>
   );
 }
