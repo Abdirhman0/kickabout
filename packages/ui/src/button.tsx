@@ -92,7 +92,9 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-label={label}
       title={label}
       className={cx(
-        "relative inline-flex shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-[var(--dur-press)]",
+        // keep a caller's absolute/fixed position (e.g. an eye button inside a password field): "relative" would win otherwise
+        !/\b(absolute|fixed|sticky)\b/.test(className ?? "") && "relative",
+        "inline-flex shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-[var(--dur-press)]",
         "active:scale-[0.94] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-45",
         size === "sm" ? "size-9 after:absolute after:-inset-1 after:content-['']" : "size-11",
         variant === "ghost" && "text-ink-muted hover:bg-surface-2 hover:text-ink",
