@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Eye, EyeSlash, Heart, MapPinArea, SignIn, UsersThree } from "@phosphor-icons/react";
+import { CaretDown, Eye, EyeSlash, Heart, IdentificationCard, MapPinArea, PencilSimple, SignIn, UsersThree } from "@phosphor-icons/react";
 import { LOCALES } from "@pw/i18n";
 import {
   Avatar,
@@ -188,13 +188,19 @@ export function RegisterPage() {
   );
 }
 
-function SettingsGroup({ id, title, text, children }: { id?: string; title: string; text?: string; children: ReactNode }) {
+function SettingsGroup({ id, title, text, children, open }: { id?: string; title: string; text?: string; children: ReactNode; open?: boolean }) {
+  // Phone-first: each settings group is a tap-to-open row instead of a long always-open stack.
   return (
-    <section id={id} className="scroll-mt-24">
-      <SectionTitle>{title}</SectionTitle>
-      {text && <p className="-mt-2 mb-3 text-sm text-ink-muted">{text}</p>}
-      <Card className="flex flex-col gap-2 p-4 desk:p-5">{children}</Card>
-    </section>
+    <details id={id} open={open} className="group scroll-mt-24 border-b border-line last:border-b-0">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-ink">{title}</span>
+          {text && <span className="block truncate text-sm text-ink-muted">{text}</span>}
+        </span>
+        <CaretDown aria-hidden size={18} className="shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="flex flex-col gap-2 px-4 pb-4">{children}</div>
+    </details>
   );
 }
 
@@ -212,7 +218,7 @@ export function YouPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (location.hash === "#settings") document.getElementById("settings")?.scrollIntoView();
+    if (location.hash === "#settings") { const el = document.getElementById("settings") as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView(); } }
   }, [me]);
 
   const area = me?.homeLabel ?? firstRun.home?.label ?? null;
@@ -281,7 +287,7 @@ export function YouPage() {
               }
             />
           </Card>
-          {prefs}
+          <Card className="p-0">{prefs}</Card>
         </div>
       </Page>
     );
@@ -290,48 +296,60 @@ export function YouPage() {
   const saveName = () => name && update.mutate({ displayName: name }, { onSuccess: () => toast.success(t("settings.saved")) });
   return (
     <Page title={t("you.title")}>
-      <div className="flex flex-col gap-8">
-        <Card className="flex flex-col gap-5 p-5 desk:flex-row desk:items-end desk:p-6">
-          <Avatar name={name || me.displayName} size={72} />
-          <Field label={t("auth.displayName")} className="flex-1" hint={t("auth.displayNameHint")}>
-            <Input value={name ?? me.displayName} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={40} />
-          </Field>
-          <Button variant="brand" disabled={!name || name === me.displayName} loading={update.isPending} onClick={saveName}>
-            {t("settings.save")}
-          </Button>
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <Card className="overflow-hidden p-0">
+          <div className="flex items-center gap-4 bg-pitch p-5 text-pitch-line">
+            <Avatar name={name || me.displayName} size={64} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-display text-2xl font-extrabold">{me.displayName}</p>
+              <p className="flex items-center gap-1 truncate text-sm opacity-80">
+                <MapPinArea aria-hidden size={16} />
+                {area ?? t("you.subtitle")}
+              </p>
+            </div>
+          </div>
+          <details className="group border-t border-line">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-5 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              <PencilSimple aria-hidden size={16} />
+              {t("you.editName")}
+              <CaretDown aria-hidden size={16} className="ms-auto text-ink-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="flex flex-col gap-3 px-5 pb-5 desk:flex-row desk:items-end">
+              <Field label={t("auth.displayName")} className="flex-1" hint={t("auth.displayNameHint")}>
+                <Input value={name ?? me.displayName} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={40} />
+              </Field>
+              <Button variant="brand" disabled={!name || name === me.displayName} loading={update.isPending} onClick={saveName}>
+                {t("settings.save")}
+              </Button>
+            </div>
+          </details>
         </Card>
+
+        <nav aria-label={t("you.title")} className="grid grid-cols-3 gap-2">
+          {[
+            { to: "/play/players/$id" as const, params: { id: me.id }, icon: <IdentificationCard size={24} weight="duotone" />, label: t("you.tileCard") },
+            { to: "/play" as const, icon: <UsersThree size={24} weight="duotone" />, label: t("you.tileGroups") },
+            { to: "/matches" as const, search: { view: "mine" }, icon: <Heart size={24} weight="duotone" />, label: t("you.tileFollowing") },
+          ].map((x) => (
+            <Link key={x.label} to={x.to} params={x.params as never} search={x.search as never} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface p-3 text-center text-sm font-semibold text-ink hover:bg-surface-2">
+              <span aria-hidden className="text-brand">{x.icon}</span>
+              {x.label}
+            </Link>
+          ))}
+        </nav>
 
         <YourCardPreview userId={me.id} />
 
-        <div className="grid gap-4 desk:grid-cols-2">
-          <section>
-            <SectionTitle>{t("you.groupsTitle")}</SectionTitle>
-            <Card className="h-[calc(100%-2.5rem)] p-5">
-              <EmptyState
-                className="py-0"
-                icon={<UsersThree size={24} weight="duotone" />}
-                text={t("you.groupsEmpty")}
-                action={
-                  <Link to="/play" className={buttonClass({ variant: "primary", size: "sm" })}>
-                    {t("you.groupsAction")}
-                  </Link>
-                }
-              />
-            </Card>
-          </section>
-          <section>
-            <SectionTitle>{t("you.followingTitle")}</SectionTitle>
-            <Card className="flex h-[calc(100%-2.5rem)] flex-col gap-4 p-5">
-              {/* v2 Matches UI: followed teams/leagues + push opt-in (features/following) */}
-              <FollowingPanel next="/you" />
-              <Link to="/matches" search={{ view: "mine" }} className={buttonClass({ variant: "secondary", size: "sm" })}>
-                <Heart aria-hidden size={18} />
-                {t("you.followingAction")}
-              </Link>
-            </Card>
-          </section>
-        </div>
+        <section>
+          <SectionTitle>{t("you.followingTitle")}</SectionTitle>
+          <Card className="p-4">
+            <FollowingPanel next="/you" />
+          </Card>
+        </section>
 
+        <section>
+          <SectionTitle>{t("you.settings")}</SectionTitle>
+          <Card className="p-0">
         {prefs}
 
         <SettingsGroup title={t("settings.notifications")}>
@@ -355,6 +373,8 @@ export function YouPage() {
             </Button>
           </div>
         </SettingsGroup>
+          </Card>
+        </section>
       </div>
 
       <Dialog

@@ -7,7 +7,7 @@
     "play": "Oyna",
     "matches": "Maçlar",
     "discover": "Keşfet",
-    "you": "Sen",
+    "you": "Dolabım",
     "live": "Canlı",
     "following": "Takip",
     "explore": "Keşfet"
@@ -89,7 +89,7 @@
     "tour": "Karşılama turunu tekrar göster"
   },
   "you": {
-    "title": "Sen",
+    "title": "Dolabım",
     "guestTitle": "Misafir olarak geziniyorsun",
     "guestText": "Maçlarını, gruplarını ve takiplerini tek yerde tutmak için giriş yap.",
     "groupsTitle": "Grupların",
@@ -98,7 +98,13 @@
     "followingTitle": "Takip",
     "followingText": "Takip ettiğin takımlar ve ligler, sıradaki maçlarıyla.",
     "followingAction": "Takibi aç",
-    "teamAction": "Takımımı aç"
+    "teamAction": "Takımımı aç",
+    "settings": "Ayarlar",
+    "editName": "Adı düzenle",
+    "tileCard": "Kartım",
+    "tileGroups": "Gruplar",
+    "tileFollowing": "Takip",
+    "subtitle": "Seninle ilgili her şey tek yerde."
   },
   "coach": {
     "step": "{{n}} / {{total}}",

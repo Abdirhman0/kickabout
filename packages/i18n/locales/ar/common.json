@@ -7,7 +7,7 @@
     "play": "العب",
     "matches": "المباريات",
     "discover": "اكتشف",
-    "you": "أنت",
+    "you": "خزانتي",
     "live": "مباشر",
     "following": "المتابَعة",
     "explore": "استكشاف"
@@ -89,7 +89,7 @@
     "tour": "عرض جولة الترحيب مرة أخرى"
   },
   "you": {
-    "title": "أنت",
+    "title": "خزانتي",
     "guestTitle": "أنت تتصفح كزائر",
     "guestText": "سجّل الدخول لتبقى مبارياتك ومجموعاتك ومتابعاتك في مكان واحد.",
     "groupsTitle": "مجموعاتك",
@@ -98,7 +98,13 @@
     "followingTitle": "المتابَعة",
     "followingText": "الفرق والدوريات التي تتابعها ومبارياتها القادمة.",
     "followingAction": "فتح المتابَعة",
-    "teamAction": "فتح فريقي"
+    "teamAction": "فتح فريقي",
+    "settings": "الإعدادات",
+    "editName": "تعديل الاسم",
+    "tileCard": "بطاقتي",
+    "tileGroups": "المجموعات",
+    "tileFollowing": "المتابَعة",
+    "subtitle": "كل ما يخصك في مكان واحد."
   },
   "coach": {
     "step": "{{n}} / {{total}}",

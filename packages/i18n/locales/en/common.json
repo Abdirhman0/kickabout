@@ -7,7 +7,7 @@
     "play": "Play",
     "matches": "Matches",
     "discover": "Discover",
-    "you": "You",
+    "you": "Locker",
     "live": "Live",
     "following": "Following",
     "explore": "Explore"
@@ -89,7 +89,7 @@
     "tour": "Show the welcome tour again"
   },
   "you": {
-    "title": "You",
+    "title": "Locker",
     "guestTitle": "You're browsing as a guest",
     "guestText": "Log in to keep your games, groups and follows in one place.",
     "groupsTitle": "Your groups",
@@ -98,7 +98,13 @@
     "followingTitle": "Following",
     "followingText": "Teams and leagues you follow, with their next matches.",
     "followingAction": "Open Following",
-    "teamAction": "Open my team"
+    "teamAction": "Open my team",
+    "settings": "Settings",
+    "editName": "Edit name",
+    "tileCard": "My card",
+    "tileGroups": "Groups",
+    "tileFollowing": "Following",
+    "subtitle": "Everything about you in one place."
   },
   "coach": {
     "step": "{{n}} / {{total}}",

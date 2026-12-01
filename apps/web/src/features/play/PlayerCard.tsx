@@ -43,10 +43,10 @@ export function PlayerCard({ card, compact = false, className }: { card: PlayerC
         </div>
       </div>
       {/* avatar overlapping the band */}
-      <div className={cx("flex flex-col items-center px-4 text-center", compact ? "-mt-7 pb-3" : "-mt-9 pb-4")}>
+      <div className={cx("relative z-10 flex flex-col items-center px-4 text-center", compact ? "-mt-7 pb-3" : "-mt-9 pb-4")}>
         <span
           aria-hidden
-          className={cx("grid place-items-center rounded-full border-4 border-surface font-display font-extrabold", compact ? "size-14 text-xl" : "size-[72px] text-2xl")}
+          className={cx("grid shrink-0 aspect-square place-items-center overflow-hidden rounded-full border-4 border-surface font-display font-extrabold", compact ? "size-14 text-xl" : "size-[72px] text-2xl")}
           style={{ background: kitBg, color: kitFg }}
         >
           {initials(card.displayName)}
