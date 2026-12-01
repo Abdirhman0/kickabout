@@ -187,3 +187,20 @@ export const ConnectQuery = z.object({
   maxHops: z.coerce.number().int().min(1).max(8).default(6),
   alternatives: z.coerce.number().int().min(0).max(2).default(2),
 });
+
+// ── Discover feed: "People you played with" ─────────────────────────────────
+export const PlayedWithQuery = z.object({
+  limit: z.coerce.number().int().min(1).max(30).default(12),
+});
+
+/** A person the viewer played with (both "in") in one of their recent finished games, most recent first. */
+export type PlayedWithDTO = {
+  userId: string;
+  displayName: string;
+  avatarSeed: number;
+  areaLabel: string | null;
+  /** Finished games played together, within the viewer's recent games. */
+  gamesTogether: number;
+  /** Kick-off of the latest game played together (ISO). */
+  lastPlayedAt: string;
+};

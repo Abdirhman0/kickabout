@@ -3,14 +3,18 @@ import {
   ConnectQuery,
   DiscoverFeaturedQuery,
   DiscoverTeamQuery,
+  PlayedWithQuery,
   err,
   type ConnectNode,
   type ConnectPath,
   type ConnectResponse,
+  type PlayedWithDTO,
 } from "@pw/contracts";
 import { logger } from "@pw/runtime";
 import type { Deps, Sql } from "../../lib/deps.ts";
 import { IdParam, params, query } from "../../lib/http.ts";
+import { requireUser } from "../../lib/session.ts";
+import { avatarSeed } from "../groups/service.ts";
 import { OPEN_END, type Endpoint, type RawPath } from "./pathfinder.ts";
 import {
   FEATURED_COUNTRIES,
@@ -184,4 +188,47 @@ export default async function discoverRoutes(app: FastifyInstance, deps: Deps): 
     const q = query(req, ConnectQuery);
     return reply.headers({ "cache-control": "public, max-age=300" }).send(await connect(sql, q));
   });
+
+  /** Discover feed: people the viewer played with in their recent finished games. Signed-in only; private cache. */
+  app.get("/discover/played-with", async (req, reply) => {
+    const me = requireUser(req);
+    const { limit } = query(req, PlayedWithQuery);
+    return reply.header("cache-control", "private, no-store").send(await playedWith(sql, me.id, limit));
+  });
+}
+
+/** How many of the viewer's latest finished games "People you played with" looks at. */
+export const PLAYED_WITH_RECENT_GAMES = 30;
+
+/**
+ * Distinct users who were "in" alongside `userId` in their latest finished games (status done, or past its end
+ * and not cancelled). Most recent game together first, then most games together, then name.
+ */
+export async function playedWith(sql: Sql, userId: string, limit: number): Promise<PlayedWithDTO[]> {
+  const rows = await sql<{ id: string; name: string; label: string | null; n: number; last: Date }[]>`
+    with mine as (
+      select g.id, g.starts_at
+      from game_players p
+      join games g on g.id = p.game_id
+      where p.user_id = ${userId}
+        and p.status = 'in'
+        and (g.status = 'done' or (g.status in ('scheduled', 'full') and g.starts_at + make_interval(mins => g.duration_min) <= now()))
+      order by g.starts_at desc
+      limit ${PLAYED_WITH_RECENT_GAMES}
+    )
+    select u.id, u.display_name as name, u.home_label as label, count(*)::int as n, max(m.starts_at) as last
+    from mine m
+    join game_players o on o.game_id = m.id and o.status = 'in' and o.user_id <> ${userId}
+    join users u on u.id = o.user_id
+    group by u.id, u.display_name, u.home_label
+    order by last desc, n desc, u.display_name asc
+    limit ${limit}`;
+  return rows.map((r) => ({
+    userId: r.id,
+    displayName: r.name,
+    avatarSeed: avatarSeed(r.id),
+    areaLabel: r.label,
+    gamesTogether: r.n,
+    lastPlayedAt: new Date(r.last).toISOString(),
+  }));
 }
