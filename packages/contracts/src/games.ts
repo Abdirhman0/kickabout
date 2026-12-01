@@ -44,6 +44,7 @@ export function isValidTimeZone(tz: string): boolean {
 export const GamePlace = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("pitch"), fieldId: uuid, reservationId: uuid.optional() }),
   z.object({ kind: z.literal("custom"), location: LatLng, name: z.string().trim().min(2).max(80) }),
+  z.object({ kind: z.literal("place"), placeId: uuid }), // a user-added place (geom + name copied onto the game)
 ]);
 export type GamePlace = z.infer<typeof GamePlace>;
 const Recurrence = z.object({ weekly: z.literal(true), until: localDate.optional() });
@@ -142,6 +143,8 @@ export const PlayProfileBody = z
 // ── response DTOs ───────────────────────────────────────────────────────────
 export type GamePlaceDTO = {
   kind: "pitch" | "custom";
+  /** set when the game meets at a user-added place (kind stays "custom") */
+  placeId: string | null;
   name: string;
   location: { lat: number; lng: number }; // pitch address or the custom meeting pin (public places, §2.4)
   pitch: PitchRef | null;

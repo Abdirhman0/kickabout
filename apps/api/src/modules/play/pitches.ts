@@ -9,6 +9,7 @@ import { amTeamMembers, pitchFields, pitches, pitchReservations, searchDemandLog
 import type { Deps } from "../../lib/deps.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
+import { hideDemo, notDemo } from "../../lib/settings.ts";
 import {
   displayNames, emitPlay, fieldsWithPitch, findSlot, loadSlotData, myMembership, notifyOf, pointSql, reservationDTOs, slotsForDay, teamMemberIds,
   teamRefs, toPublicSlot, todayIn, whenLabel, windowFor,
@@ -95,12 +96,14 @@ export default async function pitchRoutes(app: FastifyInstance, deps: Deps): Pro
     requireUser(req);
     const q = query(req, PitchesQuery);
     const origin = pointSql(q);
+    const hide = await hideDemo(db);
     const rows = await db
       .select({ p: pitches, dist: sql<number>`ST_Distance(${pitches.geom}, ${origin}) / 1000` })
       .from(pitches)
       .where(
         and(
           sql`ST_DWithin(${pitches.geom}, ${origin}, ${q.radiusKm * 1000})`,
+          notDemo(hide, pitches.isDemo),
           q.format ? sql`exists (select 1 from pitch_fields f where f.pitch_id = ${pitches.id} and f.active and f.format = ${q.format})` : undefined,
         ),
       )

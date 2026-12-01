@@ -4,7 +4,7 @@ import type { FastifyInstance } from "fastify";
 import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import {
   AddGroupMemberBody, CreateGroupBody, GroupJoinRequestBody, GroupMemberParams, GroupRequestParams, JoinGroupByCodeBody, NearbyGroupsQuery,
-  PatchGroupBody, RequestActionBody, SetGroupRoleBody, TransferOwnershipBody, deriveShortCode, err, round3, type GroupSummary,
+  CoachUserBody, PatchGroupBody, RequestActionBody, SetGroupRoleBody, TransferOwnershipBody, deriveShortCode, err, round3, type GroupSummary,
 } from "@pw/contracts";
 import { games, groupJoinRequests, groupMembers, groups, users } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
@@ -12,10 +12,11 @@ import { emitPlay } from "../../lib/events.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
 import { retryTx } from "../../lib/tx.ts";
+import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { pointSql } from "../play/common.ts";
 import { gameAudience, gameUrl, gameVars } from "../games/service.ts";
 import {
-  addGroupMember, assertClubFree, generateGroupInviteCode, groupDetail, groupMemberIds, groupOrganizerIds, groupRoleOf, inviteUrl, liveGroup,
+  addGroupMember, assertClubFree, assignCoach, generateGroupInviteCode, groupDetail, groupMemberIds, groupOrganizerIds, groupRoleOf, inviteUrl, liveGroup,
   loadGroupSummaries, notifyOf, requireGroupOrganizer, userRefs,
 } from "./service.ts";
 
@@ -53,12 +54,15 @@ export default async function groupRoutes(app: FastifyInstance, deps: Deps): Pro
     const me = requireUser(req);
     const q = query(req, NearbyGroupsQuery);
     const origin = pointSql(q);
+    const hide = await hideDemo(db);
     const rows = await db
       .select({ id: groups.id })
       .from(groups)
       .where(
         and(
           isNull(groups.deletedAt),
+          eq(groups.hidden, false),
+          notDemo(hide, groups.isDemo),
           eq(groups.visibility, "public"),
           sql`ST_DWithin(${groups.homeGeom}, ${origin}, ${q.radiusKm * 1000})`,
           q.q ? sql`${groups.name} ilike ${`%${q.q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`}` : undefined,
@@ -221,6 +225,23 @@ export default async function groupRoutes(app: FastifyInstance, deps: Deps): Pro
       await emitPlay(tx, {
         kind: "group.memberAdded", userIds: await groupMemberIds(tx, [id]), groupIds: [id],
         notify: notifyOf("group.added", [userId], { group: g.name }, groupUrl(id)),
+      });
+    });
+    return reply.code(201).send(await detail(id, me.id));
+  });
+
+  /** Organizer assigns a coach: an existing user (from people search) joins as co-organizer with the coach role. */
+  app.post("/groups/:id/coaches", { config: writeLimit }, async (req, reply) => {
+    const me = requireUser(req);
+    const { id } = params(req, IdParam);
+    const { userId } = body(req, CoachUserBody);
+    await retryTx(db, async (tx) => {
+      const g = await liveGroup(tx, id, true);
+      await requireGroupOrganizer(tx, id, me.id);
+      if (!(await assignCoach(tx, g, userId))) return;
+      await emitPlay(tx, {
+        kind: "group.promoted", userIds: await groupMemberIds(tx, [id]), groupIds: [id],
+        notify: notifyOf("group.promoted", [userId], { group: g.name }, groupUrl(id)),
       });
     });
     return reply.code(201).send(await detail(id, me.id));

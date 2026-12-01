@@ -7,6 +7,7 @@ import {
 import { char, geographyPoint } from "../types.ts";
 import { joinRequestStatus, positionHint } from "./enums.ts";
 import { pitchFields, pitchReservations } from "./play.ts";
+import { places } from "./places.ts";
 import { users } from "./users.ts";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -39,6 +40,7 @@ export const groups = pgTable(
     createdAt: ts("created_at").notNull().defaultNow(),
     deletedAt: ts("deleted_at"),
     isDemo: boolean("is_demo").notNull().default(false),
+    hidden: boolean("hidden").notNull().default(false), // admin: kept, but out of every public list
   },
   (t) => [index("groups_home_gix").using("gist", t.homeGeom)],
 );
@@ -89,6 +91,7 @@ export const games = pgTable(
     // (copied from the pitch for listed pitches) so nearby queries need no join.
     pitchFieldId: uuid("pitch_field_id").references(() => pitchFields.id, { onDelete: "set null" }),
     reservationId: uuid("reservation_id").references(() => pitchReservations.id, { onDelete: "set null" }),
+    placeId: uuid("place_id").references(() => places.id, { onDelete: "set null" }), // user-added place (geom/name still copied)
     geom: geographyPoint("geom").notNull(),
     placeName: text("place_name").notNull(),
     format: gameFormat("format").notNull().default("any"),
@@ -109,6 +112,7 @@ export const games = pgTable(
     createdAt: ts("created_at").notNull().defaultNow(),
     updatedAt: ts("updated_at").notNull().defaultNow(),
     isDemo: boolean("is_demo").notNull().default(false),
+    hidden: boolean("hidden").notNull().default(false), // admin: kept, but out of every public list
   },
   (t) => [
     index("games_geom_gix").using("gist", t.geom),

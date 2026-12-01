@@ -10,6 +10,7 @@ import { amBlocks, amChallenges, amJoinRequests, amTeamMembers, amTeams, reports
 import type { Deps } from "../../lib/deps.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
+import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { displayNames, emitPlay, myMembership, notifyOf, pointSql, requireLeader, teamLeaderIds, teamMemberIds } from "./common.ts";
 
 export function generateInviteCode(): string {
@@ -126,6 +127,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
     const me = requireUser(req);
     const q = query(req, NearbyQuery);
     const origin = pointSql(q);
+    const hide = await hideDemo(db);
     const rows = await db
       .select({
         id: amTeams.id, name: amTeams.name, shortCode: amTeams.shortCode, crestSeed: amTeams.crestSeed, preferredFormat: amTeams.preferredFormat,
@@ -138,6 +140,7 @@ export default async function teamRoutes(app: FastifyInstance, deps: Deps): Prom
       .where(
         and(
           isNull(amTeams.deletedAt),
+          notDemo(hide, amTeams.isDemo),
           sql`ST_DWithin(${amTeams.homeGeom}, ${origin}, ${q.radiusKm * 1000})`,
           q.format ? eq(amTeams.preferredFormat, q.format) : undefined,
         ),

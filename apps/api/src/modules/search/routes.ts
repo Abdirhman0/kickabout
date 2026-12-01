@@ -1,7 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import { and, eq, inArray, isNull, or } from "drizzle-orm";
 import { Meilisearch } from "meilisearch";
-import { fixtures, replayRuns, type DbOrTx } from "@pw/db";
+import { amTeams, fixtures, pitches, replayRuns, type DbOrTx } from "@pw/db";
+import { hideDemo } from "../../lib/settings.ts";
 import { GROUP_TYPES, LIVE_STATUSES, SEARCH_GROUPS, SearchQuery, err, parsePrefix, type SearchDoc, type SearchGroup, type SearchHit, type SearchResponse, type SearchType } from "@pw/contracts";
 import { env } from "@pw/runtime";
 import type { Deps } from "../../lib/deps.ts";
@@ -34,7 +35,18 @@ export async function liveFixtureIds(db: DbOrTx, ids: string[]): Promise<Set<str
   return new Set(rows.map((r) => r.id));
 }
 
-/** GET /search — Meilisearch proxy returning grouped results in palette order (§11.5, §13). */
+/** Of the given pitch / amateur-team hits, the ids that are demo rows. */
+async function demoIds(db: DbOrTx, hits: SearchHit[]): Promise<Set<string>> {
+  const uuid = /^[0-9a-f-]{36}$/i;
+  const p = hits.filter((h) => h.type === "pitch" && uuid.test(h.id)).map((h) => h.id);
+  const t = hits.filter((h) => h.type === "am_team" && uuid.test(h.id)).map((h) => h.id);
+  const out = new Set<string>();
+  if (p.length) for (const r of await db.select({ id: pitches.id }).from(pitches).where(and(inArray(pitches.id, p), eq(pitches.isDemo, true)))) out.add(r.id);
+  if (t.length) for (const r of await db.select({ id: amTeams.id }).from(amTeams).where(and(inArray(amTeams.id, t), eq(amTeams.isDemo, true)))) out.add(r.id);
+  return out;
+}
+
+/** GET /search —Meilisearch proxy returning grouped results in palette order (§11.5, §13). */
 export default async function searchRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   app.get("/search", async (req, reply) => {
     const t0 = performance.now();
@@ -79,6 +91,12 @@ export default async function searchRoutes(app: FastifyInstance, deps: Deps): Pr
       );
       if (hits.length) out.push({ group: queries[i]!.group, hits });
     });
+    // "Hide demo content": the index still holds demo pitches/teams, so drop them here
+    if (out.some((g) => g.group === "pitches" || g.group === "amTeams") && (await hideDemo(deps.db))) {
+      const demo = await demoIds(deps.db, out.flatMap((g) => (g.group === "pitches" || g.group === "amTeams" ? g.hits : [])));
+      for (const g of out) g.hits = g.hits.filter((h) => !demo.has(h.id));
+      for (let i = out.length - 1; i >= 0; i--) if (!out[i]!.hits.length) out.splice(i, 1);
+    }
     const live = out.find((g) => g.group === "live");
     if (live) {
       const ok = await liveFixtureIds(deps.db, live.hits.map((h) => h.id));

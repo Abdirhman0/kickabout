@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { eq, inArray, sql } from "drizzle-orm";
 import { addDays, localDateOf, parseTime, round3, zonedWallToUtc } from "@pw/contracts";
 import type { Tx } from "../client.ts";
-import { gamePlayers, games, groupJoinRequests, groupMembers, groups, pitchFields, pitches, playerProfiles, playerRatings } from "../schema/index.ts";
+import { gamePlayers, games, groupJoinRequests, groupMembers, groups, pitchFields, pitches, places, playerProfiles, playerRatings } from "../schema/index.ts";
 
 type Pos = "GK" | "DF" | "MF" | "FW" | "ANY";
 type GroupsFile = {
@@ -47,6 +47,7 @@ export function loadGroupsFile(dir: string): GroupsFile {
 export async function deleteDemoGroups(tx: Tx): Promise<void> {
   await tx.delete(games).where(sql`${games.isDemo}`);
   await tx.delete(groups).where(sql`${groups.isDemo}`);
+  await tx.delete(places).where(sql`${places.isDemo}`);
 }
 
 /** Group invite codes live in their own namespace so they never collide with v1 team codes. */

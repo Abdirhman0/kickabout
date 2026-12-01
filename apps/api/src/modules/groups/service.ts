@@ -113,6 +113,22 @@ export async function addGroupMember(tx: DbOrTx, g: GroupRow, userId: string, ro
     .where(and(eq(groupJoinRequests.groupId, g.id), eq(groupJoinRequests.userId, userId), eq(groupJoinRequests.status, "pending")));
 }
 
+/**
+ * Coach assignment: the user becomes a co-organizer of the group (a coach manages the groups they belong to) and a
+ * plain player account is upgraded to the coach role. Owner/admin accounts keep their role. Returns false when the
+ * user already managed the group.
+ */
+export async function assignCoach(tx: DbOrTx, g: GroupRow, userId: string): Promise<boolean> {
+  const [u] = await tx.select({ id: users.id, role: users.role }).from(users).where(eq(users.id, userId));
+  if (!u) throw err("NOT_FOUND", "User not found");
+  if (u.role === "player") await tx.update(users).set({ role: "coach" }).where(eq(users.id, userId));
+  const current = await groupRoleOf(tx, g.id, userId);
+  if (current === "organizer" || current === "co_organizer") return false;
+  if (current === "player") await tx.update(groupMembers).set({ role: "co_organizer" }).where(and(eq(groupMembers.groupId, g.id), eq(groupMembers.userId, userId)));
+  else await addGroupMember(tx, g, userId, "co_organizer");
+  return true;
+}
+
 export async function viewerHome(db: DbOrTx, userId: string): Promise<Point | null> {
   const [u] = await db.select({ home: users.homeGeom }).from(users).where(eq(users.id, userId));
   return u?.home ?? null;
@@ -155,7 +171,7 @@ export async function groupDetail(db: DbOrTx, id: string, viewerId: string, publ
   if (!g) throw err("NOT_FOUND", "Group not found");
   const [summary] = await loadGroupSummaries(db, [id], viewerId);
   const memberRows = await db
-    .select({ userId: groupMembers.userId, role: groupMembers.role, joinedAt: groupMembers.joinedAt, displayName: users.displayName })
+    .select({ userId: groupMembers.userId, role: groupMembers.role, joinedAt: groupMembers.joinedAt, displayName: users.displayName, account: users.role })
     .from(groupMembers)
     .innerJoin(users, eq(users.id, groupMembers.userId))
     .where(eq(groupMembers.groupId, id))
@@ -199,6 +215,7 @@ export async function groupDetail(db: DbOrTx, id: string, viewerId: string, publ
       ? memberRows.map((m) => ({
           userId: m.userId, displayName: m.displayName, avatarSeed: avatarSeed(m.userId), role: m.role, joinedAt: m.joinedAt.toISOString(),
           positions: (profiles.get(m.userId)?.positions ?? []) as PositionHint[],
+          isCoach: m.account === "coach",
         }))
       : [],
     inviteCode: mine ? g.inviteCode : null,

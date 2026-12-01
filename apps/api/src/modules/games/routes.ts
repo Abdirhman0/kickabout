@@ -8,12 +8,13 @@ import {
   deriveShortCode, err, hashSeed, localDateOf, round3, round4, splitTeams, type GamePlace, type GamePlayerStatus, type GameSummary,
   type PositionHint, type SplitTeamsDTO,
 } from "@pw/contracts";
-import { gamePlayers, games, groupMembers, groups, pitches, pitchReservations, users, type DbOrTx } from "@pw/db";
+import { gamePlayers, games, groupMembers, groups, pitches, pitchReservations, places, users, type DbOrTx } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
 import { retryTx } from "../../lib/tx.ts";
+import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { fieldsWithPitch, pointSql } from "../play/common.ts";
 import {
   generateGroupInviteCode, groupDetail, groupMemberIds, groupOrganizerIds, liveGroup, notifyOf, profilePositions, requireGroupOrganizer, userRefs,
@@ -24,6 +25,7 @@ import {
 } from "./service.ts";
 
 type ResolvedPlace = {
+  placeId: string | null;
   pitchFieldId: string | null;
   reservationId: string | null;
   geom: { lat: number; lng: number };
@@ -38,15 +40,21 @@ async function resolvePlace(tx: DbOrTx, place: GamePlace, userId: string, tz: st
   if (place.kind === "custom") {
     if (!tz) throw err("VALIDATION", "timezone is required for a custom place");
     return {
-      pitchFieldId: null, reservationId: null, geom: { lat: round4(place.location.lat), lng: round4(place.location.lng) }, placeName: place.name, timezone: tz,
+      placeId: null, pitchFieldId: null, reservationId: null, geom: { lat: round4(place.location.lat), lng: round4(place.location.lng) }, placeName: place.name, timezone: tz,
     };
+  }
+  if (place.kind === "place") {
+    if (!tz) throw err("VALIDATION", "timezone is required for a place");
+    const [pl] = await tx.select().from(places).where(eq(places.id, place.placeId));
+    if (!pl || pl.hidden) throw err("NOT_FOUND", "Place not found");
+    return { placeId: pl.id, pitchFieldId: null, reservationId: null, geom: { lat: round4(pl.geom.lat), lng: round4(pl.geom.lng) }, placeName: pl.name, timezone: tz };
   }
   const f = (await fieldsWithPitch(tx, [place.fieldId])).get(place.fieldId);
   if (!f) throw err("NOT_FOUND", "Pitch field not found");
   if (!f.active) throw err("BAD_REQUEST", "This field is not available");
   const [p] = await tx.select({ geom: pitches.geom }).from(pitches).where(eq(pitches.id, f.pitch.id));
   const out: ResolvedPlace = {
-    pitchFieldId: f.id, reservationId: null, geom: p!.geom, placeName: `${f.pitch.name} · ${f.name}`, timezone: f.pitch.timezone, currency: f.pitch.currency,
+    placeId: null, pitchFieldId: f.id, reservationId: null, geom: p!.geom, placeName: `${f.pitch.name} · ${f.name}`, timezone: f.pitch.timezone, currency: f.pitch.currency,
   };
   if (place.reservationId) {
     const [r] = await tx.select().from(pitchReservations).where(eq(pitchReservations.id, place.reservationId));
@@ -131,7 +139,7 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
         .insert(games)
         .values({
           id: gameId, groupId: group?.id ?? null, opponentGroupId: opponent?.id ?? null, organizerUserId: me.id, title: b.title, startsAt,
-          durationMin: place.durationMin ?? b.durationMin, timezone: place.timezone, pitchFieldId: place.pitchFieldId, reservationId: place.reservationId,
+          durationMin: place.durationMin ?? b.durationMin, timezone: place.timezone, placeId: place.placeId, pitchFieldId: place.pitchFieldId, reservationId: place.reservationId,
           geom: place.geom, placeName: place.placeName, format: b.format, maxPlayers, minPlayers,
           costPerPlayerMinor: b.costPerPlayerMinor ?? null, currency: b.costPerPlayerMinor !== undefined ? b.currency ?? place.currency ?? null : null,
           level: b.level, type, visibility: b.visibility, recurrence: b.recurrence ? "weekly" : "none", recurrenceUntil: b.recurrence?.until ?? null,
@@ -166,12 +174,15 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
     const from = q.from ? new Date(q.from) : new Date();
     const to = q.to ? new Date(q.to) : new Date(from.getTime() + 14 * 86400e3);
     const nIn = sql`(select count(*) from game_players p where p.game_id = "games"."id" and p.status = 'in')`;
+    const hide = await hideDemo(db);
     const rows = await db
       .select({ id: games.id })
       .from(games)
       .where(
         and(
           eq(games.visibility, "public"),
+          eq(games.hidden, false),
+          notDemo(hide, games.isDemo),
           q.freeSpots ? eq(games.status, "scheduled") : inArray(games.status, ["scheduled", "full"]),
           q.freeSpots ? sql`${nIn} < ${games.maxPlayers}` : undefined,
           gte(games.startsAt, from),
@@ -181,7 +192,7 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
           q.level ? eq(games.level, q.level) : undefined,
           q.type ? eq(games.type, q.type) : undefined,
           // games of deleted or invite-only groups stay hidden from strangers
-          sql`("games"."group_id" is null or exists(select 1 from groups gr where gr.id = "games"."group_id" and gr.deleted_at is null and gr.visibility = 'public'))`,
+          sql`("games"."group_id" is null or exists(select 1 from groups gr where gr.id = "games"."group_id" and gr.deleted_at is null and not gr.hidden and gr.visibility = 'public'))`,
         ),
       )
       .orderBy(asc(games.startsAt), sql`ST_Distance(${games.geom}, ${origin})`)
@@ -235,7 +246,7 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
       if (b.format !== undefined) patch.format = b.format;
       if (b.place !== undefined) {
         const p = await resolvePlace(tx, b.place, me.id, b.timezone ?? g.timezone);
-        Object.assign(patch, { pitchFieldId: p.pitchFieldId, reservationId: p.reservationId, geom: p.geom, placeName: p.placeName, timezone: p.timezone });
+        Object.assign(patch, { placeId: p.placeId, pitchFieldId: p.pitchFieldId, reservationId: p.reservationId, geom: p.geom, placeName: p.placeName, timezone: p.timezone });
         if (p.startsAt) patch.startsAt = p.startsAt;
         if (p.durationMin) patch.durationMin = p.durationMin;
         changed = true;

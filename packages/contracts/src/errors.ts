@@ -33,6 +33,8 @@ export const ErrorCode = z.enum([
   "ALREADY_IN_CLUB",
   "GAME_FULL",
   "GAME_CLOSED",
+  // admin
+  "LAST_ADMIN",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;
 
@@ -70,6 +72,7 @@ export const httpStatusFor: Partial<Record<ErrorCode, number>> = {
   ALREADY_IN_CLUB: 409,
   GAME_FULL: 409,
   GAME_CLOSED: 409,
+  LAST_ADMIN: 409,
   RATE_LIMITED: 429,
   BUDGET_EXHAUSTED: 429,
   UNAVAILABLE: 503,

@@ -11,6 +11,7 @@ import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
 import { body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
+import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { pointSql } from "../play/common.ts";
 import { avatarSeed } from "../groups/service.ts";
 import { playerMatchRating, ratingWindow } from "./match-ratings.ts";
@@ -28,6 +29,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
     const me = requireUser(req);
     const q = query(req, PeopleNearbyQuery);
     const origin = pointSql(q);
+    const hide = await hideDemo(db);
     const rows = await db
       .select({
         id: users.id, name: users.displayName, label: users.homeLabel,
@@ -39,6 +41,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
         and(
           eq(users.availableAsGuest, true),
           ne(users.id, me.id),
+          notDemo(hide, users.isDemo),
           sql`${users.homeGeom} is not null`,
           sql`ST_DWithin(${users.homeGeom}, ${origin}, least(${q.radiusKm}::float8, ${users.guestRadiusKm}::float8) * 1000)`,
           q.position ? sql`exists(select 1 from player_profiles p where p.user_id = "users"."id" and ${q.position}::position_hint = any(p.preferred_positions))` : undefined,
@@ -60,12 +63,14 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
     const me = requireUser(req);
     const q = query(req, PeopleSearchQuery);
     const like = `%${q.q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
+    const hide = await hideDemo(db);
     const rows = await db
       .select({ id: users.id, name: users.displayName, label: users.homeLabel })
       .from(users)
       .where(
         and(
           ne(users.id, me.id),
+          notDemo(hide, users.isDemo),
           sql`${users.displayName} ilike ${like}`,
           sql`(${users.availableAsGuest}
             or exists(select 1 from group_members a join group_members b on a.group_id = b.group_id where a.user_id = ${me.id} and b.user_id = "users"."id")
