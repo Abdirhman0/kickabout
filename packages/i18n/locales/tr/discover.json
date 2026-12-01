@@ -26,11 +26,14 @@
     "docTitle": "Keşfet",
     "connect": {
       "title": "Nasıl bağlantılılar?",
-      "text": "İki oyuncu seçin. Aralarındaki en kısa takım arkadaşı zincirini bulalım."
+      "text": "İki oyuncu seçin. Aralarındaki en kısa takım arkadaşı zincirini bulalım.",
+      "tryPair": "Nasıl bağlandıklarını gör",
+      "action": "İki oyuncuyu bağla"
     },
     "moments": {
       "title": "Tarihi Anlar",
-      "text": "Ünlü golleri ve pozisyonları 2D tekrar olarak yeniden izleyin."
+      "text": "Ünlü golleri ve pozisyonları 2D tekrar olarak yeniden izleyin.",
+      "action": "Anlara göz at"
     }
   },
   "player": {

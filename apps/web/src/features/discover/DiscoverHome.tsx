@@ -2,7 +2,7 @@
 // top players this month, people you played with, and games/groups near you. Sections without data are not drawn.
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, CaretRight, FilmSlate, LinkSimple, MagnifyingGlass } from "@phosphor-icons/react";
+import { CaretRight, FilmSlate, LinkSimple, MagnifyingGlass } from "@phosphor-icons/react";
 import { ScrollRow } from "./ScrollRow.tsx";
 import type { PlayedWithDTO } from "@pw/contracts";
 import { Avatar } from "@pw/ui";
@@ -13,7 +13,7 @@ import { useLeague } from "../league/data.ts";
 import { useArea } from "../play/area.ts";
 import { useGamesNearby, useGroupsNearby } from "../play/games-api.ts";
 import { GameCard, GroupCard } from "../play/ui.tsx";
-import { usePlayedWith } from "./api.ts";
+import { displayName, useFeatured, usePlayedWith } from "./api.ts";
 import { FollowButton } from "./FollowButton.tsx";
 
 /** Looks like a search field; opens /discover/search (its own URL, so Back closes it). */
@@ -117,31 +117,47 @@ function NearbySection() {
   );
 }
 
-/** The other Discover tools, kept small: "How are they connected?" and Historic Moments. */
+/** The two Discover tools, in their original look: a big green "How are they connected?" card and Historic Moments. */
 function MoreTools() {
   const { t } = useTranslation("discover");
-  const row = "group flex min-h-16 items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 outline-none hover:border-line-strong focus-visible:outline-2 focus-visible:outline-focus";
+  const pair = useFeatured().data?.pairs[0];
   return (
-    <section aria-labelledby="feed-more">
+    <section className="grid gap-4 desk:grid-cols-[1.35fr_1fr]" aria-labelledby="feed-more">
       <h2 id="feed-more" className="sr-only">{t("feed.more")}</h2>
-      <div className="grid gap-3 desk:grid-cols-2">
-        <Link to="/discover/connect" className={row} data-testid="tool-connect">
-          <LinkSimple aria-hidden size={24} className="shrink-0 text-brand" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-base font-semibold text-ink">{t("home.connect.title")}</span>
-            <span className="block text-sm text-ink-muted">{t("home.connect.text")}</span>
-          </span>
-          <ArrowRight aria-hidden size={18} className="shrink-0 text-ink-muted rtl:-scale-x-100" />
-        </Link>
-        <Link to="/discover/moments" className={row} data-testid="tool-moments">
-          <FilmSlate aria-hidden size={24} className="shrink-0 text-brand" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-base font-semibold text-ink">{t("home.moments.title")}</span>
-            <span className="block text-sm text-ink-muted">{t("home.moments.text")}</span>
-          </span>
-          <ArrowRight aria-hidden size={18} className="shrink-0 text-ink-muted rtl:-scale-x-100" />
-        </Link>
-      </div>
+      <Link
+        to="/discover/connect"
+        search={pair ? { from: pair.from.id, to: pair.to.id } : {}}
+        className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-brand p-6 text-brand-ink outline-none transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.99] motion-reduce:active:scale-100 desk:p-8"
+        data-testid="tool-connect"
+      >
+        <div>
+          <LinkSimple aria-hidden size={32} />
+          <h3 className="mt-5 text-3xl font-semibold tracking-[-0.015em] desk:text-4xl">{t("home.connect.title")}</h3>
+          <p className="mt-2 max-w-[40ch] text-lg opacity-90">{t("home.connect.text")}</p>
+        </div>
+        {pair && (
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg" aria-hidden>
+            <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium"><bdi>{displayName(pair.from.name)}</bdi></span>
+            <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
+            <span className="font-score text-2xl font-bold">?</span>
+            <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
+            <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium"><bdi>{displayName(pair.to.name)}</bdi></span>
+          </div>
+        )}
+        <span className="mt-6 inline-flex text-base font-semibold underline-offset-4 group-hover:underline">{pair ? t("home.connect.tryPair") : t("home.connect.action")}</span>
+      </Link>
+      <Link
+        to="/discover/moments"
+        className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 outline-none transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus desk:p-8"
+        data-testid="tool-moments"
+      >
+        <FilmSlate aria-hidden size={30} className="mt-0.5 shrink-0 text-action" />
+        <span>
+          <span className="block text-xl font-semibold text-ink desk:text-2xl">{t("home.moments.title")}</span>
+          <span className="mt-1 block text-base text-ink-muted">{t("home.moments.text")}</span>
+          <span className="mt-3 inline-flex text-base font-semibold text-brand underline-offset-4 group-hover:underline">{t("home.moments.action")}</span>
+        </span>
+      </Link>
     </section>
   );
 }

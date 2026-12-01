@@ -26,11 +26,14 @@
     "docTitle": "Discover",
     "connect": {
       "title": "How are they connected?",
-      "text": "Pick any two players. We find the shortest chain of team-mates between them."
+      "text": "Pick any two players. We find the shortest chain of team-mates between them.",
+      "tryPair": "See how they connect",
+      "action": "Connect two players"
     },
     "moments": {
       "title": "Historic Moments",
-      "text": "Watch famous goals and chances again as 2D replays."
+      "text": "Watch famous goals and chances again as 2D replays.",
+      "action": "Browse moments"
     }
   },
   "player": {
