@@ -8,7 +8,7 @@ import {
   type ContentType, type DemoCountsDTO,
 } from "@pw/contracts";
 import {
-  amChallenges, amMatches, amTeams, games, groupJoinRequests, groupMembers, groups, pitchFields, pitches, places, reports, users, type DbOrTx,
+  amTeams, games, groupJoinRequests, groupMembers, groups, pitches, places, reports, users, type DbOrTx,
 } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
@@ -47,18 +47,25 @@ export async function deleteDemoContent(tx: DbOrTx, me: string): Promise<void> {
   await tx.delete(games).where(eq(games.isDemo, true));
   await tx.delete(groups).where(eq(groups.isDemo, true));
   await tx.delete(places).where(eq(places.isDemo, true));
-  const demoPitches = (await tx.select({ id: pitches.id }).from(pitches).where(eq(pitches.isDemo, true))).map((p) => p.id);
-  if (demoPitches.length) {
-    const fields = (await tx.select({ id: pitchFields.id }).from(pitchFields).where(inArray(pitchFields.pitchId, demoPitches))).map((f) => f.id);
-    await tx.execute(sql`delete from search_demand_log where result_pitch_ids && ${sql.raw(`ARRAY[${demoPitches.map((id) => `'${id}'`).join(",")}]::uuid[]`)}`);
-    if (fields.length) {
-      // matches/challenges reference fields without a cascade
-      await tx.delete(amMatches).where(inArray(amMatches.fieldId, fields));
-      await tx.delete(amChallenges).where(inArray(amChallenges.fieldId, fields));
-    }
-  }
+  // demo teams first: their matches/challenges cascade away with them. Matches or challenges that involve a real
+  // team stay, and so does the demo pitch they are booked on (it stays flagged demo, so the hide switch still hides it).
   await tx.delete(amTeams).where(eq(amTeams.isDemo, true));
-  await tx.delete(pitches).where(eq(pitches.isDemo, true));
+  const demoPitches = (
+    await tx
+      .select({ id: pitches.id })
+      .from(pitches)
+      .where(
+        and(
+          eq(pitches.isDemo, true),
+          sql`not exists (select 1 from pitch_fields f where f.pitch_id = ${pitches.id} and (
+            exists (select 1 from am_matches m where m.field_id = f.id) or exists (select 1 from am_challenges c where c.field_id = f.id)))`,
+        ),
+      )
+  ).map((p) => p.id);
+  if (demoPitches.length) {
+    await tx.execute(sql`delete from search_demand_log where result_pitch_ids && ${sql.raw(`ARRAY[${demoPitches.map((id) => `'${id}'`).join(",")}]::uuid[]`)}`);
+    await tx.delete(pitches).where(inArray(pitches.id, demoPitches));
+  }
   await tx.delete(users).where(removableDemoUser(me));
 }
 
