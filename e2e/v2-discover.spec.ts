@@ -12,6 +12,7 @@ test.describe.configure({ timeout: 120_000 });
 const realErrors = (errors: string[]) => errors.filter((e) => !/401 \(Unauthorized\)/.test(e));
 
 async function searchAndOpen(page: Page, testId: string, text: string, expectName: RegExp, type?: "player" | "team") {
+  if (testId === "discover-search") return findAndOpen(page, text, expectName, type);
   const input = page.getByTestId(`${testId}-input`);
   await input.fill(text);
   const sel = type ? `[data-testid="entity-option"][data-type="${type}"]` : '[data-testid="entity-option"]';
@@ -20,14 +21,28 @@ async function searchAndOpen(page: Page, testId: string, text: string, expectNam
   await opt.click();
 }
 
+/** Discover feed → search pill → full-screen search (People / Clubs tab) → open a result. */
+async function findAndOpen(page: Page, text: string, expectName: RegExp, type?: "player" | "team") {
+  if (!/\/discover\/search/.test(page.url())) {
+    await page.getByTestId("discover-search-pill").click();
+    await expect(page).toHaveURL(/\/discover\/search/);
+  }
+  if (type === "team") await page.getByTestId("search-tab-clubs").click();
+  await page.getByTestId("discover-search-input").fill(text);
+  const opt = page.getByTestId("search-result").filter({ hasText: expectName }).first();
+  await expect(opt).toBeVisible({ timeout: 15_000 });
+  await opt.click();
+}
+
 test("home → search Salah → profile with career timeline → connect with Arda Güler", async ({ page }) => {
   const errors = collectErrors(page);
   await presetLocale(page, "en");
   await page.goto("/discover");
-  await expect(page.getByRole("heading", { level: 1, name: "Look up any player or club" })).toBeVisible();
-  // featured by country: Kuwait first
-  await expect(page.getByTestId("country-tab-KW")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId("featured-club").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Discover" })).toBeVisible();
+  // the feed: league highlights strip, Team of the Round, top players this month
+  await expect(page.getByTestId("league-highlight").first()).toBeVisible();
+  await expect(page.getByTestId("totr-player")).toHaveCount(7);
+  await expect(page.getByTestId("top-player").first()).toBeVisible();
 
   await searchAndOpen(page, "discover-search", "mohamed salah", /Mohamed Salah/);
   await expect(page).toHaveURL(/\/discover\/player\/[0-9a-f-]{36}$/);
@@ -51,8 +66,12 @@ test("home → search Salah → profile with career timeline → connect with Ar
   await expect(nodes.last()).toContainText("Arda Güler");
   await expect(page.getByTestId("connect-hops")).toHaveText(/^[1-6]$/);
 
+  // recent search is shown in the full-screen search before typing; Back closes it
   await page.goto("/discover");
-  await expect(page.getByTestId("recent")).toContainText("Mohamed Salah");
+  await page.getByTestId("discover-search-pill").click();
+  await expect(page.getByTestId("search-recent")).toContainText("Mohamed Salah");
+  await page.getByTestId("discover-search-back").click();
+  await expect(page).toHaveURL(/\/discover$/);
   expect(realErrors(errors)).toEqual([]);
 });
 

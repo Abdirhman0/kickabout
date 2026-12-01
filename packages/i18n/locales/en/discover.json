@@ -24,34 +24,14 @@
   },
   "home": {
     "docTitle": "Discover",
-    "title": "Look up any player or club",
-    "lead": "See a player's whole career, a club's squad in any season, and how two players are linked through their team-mates.",
-    "searchLabel": "Search players and clubs",
-    "searchPlaceholder": "Try Bader Al-Mutawa, Galatasaray or Salah",
-    "toolsLabel": "Discover tools",
     "connect": {
       "title": "How are they connected?",
-      "text": "Pick any two players. We find the shortest chain of team-mates between them.",
-      "tryPair": "See how they connect",
-      "action": "Connect two players"
-    },
-    "profiles": {
-      "title": "Player and club profiles",
-      "text": "Career timelines, squads by season, arrivals and departures.",
-      "action": "Search a name"
+      "text": "Pick any two players. We find the shortest chain of team-mates between them."
     },
     "moments": {
       "title": "Historic Moments",
-      "text": "Watch famous goals and chances again as 2D replays.",
-      "action": "Browse moments"
-    },
-    "featuredTitle": "Start with a country",
-    "featuredLead": "The best-known clubs and players, Kuwait, Turkey and the UK first.",
-    "featuredError": "Popular players and clubs didn't load.",
-    "countriesLabel": "Countries",
-    "clubsIn": "Clubs in {{country}}",
-    "playersFrom": "Players from {{country}}",
-    "starsTitle": "Well-known players today"
+      "text": "Watch famous goals and chances again as 2D replays."
+    }
   },
   "player": {
     "age": "Age",
@@ -128,6 +108,70 @@
         "title": "That's the same player twice",
         "text": "Pick two different players or clubs."
       }
+    }
+  },
+  "feed": {
+    "title": "Discover",
+    "searchLabel": "Search people, clubs, leagues and groups",
+    "searchPlaceholder": "Search people, clubs, leagues, groups",
+    "seeAll": "See all",
+    "more": "More to explore",
+    "playedWith": {
+      "title": "People you played with",
+      "lead": "From your recent games.",
+      "games_one": "{{count}} game together",
+      "games_other": "{{count}} games together"
+    },
+    "nearby": {
+      "title": "Near you",
+      "titleIn": "Near {{area}}",
+      "games": "Games",
+      "groups": "Groups"
+    }
+  },
+  "find": {
+    "docTitle": "Search",
+    "title": "Search Discover",
+    "close": "Close search",
+    "tabsLabel": "What to search",
+    "error": "Search isn't available right now. Try again in a moment.",
+    "noResults": "Nothing called “{{q}}” here. Check the spelling or try another tab.",
+    "groupsSignIn": "Sign in to find groups near you and the groups you're in.",
+    "signIn": "Sign in",
+    "tabs": {
+      "people": "People",
+      "clubs": "Clubs",
+      "leagues": "Leagues",
+      "groups": "Groups"
+    },
+    "label": {
+      "people": "Search people",
+      "clubs": "Search clubs",
+      "leagues": "Search leagues",
+      "groups": "Search groups"
+    },
+    "placeholder": {
+      "people": "Players or people you play with",
+      "clubs": "Clubs and teams",
+      "leagues": "Leagues and cups",
+      "groups": "Group name"
+    },
+    "hint": {
+      "people": "Type a name: league players, people you play with and pro footballers.",
+      "clubs": "Type a club or team name.",
+      "leagues": "Type a league name.",
+      "groups": "Type a group name. You'll see your groups and public ones near you."
+    },
+    "kind": {
+      "player": "Pro player",
+      "person": "Player",
+      "lgPlayer": "League player",
+      "team": "Club",
+      "amTeam": "Team",
+      "lgTeam": "League team",
+      "league": "League",
+      "lgLeague": "Amateur league",
+      "group": "Group"
     }
   }
 }

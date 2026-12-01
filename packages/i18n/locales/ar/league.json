@@ -102,11 +102,28 @@
   "playerNotFound": "لم نجد هذا اللاعب.",
   "discover": {
     "highlights": "ملخصات الدوري",
-    "famous": "نجوم الدوري",
-    "famousLead": "أعلى معدل تقييم في المباريات هذا الموسم.",
     "totr": "تشكيلة الجولة",
     "totrLead": "أفضل 7 لاعبين تقييمًا في الجولة {{n}}.",
-    "totrPitch": "تشكيلة الجولة {{n}}"
+    "totrPitch": "تشكيلة الجولة {{n}}",
+    "topTitle": "أفضل لاعبي الشهر",
+    "topLead": "من مباريات الدوري في آخر شهر.",
+    "top": {
+      "scorers": "الهدّافون",
+      "rated": "الأعلى تقييمًا",
+      "games": "الأكثر مشاركة",
+      "scorersUnit_zero": "أهداف",
+      "scorersUnit_one": "هدف",
+      "scorersUnit_two": "هدفان",
+      "scorersUnit_few": "أهداف",
+      "scorersUnit_many": "هدفًا",
+      "scorersUnit_other": "هدف",
+      "gamesUnit_zero": "مباريات",
+      "gamesUnit_one": "مباراة",
+      "gamesUnit_two": "مباراتان",
+      "gamesUnit_few": "مباريات",
+      "gamesUnit_many": "مباراة",
+      "gamesUnit_other": "مباراة"
+    }
   },
   "player": {
     "matches": "المباريات",

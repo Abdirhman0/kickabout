@@ -1,8 +1,9 @@
 // Discover data layer (PLAN_V2 §4): profiles, featured lists, connect path finder, entity search for pickers.
 import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type { ConnectResponse, DiscoverFeatured, DiscoverPlayer, DiscoverTeam, SearchHit, SearchResponse } from "@pw/contracts";
+import type { ConnectResponse, DiscoverFeatured, DiscoverPlayer, DiscoverTeam, GroupSummary, PersonSearchDTO, PlayedWithDTO, SearchHit, SearchResponse } from "@pw/contracts";
 import { ApiError, get, qs } from "../../lib/api.ts";
+import { fromHit, nameMatches, type ResultItem, type SearchTab } from "./feed.ts";
 
 /** 4xx answers (not found, bad id) are final; only retry network/server errors. */
 const retry = (n: number, e: unknown) => !(e instanceof ApiError && e.status < 500) && n < 2;
@@ -78,6 +79,66 @@ async function fetchSearch(q: string, types: string): Promise<SearchHit[]> {
   const players = r.groups.find((g) => g.group === "players")?.hits.filter((h) => h.type === "player") ?? [];
   const teams = r.groups.find((g) => g.group === "teams")?.hits ?? [];
   return [...players, ...teams];
+}
+
+// ── Discover feed / full-screen search ───────────────────────────────────────
+/** People the signed-in viewer played with in their recent finished games. */
+export const usePlayedWith = (enabled: boolean) =>
+  useQuery({ queryKey: ["discover", "played-with"], queryFn: () => get<PlayedWithDTO[]>(`/discover/played-with${qs({ limit: 12 })}`), enabled, staleTime: 60_000, retry });
+
+/** Play people by name (only those the viewer already plays with or who are open to games — see /people/search). */
+export function usePeopleResults(text: string, enabled: boolean) {
+  const q = useDebounced(text.trim(), 160);
+  return useQuery({
+    queryKey: ["discover", "people-search", q],
+    queryFn: async (): Promise<ResultItem[]> =>
+      (await get<PersonSearchDTO[]>(`/people/search${qs({ q: q.slice(0, 40), limit: 6 })}`)).map((p) => ({ kind: "person", id: p.userId, name: p.displayName, sub: p.areaLabel, iso2: null })),
+    enabled: enabled && q.length >= 2,
+    staleTime: 30_000,
+    retry: false,
+  });
+}
+
+const TAB_TYPES: Record<Exclude<SearchTab, "groups">, string> = { people: "player", clubs: "team,am_team", leagues: "league" };
+
+/** Pro football + Play teams from Meilisearch for one search tab (groups are searched in the Play API). */
+export function useTabSearch(text: string, tab: SearchTab) {
+  const q = useDebounced(text.trim(), 160);
+  const types = tab === "groups" ? "" : TAB_TYPES[tab];
+  const res = useQuery({
+    queryKey: ["discover", "tab-search", types, q],
+    queryFn: async () => {
+      const r = await get<SearchResponse>(`/search${qs({ q, types, limit: 8 })}`);
+      return r.groups.flatMap((g) => g.hits).map(fromHit).filter((x): x is ResultItem => !!x);
+    },
+    enabled: !!types && q.length >= 2,
+    staleTime: 60_000,
+    retry: false,
+  });
+  return { ...res, q, settled: q === text.trim() };
+}
+
+/** Groups by name: the viewer's own groups plus public groups near their area (signed-in only). */
+export function useGroupSearch(text: string, enabled: boolean, area: { lat: number; lng: number } | null) {
+  const q = useDebounced(text.trim(), 160);
+  const res = useQuery({
+    queryKey: ["discover", "group-search", q, area?.lat ?? null, area?.lng ?? null],
+    queryFn: async (): Promise<ResultItem[]> => {
+      const [mine, near] = await Promise.all([
+        get<GroupSummary[]>("/groups/mine"),
+        area ? get<GroupSummary[]>(`/groups/nearby${qs({ lat: area.lat, lng: area.lng, radiusKm: 50, q: q.slice(0, 60) })}`) : Promise.resolve([] as GroupSummary[]),
+      ]);
+      const seen = new Set<string>();
+      return [...mine.filter((g) => nameMatches(g.name, q)), ...near]
+        .filter((g) => (seen.has(g.id) ? false : (seen.add(g.id), true)))
+        .slice(0, 10)
+        .map((g) => ({ kind: "group", id: g.id, name: g.name, sub: g.homeLabel, iso2: null, seed: g.crestSeed }));
+    },
+    enabled: enabled && q.length >= 2,
+    staleTime: 30_000,
+    retry: false,
+  });
+  return { ...res, q, settled: q === text.trim() };
 }
 
 // ── recent searches (per device) ─────────────────────────────────────────────

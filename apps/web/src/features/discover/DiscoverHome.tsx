@@ -1,257 +1,174 @@
-// Discover home (PLAN_V2 §4): search-first hero, three tools, featured players and clubs by country.
-import { useMemo, useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+// Discover feed: a compact search pill (opens the full-screen search), then league highlights, Team of the Round,
+// top players this month, people you played with, and games/groups near you. Sections without data are not drawn.
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ClockCounterClockwise, FilmSlate, IdentificationCard, LinkSimple } from "@phosphor-icons/react";
-import type { FeaturedCountry, FeaturedPlayer, TeamLite } from "@pw/contracts";
-import { Skeleton, Tabs } from "@pw/ui";
+import { ArrowRight, CaretRight, FilmSlate, LinkSimple, MagnifyingGlass } from "@phosphor-icons/react";
+import type { PlayedWithDTO } from "@pw/contracts";
+import { Avatar } from "@pw/ui";
 import { useDocumentTitle } from "../../shell/Page.tsx";
-import { displayName, FEATURED_COUNTRIES, pushRecent, readRecent, useFeatured, type RecentEntity } from "./api.ts";
-import { EntitySearch, type PickedEntity } from "./EntitySearch.tsx";
-import { ClubMark, Flag, PlayerMark, usePosition } from "./ui.tsx";
-import { LeagueFamousPlayers, LeagueHighlights, TeamOfTheRound } from "../league/DiscoverLeague.tsx";
+import { useMe } from "../../lib/auth.ts";
+import { FeedHeading, highlightMatches, LeagueHighlights, LeagueTopPlayers, monthlyLeaders, TeamOfTheRound } from "../league/DiscoverLeague.tsx";
+import { useLeague } from "../league/data.ts";
+import { useArea } from "../play/area.ts";
+import { useGamesNearby, useGroupsNearby } from "../play/games-api.ts";
+import { GameCard, GroupCard } from "../play/ui.tsx";
+import { usePlayedWith } from "./api.ts";
+import { FollowButton } from "./FollowButton.tsx";
 
-function useOpenEntity() {
-  const navigate = useNavigate();
-  return (e: PickedEntity | RecentEntity) => {
-    pushRecent({ type: e.type, id: e.id, name: e.name, countryIso2: e.countryIso2 });
-    if (e.type === "team") void navigate({ to: "/discover/team/$id", params: { id: e.id } });
-    else void navigate({ to: "/discover/player/$id", params: { id: e.id } });
-  };
-}
-
-function PlayerLink({ p, shared }: { p: FeaturedPlayer; shared?: boolean }) {
-  const pos = usePosition();
-  return (
-    <Link
-      to="/discover/player/$id"
-      params={{ id: p.id }}
-      onClick={() => pushRecent({ type: "player", id: p.id, name: p.name, countryIso2: p.nationalityIso2 })}
-      className="group flex min-h-16 items-center gap-3 rounded-md px-2 py-2 hover:bg-surface-2"
-      data-testid="featured-player"
-    >
-      <PlayerMark id={p.id} name={p.name} size={44} shared={shared} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-semibold text-ink">
-          <bdi>{displayName(p.name)}</bdi>
-        </span>
-        <span className="flex items-center gap-1.5 truncate text-sm text-ink-muted">
-          <Flag iso2={p.nationalityIso2} />
-          {p.currentTeam ? <bdi className="truncate">{p.currentTeam.name}</bdi> : p.position !== "UNK" && pos(p.position)}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-function ClubLink({ c }: { c: TeamLite }) {
-  return (
-    <Link
-      to="/discover/team/$id"
-      params={{ id: c.id }}
-      onClick={() => pushRecent({ type: "team", id: c.id, name: c.name, countryIso2: c.countryIso2 })}
-      className="flex min-h-14 items-center gap-3 rounded-md px-2 py-1.5 hover:bg-surface-2"
-      data-testid="featured-club"
-    >
-      <ClubMark id={c.id} name={c.name} shortName={c.shortName} logoUrl={c.logoUrl} size={32} shared />
-      <span className="min-w-0 flex-1 truncate text-base font-medium text-ink">
-        <bdi>{c.name}</bdi>
-      </span>
-    </Link>
-  );
-}
-
-function CountryPanel({ c }: { c: FeaturedCountry }) {
+/** Looks like a search field; opens /discover/search (its own URL, so Back closes it). */
+function SearchPill() {
   const { t } = useTranslation("discover");
   return (
-    <div className="grid gap-8 desk:grid-cols-2">
-      <div>
-        <h3 className="mb-1 px-2 text-sm font-medium text-ink-muted">{t("home.clubsIn", { country: c.country.name })}</h3>
-        <ul className="grid gap-x-4 sm:grid-cols-2 desk:grid-cols-1">
-          {c.teams.map((tm) => (
-            <li key={tm.id}>
-              <ClubLink c={tm} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 className="mb-1 px-2 text-sm font-medium text-ink-muted">{t("home.playersFrom", { country: c.country.name })}</h3>
-        <ul className="grid gap-x-4 sm:grid-cols-2 desk:grid-cols-1">
-          {c.players.map((p) => (
-            <li key={p.id}>
-              <PlayerLink p={p} shared />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <Link
+      to="/discover/search"
+      className="flex h-12 w-full items-center gap-3 rounded-full border border-line-strong/60 bg-surface px-4 text-start outline-none transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus desk:max-w-xl"
+      data-testid="discover-search-pill"
+      aria-label={t("feed.searchLabel")}
+    >
+      <MagnifyingGlass aria-hidden size={20} className="shrink-0 text-ink-muted" />
+      <span className="truncate text-base text-ink-muted">{t("feed.searchPlaceholder")}</span>
+    </Link>
   );
 }
 
-function FeaturedSkeleton() {
+function PersonCard({ p }: { p: PlayedWithDTO }) {
+  const { t } = useTranslation("discover");
   return (
-    <div aria-hidden className="grid gap-3 desk:grid-cols-2">
-      {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="flex items-center gap-3 px-2 py-2">
-          <Skeleton className="size-11" rounded="full" />
-          <Skeleton className="h-4 flex-1" />
-        </div>
-      ))}
-    </div>
+    <li className="flex w-40 shrink-0 snap-start flex-col items-center gap-2 rounded-lg border border-line bg-surface p-3 text-center" data-testid="played-with-person">
+      <Link to="/play/players/$id" params={{ id: p.userId }} className="flex w-full flex-col items-center gap-2 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-focus">
+        <Avatar name={p.displayName} size={56} />
+        <span className="w-full truncate text-base font-semibold text-ink"><bdi>{p.displayName}</bdi></span>
+        <span className="-mt-1.5 w-full truncate text-sm text-ink-muted">{t("feed.playedWith.games", { count: p.gamesTogether })}</span>
+        {p.areaLabel && <span className="-mt-1.5 w-full truncate text-xs text-ink-muted"><bdi>{p.areaLabel}</bdi></span>}
+      </Link>
+      {/* follow-people slot: renders nothing until that feature ships */}
+      <FollowButton userId={p.userId} displayName={p.displayName} size="sm" />
+    </li>
+  );
+}
+
+function PlayedWithSection({ enabled }: { enabled: boolean }) {
+  const { t } = useTranslation("discover");
+  const q = usePlayedWith(enabled);
+  if (!enabled || !q.data?.length) return null;
+  return (
+    <section aria-labelledby="feed-played" data-testid="played-with">
+      <FeedHeading id="feed-played" title={t("feed.playedWith.title")} lead={t("feed.playedWith.lead")} />
+      <ul className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] desk:-mx-6 desk:scroll-px-6 desk:px-6">
+        {q.data.map((p) => (
+          <PersonCard key={p.userId} p={p} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const NEAR = { days: 14 as const, radiusKm: 15 };
+
+function NearbySection() {
+  const { t } = useTranslation("discover");
+  const { area, loggedIn } = useArea();
+  const on = loggedIn ? area : null; // nearby lists are for signed-in players
+  const games = useGamesNearby(on, NEAR);
+  const groups = useGroupsNearby(on, NEAR.radiusKm);
+  const g = (games.data ?? []).filter((x) => x.status !== "cancelled").slice(0, 3);
+  const gr = (groups.data ?? []).slice(0, 3);
+  if (!on || (!g.length && !gr.length)) return null;
+  return (
+    <section aria-labelledby="feed-near" data-testid="nearby">
+      <FeedHeading
+        id="feed-near"
+        title={area?.label ? t("feed.nearby.titleIn", { area: area.label }) : t("feed.nearby.title")}
+        action={
+          <Link to="/play" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-brand underline-offset-4 hover:underline">
+            {t("feed.seeAll")}
+            <CaretRight aria-hidden size={14} className="rtl:-scale-x-100" />
+          </Link>
+        }
+      />
+      <div className="mt-3 grid gap-6 desk:grid-cols-2">
+        {g.length > 0 && (
+          <div>
+            <h3 className="mb-2 text-base font-medium text-ink-muted">{t("feed.nearby.games")}</h3>
+            <ul className="flex flex-col gap-3">
+              {g.map((x) => (
+                <li key={x.id}>
+                  <GameCard g={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {gr.length > 0 && (
+          <div>
+            <h3 className="mb-2 text-base font-medium text-ink-muted">{t("feed.nearby.groups")}</h3>
+            <ul className="flex flex-col gap-3">
+              {gr.map((x) => (
+                <li key={x.id}>
+                  <GroupCard g={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** The other Discover tools, kept small: "How are they connected?" and Historic Moments. */
+function MoreTools() {
+  const { t } = useTranslation("discover");
+  const row = "group flex min-h-16 items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 outline-none hover:border-line-strong focus-visible:outline-2 focus-visible:outline-focus";
+  return (
+    <section aria-labelledby="feed-more">
+      <FeedHeading id="feed-more" title={t("feed.more")} />
+      <div className="mt-3 grid gap-3 desk:grid-cols-2">
+        <Link to="/discover/connect" className={row} data-testid="tool-connect">
+          <LinkSimple aria-hidden size={24} className="shrink-0 text-brand" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-ink">{t("home.connect.title")}</span>
+            <span className="block text-sm text-ink-muted">{t("home.connect.text")}</span>
+          </span>
+          <ArrowRight aria-hidden size={18} className="shrink-0 text-ink-muted rtl:-scale-x-100" />
+        </Link>
+        <Link to="/discover/moments" className={row} data-testid="tool-moments">
+          <FilmSlate aria-hidden size={24} className="shrink-0 text-brand" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-ink">{t("home.moments.title")}</span>
+            <span className="block text-sm text-ink-muted">{t("home.moments.text")}</span>
+          </span>
+          <ArrowRight aria-hidden size={18} className="shrink-0 text-ink-muted rtl:-scale-x-100" />
+        </Link>
+      </div>
+    </section>
   );
 }
 
 export function DiscoverHome() {
   const { t } = useTranslation("discover");
   useDocumentTitle(t("home.docTitle"));
-  const open = useOpenEntity();
-  const featured = useFeatured();
-  const [recent] = useState(readRecent);
-  const countries = useMemo(() => {
-    const order = FEATURED_COUNTRIES as readonly string[];
-    return [...(featured.data?.countries ?? [])]
-      .filter((c) => c.teams.length || c.players.length)
-      .sort((a, b) => order.indexOf(a.country.iso2) - order.indexOf(b.country.iso2));
-  }, [featured.data]);
-  const pair = featured.data?.pairs[0];
+  const { data: me } = useMe();
+  const d = useLeague();
+  const leaders = monthlyLeaders(d);
+  // people with no league content get "near you" first; otherwise it follows the league sections
+  const hasLeague = highlightMatches(d).length > 0 || leaders.scorers.length + leaders.rated.length + leaders.games.length > 0;
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-8 desk:px-6 desk:pt-14">
-      {/* hero: search first */}
-      <section className="max-w-[760px]" aria-labelledby="discover-h">
-        <h1 id="discover-h" className="text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-ink desk:text-6xl">
-          {t("home.title")}
-        </h1>
-        <p className="mt-4 max-w-[54ch] text-lg text-ink-muted desk:text-xl">{t("home.lead")}</p>
-        <div className="mt-7" id="discover-search">
-          <EntitySearch label={t("home.searchLabel")} placeholder={t("home.searchPlaceholder")} kinds={["player", "team"]} onPick={open} size="lg" showRecent testId="discover-search" />
-        </div>
-        {recent.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="recent">
-            <span className="inline-flex items-center gap-1.5 text-sm text-ink-muted">
-              <ClockCounterClockwise aria-hidden size={16} />
-              {t("search.recent")}
-            </span>
-            {recent.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => open(r)}
-                className="relative inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink after:absolute after:-inset-y-1 after:inset-x-0 after:content-[''] hover:border-line-strong"
-              >
-                <Flag iso2={r.countryIso2} />
-                <bdi>{displayName(r.name)}</bdi>
-              </button>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* the three tools */}
-      <section className="mt-12 grid gap-4 desk:mt-16 desk:grid-cols-[1.35fr_1fr] desk:grid-rows-2" aria-label={t("home.toolsLabel")}>
-        <Link
-          to="/discover/connect"
-          search={pair ? { from: pair.from.id, to: pair.to.id } : {}}
-          className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-brand p-6 text-brand-ink transition-transform active:scale-[0.99] motion-reduce:active:scale-100 desk:row-span-2 desk:p-8"
-          data-testid="tool-connect"
-        >
-          <div>
-            <LinkSimple aria-hidden size={32} weight="bold" />
-            <h2 className="mt-5 text-3xl font-semibold tracking-[-0.015em] desk:text-4xl">{t("home.connect.title")}</h2>
-            <p className="mt-2 max-w-[40ch] text-lg opacity-90">{t("home.connect.text")}</p>
-          </div>
-          {pair && (
-            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg" aria-hidden>
-              <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium">
-                <bdi>{displayName(pair.from.name)}</bdi>
-              </span>
-              <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
-              <span className="font-score text-2xl font-bold">?</span>
-              <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
-              <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium">
-                <bdi>{displayName(pair.to.name)}</bdi>
-              </span>
-            </div>
-          )}
-          <span className="mt-6 inline-flex text-base font-semibold underline-offset-4 group-hover:underline">{pair ? t("home.connect.tryPair") : t("home.connect.action")}</span>
-        </Link>
-
-        <button
-          type="button"
-          onClick={() => {
-            document.getElementById("discover-search")?.scrollIntoView({ block: "center", behavior: "smooth" });
-            (document.querySelector("[data-testid=discover-search-input]") as HTMLInputElement | null)?.focus({ preventScroll: true });
-          }}
-          className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 text-start transition-[border-color,box-shadow] hover:border-line-strong/50"
-          data-testid="tool-profiles"
-        >
-          <IdentificationCard aria-hidden size={30} weight="duotone" className="mt-0.5 shrink-0 text-brand" />
-          <span>
-            <span className="block text-xl font-semibold text-ink">{t("home.profiles.title")}</span>
-            <span className="mt-1 block text-base text-ink-muted">{t("home.profiles.text")}</span>
-            <span className="mt-3 inline-flex text-base font-semibold text-brand underline-offset-4 group-hover:underline">{t("home.profiles.action")}</span>
-          </span>
-        </button>
-
-        <Link
-          to="/discover/moments"
-          className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 transition-[border-color,box-shadow] hover:border-line-strong/50"
-          data-testid="tool-moments"
-        >
-          <FilmSlate aria-hidden size={30} weight="duotone" className="mt-0.5 shrink-0 text-action" />
-          <span>
-            <span className="block text-xl font-semibold text-ink">{t("home.moments.title")}</span>
-            <span className="mt-1 block text-base text-ink-muted">{t("home.moments.text")}</span>
-            <span className="mt-3 inline-flex text-base font-semibold text-brand underline-offset-4 group-hover:underline">{t("home.moments.action")}</span>
-          </span>
-        </Link>
-      </section>
-
-      {/* league (brief §6): highlights, team of the round, famous players — from the league data */}
-      <div className="mt-14 flex flex-col gap-12">
-        <LeagueHighlights />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,24rem)_1fr]">
-          <TeamOfTheRound />
-          <LeagueFamousPlayers />
-        </div>
+    <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-4 pb-16 pt-5 desk:px-6 desk:pt-8" data-testid="discover-feed">
+      <header className="flex flex-col gap-3">
+        <h1 className="text-2xl font-semibold tracking-[-0.01em] text-ink desk:text-3xl">{t("feed.title")}</h1>
+        <SearchPill />
+      </header>
+      {!hasLeague && <NearbySection />}
+      <LeagueHighlights />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
+        <TeamOfTheRound />
+        <LeagueTopPlayers />
       </div>
-
-      {/* featured by country (pro football, Wikidata) */}
-      <section className="mt-14" aria-labelledby="featured-h" data-testid="featured">
-        <h2 id="featured-h" className="text-2xl font-semibold text-ink">
-          {t("home.featuredTitle")}
-        </h2>
-        <p className="mt-1 text-base text-ink-muted">{t("home.featuredLead")}</p>
-        <div className="mt-4 rounded-lg border border-line bg-surface p-3 desk:p-5">
-          {featured.isPending ? (
-            <FeaturedSkeleton />
-          ) : featured.isError ? (
-            <div role="alert" className="flex flex-wrap items-center gap-3 p-3">
-              <p className="text-base text-ink-muted">{t("home.featuredError")}</p>
-              <button type="button" className="min-h-11 font-semibold text-brand" onClick={() => void featured.refetch()}>
-                {t("common.retry")}
-              </button>
-            </div>
-          ) : (
-            <Tabs
-              label={t("home.countriesLabel")}
-              items={countries.map((c) => ({
-                value: c.country.iso2,
-                "data-testid": `country-tab-${c.country.iso2}`,
-                label: (
-                  <span className="inline-flex items-center gap-2">
-                    <Flag iso2={c.country.iso2} />
-                    {c.country.name}
-                  </span>
-                ),
-                content: <CountryPanel c={c} />,
-              }))}
-            />
-          )}
-        </div>
-      </section>
-
+      <PlayedWithSection enabled={!!me} />
+      {hasLeague && <NearbySection />}
+      <MoreTools />
     </div>
   );
 }

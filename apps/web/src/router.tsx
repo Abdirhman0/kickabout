@@ -2,6 +2,7 @@ import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirec
 import { RootLayout } from "./shell/RootLayout.tsx";
 import { NotFound } from "./shell/NotFound.tsx";
 import { homePath, useFirstRun } from "./lib/firstRun.ts";
+import { parseDiscoverSearch } from "./features/discover/feed.ts";
 
 const DEV_TOOLS = String(import.meta.env.VITE_DEV_TOOLS ?? "false") === "true";
 
@@ -149,6 +150,12 @@ export const teamSearch = parser((s) => {
   return clean({ season: season !== undefined && Number.isInteger(season) && season > 1850 && season < 2100 ? season : undefined }) as { season?: number };
 });
 const discoverRoute = createRoute({ getParentRoute: parent, path: "/discover", component: lazyRouteComponent(() => import("./features/discover/DiscoverHome.tsx"), "DiscoverHome") });
+const discoverSearchRoute = createRoute({
+  getParentRoute: parent,
+  path: "/discover/search",
+  validateSearch: (s: Record<string, unknown>) => parseDiscoverSearch(s),
+  component: lazyRouteComponent(() => import("./features/discover/SearchPage.tsx"), "DiscoverSearchPage"),
+});
 const connectRoute = createRoute({
   getParentRoute: parent,
   path: "/discover/connect",
@@ -197,7 +204,7 @@ const routeTree = rootRoute.addChildren([
   playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, peopleRoute, playPlayerRoute, cupsRoute, amLeagueRoute, amLeagueMatchRoute, amLeaguePlayerRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
   ownerRoute, ownerSectionRoute,
   matchesRoute, matchRoute, liveRoute, followingRoute,
-  discoverRoute, connectRoute, discoverMomentsRoute, graphRoute, discoverPlayerRoute, discoverTeamRoute, leagueRoute, countryRoute,
+  discoverRoute, discoverSearchRoute, connectRoute, discoverMomentsRoute, graphRoute, discoverPlayerRoute, discoverTeamRoute, leagueRoute, countryRoute,
   exploreRoute, momentsRoute, playerRoute, teamRoute,
   youRoute, settingsRoute, loginRoute, registerRoute,
   ...(DEV_TOOLS ? [uiKitRoute] : []),

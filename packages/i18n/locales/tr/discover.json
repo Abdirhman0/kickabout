@@ -24,34 +24,14 @@
   },
   "home": {
     "docTitle": "Keşfet",
-    "title": "Herhangi bir oyuncuyu veya kulübü bulun",
-    "lead": "Bir oyuncunun tüm kariyerini, bir kulübün her sezondaki kadrosunu ve iki oyuncunun takım arkadaşları üzerinden nasıl bağlandığını görün.",
-    "searchLabel": "Oyuncu ve kulüp ara",
-    "searchPlaceholder": "Bader Al-Mutawa, Galatasaray veya Salah deneyin",
-    "toolsLabel": "Keşfet araçları",
     "connect": {
       "title": "Nasıl bağlantılılar?",
-      "text": "İki oyuncu seçin. Aralarındaki en kısa takım arkadaşı zincirini bulalım.",
-      "tryPair": "Nasıl bağlandıklarını gör",
-      "action": "İki oyuncuyu bağla"
-    },
-    "profiles": {
-      "title": "Oyuncu ve kulüp profilleri",
-      "text": "Kariyer zaman çizelgeleri, sezonlara göre kadrolar, gelenler ve gidenler.",
-      "action": "Bir isim ara"
+      "text": "İki oyuncu seçin. Aralarındaki en kısa takım arkadaşı zincirini bulalım."
     },
     "moments": {
       "title": "Tarihi Anlar",
-      "text": "Ünlü golleri ve pozisyonları 2D tekrar olarak yeniden izleyin.",
-      "action": "Anlara göz at"
-    },
-    "featuredTitle": "Bir ülkeyle başlayın",
-    "featuredLead": "En bilinen kulüpler ve oyuncular; önce Kuveyt, Türkiye ve Birleşik Krallık.",
-    "featuredError": "Popüler oyuncular ve kulüpler yüklenemedi.",
-    "countriesLabel": "Ülkeler",
-    "clubsIn": "{{country}} kulüpleri",
-    "playersFrom": "{{country}} oyuncuları",
-    "starsTitle": "Bugünün tanınmış oyuncuları"
+      "text": "Ünlü golleri ve pozisyonları 2D tekrar olarak yeniden izleyin."
+    }
   },
   "player": {
     "age": "Yaş",
@@ -128,6 +108,70 @@
         "title": "Aynı oyuncuyu iki kez seçtiniz",
         "text": "İki farklı oyuncu veya kulüp seçin."
       }
+    }
+  },
+  "feed": {
+    "title": "Keşfet",
+    "searchLabel": "Kişi, kulüp, lig ve grup ara",
+    "searchPlaceholder": "Kişi, kulüp, lig, grup ara",
+    "seeAll": "Tümünü gör",
+    "more": "Keşfedecek daha çok şey",
+    "playedWith": {
+      "title": "Birlikte oynadıkların",
+      "lead": "Son maçlarından.",
+      "games_one": "Birlikte {{count}} maç",
+      "games_other": "Birlikte {{count}} maç"
+    },
+    "nearby": {
+      "title": "Yakınında",
+      "titleIn": "{{area}} yakınında",
+      "games": "Maçlar",
+      "groups": "Gruplar"
+    }
+  },
+  "find": {
+    "docTitle": "Ara",
+    "title": "Keşfet'te ara",
+    "close": "Aramayı kapat",
+    "tabsLabel": "Ne arıyorsun",
+    "error": "Arama şu anda kullanılamıyor. Birazdan tekrar dene.",
+    "noResults": "Burada “{{q}}” adında bir şey yok. Yazımı kontrol et ya da başka bir sekmeye bak.",
+    "groupsSignIn": "Yakınındaki grupları ve üyesi olduğun grupları bulmak için giriş yap.",
+    "signIn": "Giriş yap",
+    "tabs": {
+      "people": "Kişiler",
+      "clubs": "Kulüpler",
+      "leagues": "Ligler",
+      "groups": "Gruplar"
+    },
+    "label": {
+      "people": "Kişi ara",
+      "clubs": "Kulüp ara",
+      "leagues": "Lig ara",
+      "groups": "Grup ara"
+    },
+    "placeholder": {
+      "people": "Oyuncular ya da birlikte oynadıkların",
+      "clubs": "Kulüpler ve takımlar",
+      "leagues": "Ligler ve kupalar",
+      "groups": "Grup adı"
+    },
+    "hint": {
+      "people": "Bir isim yaz: lig oyuncuları, birlikte oynadıkların ve profesyonel futbolcular.",
+      "clubs": "Bir kulüp ya da takım adı yaz.",
+      "leagues": "Bir lig adı yaz.",
+      "groups": "Bir grup adı yaz. Grupların ve yakınındaki herkese açık gruplar çıkar."
+    },
+    "kind": {
+      "player": "Profesyonel oyuncu",
+      "person": "Oyuncu",
+      "lgPlayer": "Lig oyuncusu",
+      "team": "Kulüp",
+      "amTeam": "Takım",
+      "lgTeam": "Lig takımı",
+      "league": "Lig",
+      "lgLeague": "Amatör lig",
+      "group": "Grup"
     }
   }
 }

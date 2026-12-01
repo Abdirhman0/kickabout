@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  appearances, averageRatings, computeFinalRating, FORMATIONS, formationSlots, isValidFormation, leagueData as d, matchTimeline,
-  playerMatchFlags, ratingBand, standings, teamOfTheRound, topAssists, topScorers,
+  appearances, averageRatings, computeFinalRating, finishedMatches, FORMATIONS, formationSlots, isValidFormation, leagueBetween, leagueData as d, matchTimeline,
+  mostAppearances, playerMatchFlags, ratingBand, recentWindow, standings, teamOfTheRound, topAssists, topScorers,
 } from "../src/index.ts";
 
 describe("mock league data is internally consistent", () => {
@@ -88,6 +88,34 @@ describe("computed stats", () => {
     const t = matchTimeline(d, m.id);
     expect(t.fullTime).toEqual([m.homeScore, m.awayScore]);
     expect(t.events.at(-1)?.score ?? [0, 0]).toEqual([m.homeScore, m.awayScore]);
+  });
+  it("most appearances: sorted by matches, only players who played", () => {
+    const rows = mostAppearances(d);
+    expect(rows.length).toBeGreaterThan(0);
+    for (let i = 1; i < rows.length; i++) expect(rows[i - 1]!.matches).toBeGreaterThanOrEqual(rows[i]!.matches);
+    expect(rows.every((r) => r.matches > 0)).toBe(true);
+    expect(mostAppearances(d, 5)).toHaveLength(5);
+  });
+  it("this month: a period cut keeps only that period's matches and stats", () => {
+    const last = finishedMatches(d).at(-1)!;
+    const lastDay = new Date(Date.parse(last.date) - 3600e3);
+    const cut = leagueBetween(d, lastDay, new Date(Date.parse(last.date) + 1));
+    expect(cut.matches.every((m) => m.status === "finished" && m.round === last.round)).toBe(true);
+    expect(cut.goals.every((g) => cut.matches.some((m) => m.id === g.matchId))).toBe(true);
+    expect(topScorers(cut).reduce((s, r) => s + r.goals, 0)).toBe(cut.goals.filter((g) => g.type !== "own_goal").length);
+    expect(mostAppearances(cut).every((r) => r.matches <= cut.matches.length)).toBe(true);
+    expect(leagueBetween(d, new Date("2000-01-01"), new Date("2000-02-01")).matches).toEqual([]);
+  });
+  it("this month: the last 30 days, or the 30 days up to the latest match in a quiet month", () => {
+    const last = Date.parse(finishedMatches(d).at(-1)!.date);
+    const soon = new Date(last + 5 * 86_400_000);
+    const w = recentWindow(d, soon)!;
+    expect(w.to.getTime()).toBeGreaterThan(soon.getTime());
+    expect(soon.getTime() - w.from.getTime()).toBeLessThanOrEqual(30 * 86_400_000);
+    const quiet = recentWindow(d, new Date(last + 90 * 86_400_000))!;
+    expect(quiet.to.getTime()).toBe(last + 1);
+    expect(leagueBetween(d, quiet.from, quiet.to).matches.length).toBeGreaterThan(0);
+    expect(recentWindow(d, new Date("2000-01-01"))).toBeNull();
   });
   it("player flags: captain and subbed-off minute", () => {
     const l = d.lineups[0]!;

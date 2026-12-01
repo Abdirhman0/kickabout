@@ -47,6 +47,41 @@ function playerRows(d: LeagueData): Map<string, ScorerRow> {
   return rows;
 }
 
+/** Most games played (appearances in finished matches): matches desc, then name. */
+export function mostAppearances(d: LeagueData, limit?: number): ScorerRow[] {
+  const out = [...playerRows(d).values()].filter((r) => r.matches > 0).sort((a, b) => b.matches - a.matches || b.goals - a.goals || a.player.name.localeCompare(b.player.name));
+  return limit ? out.slice(0, limit) : out;
+}
+
+/**
+ * The league cut down to the finished matches kicked off in [from, to) — with their goals, line-ups and ratings —
+ * so every stat above can be computed for a period ("this month"). Upcoming matches are dropped.
+ */
+export function leagueBetween(d: LeagueData, from: Date, to: Date): LeagueData {
+  const ids = new Set(
+    d.matches.filter((m) => m.status === "finished" && Date.parse(m.date) >= from.getTime() && Date.parse(m.date) < to.getTime()).map((m) => m.id),
+  );
+  return {
+    ...d,
+    matches: d.matches.filter((m) => ids.has(m.id)),
+    goals: d.goals.filter((g) => ids.has(g.matchId)),
+    lineups: d.lineups.filter((l) => ids.has(l.matchId)),
+    ratings: d.ratings.filter((r) => ids.has(r.matchId)),
+  };
+}
+
+/**
+ * The "this month" window: the `days` up to `now`. When nothing was played in it (a quiet month, or a season that
+ * already ended), the `days` up to the latest finished match instead. Null when no match was ever played.
+ */
+export function recentWindow(d: LeagueData, now = new Date(), days = 30): { from: Date; to: Date } | null {
+  const last = finishedMatches(d).filter((m) => Date.parse(m.date) <= now.getTime()).at(-1);
+  if (!last) return null;
+  const span = days * 86_400_000;
+  const end = Date.parse(last.date) >= now.getTime() - span ? now.getTime() + 1 : Date.parse(last.date) + 1;
+  return { from: new Date(end - span), to: new Date(end) };
+}
+
 /** Top scorers: goals desc, then fewer penalties, fewer matches, name. Own goals don't count. */
 export function topScorers(d: LeagueData, limit?: number): ScorerRow[] {
   const out = [...playerRows(d).values()]

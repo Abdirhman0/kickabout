@@ -86,11 +86,20 @@
   "playerNotFound": "We couldn't find this player.",
   "discover": {
     "highlights": "League highlights",
-    "famous": "League stars",
-    "famousLead": "Best average match rating this season.",
     "totr": "Team of the Round",
     "totrLead": "The 7 best-rated players of round {{n}}.",
-    "totrPitch": "Team of round {{n}}"
+    "totrPitch": "Team of round {{n}}",
+    "topTitle": "Top players this month",
+    "topLead": "From the league's latest month of matches.",
+    "top": {
+      "scorers": "Top scorers",
+      "rated": "Best rated",
+      "games": "Most games",
+      "scorersUnit_one": "goal",
+      "scorersUnit_other": "goals",
+      "gamesUnit_one": "game",
+      "gamesUnit_other": "games"
+    }
   },
   "player": {
     "matches": "Matches",
