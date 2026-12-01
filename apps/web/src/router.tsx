@@ -59,7 +59,7 @@ const playRoute = createRoute({
   beforeLoad: () => firstRunGate("/play"),
   component: lazyRouteComponent(() => import("./features/play/HomePage.tsx"), "PlayHomePage"),
 });
-const gameNewRoute = createRoute({ getParentRoute: parent, path: "/play/games/new", component: lazyRouteComponent(() => import("./features/play/CreateGamePage.tsx"), "CreateGamePage") });
+const gameNewRoute = createRoute({ getParentRoute: parent, path: "/play/games/new", validateSearch: (s: Record<string, unknown>) => (typeof s.place === "string" ? { place: s.place } : {}) as { place?: string }, component: lazyRouteComponent(() => import("./features/play/CreateGamePage.tsx"), "CreateGamePage") });
 const gameRoute = createRoute({ getParentRoute: parent, path: "/play/games/$id", component: lazyRouteComponent(() => import("./features/play/GamePage.tsx"), "GamePage") });
 const groupRoute = createRoute({ getParentRoute: parent, path: "/play/groups/$id", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "GroupPage") });
 const groupJoinRoute = createRoute({ getParentRoute: parent, path: "/play/groups/join/$code", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "JoinGroupPage") });

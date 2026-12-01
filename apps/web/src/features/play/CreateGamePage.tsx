@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Crosshair, MagnifyingGlass, MapPin, Minus, Plus, Storefront, UsersThree, X } from "@phosphor-icons/react";
@@ -109,6 +109,17 @@ function CreateGame() {
     note: "",
     title: "",
   }));
+  // "Start a game here" from a place sheet: preselect that place
+  const placeParam = (useSearch({ strict: false }) as { place?: string }).place;
+  useEffect(() => {
+    if (!placeParam) return;
+    let live = true;
+    placeApi.get(placeParam).then(
+      (x) => live && setD((s) => ({ ...s, placeMode: "custom", placeId: x.id, pinName: x.name, pin: { lat: x.location.lat, lng: x.location.lng }, savePlace: false })),
+      () => {},
+    );
+    return () => { live = false; };
+  }, [placeParam]);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((s) => ({ ...s, [k]: v }));
   // default "who": a group game when you organize one
   useEffect(() => {

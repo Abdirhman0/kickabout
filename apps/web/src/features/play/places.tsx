@@ -23,6 +23,7 @@ export const usePlaces = (a: Point | null, radiusKm: number, q = "") =>
   });
 
 export const placeApi = {
+  get: (id: string) => get<PlaceDTO>(`/places/${id}`),
   create: (b: CreatePlaceBody) => post<PlaceDTO>("/places", b),
   remove: (id: string) => del<{ deleted: true }>(`/places/${id}`),
 };
@@ -148,7 +149,7 @@ export function PlaceSheet({ place, onOpenChange }: { place: PlaceDTO | null; on
         footer={
           place ? (
             <div className="flex flex-wrap gap-2">
-              <Link to="/play/games/new" className={buttonClass({ variant: "primary" })} data-testid="place-start-game">
+              <Link to="/play/games/new" search={{ place: place.id }} className={buttonClass({ variant: "primary" })} data-testid="place-start-game">
                 <CalendarPlus aria-hidden size={20} />
                 {t("v2.places.startHere")}
               </Link>
