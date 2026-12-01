@@ -1147,5 +1147,27 @@
       "assists": "تمريرات",
       "motm": "رجل المباراة"
     }
+  },
+  "share": {
+    "button": "مشاركة",
+    "open": "افتح في كيك أباوت",
+    "gone": "هذا الرابط لم يعد يعمل",
+    "goneText": "رابط الدعوة هذا لم يعد يعمل. ربما أُزيلت المباراة أو المجموعة.",
+    "home": "اذهب إلى اللعب",
+    "spotsLeft_zero": "لا أماكن متبقية",
+    "spotsLeft_one": "بقي مكان واحد",
+    "spotsLeft_two": "بقي مكانان",
+    "spotsLeft_few": "بقيت {{count}} أماكن",
+    "spotsLeft_many": "بقي {{count}} مكانًا",
+    "spotsLeft_other": "بقي {{count}} مكان",
+    "full": "مكتملة، انضم إلى قائمة الانتظار",
+    "over": "لُعبت",
+    "cancelled": "أُلغيت",
+    "members_zero": "لا أعضاء",
+    "members_one": "عضو واحد",
+    "members_two": "عضوان",
+    "members_few": "{{count}} أعضاء",
+    "members_many": "{{count}} عضوًا",
+    "members_other": "{{count}} عضو"
   }
 }

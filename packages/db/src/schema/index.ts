@@ -11,3 +11,4 @@ export * from "./places.ts";
 export * from "./social.ts";
 export * from "./chat.ts";
 export * from "./stats.ts";
+export * from "./share.ts";

@@ -9,6 +9,14 @@
       "destination": "https://api-production-77e01fe3.up.railway.app/:path*"
     },
     {
+      "source": "/i/:code",
+      "destination": "https://api-production-77e01fe3.up.railway.app/i/:code"
+    },
+    {
+      "source": "/share/:path*",
+      "destination": "https://api-production-77e01fe3.up.railway.app/share/:path*"
+    },
+    {
       "source": "/((?!api/|assets/|stadiums/|sw\\.js|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }

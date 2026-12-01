@@ -1071,5 +1071,19 @@
       "assists": "Asist",
       "motm": "MotM"
     }
+  },
+  "share": {
+    "button": "Paylaş",
+    "open": "Kickabout'ta aç",
+    "gone": "Bu bağlantı artık çalışmıyor",
+    "goneText": "Bu davet bağlantısı artık çalışmıyor. Maç ya da grup kaldırılmış olabilir.",
+    "home": "Oyna'ya git",
+    "spotsLeft_one": "{{count}} yer kaldı",
+    "spotsLeft_other": "{{count}} yer kaldı",
+    "full": "Dolu, bekleme listesine katıl",
+    "over": "Oynandı",
+    "cancelled": "İptal edildi",
+    "members_one": "{{count}} üye",
+    "members_other": "{{count}} üye"
   }
 }

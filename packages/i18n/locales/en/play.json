@@ -1071,5 +1071,19 @@
       "assists": "Assists",
       "motm": "MOTM"
     }
+  },
+  "share": {
+    "button": "Share",
+    "open": "Open in Kickabout",
+    "gone": "This link no longer works",
+    "goneText": "This invite link no longer works. The game or group may have been removed.",
+    "home": "Go to Play",
+    "spotsLeft_one": "{{count}} spot left",
+    "spotsLeft_other": "{{count}} spots left",
+    "full": "Full, join the waitlist",
+    "over": "Played",
+    "cancelled": "Cancelled",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members"
   }
 }
