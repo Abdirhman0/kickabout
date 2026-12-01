@@ -26,7 +26,11 @@
     "goalDiff": "AV",
     "goalDiffLong": "Averaj",
     "points": "P",
-    "form": "Form"
+    "form": "Form",
+    "goalsFor": "AG",
+    "goalsForLong": "Atılan gol",
+    "goalsAgainst": "YG",
+    "goalsAgainstLong": "Yenilen gol"
   },
   "form": {
     "W": "Galibiyet",

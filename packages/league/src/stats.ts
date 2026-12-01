@@ -1,6 +1,7 @@
 // Every statistic is COMPUTED from goals / lineups / ratings. Nothing here is hard-coded.
 import { formationSlots } from "./formations.ts";
 import { computeFinalRating, type FinalRating } from "./rating.ts";
+import { computeTable } from "./table.ts";
 import type { Goal, LeagueData, Match, Player, Position, Team } from "./types.ts";
 
 export type ScorerRow = { player: Player; team: Team; goals: number; penalties: number; assists: number; matches: number };
@@ -99,21 +100,10 @@ export function topAssists(d: LeagueData, limit?: number): ScorerRow[] {
 
 /** Standings: 3/1/0 points; tie-break goal difference, goals for, name. */
 export function standings(d: LeagueData): StandingRow[] {
-  const rows = new Map(d.teams.map((t) => [t.id, { team: t, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDiff: 0, points: 0, form: [] as ("W" | "D" | "L")[] }]));
-  for (const m of finishedMatches(d)) {
-    const h = rows.get(m.homeTeamId)!;
-    const a = rows.get(m.awayTeamId)!;
-    const hs = m.homeScore ?? 0;
-    const as = m.awayScore ?? 0;
-    h.played++; a.played++;
-    h.goalsFor += hs; h.goalsAgainst += as; a.goalsFor += as; a.goalsAgainst += hs;
-    if (hs > as) { h.won++; a.lost++; h.points += 3; h.form.push("W"); a.form.push("L"); }
-    else if (hs < as) { a.won++; h.lost++; a.points += 3; a.form.push("W"); h.form.push("L"); }
-    else { h.drawn++; a.drawn++; h.points++; a.points++; h.form.push("D"); a.form.push("D"); }
-  }
-  return [...rows.values()]
-    .map((r) => ({ ...r, goalDiff: r.goalsFor - r.goalsAgainst, form: r.form.slice(-5) }))
-    .sort((x, y) => y.points - x.points || y.goalDiff - x.goalDiff || y.goalsFor - x.goalsFor || x.team.name.localeCompare(y.team.name));
+  return computeTable(
+    d.teams,
+    finishedMatches(d).map((m) => ({ homeTeamId: m.homeTeamId, awayTeamId: m.awayTeamId, homeScore: m.homeScore ?? 0, awayScore: m.awayScore ?? 0 })),
+  );
 }
 
 /** Final rating of one player in one match (see rating.ts). */

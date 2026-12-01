@@ -12,3 +12,4 @@ export * from "./social.ts";
 export * from "./chat.ts";
 export * from "./stats.ts";
 export * from "./share.ts";
+export * from "./leagues.ts";

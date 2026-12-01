@@ -26,7 +26,11 @@
     "goalDiff": "GD",
     "goalDiffLong": "Goal difference",
     "points": "Pts",
-    "form": "Form"
+    "form": "Form",
+    "goalsFor": "GF",
+    "goalsForLong": "Goals for",
+    "goalsAgainst": "GA",
+    "goalsAgainstLong": "Goals against"
   },
   "form": {
     "W": "Win",

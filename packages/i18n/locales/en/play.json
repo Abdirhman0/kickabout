@@ -1085,5 +1085,85 @@
     "cancelled": "Cancelled",
     "members_one": "{{count}} member",
     "members_other": "{{count}} members"
+  },
+  "gl": {
+    "tabs": "Group sections",
+    "tab": {
+      "overview": "Overview",
+      "league": "League"
+    },
+    "none": "This group has no league yet. Organizers can start one.",
+    "error": "The league could not be loaded.",
+    "create": {
+      "title": "Turn this group into a league",
+      "text": "Make teams from your members, get a fixture list where everyone plays everyone, and the table updates itself as you enter results.",
+      "name": "League name",
+      "double": "Home and away",
+      "doubleHint": "Every pair of teams meets twice.",
+      "button": "Start the league"
+    },
+    "status": {
+      "setup": "Setting up",
+      "active": "In progress",
+      "finished": "Finished"
+    },
+    "setupText": "Make the teams, then generate the fixtures. Teams are fixed once fixtures exist; squads can still change.",
+    "generate_one": "Generate {{count}} fixture",
+    "generate_other": "Generate {{count}} fixtures",
+    "views": "League view",
+    "view": {
+      "table": "Table",
+      "fixtures": "Fixtures",
+      "scorers": "Top scorers",
+      "teams": "Teams"
+    },
+    "teams": {
+      "newName": "New team name",
+      "add": "Add team",
+      "splitInto": "Split members into",
+      "count_one": "{{count}} team",
+      "count_other": "{{count}} teams",
+      "split": "Split members",
+      "empty": "No teams yet.",
+      "emptyOrg": "Add teams by name, or split all members into teams at once.",
+      "squad": "Squad",
+      "squadTitle": "Squad of {{name}}",
+      "squadText": "Pick the members who play for this team. Someone picked here leaves their old team.",
+      "nowIn": "Now in {{name}}",
+      "remove": "Remove {{name}}",
+      "noPlayers": "No players yet.",
+      "unassigned_one": "{{count}} member is not on a team.",
+      "unassigned_other": "{{count}} members are not on a team."
+    },
+    "fixtures": {
+      "round": "Round {{n}}",
+      "vs": "vs",
+      "enter": "Enter result",
+      "edit": "Edit",
+      "resultTitle": "{{home}} vs {{away}}",
+      "resultText": "Set the score, then who scored.",
+      "goalsOf": "Goals of {{name}}",
+      "scorerGoals": "Goals by {{name}}",
+      "tooMany": "Scorers add up to more goals than the team scored.",
+      "clear": "Clear result"
+    },
+    "scorers": {
+      "empty": "No goals entered yet."
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "finish": "Finish the league",
+    "delete": "Delete league",
+    "deleteTitle": "Delete this league?",
+    "deleteText": "Teams, fixtures, results and scorers are removed. The group stays.",
+    "toast": {
+      "created": "League created",
+      "saved": "Saved",
+      "split": "Members split into teams",
+      "fixtures": "Fixtures ready",
+      "result": "Result saved",
+      "finished": "League finished",
+      "deleted": "League deleted"
+    }
   }
 }

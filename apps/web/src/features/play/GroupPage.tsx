@@ -10,6 +10,7 @@ import { useDocumentTitle } from "../../shell/Page.tsx";
 import { AddPlayer } from "./GamePage.tsx";
 import { ChatPanel } from "../chat/ChatPanel.tsx";
 import { ShareButton, useShareLink } from "./share.tsx";
+import { GroupLeague } from "./GroupLeague.tsx";
 import { groupApi, useAction, useGroup, useGroupInvite, usePlayLive } from "./games-api.ts";
 import { GameCard, PositionTag, Section, ShareBlock, Stagger } from "./ui.tsx";
 
@@ -50,6 +51,7 @@ function Group({ g }: { g: GroupDetail }) {
   const [ask, setAsk] = useState(false);
   const [msg, setMsg] = useState("");
   const [confirmDel, setConfirmDel] = useState(false);
+  const [tab, setTab] = useState<"overview" | "league">("overview");
   const request = useAction(() => groupApi.request(g.id, msg.trim()), { groupId: g.id, ok: t("v2.toast.requestSent"), onSuccess: () => setAsk(false) });
   const cancelReq = useAction(() => groupApi.cancelRequest(g.id), { groupId: g.id, ok: t("v2.toast.requestCancelled") });
   const leave = useAction(() => groupApi.leave(g.id), { groupId: g.id, ok: t("v2.toast.leftGroup"), onSuccess: () => void navigate({ to: "/play" }) });
@@ -99,6 +101,21 @@ function Group({ g }: { g: GroupDetail }) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-8">
+          {(g.myRole || g.visibility === "public") && me && (
+            <SegmentedControl
+              label={t("gl.tabs")}
+              value={tab}
+              onChange={setTab}
+              options={[
+                { value: "overview", label: t("gl.tab.overview"), "data-testid": "group-tab-overview" },
+                { value: "league", label: t("gl.tab.league"), "data-testid": "group-tab-league" },
+              ]}
+            />
+          )}
+          {tab === "league" ? (
+            <GroupLeague groupId={g.id} groupName={g.name} />
+          ) : (
+          <>
           {g.myRole && <ChatPanel kind="group" id={g.id} />}
           <Section title={t("v2.group.upcoming")} id="g-up" count={g.upcomingGames.length}>
             {g.upcomingGames.length === 0 ? (
@@ -137,6 +154,8 @@ function Group({ g }: { g: GroupDetail }) {
               </ul>
             )}
           </Section>
+          </>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4">
