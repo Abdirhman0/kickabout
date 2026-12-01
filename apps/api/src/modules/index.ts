@@ -21,10 +21,11 @@ import admin from "./admin/routes.ts";
 import places from "./places/routes.ts";
 import follows from "./social/follows.ts";
 import clips from "./social/clips.ts";
+import notificationRoutes from "./notifications/routes.ts";
 
 export type Module = (app: FastifyInstance, deps: Deps) => Promise<void>;
 export type Job = { name: string; everyMs: number; run: (deps: Deps) => Promise<void> };
 
 /** Each workstream owns its module folder; this list is the only shared touch point. */
-export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups, matchRatings, places, follows, clips, admin];
+export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups, matchRatings, places, follows, clips, notificationRoutes, admin];
 export const jobs: Job[] = [...playJobs, ...gamesJobs];

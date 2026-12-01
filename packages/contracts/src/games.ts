@@ -230,6 +230,7 @@ export const GAMES_NOTIFY = {
   "game.waitlistPromoted": "gameWaitlistPromoted",
   "game.teams": "gameTeams",
   "game.reminder": "gameReminder",
+  "game.startingSoon": "gameStartingSoon",
 } as const;
 export type GamesNotifyKind = keyof typeof GAMES_NOTIFY;
 export const gamesNotifyKeys = (kind: GamesNotifyKind) => ({

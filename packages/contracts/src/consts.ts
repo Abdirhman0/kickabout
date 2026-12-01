@@ -41,8 +41,24 @@ export const EVENT_TYPES = {
   devBudget: "dev.budget",
   devAlert: "dev.alert",
   notification: "user.notification",
+  /** rt:user only: the user read one or all notifications (other tabs refresh the bell). */
+  notificationsRead: "user.notifications_read",
+  /** rt:user only: a new chat message in a game/group chat the user can read (open chats refetch). */
+  chatMessage: "chat.message",
   playChanged: "play.changed",
 } as const;
 
 export const LIVE_STATUSES: readonly FixtureStatus[] = ["1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"];
 export const FINISHED_STATUSES: readonly FixtureStatus[] = ["FT", "AET", "PEN", "AWD", "WO"];
+
+/** Preference (Me.prefs key) that gates each notification kind, in-app and push. Kinds not listed fall back to `playUpdates` for push. */
+export const NOTIFY_PREF_BY_KIND = {
+  "user.followed": "follows",
+  "clip.public": "clips",
+  "game.waitlistPromoted": "gameSpots",
+  "game.requestApproved": "gameSpots",
+  "game.startingSoon": "gameStarting",
+  "chat.messages": "chat",
+} as const satisfies Record<string, "follows" | "clips" | "gameSpots" | "gameStarting" | "chat">;
+export type NotifyPrefKey = (typeof NOTIFY_PREF_BY_KIND)[keyof typeof NOTIFY_PREF_BY_KIND];
+export const notifyPrefOf = (kind: string): NotifyPrefKey | null => (NOTIFY_PREF_BY_KIND as Record<string, NotifyPrefKey>)[kind] ?? null;

@@ -430,6 +430,10 @@
     "cupReport": {
       "title": "{{cup}} için skor bildirildi",
       "body": "Bir kaptan sonuç bildirdi. Onayla ya da reddet."
+    },
+    "gameStartingSoon": {
+      "title": "Maça 1 saat kaldı",
+      "body": "{{game}} · {{when}}, {{place}}. Orada görüşürüz."
     }
   },
   "v2": {

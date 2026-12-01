@@ -430,6 +430,10 @@
     "cupReport": {
       "title": "Score reported in {{cup}}",
       "body": "A captain reported a result. Confirm or reject it."
+    },
+    "gameStartingSoon": {
+      "title": "Kick-off in 1 hour",
+      "body": "{{game}} · {{when}} at {{place}}. See you there."
     }
   },
   "v2": {

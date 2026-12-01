@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { citext, geographyPoint } from "../types.ts";
 import { followEntityType, followPrivacy, userLocale, userRole } from "./enums.ts";
@@ -62,6 +63,12 @@ export const notificationPrefs = pgTable("notification_prefs", {
   kickoff: boolean("kickoff").notNull().default(false),
   playUpdates: boolean("play_updates").notNull().default(true),
   replayNotifications: boolean("replay_notifications").notNull().default(false),
+  /** Notification centre kinds (in-app + push): someone followed me, my clip went public, game spot / request accepted, game starts in 1 h, chat. */
+  follows: boolean("follows").notNull().default(true),
+  clips: boolean("clips").notNull().default(true),
+  gameSpots: boolean("game_spots").notNull().default(true),
+  gameStarting: boolean("game_starting").notNull().default(true),
+  chat: boolean("chat").notNull().default(true),
 });
 
 export const notifications = pgTable(
@@ -74,5 +81,8 @@ export const notifications = pgTable(
     readAt: ts("read_at"),
     createdAt: ts("created_at").notNull().defaultNow(),
   },
-  (t) => [index("notifications_user_idx").on(t.userId, t.createdAt)],
+  (t) => [
+    index("notifications_user_idx").on(t.userId, t.createdAt),
+    index("notifications_unread_idx").on(t.userId).where(sql`read_at is null`),
+  ],
 );

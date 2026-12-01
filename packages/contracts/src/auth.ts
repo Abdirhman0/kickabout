@@ -38,6 +38,11 @@ export const Me = z.object({
     goals: z.boolean(),
     kickoff: z.boolean(),
     playUpdates: z.boolean(),
+    follows: z.boolean(),
+    clips: z.boolean(),
+    gameSpots: z.boolean(),
+    gameStarting: z.boolean(),
+    chat: z.boolean(),
   }),
   isDemo: z.boolean(),
 });
@@ -58,6 +63,11 @@ export const PatchMeBody = z
         goals: z.boolean(),
         kickoff: z.boolean(),
         playUpdates: z.boolean(),
+        follows: z.boolean(),
+        clips: z.boolean(),
+        gameSpots: z.boolean(),
+        gameStarting: z.boolean(),
+        chat: z.boolean(),
       })
       .partial(),
   })
