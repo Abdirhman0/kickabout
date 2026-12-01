@@ -1,5 +1,5 @@
 {
-  "id": "fe756203-6d14-4609-98d9-d1d72c124c47",
+  "id": "056d7248-4b4f-4d6d-a0ea-8443d78bba04",
   "prevId": "bb61e563-dc0e-420e-8317-b7ebcb4c236d",
   "version": "7",
   "dialect": "postgresql",
@@ -8063,6 +8063,160 @@
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
+    },
+    "public.game_player_stats": {
+      "name": "game_player_stats",
+      "schema": "",
+      "columns": {
+        "game_id": {
+          "name": "game_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "goals": {
+          "name": "goals",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "assists": {
+          "name": "assists",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "status": {
+          "name": "status",
+          "type": "game_stat_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "submitted_by": {
+          "name": "submitted_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "confirmed_by": {
+          "name": "confirmed_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "game_player_stats_user_idx": {
+          "name": "game_player_stats_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "game_player_stats_game_id_games_id_fk": {
+          "name": "game_player_stats_game_id_games_id_fk",
+          "tableFrom": "game_player_stats",
+          "tableTo": "games",
+          "columnsFrom": [
+            "game_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "game_player_stats_user_id_users_id_fk": {
+          "name": "game_player_stats_user_id_users_id_fk",
+          "tableFrom": "game_player_stats",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "game_player_stats_submitted_by_users_id_fk": {
+          "name": "game_player_stats_submitted_by_users_id_fk",
+          "tableFrom": "game_player_stats",
+          "tableTo": "users",
+          "columnsFrom": [
+            "submitted_by"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "game_player_stats_confirmed_by_users_id_fk": {
+          "name": "game_player_stats_confirmed_by_users_id_fk",
+          "tableFrom": "game_player_stats",
+          "tableTo": "users",
+          "columnsFrom": [
+            "confirmed_by"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "game_player_stats_game_id_user_id_pk": {
+          "name": "game_player_stats_game_id_user_id_pk",
+          "columns": [
+            "game_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "game_player_stats_range_ck": {
+          "name": "game_player_stats_range_ck",
+          "value": "\"game_player_stats\".\"goals\" between 0 and 50 and \"game_player_stats\".\"assists\" between 0 and 50"
+        }
+      },
+      "isRLSEnabled": false
     }
   },
   "enums": {
@@ -8593,6 +8747,14 @@
         "pending",
         "public",
         "hidden"
+      ]
+    },
+    "public.game_stat_status": {
+      "name": "game_stat_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "confirmed"
       ]
     }
   },

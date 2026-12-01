@@ -11,6 +11,7 @@ import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { GameRatings } from "./GameRatings.tsx";
+import { GameStats } from "./GameStats.tsx";
 import { ClipsSection } from "../social/clips.tsx";
 import { ChatPanel } from "../chat/ChatPanel.tsx";
 import { FollowTeammatesPrompt } from "../social/components.tsx";
@@ -159,6 +160,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
           <GameRatings gameId={g.id} />
           {finished && !loadingDetail && (
             <>
+              <GameStats gameId={g.id} meId={me?.id ?? null} />
               <FollowTeammatesPrompt players={inPlayers} />
               <ClipsSection gameId={g.id} taggable={inPlayers.map((p) => ({ userId: p.userId, displayName: p.displayName, avatarSeed: p.avatarSeed }))} />
             </>

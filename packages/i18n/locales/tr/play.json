@@ -1037,5 +1037,39 @@
       "saveAsPlace": "Bu yeri mekân olarak da kaydet",
       "saveAsPlaceHint": "Böylece başkaları da bulup burada maç başlatabilir."
     }
+  },
+  "stats": {
+    "title": "Goller ve asistler",
+    "record": "İstatistik gir",
+    "player": "Oyuncu",
+    "goals": "G",
+    "assists": "A",
+    "goalsLong": "Gol",
+    "assistsLong": "Asist",
+    "goalsFor": "{{name}} için gol",
+    "assistsFor": "{{name}} için asist",
+    "actions": "İşlemler",
+    "pending": "Onay bekliyor",
+    "pendingCount_one": "{{count}} satır onayını bekliyor.",
+    "pendingCount_other": "{{count}} satır onayını bekliyor.",
+    "confirm": "{{name}} istatistiğini onayla",
+    "drop": "{{name}} istatistiğini kaldır",
+    "motm": "Maçın adamı",
+    "motmLong": "Maçın adamı",
+    "save": "İstatistikleri kaydet",
+    "cancel": "Vazgeç",
+    "saved": "İstatistikler kaydedildi",
+    "submitted": "Organizatöre gönderildi",
+    "send": "Gönder",
+    "submitMine": "Gollerimi ekle",
+    "submitHint": "Gol ya da asist mi yaptın? Satırını ekle, organizatör onaylasın.",
+    "waiting": "Satırın organizatörün onayını bekliyor.",
+    "confirmedMine": "Satırın onaylandı.",
+    "short": {
+      "games": "Maç",
+      "goals": "Gol",
+      "assists": "Asist",
+      "motm": "MotM"
+    }
   }
 }

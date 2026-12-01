@@ -10,3 +10,4 @@ export * from "./ratings.ts";
 export * from "./places.ts";
 export * from "./social.ts";
 export * from "./chat.ts";
+export * from "./stats.ts";

@@ -1109,5 +1109,43 @@
       "saveAsPlace": "احفظ هذا الموقع كمكان أيضًا",
       "saveAsPlaceHint": "حتى يتمكن الآخرون من إيجاده وبدء مباريات هنا أيضًا."
     }
+  },
+  "stats": {
+    "title": "الأهداف والتمريرات الحاسمة",
+    "record": "تسجيل الإحصاءات",
+    "player": "اللاعب",
+    "goals": "هـ",
+    "assists": "ت",
+    "goalsLong": "الأهداف",
+    "assistsLong": "التمريرات الحاسمة",
+    "goalsFor": "أهداف {{name}}",
+    "assistsFor": "تمريرات {{name}} الحاسمة",
+    "actions": "الإجراءات",
+    "pending": "بانتظار التأكيد",
+    "pendingCount_zero": "لا سطور بانتظار تأكيدك.",
+    "pendingCount_one": "سطر واحد بانتظار تأكيدك.",
+    "pendingCount_two": "سطران بانتظار تأكيدك.",
+    "pendingCount_few": "{{count}} سطور بانتظار تأكيدك.",
+    "pendingCount_many": "{{count}} سطرًا بانتظار تأكيدك.",
+    "pendingCount_other": "{{count}} سطر بانتظار تأكيدك.",
+    "confirm": "تأكيد إحصاءات {{name}}",
+    "drop": "حذف إحصاءات {{name}}",
+    "motm": "رجل المباراة",
+    "motmLong": "رجل المباراة",
+    "save": "حفظ الإحصاءات",
+    "cancel": "إلغاء",
+    "saved": "تم حفظ الإحصاءات",
+    "submitted": "أُرسلت إلى المنظم",
+    "send": "إرسال",
+    "submitMine": "أضف أهدافي",
+    "submitHint": "سجلت أو صنعت هدفًا؟ أضف سطرك وسيؤكده المنظم.",
+    "waiting": "سطرك بانتظار تأكيد المنظم.",
+    "confirmedMine": "تم تأكيد سطرك.",
+    "short": {
+      "games": "مباريات",
+      "goals": "أهداف",
+      "assists": "تمريرات",
+      "motm": "رجل المباراة"
+    }
   }
 }

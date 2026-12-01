@@ -1037,5 +1037,39 @@
       "saveAsPlace": "Also save this spot as a place",
       "saveAsPlaceHint": "Others can then find it and start games here too."
     }
+  },
+  "stats": {
+    "title": "Goals and assists",
+    "record": "Record stats",
+    "player": "Player",
+    "goals": "G",
+    "assists": "A",
+    "goalsLong": "Goals",
+    "assistsLong": "Assists",
+    "goalsFor": "Goals for {{name}}",
+    "assistsFor": "Assists for {{name}}",
+    "actions": "Actions",
+    "pending": "Waiting",
+    "pendingCount_one": "{{count}} line waits for your confirmation.",
+    "pendingCount_other": "{{count}} lines wait for your confirmation.",
+    "confirm": "Confirm {{name}}'s stats",
+    "drop": "Drop {{name}}'s stats",
+    "motm": "MOTM",
+    "motmLong": "Man of the match",
+    "save": "Save stats",
+    "cancel": "Cancel",
+    "saved": "Stats saved",
+    "submitted": "Sent to the organizer",
+    "send": "Send",
+    "submitMine": "Add my goals",
+    "submitHint": "Scored or assisted? Add your line; the organizer confirms it.",
+    "waiting": "Your line waits for the organizer.",
+    "confirmedMine": "Your line is confirmed.",
+    "short": {
+      "games": "Games",
+      "goals": "Goals",
+      "assists": "Assists",
+      "motm": "MOTM"
+    }
   }
 }

@@ -361,6 +361,31 @@ export type PlayerCardDTO = {
   recentGames: { id: string; title: string; startsAt: string; placeName: string }[];
   /** followers / following counts and the viewer's relationship with this person */
   social: PersonSocialDTO;
+  /** pickup-game career: finished games played, confirmed goals/assists, man-of-the-match awards (top match rating) */
+  career: CareerStatsDTO;
+};
+
+// ── pickup-game stats ───────────────────────────────────────────────────────
+export type CareerStatsDTO = { games: number; goals: number; assists: number; motm: number };
+export const StatLine = z.object({ goals: z.number().int().min(0).max(50), assists: z.number().int().min(0).max(50) });
+export const RecordStatsBody = z.object({
+  players: z.array(StatLine.extend({ userId: z.string().uuid() })).min(1).max(40),
+});
+export type RecordStatsBody = z.infer<typeof RecordStatsBody>;
+export const SubmitMyStatsBody = StatLine;
+export type GameStatRowDTO = UserRef & { goals: number; assists: number; status: "pending" | "confirmed" | "none"; side: "A" | "B" | null };
+export type GameStatsDTO = {
+  gameId: string;
+  /** the game has ended (and was not cancelled) */
+  open: boolean;
+  /** organizers record and confirm */
+  canEdit: boolean;
+  /** a player of the game may submit their own line */
+  canSubmit: boolean;
+  rows: GameStatRowDTO[];
+  /** man of the match: highest final match rating (null when nobody was rated) */
+  motm: string[];
+  pending: number;
 };
 
 export function toCardPosition(positions: PositionHint[]): CardPosition {
