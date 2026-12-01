@@ -122,40 +122,40 @@ function MoreTools() {
   const { t } = useTranslation("discover");
   const pair = useFeatured().data?.pairs[0];
   return (
-    <section className="grid gap-4 desk:grid-cols-[1.35fr_1fr]" aria-labelledby="feed-more">
+    <section className="grid gap-3 desk:grid-cols-2" aria-labelledby="feed-more">
       <h2 id="feed-more" className="sr-only">{t("feed.more")}</h2>
       <Link
         to="/discover/connect"
         search={pair ? { from: pair.from.id, to: pair.to.id } : {}}
-        className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-brand p-6 text-brand-ink outline-none transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.99] motion-reduce:active:scale-100 desk:p-8"
+        className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-brand p-5 text-brand-ink outline-none transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.99] motion-reduce:active:scale-100"
         data-testid="tool-connect"
       >
         <div>
-          <LinkSimple aria-hidden size={32} />
-          <h3 className="mt-5 text-3xl font-semibold tracking-[-0.015em] desk:text-4xl">{t("home.connect.title")}</h3>
-          <p className="mt-2 max-w-[40ch] text-lg opacity-90">{t("home.connect.text")}</p>
+          <LinkSimple aria-hidden size={24} />
+          <h3 className="mt-3 text-xl font-semibold desk:text-2xl">{t("home.connect.title")}</h3>
+          <p className="mt-1 max-w-[44ch] text-sm opacity-90">{t("home.connect.text")}</p>
         </div>
         {pair && (
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg" aria-hidden>
-            <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium"><bdi>{displayName(pair.from.name)}</bdi></span>
-            <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
-            <span className="font-score text-2xl font-bold">?</span>
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm" aria-hidden>
+            <span className="rounded-full bg-brand-ink/15 px-3 py-1 font-medium"><bdi>{displayName(pair.from.name)}</bdi></span>
+            <span className="h-0.5 w-6 rounded-full bg-brand-ink/60" />
+            <span className="font-score text-lg font-bold">?</span>
             <span className="h-0.5 w-10 rounded-full bg-brand-ink/60" />
             <span className="rounded-full bg-brand-ink/15 px-3.5 py-1.5 font-medium"><bdi>{displayName(pair.to.name)}</bdi></span>
           </div>
         )}
-        <span className="mt-6 inline-flex text-base font-semibold underline-offset-4 group-hover:underline">{pair ? t("home.connect.tryPair") : t("home.connect.action")}</span>
+        <span className="mt-4 inline-flex text-sm font-semibold underline-offset-4 group-hover:underline">{pair ? t("home.connect.tryPair") : t("home.connect.action")}</span>
       </Link>
       <Link
         to="/discover/moments"
-        className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-6 outline-none transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus desk:p-8"
+        className="group flex items-start gap-4 rounded-lg border border-line bg-surface p-5 outline-none transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         data-testid="tool-moments"
       >
-        <FilmSlate aria-hidden size={30} className="mt-0.5 shrink-0 text-action" />
+        <FilmSlate aria-hidden size={24} className="mt-0.5 shrink-0 text-action" />
         <span>
-          <span className="block text-xl font-semibold text-ink desk:text-2xl">{t("home.moments.title")}</span>
-          <span className="mt-1 block text-base text-ink-muted">{t("home.moments.text")}</span>
-          <span className="mt-3 inline-flex text-base font-semibold text-brand underline-offset-4 group-hover:underline">{t("home.moments.action")}</span>
+          <span className="block text-lg font-semibold text-ink">{t("home.moments.title")}</span>
+          <span className="mt-1 block text-sm text-ink-muted">{t("home.moments.text")}</span>
+          <span className="mt-3 inline-flex text-sm font-semibold text-brand underline-offset-4 group-hover:underline">{t("home.moments.action")}</span>
         </span>
       </Link>
     </section>
