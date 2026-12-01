@@ -55,8 +55,37 @@
       "pitch": "Saha",
       "team": "Takım",
       "user": "Kişi",
-      "match": "Karşılaşma"
+      "match": "Karşılaşma",
+      "clip": "Video"
     }
+  },
+  "clips": {
+    "title": "Videolar",
+    "text": "Oyuncuların videoları 3 beğeni ya da onay alana kadar burada bekler. Şikâyet edilen videolar da burada görünür.",
+    "filter": "Videoları göster",
+    "filters": {
+      "pending": "Bekleyen",
+      "reported": "Şikâyet edilen",
+      "hidden": "Gizli"
+    },
+    "empty": {
+      "pending": "Onay bekleyen video yok.",
+      "reported": "Şikâyet edilen video yok.",
+      "hidden": "Gizli video yok."
+    },
+    "status": {
+      "pending": "Bekliyor",
+      "public": "Herkese açık",
+      "hidden": "Gizli"
+    },
+    "reports_one": "{{count}} şikâyet",
+    "reports_other": "{{count}} şikâyet",
+    "classic": "Klasik",
+    "by": "Ekleyen: {{name}}",
+    "likes_one": "{{count}} beğeni",
+    "likes_other": "{{count}} beğeni",
+    "approve": "Onayla",
+    "approved": "Video herkese açık"
   },
   "content": {
     "title": "İçerik",

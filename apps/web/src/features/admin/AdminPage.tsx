@@ -7,6 +7,7 @@ import type { AdminReportDTO, AdminUserDTO, ContentType, Role } from "@pw/contra
 import { Avatar, Badge, Button, buttonClass, Card, Dialog, EmptyState, ErrorState, Field, GeneratedCrest, Input, LoadingState, Select, Skeleton, Toggle, cx } from "@pw/ui";
 import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
+import { ClipsQueueSection } from "./ClipsQueue.tsx";
 import {
   PAGE_SIZE, adminApi, useAdminAction, useAdminGroups, useAdminUsers, useAppSettings, useDemoCounts, useReports, useUserGroups,
 } from "./api.ts";
@@ -39,6 +40,7 @@ export function AdminPage() {
       </div>
       <PeopleSection meId={me.id} />
       <ReportsSection />
+      <ClipsQueueSection />
       <ContentSection />
       <DemoSection />
     </div>

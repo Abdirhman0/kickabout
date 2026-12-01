@@ -1,0 +1,150 @@
+{
+  "follow": {
+    "follow": "Takip et",
+    "following": "Takiptesin",
+    "unfollow": "Takibi bırak",
+    "followName": "{{name}} adlı oyuncuyu takip et",
+    "unfollowName": "{{name}} adlı oyuncuyu takipten çık",
+    "followsYou": "Seni takip ediyor",
+    "signInTitle": "Takip etmek için giriş yap",
+    "signInText": "{{name}} adlı oyuncuyu takip et; maçlarını, puanlarını ve videolarını Dolabım'da gör.",
+    "privacyNote": "Bu oyuncuyu yalnızca onunla oynamış kişiler takip edebilir.",
+    "errors": {
+      "FOLLOW_NOT_ALLOWED": "{{name}} yalnızca birlikte oynadığı kişilerin takibini kabul ediyor.",
+      "BLOCKED": "{{name}} adlı oyuncuyu takip edemezsin.",
+      "UNAUTHENTICATED": "Takip etmek için giriş yap.",
+      "generic": "Güncellenemedi. Tekrar dene."
+    }
+  },
+  "counts": {
+    "followers_one": "takipçi",
+    "followers_other": "takipçi",
+    "following_one": "takip",
+    "following_other": "takip",
+    "listLabel": "Takipçiler ya da takip edilenler",
+    "followersTab": "Takipçiler",
+    "followingTab": "Takip edilenler"
+  },
+  "lists": {
+    "noFollowers": "Henüz takipçi yok.",
+    "noFollowing": "Henüz kimseyi takip etmiyor.",
+    "removeName": "{{name}} adlı kişiyi takipçilerinden çıkar",
+    "removed": "{{name}} artık seni takip etmiyor"
+  },
+  "menu": {
+    "more": "Diğer seçenekler"
+  },
+  "block": {
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "blocked": "{{name}} engellendi",
+    "unblocked": "{{name}} adlı kişinin engeli kaldırıldı",
+    "confirmTitle": "{{name}} engellensin mi?",
+    "confirmText": "Takipçilerinden çıkarılır ve seni bir daha takip edemez. Sen de onu takip etmeyi bırakırsın. Kendisine bildirilmez.",
+    "listTitle": "Engellenen kişiler",
+    "none": "Kimseyi engellemedin."
+  },
+  "privacy": {
+    "title": "Seni kimler takip edebilir",
+    "text": "Herkes ya da yalnızca birlikte oynadıkların",
+    "label": "Seni kimler takip edebilir",
+    "everyone": "Herkes",
+    "playedWith": "Birlikte oynadıklarım",
+    "everyoneHint": "Giriş yapan herkes seni takip edebilir; maçların ve videoların akışlarında görünür.",
+    "playedWithHint": "Yalnızca seninle biten bir maçta oynamış kişiler seni takip edebilir. Mevcut takipçilerin kalır.",
+    "saved": "Kaydedildi"
+  },
+  "locker": {
+    "title": "Çevren"
+  },
+  "feed": {
+    "title": "Akış",
+    "more": "Daha fazla göster",
+    "and": " ve ",
+    "andOthers_one": "{{name}} ve {{count}} kişi daha",
+    "andOthers_other": "{{name}} ve {{count}} kişi daha",
+    "played": "{{names}}, {{game}} maçında oynadı",
+    "rated": "{{name}}, {{game}} maçında puan aldı",
+    "ratingLabel": "Puan {{value}}",
+    "clip": "{{name}} yeni bir video ekledi",
+    "emptyTitle": "Burada henüz bir şey yok",
+    "emptyText": "Sahada tanıştığın oyuncuları takip et; maçları, puanları ve videoları burada görünsün.",
+    "findPeople": "Keşfet'te insanları bul"
+  },
+  "teammates": {
+    "title": "Takım arkadaşlarını takip etmek ister misin?",
+    "lead": "Sonraki maçlarını, puanlarını ve videolarını Dolabım'da gör.",
+    "notNow": "Şimdi değil"
+  },
+  "clips": {
+    "title": "Videolar",
+    "empty": "Henüz video yok. Harika bir golün videosu mu var? Bağlantıyı ekle.",
+    "openOn": "{{provider}} üzerinde izle",
+    "openLink": "Videoyu aç",
+    "play": "{{title}} videosunu oynat",
+    "menu": "Video seçenekleri",
+    "approve": "Onayla",
+    "unhide": "Yeniden göster",
+    "approved": "Video herkese açık",
+    "hide": "Gizle",
+    "hidden": "Video gizlendi",
+    "markClassic": "Klasik olarak işaretle",
+    "unmarkClassic": "Klasiklerden çıkar",
+    "classicOn": "Tarihi anlara eklendi",
+    "classicOff": "Tarihi anlardan çıkarıldı",
+    "delete": "Videoyu sil",
+    "deleteTitle": "Bu video silinsin mi?",
+    "deleteText": "Bağlantı beğenileriyle birlikte kaldırılır. Videonun kendisi barındırıldığı yerde kalır.",
+    "deleted": "Video silindi",
+    "like_one": "Beğen ({{count}} beğeni)",
+    "like_other": "Beğen ({{count}} beğeni)",
+    "unlike_one": "Beğeniyi geri al ({{count}} beğeni)",
+    "unlike_other": "Beğeniyi geri al ({{count}} beğeni)",
+    "likeSignIn": "Videoları beğenmek için giriş yap",
+    "withNames": "Videoda: {{names}}",
+    "pendingBadge_one": "Onay ya da {{count}} beğeni bekliyor",
+    "pendingBadge_other": "Onay ya da {{count}} beğeni bekliyor",
+    "hiddenBadge": "Gizli",
+    "classicBadge": "Klasik",
+    "report": {
+      "action": "Şikâyet et",
+      "title": "Bu videoyu şikâyet et",
+      "text": "Sorunu anlat. Bir yönetici inceleyecek.",
+      "reason": "Neden",
+      "send": "Şikâyeti gönder",
+      "sent": "Teşekkürler, inceleyeceğiz"
+    },
+    "errors": {
+      "FORBIDDEN": "Bu videoyla bunu yapamazsın.",
+      "INVALID_STATE": "Videolar maç bittikten sonra eklenebilir.",
+      "VALIDATION": "Bağlantıyı ve başlığı kontrol et.",
+      "NOT_FOUND": "Bu video artık yok.",
+      "generic": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "add": {
+      "open": "Video ekle",
+      "title": "Video ekle",
+      "leadPublic": "Bir video bağlantısı yapıştır. Hemen herkese açık olur.",
+      "leadPending_one": "Bir video bağlantısı yapıştır. Bu maçın oyuncuları hemen görür; {{count}} beğeni ya da koç onayıyla herkese açılır.",
+      "leadPending_other": "Bir video bağlantısı yapıştır. Bu maçın oyuncuları hemen görür; {{count}} beğeni ya da koç onayıyla herkese açılır.",
+      "submit": "Video ekle",
+      "url": "Video bağlantısı",
+      "urlHint": "YouTube, TikTok, Instagram ya da başka bir bağlantı",
+      "badUrl": "https:// ile başlayan bir bağlantı gir",
+      "embeds": "{{provider}} bağlantısı: burada oynatılır",
+      "linkOnly": "Bu bağlantı yeni sekmede açılır",
+      "titleLabel": "Başlık",
+      "titlePlaceholder": "Ceza sahası dışından vole",
+      "tag": "Videoda kimler var?",
+      "addedPublic": "Video eklendi",
+      "addedPending_one": "Video eklendi. {{count}} beğeni ya da onayla herkese açılır.",
+      "addedPending_other": "Video eklendi. {{count}} beğeni ya da onayla herkese açılır."
+    }
+  },
+  "discover": {
+    "highlights": "Öne çıkanlar",
+    "highlightsLead": "Maçlardan ve ligden videolar",
+    "classics": "Tarihi anlar",
+    "classicsLead": "Ekibin seçtiği klasik videolar"
+  }
+}

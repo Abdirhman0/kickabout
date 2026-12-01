@@ -5,6 +5,7 @@ import { EmptyState, Tabs, TeamCrest } from "@pw/ui";
 import { EventsTimeline } from "./EventsTimeline.tsx";
 import { HighlightsCard } from "./HighlightsCard.tsx";
 import { LineupsTab } from "./LineupsTab.tsx";
+import { ClipsSection } from "../social/clips.tsx";
 import { intlLocale } from "../../lib/i18n.ts";
 import { dateText, kickoffText, teamById, useLeague } from "./data.ts";
 
@@ -55,6 +56,7 @@ export function LeagueMatchPage() {
                 <div className="flex flex-col gap-4">
                   <HighlightsCard match={m} title={`${home.name} ${m.homeScore}–${m.awayScore} ${away.name}`} />
                   <EventsTimeline match={m} />
+                  <ClipsSection leagueMatchId={m.id} />
                 </div>
               ),
             },

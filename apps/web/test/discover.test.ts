@@ -1,13 +1,10 @@
 // Discover feed + full-screen search: URL state, result routing, league matching, recent searches, monthly leaders.
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { render } from "@testing-library/react";
 import { leagueData as d } from "@pw/league";
 import {
   clearSearchRecent, foldKey, fromHit, hrefOf, leagueResults, nameMatches, parseDiscoverSearch, pushSearchRecent, readSearchRecent, RECENT_MAX,
   TAB_KINDS, type ResultItem,
 } from "../src/features/discover/feed.ts";
-import { FollowButton } from "../src/features/discover/FollowButton.tsx";
 import { highlightMatches, monthlyLeaders } from "../src/features/league/DiscoverLeague.tsx";
 
 const item = (id: string, kind: ResultItem["kind"] = "player"): ResultItem => ({ kind, id, name: `Name ${id}`, sub: null, iso2: null });
@@ -106,12 +103,5 @@ describe("feed league sections", () => {
     expect(l.games.length).toBeGreaterThan(0);
     for (const k of ["scorers", "rated", "games"] as const) for (let i = 1; i < l[k].length; i++) expect(l[k][i - 1]!.value).toBeGreaterThanOrEqual(l[k][i]!.value);
     expect(monthlyLeaders(d, new Date("2000-01-01"))).toEqual({ scorers: [], rated: [], games: [] });
-  });
-});
-
-describe("FollowButton slot", () => {
-  it("renders nothing until follow-people ships", () => {
-    const { container } = render(createElement(FollowButton, { userId: "u1", displayName: "Badr" }));
-    expect(container.innerHTML).toBe("");
   });
 });
