@@ -72,7 +72,7 @@ export const OpenSlotsNearbyQuery = z.object({
 export const SlotApplicationActionBody = z.object({ action: z.enum(["accept", "decline", "withdraw"]) });
 export const BlockTeamBody = z.object({ teamId: uuid });
 export const ReportBody = z.object({
-  targetType: z.enum(["team", "user", "pitch", "match", "game", "group", "place"]),
+  targetType: z.enum(["team", "user", "pitch", "match", "game", "group", "place", "clip"]),
   targetId: uuid,
   reason: z.string().trim().min(3).max(500),
 });

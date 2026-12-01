@@ -18,3 +18,4 @@ export * from "./games.ts";
 export * from "./extras.ts";
 export * from "./cups.ts";
 export * from "./admin.ts";
+export * from "./social.ts";

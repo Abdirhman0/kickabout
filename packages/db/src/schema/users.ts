@@ -1,6 +1,6 @@
 import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { citext, geographyPoint } from "../types.ts";
-import { followEntityType, userLocale, userRole } from "./enums.ts";
+import { followEntityType, followPrivacy, userLocale, userRole } from "./enums.ts";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 
@@ -20,6 +20,8 @@ export const users = pgTable("users", {
   prefGlobe: boolean("pref_globe").notNull().default(true),
   createdAt: ts("created_at").notNull().defaultNow(),
   isDemo: boolean("is_demo").notNull().default(false),
+  /** "Who can follow me": everyone (default) or only people who shared a finished game. */
+  followPrivacy: followPrivacy("follow_privacy").notNull().default("everyone"),
 });
 
 export const sessions = pgTable(

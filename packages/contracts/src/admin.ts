@@ -66,7 +66,7 @@ export type AdminGroupRef = { id: string; name: string; shortCode: string; crest
 export type AdminUserGroupDTO = AdminGroupRef & { role: GroupRole };
 
 // ── content ─────────────────────────────────────────────────────────────────
-export const ContentType = z.enum(["game", "group", "place"]);
+export const ContentType = z.enum(["game", "group", "place", "clip"]);
 export type ContentType = z.infer<typeof ContentType>;
 export const ContentParams = z.object({ type: ContentType, id: uuid });
 export const HideContentBody = z.object({ hidden: z.boolean() });
