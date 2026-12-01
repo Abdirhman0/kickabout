@@ -997,7 +997,7 @@
     },
     "coach": {
       "title": "Add a coach",
-      "text": "A coach helps run this group: games, members and requests."
+      "text": "A coach helps run this group: games, members and requests. Search by name, or type their exact email."
     },
     "places": {
       "add": "Add a place",

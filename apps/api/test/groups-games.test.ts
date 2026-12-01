@@ -254,6 +254,9 @@ describe("games: custom pin, nearby, requests", () => {
     // people search: only opted-in or people I already play with
     expect(((await org.c.get(`/api/people/search?q=Guest`)).json() as { userId: string }[]).some((x) => x.userId === guest.id)).toBe(true);
     expect(((await org.c.get(`/api/people/search?q=Hidden`)).json() as { userId: string }[]).some((x) => x.userId === hidden.id)).toBe(false);
+    // …but an exact email always finds them (inviting a coach)
+    const hiddenEmail = ((await hidden.c.get("/api/me")).json() as { email: string }).email;
+    expect(((await org.c.get(`/api/people/search?q=${encodeURIComponent(hiddenEmail.toUpperCase())}`)).json() as { userId: string }[]).some((x) => x.userId === hidden.id)).toBe(true);
 
     const inv = (await org.c.post(`/api/games/${g.id}/invite`, { userIds: [guest.id, org.id] })).json();
     expect(inv).toEqual({ invited: [guest.id], skipped: [org.id] });

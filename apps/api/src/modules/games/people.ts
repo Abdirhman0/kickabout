@@ -71,10 +71,11 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
         and(
           ne(users.id, me.id),
           notDemo(hide, users.isDemo),
-          sql`${users.displayName} ilike ${like}`,
-          sql`(${users.availableAsGuest}
+          // an exact email always finds the person (e.g. inviting a coach); a name finds people you play with,
+          // people open to games, and coaches
+          sql`(lower(${users.email}) = lower(${q.q.trim()}) or (${users.displayName} ilike ${like} and (${users.availableAsGuest} or ${users.role} = 'coach'
             or exists(select 1 from group_members a join group_members b on a.group_id = b.group_id where a.user_id = ${me.id} and b.user_id = "users"."id")
-            or exists(select 1 from game_players a join game_players b on a.game_id = b.game_id where a.user_id = ${me.id} and b.user_id = "users"."id"))`,
+            or exists(select 1 from game_players a join game_players b on a.game_id = b.game_id where a.user_id = ${me.id} and b.user_id = "users"."id"))))`,
         ),
       )
       .orderBy(asc(users.displayName))
