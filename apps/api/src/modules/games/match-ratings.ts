@@ -102,7 +102,8 @@ export default async function matchRatingRoutes(app: FastifyInstance, deps: Deps
     };
   }
 
-  app.get("/games/:id/ratings", async (req) => view(params(req, IdParam).id, req.user?.id ?? null));
+  // signed-in only, like the game page itself (the roster of invite-only games is not public)
+  app.get("/games/:id/ratings", async (req) => view(params(req, IdParam).id, requireUser(req).id));
 
   app.put("/games/:id/ratings/:userId", { config: writeLimit }, async (req) => {
     const me = requireUser(req);

@@ -161,8 +161,14 @@ export async function toClipDTOs(db: DbOrTx, rows: ClipRow[], access: ClipAccess
       )
     : new Set<string>();
   const gameIds = [...new Set(rows.flatMap((r) => (r.gameId ? [r.gameId] : [])))];
-  const gameRows = gameIds.length ? await db.select({ id: games.id, title: games.title, place: games.placeName }).from(games).where(inArray(games.id, gameIds)) : [];
-  const gameTitle = new Map(gameRows.map((g) => [g.id, g.title || g.place]));
+  const gameRows = gameIds.length
+    ? await db.select({ id: games.id, title: games.title, place: games.placeName, visibility: games.visibility, hidden: games.hidden }).from(games).where(inArray(games.id, gameIds))
+    : [];
+  // a private (invite-only) or admin-hidden game is named only to people who played in it
+  const mine = access.viewer && gameIds.length
+    ? new Set((await db.select({ id: gamePlayers.gameId }).from(gamePlayers).where(and(inArray(gamePlayers.gameId, gameIds), eq(gamePlayers.userId, access.viewer.id)))).map((r) => r.id))
+    : new Set<string>();
+  const gameTitle = new Map(gameRows.filter((g) => (g.visibility === "public" && !g.hidden) || mine.has(g.id)).map((g) => [g.id, g.title || g.place]));
   const out: ClipDTO[] = [];
   for (const r of rows) {
     const canModerate = await access.canModerate(r);
@@ -174,7 +180,7 @@ export async function toClipDTOs(db: DbOrTx, rows: ClipRow[], access: ClipAccess
       title: r.title,
       createdBy: r.createdBy ? refs.get(r.createdBy) ?? null : null,
       createdAt: r.createdAt.toISOString(),
-      game: r.gameId ? { id: r.gameId, title: gameTitle.get(r.gameId) ?? "" } : null,
+      game: r.gameId && gameTitle.has(r.gameId) ? { id: r.gameId, title: gameTitle.get(r.gameId) ?? "" } : null,
       groupId: r.groupId,
       leagueMatchId: r.leagueMatchId,
       status: r.status,

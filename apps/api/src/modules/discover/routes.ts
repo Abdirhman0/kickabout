@@ -216,11 +216,11 @@ export async function playedWith(sql: Sql, userId: string, limit: number): Promi
       order by g.starts_at desc
       limit ${PLAYED_WITH_RECENT_GAMES}
     )
-    select u.id, u.display_name as name, u.home_label as label, count(*)::int as n, max(m.starts_at) as last
+    select u.id, u.display_name as name, case when u.available_as_guest then u.home_label end as label, count(*)::int as n, max(m.starts_at) as last
     from mine m
     join game_players o on o.game_id = m.id and o.status = 'in' and o.user_id <> ${userId}
     join users u on u.id = o.user_id
-    group by u.id, u.display_name, u.home_label
+    group by u.id, u.display_name, u.home_label, u.available_as_guest
     order by last desc, n desc, u.display_name asc
     limit ${limit}`;
   return rows.map((r) => ({

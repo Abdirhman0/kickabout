@@ -126,7 +126,8 @@ export default async function gameStatsRoutes(app: FastifyInstance, deps: Deps):
     return g;
   }
 
-  app.get("/games/:id/stats", async (req) => view(params(req, IdParam).id, req.user?.id ?? null));
+  // signed-in only, like the game page itself (the roster of invite-only games is not public)
+  app.get("/games/:id/stats", async (req) => view(params(req, IdParam).id, requireUser(req).id));
 
   /** Organizers: record (and confirm) lines for players who were in. */
   app.put("/games/:id/stats", { config: writeLimit }, async (req): Promise<GameStatsDTO> => {

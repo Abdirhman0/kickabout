@@ -1,10 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import { hash, verify } from "@node-rs/argon2";
-import { and, asc, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, ne, sql } from "drizzle-orm";
 import { err, LoginBody, PatchMeBody, RegisterBody, type Me } from "@pw/contracts";
 import {
   amAvailability, amTeamMembers, amTeams, follows, notificationPrefs, notifications, pitchReservations, pushSubscriptions,
-  sessions, users, amSlotApplications,
+  sessions, users, amSlotApplications, groupMembers, groups,
 } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { authLimit, loginLimit, body, writeLimit } from "../../lib/http.ts";
@@ -145,6 +145,28 @@ export default async function authRoutes(app: FastifyInstance, deps: Deps): Prom
         } else {
           await tx.update(amTeams).set({ deletedAt: new Date(), leaderUserId: null }).where(eq(amTeams.id, t.id));
         }
+      }
+      // the last admin can't delete themselves (nobody could manage the app afterwards)
+      const [self] = await tx.select({ role: users.role }).from(users).where(eq(users.id, me.id));
+      if (self?.role === "admin") {
+        const [{ n } = { n: 0 }] = await tx.select({ n: count() }).from(users).where(eq(users.role, "admin"));
+        if (Number(n) <= 1) throw err("LAST_ADMIN", "Make someone else an admin before deleting your account");
+      }
+      // groups they organize: hand over to the longest-serving co-organizer, else the longest-serving member;
+      // a group with nobody left is closed (same as leaving it)
+      const organized = await tx
+        .select({ groupId: groupMembers.groupId })
+        .from(groupMembers)
+        .where(and(eq(groupMembers.userId, me.id), eq(groupMembers.role, "organizer")));
+      for (const { groupId } of organized) {
+        const [next] = await tx
+          .select({ userId: groupMembers.userId })
+          .from(groupMembers)
+          .where(and(eq(groupMembers.groupId, groupId), ne(groupMembers.userId, me.id)))
+          .orderBy(sql`case ${groupMembers.role} when 'co_organizer' then 0 else 1 end`, asc(groupMembers.joinedAt))
+          .limit(1);
+        if (next) await tx.update(groupMembers).set({ role: "organizer" }).where(and(eq(groupMembers.groupId, groupId), eq(groupMembers.userId, next.userId)));
+        else await tx.update(groups).set({ deletedAt: new Date() }).where(eq(groups.id, groupId));
       }
       await tx.delete(users).where(eq(users.id, me.id)); // cascades sessions, follows, push, prefs, notifications, memberships
     });

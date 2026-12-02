@@ -67,7 +67,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
     const like = `%${q.q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
     const hide = await hideDemo(db);
     const rows = await db
-      .select({ id: users.id, name: users.displayName, label: users.homeLabel })
+      .select({ id: users.id, name: users.displayName, label: users.homeLabel, guest: users.availableAsGuest })
       .from(users)
       .where(
         and(
@@ -82,7 +82,8 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
       )
       .orderBy(asc(users.displayName))
       .limit(q.limit);
-    return rows.map((r) => ({ userId: r.id, displayName: r.name, avatarSeed: avatarSeed(r.id), areaLabel: r.label }));
+    // home area only for people open to games (same rule as the player card)
+    return rows.map((r) => ({ userId: r.id, displayName: r.name, avatarSeed: avatarSeed(r.id), areaLabel: r.guest ? r.label : null }));
   });
 
   app.get("/people/me/profile", async (req): Promise<PlayProfileDTO> => {
