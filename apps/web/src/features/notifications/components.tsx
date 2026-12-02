@@ -1,3 +1,4 @@
+import { intlLocale } from "../../lib/i18n.ts";
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -6,6 +7,21 @@ import type { NotificationDTO } from "@pw/contracts";
 import { Button, cx, EmptyState, ErrorState, Sheet, Skeleton } from "@pw/ui";
 import { useMe } from "../../lib/auth.ts";
 import { relTime } from "../../lib/time.ts";
+
+/** Server sends game times as local wall time "2026-12-01 17:00"; show them as "Tue 1 Dec, 17:00" in the reader's language. */
+const WALL = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/;
+function friendlyVars(vars: Record<string, unknown> | null | undefined) {
+  if (!vars) return vars ?? undefined;
+  const out: Record<string, unknown> = { ...vars };
+  for (const [k, v] of Object.entries(vars)) {
+    const m = typeof v === "string" ? WALL.exec(v) : null;
+    if (!m) continue;
+    const [y, mo, da, h, mi] = m.slice(1).map(Number) as [number, number, number, number, number];
+    const d = new Date(Date.UTC(y, mo - 1, da, h, mi));
+    out[k] = new Intl.DateTimeFormat(intlLocale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" }).format(d);
+  }
+  return out;
+}
 import { useNotificationActions, useNotifications, useNotificationsLive, useUnreadCount } from "./api.ts";
 
 function KindIcon({ kind }: { kind: string }) {
@@ -43,8 +59,8 @@ function NotificationRow({ n, onOpen }: { n: NotificationDTO; onOpen?: () => voi
           <KindIcon kind={n.kind} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cx("text-base text-ink", unread ? "font-semibold" : "font-medium")}>{t(n.titleKey, n.vars)}</span>
-          <span className="text-sm text-ink-muted">{t(n.bodyKey, n.vars)}</span>
+          <span className={cx("text-base text-ink", unread ? "font-semibold" : "font-medium")}>{t(n.titleKey, friendlyVars(n.vars))}</span>
+          <span className="text-sm text-ink-muted">{t(n.bodyKey, friendlyVars(n.vars))}</span>
           <span className="text-xs text-ink-muted">
             <time dateTime={n.createdAt}>{relTime(n.createdAt)}</time>
             {unread && <span className="ms-2 font-medium text-brand">{t("notify:new")}</span>}
