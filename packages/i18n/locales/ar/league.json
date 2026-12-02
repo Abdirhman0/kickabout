@@ -26,7 +26,11 @@
     "goalDiff": "الفارق",
     "goalDiffLong": "فارق الأهداف",
     "points": "نقاط",
-    "form": "آخر النتائج"
+    "form": "آخر النتائج",
+    "goalsFor": "له",
+    "goalsForLong": "الأهداف المسجلة",
+    "goalsAgainst": "عليه",
+    "goalsAgainstLong": "الأهداف المستقبلة"
   },
   "form": {
     "W": "فوز",

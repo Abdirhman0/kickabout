@@ -63,6 +63,7 @@ const gameNewRoute = createRoute({ getParentRoute: parent, path: "/play/games/ne
 const gameRoute = createRoute({ getParentRoute: parent, path: "/play/games/$id", component: lazyRouteComponent(() => import("./features/play/GamePage.tsx"), "GamePage") });
 const groupRoute = createRoute({ getParentRoute: parent, path: "/play/groups/$id", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "GroupPage") });
 const groupJoinRoute = createRoute({ getParentRoute: parent, path: "/play/groups/join/$code", component: lazyRouteComponent(() => import("./features/play/GroupPage.tsx"), "JoinGroupPage") });
+const inviteRoute = createRoute({ getParentRoute: parent, path: "/i/$code", component: lazyRouteComponent(() => import("./features/play/share.tsx"), "InvitePage") });
 const peopleRoute = createRoute({ getParentRoute: parent, path: "/play/people", component: lazyRouteComponent(() => import("./features/play/PeoplePage.tsx"), "PeoplePage") });
 const playPlayerRoute = createRoute({ getParentRoute: parent, path: "/play/players/$id", component: lazyRouteComponent(() => import("./features/play/PlayerProfilePage.tsx"), "PlayerProfilePage") });
 const amLeagueRoute = createRoute({
@@ -181,6 +182,7 @@ const teamRoute = createRoute({ getParentRoute: parent, path: "/team/$id", befor
 
 // ── You & account ────────────────────────────────────────────────────────────
 const youRoute = createRoute({ getParentRoute: parent, path: "/you", component: lazyRouteComponent(() => import("./features/auth/pages.tsx"), "YouPage") });
+const notificationsRoute = createRoute({ getParentRoute: parent, path: "/you/notifications", component: lazyRouteComponent(() => import("./features/notifications/NotificationsPage.tsx"), "NotificationsPage") });
 const adminRoute = createRoute({ getParentRoute: parent, path: "/you/admin", component: lazyRouteComponent(() => import("./features/admin/AdminPage.tsx"), "AdminPage") });
 const settingsRoute = createRoute({ getParentRoute: parent, path: "/settings", beforeLoad: () => { throw redirect({ to: "/you", hash: "settings", replace: true }); } });
 export const authSearch = parser((s) => clean({ next: safeNext(s.next) }) as { next?: string });
@@ -202,12 +204,12 @@ const uiKitRoute = createRoute({ getParentRoute: parent, path: "/dev/ui", compon
 
 const routeTree = rootRoute.addChildren([
   indexRoute, welcomeRoute,
-  playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, peopleRoute, playPlayerRoute, cupsRoute, amLeagueRoute, amLeagueMatchRoute, amLeaguePlayerRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
+  playRoute, gameNewRoute, gameRoute, groupRoute, groupJoinRoute, inviteRoute, peopleRoute, playPlayerRoute, cupsRoute, amLeagueRoute, amLeagueMatchRoute, amLeaguePlayerRoute, clubRoute, nearbyRoute, amTeamRoute, amMatchRoute, openSlotsRoute, pitchesRoute, pitchRoute,
   ownerRoute, ownerSectionRoute,
   matchesRoute, matchRoute, liveRoute, followingRoute,
   discoverRoute, discoverSearchRoute, connectRoute, discoverMomentsRoute, graphRoute, discoverPlayerRoute, discoverTeamRoute, leagueRoute, countryRoute,
   exploreRoute, momentsRoute, playerRoute, teamRoute,
-  youRoute, adminRoute, settingsRoute, loginRoute, registerRoute,
+  youRoute, notificationsRoute, adminRoute, settingsRoute, loginRoute, registerRoute,
   ...(DEV_TOOLS ? [uiKitRoute] : []),
 ]);
 

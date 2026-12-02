@@ -185,6 +185,13 @@ function PlayerProfileContent({ data }: { data: PlayerCardDTO }) {
               <StatTile label={t("v2.card.career.matchRating")} value={mr.average != null ? mr.average.toFixed(1) : "–"} />
               <StatTile label={t("v2.card.career.ratingsReceived")} value={data.ratingsCount} />
               <StatTile label={t("v2.card.career.groups")} value={data.groupsCount} />
+              {data.career && (
+                <>
+                  <StatTile label={t("stats.goalsLong")} value={data.career.goals} />
+                  <StatTile label={t("stats.assistsLong")} value={data.career.assists} />
+                  <StatTile label={t("stats.motmLong")} value={data.career.motm} />
+                </>
+              )}
             </div>
           </Card>
 

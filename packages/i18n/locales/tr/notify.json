@@ -5,5 +5,37 @@
     "titleReplay": "TEKRAR · GOL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
     "body": "{{minute}}' {{scorer}}{{assist}}",
     "unknownScorer": "Gol"
+  },
+  "bell": "Bildirimler",
+  "bellUnread_one": "Bildirimler, {{count}} okunmamış",
+  "bellUnread_other": "Bildirimler, {{count}} okunmamış",
+  "markAll": "Tümünü okundu say",
+  "markRead": "Okundu say",
+  "unreadOnly": "Yalnızca okunmamışlar",
+  "empty": "Henüz yeni bir şey yok",
+  "emptyText": "Takipçiler, açılan yerler, başlama hatırlatmaları ve sohbet mesajları burada görünür.",
+  "seeAll": "Tüm bildirimleri gör",
+  "loadMore": "Daha eskileri göster",
+  "error": "Bildirimler yüklenemedi.",
+  "retry": "Tekrar dene",
+  "settingsLink": "Hangi bildirimleri alacağını seç",
+  "new": "Yeni",
+  "follow": {
+    "title": "Yeni takipçi",
+    "body": "{{name}} seni takip etmeye başladı."
+  },
+  "clip": {
+    "publicTitle": "Klibin herkese açık",
+    "approvedTitle": "Klibin onaylandı",
+    "body": "“{{title}}” artık herkes tarafından görülebilir."
+  },
+  "fallback": {
+    "title": "Güncelleme",
+    "body": "Bir şey değişti. Açmak için dokun."
+  },
+  "chat": {
+    "title": "{{room}} içinde yeni mesajlar",
+    "body_one": "{{count}} yeni mesaj. Okumak için dokun.",
+    "body_other": "{{count}} yeni mesaj. Okumak için dokun."
   }
 }

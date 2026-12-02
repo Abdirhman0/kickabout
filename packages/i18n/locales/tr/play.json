@@ -430,6 +430,10 @@
     "cupReport": {
       "title": "{{cup}} için skor bildirildi",
       "body": "Bir kaptan sonuç bildirdi. Onayla ya da reddet."
+    },
+    "gameStartingSoon": {
+      "title": "Maça 1 saat kaldı",
+      "body": "{{game}} · {{when}}, {{place}}. Orada görüşürüz."
     }
   },
   "v2": {
@@ -1032,6 +1036,134 @@
       "clear": "Değiştir",
       "saveAsPlace": "Bu yeri mekân olarak da kaydet",
       "saveAsPlaceHint": "Böylece başkaları da bulup burada maç başlatabilir."
+    }
+  },
+  "stats": {
+    "title": "Goller ve asistler",
+    "record": "İstatistik gir",
+    "player": "Oyuncu",
+    "goals": "G",
+    "assists": "A",
+    "goalsLong": "Gol",
+    "assistsLong": "Asist",
+    "goalsFor": "{{name}} için gol",
+    "assistsFor": "{{name}} için asist",
+    "actions": "İşlemler",
+    "pending": "Onay bekliyor",
+    "pendingCount_one": "{{count}} satır onayını bekliyor.",
+    "pendingCount_other": "{{count}} satır onayını bekliyor.",
+    "confirm": "{{name}} istatistiğini onayla",
+    "drop": "{{name}} istatistiğini kaldır",
+    "motm": "Maçın adamı",
+    "motmLong": "Maçın adamı",
+    "save": "İstatistikleri kaydet",
+    "cancel": "Vazgeç",
+    "saved": "İstatistikler kaydedildi",
+    "submitted": "Organizatöre gönderildi",
+    "send": "Gönder",
+    "submitMine": "Gollerimi ekle",
+    "submitHint": "Gol ya da asist mi yaptın? Satırını ekle, organizatör onaylasın.",
+    "waiting": "Satırın organizatörün onayını bekliyor.",
+    "confirmedMine": "Satırın onaylandı.",
+    "short": {
+      "games": "Maç",
+      "goals": "Gol",
+      "assists": "Asist",
+      "motm": "MotM"
+    }
+  },
+  "share": {
+    "button": "Paylaş",
+    "open": "Kickabout'ta aç",
+    "gone": "Bu bağlantı artık çalışmıyor",
+    "goneText": "Bu davet bağlantısı artık çalışmıyor. Maç ya da grup kaldırılmış olabilir.",
+    "home": "Oyna'ya git",
+    "spotsLeft_one": "{{count}} yer kaldı",
+    "spotsLeft_other": "{{count}} yer kaldı",
+    "full": "Dolu, bekleme listesine katıl",
+    "over": "Oynandı",
+    "cancelled": "İptal edildi",
+    "members_one": "{{count}} üye",
+    "members_other": "{{count}} üye"
+  },
+  "gl": {
+    "tabs": "Grup bölümleri",
+    "tab": {
+      "overview": "Genel",
+      "league": "Lig"
+    },
+    "none": "Bu grubun henüz ligi yok. Organizatörler başlatabilir.",
+    "error": "Lig yüklenemedi.",
+    "create": {
+      "title": "Bu grubu lige çevir",
+      "text": "Üyelerinden takımlar kur, herkesin herkesle oynadığı fikstürü al; sonuçları girdikçe puan durumu kendiliğinden güncellenir.",
+      "name": "Lig adı",
+      "double": "İç saha ve deplasman",
+      "doubleHint": "Her takım çifti iki kez karşılaşır.",
+      "button": "Ligi başlat"
+    },
+    "status": {
+      "setup": "Hazırlanıyor",
+      "active": "Devam ediyor",
+      "finished": "Bitti"
+    },
+    "setupText": "Takımları kur, sonra fikstürü oluştur. Fikstür oluşunca takımlar sabitlenir; kadrolar yine değişebilir.",
+    "generate_one": "{{count}} maçlık fikstür oluştur",
+    "generate_other": "{{count}} maçlık fikstür oluştur",
+    "views": "Lig görünümü",
+    "view": {
+      "table": "Puan durumu",
+      "fixtures": "Fikstür",
+      "scorers": "Gol krallığı",
+      "teams": "Takımlar"
+    },
+    "teams": {
+      "newName": "Yeni takım adı",
+      "add": "Takım ekle",
+      "splitInto": "Üyeleri böl",
+      "count_one": "{{count}} takım",
+      "count_other": "{{count}} takım",
+      "split": "Üyeleri dağıt",
+      "empty": "Henüz takım yok.",
+      "emptyOrg": "Takımları adıyla ekle ya da tüm üyeleri tek seferde takımlara dağıt.",
+      "squad": "Kadro",
+      "squadTitle": "{{name}} kadrosu",
+      "squadText": "Bu takımda oynayacak üyeleri seç. Burada seçilen biri eski takımından ayrılır.",
+      "nowIn": "Şu an {{name}} takımında",
+      "remove": "{{name}} takımını kaldır",
+      "noPlayers": "Henüz oyuncu yok.",
+      "unassigned_one": "{{count}} üye bir takımda değil.",
+      "unassigned_other": "{{count}} üye bir takımda değil."
+    },
+    "fixtures": {
+      "round": "{{n}}. hafta",
+      "vs": "-",
+      "enter": "Sonuç gir",
+      "edit": "Düzenle",
+      "resultTitle": "{{home}} - {{away}}",
+      "resultText": "Skoru gir, sonra golleri kimin attığını seç.",
+      "goalsOf": "{{name}} golleri",
+      "scorerGoals": "{{name}} golleri",
+      "tooMany": "Golcülerin toplamı takımın golünden fazla.",
+      "clear": "Sonucu sil"
+    },
+    "scorers": {
+      "empty": "Henüz gol girilmedi."
+    },
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "finish": "Ligi bitir",
+    "delete": "Ligi sil",
+    "deleteTitle": "Bu lig silinsin mi?",
+    "deleteText": "Takımlar, fikstür, sonuçlar ve golcüler silinir. Grup kalır.",
+    "toast": {
+      "created": "Lig oluşturuldu",
+      "saved": "Kaydedildi",
+      "split": "Üyeler takımlara dağıtıldı",
+      "fixtures": "Fikstür hazır",
+      "result": "Sonuç kaydedildi",
+      "finished": "Lig bitti",
+      "deleted": "Lig silindi"
     }
   }
 }

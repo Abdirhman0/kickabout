@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, inArray, or } from "drizzle-orm";
 import type { Redis } from "ioredis";
 import {
-  CHANNELS, EVENT_TYPES, PlayChangedPayload, STREAMS, type EventEnvelope, type GoalPayload, type NotificationPayload,
+  CHANNELS, EVENT_TYPES, notifyPrefOf, PlayChangedPayload, STREAMS, type EventEnvelope, type GoalPayload, type NotificationPayload,
 } from "@pw/contracts";
 import { follows, makeEnvelope, notificationPrefs, notifications, pushSubscriptions, users, type Db } from "@pw/db";
 import { translate } from "@pw/i18n/node";
@@ -169,7 +169,8 @@ export class NotifyWorker {
       .where(inArray(users.id, n.userIds));
     let pushes = 0;
     for (const u of rows) {
-      if (u.play === false) continue;
+      // kinds with their own preference were already filtered by the api (notify.userIds); the rest follow "Play updates"
+      if (u.play === false && !notifyPrefOf(n.kind)) continue;
       pushes += await this.send(u.id, translate(n.titleKey, u.locale, n.vars), translate(n.bodyKey, u.locale, n.vars), n.url, `play:${n.kind}`);
     }
     return pushes;

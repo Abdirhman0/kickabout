@@ -11,7 +11,10 @@ import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { GameRatings } from "./GameRatings.tsx";
+import { GameStats } from "./GameStats.tsx";
+import { ShareButton, useShareLink } from "./share.tsx";
 import { ClipsSection } from "../social/clips.tsx";
+import { ChatPanel } from "../chat/ChatPanel.tsx";
 import { FollowTeammatesPrompt } from "../social/components.tsx";
 import { gameApi, useAction, useGame, useJoinLeave, usePeopleSearch, usePlayLive } from "./games-api.ts";
 import { costText, DateStub, longDay, Perforation, PositionTag, ShareBlock, TypeBadge, vtName } from "./ui.tsx";
@@ -127,6 +130,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
               <MapIcon aria-hidden size={16} />
               {t("v2.game.directions")}
             </a>
+            {me && <ShareButton kind="game" id={g.id} title={g.title || g.place.name} />}
             {g.place.pitch && (
               <Link to="/play/pitches/$id" params={{ id: g.place.pitch.id }} className={buttonClass({ variant: "ghost", size: "sm" })}>
                 {t("v2.game.pitchPage")}
@@ -154,9 +158,11 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
             <div className="mt-4">{me ? <JoinBlock g={g} meId={me.id} /> : <LoginToJoin id={g.id} />}</div>
           </Card>
 
+          {me && !loadingDetail && (g.myStatus === "in" || g.myStatus === "waitlist" || g.canManage) && <ChatPanel kind="game" id={g.id} />}
           <GameRatings gameId={g.id} />
           {finished && !loadingDetail && (
             <>
+              <GameStats gameId={g.id} meId={me?.id ?? null} />
               <FollowTeammatesPrompt players={inPlayers} />
               <ClipsSection gameId={g.id} taggable={inPlayers.map((p) => ({ userId: p.userId, displayName: p.displayName, avatarSeed: p.avatarSeed }))} />
             </>
@@ -498,7 +504,8 @@ function OrganizerPanel({ g }: { g: GameDetail }) {
   const requests = g.requests.filter((r) => r.status === "requested");
   const invited = g.requests.filter((r) => r.status === "invited");
   const closed = g.status === "cancelled" || g.status === "done";
-  const url = typeof window !== "undefined" ? `${window.location.origin}/play/games/${g.id}` : "";
+  const short = useShareLink("game", g.id);
+  const url = short.data?.url ?? (typeof window !== "undefined" ? `${window.location.origin}/play/games/${g.id}` : "");
   return (
     <aside className="flex flex-col gap-4" aria-labelledby="org-h" data-testid="organizer-panel">
       <h2 id="org-h" className="text-xl font-semibold text-ink">

@@ -11,6 +11,14 @@
 		reverse_proxy api:3000
 	}
 
+	# Invite links (/i/:code) and share previews: Open Graph HTML from the api, which redirects into the SPA
+	handle /i/* {
+		reverse_proxy api:3000
+	}
+	handle /share/* {
+		reverse_proxy api:3000
+	}
+
 	# WebSocket gateway — N replicas, round-robin, no sticky sessions required
 	handle /ws* {
 		reverse_proxy realtime:3001 {

@@ -6,6 +6,7 @@ import { Avatar, LanguageSwitcher, Menu, MenuContent, MenuItem, MenuLabel, MenuS
 import { useAuthActions, useMe } from "../lib/auth.ts";
 import { useDevPanel, usePalette } from "../lib/stores.ts";
 import { DesktopTabs } from "./nav.tsx";
+import { NotificationBell } from "../features/notifications/components.tsx";
 
 export const DEV_TOOLS = String(import.meta.env.VITE_DEV_TOOLS ?? "false") === "true";
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -128,6 +129,7 @@ export function TopBar() {
               options={LOCALES.map((l) => ({ code: l, label: t(`locale.${l}`) }))}
             />
           </div>
+          <NotificationBell />
           <AccountMenu />
         </div>
       </div>

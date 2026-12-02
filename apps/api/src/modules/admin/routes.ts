@@ -8,7 +8,7 @@ import {
   type AdminClipDTO, type ContentType, type DemoCountsDTO,
 } from "@pw/contracts";
 import {
-  amTeams, clips, games, groupJoinRequests, groupMembers, groups, pitches, places, reports, users, type DbOrTx,
+  amTeams, chatMessages, clips, games, groupJoinRequests, groupMembers, groups, pitches, places, reports, users, type DbOrTx,
 } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
@@ -80,6 +80,15 @@ async function contentInfo(db: DbOrTx, type: ContentType, id: string): Promise<{
     if (!c) return null;
     const path = c.gameId ? `/play/games/${c.gameId}` : c.leagueMatchId ? `/play/league/matches/${c.leagueMatchId}` : null;
     return { label: c.title, hidden: c.status === "hidden", path };
+  }
+  if (type === "message") {
+    const [m] = await db
+      .select({ body: chatMessages.body, hidden: chatMessages.hidden, deletedAt: chatMessages.deletedAt, gameId: chatMessages.gameId, groupId: chatMessages.groupId })
+      .from(chatMessages)
+      .where(eq(chatMessages.id, id));
+    if (!m) return null;
+    const path = m.gameId ? `/play/games/${m.gameId}` : `/play/groups/${m.groupId}`;
+    return { label: m.deletedAt ? "—" : m.body.length > 80 ? `${m.body.slice(0, 79)}…` : m.body, hidden: m.hidden || !!m.deletedAt, path };
   }
   if (type === "game") {
     const [g] = await db.select({ title: games.title, place: games.placeName, hidden: games.hidden }).from(games).where(eq(games.id, id));
@@ -226,6 +235,11 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
       if (!done.length) throw err("NOT_FOUND", "Not found");
       return { id: p.id, type: p.type, hidden };
     }
+    if (p.type === "message") {
+      const done = await db.update(chatMessages).set({ hidden }).where(eq(chatMessages.id, p.id)).returning({ id: chatMessages.id });
+      if (!done.length) throw err("NOT_FOUND", "Not found");
+      return { id: p.id, type: p.type, hidden };
+    }
     const table = p.type === "game" ? games : p.type === "group" ? groups : places;
     const done = await db.update(table).set({ hidden }).where(eq(table.id, p.id)).returning({ id: table.id });
     if (!done.length) throw err("NOT_FOUND", "Not found");
@@ -254,6 +268,9 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
       } else if (p.type === "clip") {
         const done = await tx.delete(clips).where(eq(clips.id, p.id)).returning({ id: clips.id });
         if (!done.length) throw err("NOT_FOUND", "Clip not found");
+      } else if (p.type === "message") {
+        const done = await tx.update(chatMessages).set({ deletedAt: new Date(), deletedBy: me.id }).where(eq(chatMessages.id, p.id)).returning({ id: chatMessages.id });
+        if (!done.length) throw err("NOT_FOUND", "Message not found");
       } else {
         const done = await tx.delete(places).where(eq(places.id, p.id)).returning({ id: places.id });
         if (!done.length) throw err("NOT_FOUND", "Place not found");

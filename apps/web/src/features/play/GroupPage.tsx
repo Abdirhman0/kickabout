@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, CalendarPlus, Check, DotsThreeVertical, X } from "@phosphor-icons/react";
@@ -7,6 +8,9 @@ import { Avatar, Badge, Button, buttonClass, Card, Dialog, EmptyState, ErrorStat
 import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { AddPlayer } from "./GamePage.tsx";
+import { ChatPanel } from "../chat/ChatPanel.tsx";
+import { ShareButton, useShareLink } from "./share.tsx";
+import { GroupLeague } from "./GroupLeague.tsx";
 import { groupApi, useAction, useGroup, useGroupInvite, usePlayLive } from "./games-api.ts";
 import { GameCard, PositionTag, Section, ShareBlock, Stagger } from "./ui.tsx";
 
@@ -47,6 +51,7 @@ function Group({ g }: { g: GroupDetail }) {
   const [ask, setAsk] = useState(false);
   const [msg, setMsg] = useState("");
   const [confirmDel, setConfirmDel] = useState(false);
+  const [tab, setTab] = useState<"overview" | "league">("overview");
   const request = useAction(() => groupApi.request(g.id, msg.trim()), { groupId: g.id, ok: t("v2.toast.requestSent"), onSuccess: () => setAsk(false) });
   const cancelReq = useAction(() => groupApi.cancelRequest(g.id), { groupId: g.id, ok: t("v2.toast.requestCancelled") });
   const leave = useAction(() => groupApi.leave(g.id), { groupId: g.id, ok: t("v2.toast.leftGroup"), onSuccess: () => void navigate({ to: "/play" }) });
@@ -73,6 +78,7 @@ function Group({ g }: { g: GroupDetail }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {me && (g.visibility === "public" || g.myRole) && <ShareButton kind="group" id={g.id} title={g.name} size="md" />}
           {org && (
             <Link to="/play/games/new" className={buttonClass({ variant: "primary" })} data-testid="group-new-game">
               <CalendarPlus aria-hidden size={20} />
@@ -95,6 +101,22 @@ function Group({ g }: { g: GroupDetail }) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-8">
+          {(g.myRole || g.visibility === "public") && me && (
+            <SegmentedControl
+              label={t("gl.tabs")}
+              value={tab}
+              onChange={setTab}
+              options={[
+                { value: "overview", label: t("gl.tab.overview"), "data-testid": "group-tab-overview" },
+                { value: "league", label: t("gl.tab.league"), "data-testid": "group-tab-league" },
+              ]}
+            />
+          )}
+          {tab === "league" ? (
+            <GroupLeague groupId={g.id} groupName={g.name} />
+          ) : (
+          <>
+          {g.myRole && <ChatPanel kind="group" id={g.id} />}
           <Section title={t("v2.group.upcoming")} id="g-up" count={g.upcomingGames.length}>
             {g.upcomingGames.length === 0 ? (
               <Card tone="sunk" className="px-5">
@@ -132,6 +154,8 @@ function Group({ g }: { g: GroupDetail }) {
               </ul>
             )}
           </Section>
+          </>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4">
@@ -320,9 +344,19 @@ function GroupRequestRow({ g, r }: { g: GroupDetail; r: GroupDetail["joinRequest
 function InviteCard({ g, canRegenerate }: { g: GroupDetail; canRegenerate: boolean }) {
   const { t } = useTranslation("play");
   const inv = useGroupInvite(g.id, true);
-  const regen = useAction(() => groupApi.regenerate(g.id), { groupId: g.id, ok: t("v2.toast.newLink"), onSuccess: () => void inv.refetch() });
+  const qc = useQueryClient();
+  const regen = useAction(() => groupApi.regenerate(g.id), {
+    groupId: g.id,
+    ok: t("v2.toast.newLink"),
+    onSuccess: () => {
+      void inv.refetch();
+      void qc.invalidateQueries({ queryKey: ["share", "group", g.id] });
+    },
+  });
   const code = inv.data?.inviteCode ?? g.inviteCode;
-  const url = code ? `${window.location.origin}/play/groups/join/${code}` : null;
+  // a member's short link joins the group; regenerating the invite also replaces the short link
+  const short = useShareLink("group", g.id);
+  const url = short.data?.url ?? (code ? `${window.location.origin}/play/groups/join/${code}` : null);
   return (
     <Card className="p-4">
       <h2 className="mb-3 text-base font-semibold text-ink">{t("v2.org.invite")}</h2>

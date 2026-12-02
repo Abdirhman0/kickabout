@@ -71,6 +71,13 @@
       "when": 1796141371001,
       "tag": "0009_social_clips",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796144826247,
+      "tag": "0010_notifications_chat_stats_invites_leagues",
+      "breakpoints": true
     }
   ]
 }

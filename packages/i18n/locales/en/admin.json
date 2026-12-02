@@ -56,7 +56,8 @@
       "team": "Team",
       "user": "Person",
       "match": "Match",
-      "clip": "Clip"
+      "clip": "Clip",
+      "message": "Chat message"
     }
   },
   "clips": {

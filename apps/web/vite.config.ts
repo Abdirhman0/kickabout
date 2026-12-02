@@ -68,6 +68,9 @@ export default defineConfig(({ mode, command }) => {
       strictPort: true,
       proxy: {
         "/api": { target: apiTarget, changeOrigin: true },
+        // invite links: the API serves the link-preview HTML (Open Graph) and redirects into the SPA
+        "/i/": { target: apiTarget, changeOrigin: true },
+        "/share/": { target: apiTarget, changeOrigin: true },
         "/ws": { target: wsTarget, ws: true },
         "/s3": { target: env.S3_ENDPOINT ?? "http://localhost:9000", changeOrigin: true, rewrite: (p) => p.replace(/^\/s3/, "") },
       },

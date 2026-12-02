@@ -37,6 +37,11 @@ export async function loadMe(deps: Deps, userId: string): Promise<Me> {
       goals: p?.goals ?? true,
       kickoff: p?.kickoff ?? false,
       playUpdates: p?.playUpdates ?? true,
+      follows: p?.follows ?? true,
+      clips: p?.clips ?? true,
+      gameSpots: p?.gameSpots ?? true,
+      gameStarting: p?.gameStarting ?? true,
+      chat: p?.chat ?? true,
     },
     isDemo: u.isDemo,
   };

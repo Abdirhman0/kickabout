@@ -8,3 +8,4 @@ export * from "./stats.ts";
 
 /** The single mock league (Phase 1). Later this comes from the API with the same shape. */
 export const leagueData = raw as LeagueData;
+export * from "./table.ts";

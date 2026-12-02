@@ -30,11 +30,14 @@ export function translate(key: string, locale: string, vars: Record<string, stri
   const idx = key.indexOf(":");
   const ns = idx >= 0 ? key.slice(0, idx) : "common";
   const path = idx >= 0 ? key.slice(idx + 1) : key;
-  const lookup = (l: Locale): string | undefined => {
+  const at = (l: Locale, p: string): string | undefined => {
     let cur: unknown = res[l][ns];
-    for (const part of path.split(".")) cur = (cur as Dict | undefined)?.[part];
+    for (const part of p.split(".")) cur = (cur as Dict | undefined)?.[part];
     return typeof cur === "string" ? cur : undefined;
   };
+  // i18next-style plurals: `key_one` / `key_other` (+ `_zero/_two/_few/_many` for Arabic) when vars.count is a number
+  const lookup = (l: Locale): string | undefined =>
+    at(l, path) ?? (typeof vars.count === "number" ? at(l, `${path}_${new Intl.PluralRules(l).select(vars.count)}`) ?? at(l, `${path}_other`) : undefined);
   const raw = lookup(lng) ?? lookup("en") ?? key;
   return raw.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k: string) => String(vars[k] ?? ""));
 }

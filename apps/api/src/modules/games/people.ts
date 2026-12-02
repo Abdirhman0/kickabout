@@ -16,6 +16,7 @@ import { pointSql } from "../play/common.ts";
 import { avatarSeed } from "../groups/service.ts";
 import { playerMatchRating, ratingWindow } from "./match-ratings.ts";
 import { personSocial } from "../social/service.ts";
+import { careerStats } from "./stats.ts";
 
 const UserIdParam = z.object({ userId: z.string().uuid() });
 
@@ -205,6 +206,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
       }
     }
 
+    const career = await careerStats(db, targetId);
     return {
       userId: u.id,
       displayName: u.name,
@@ -218,7 +220,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
       ratingsCount: ratings.length,
       matchRating: await playerMatchRating(db, targetId),
       gamesPlayed: playedGames.length,
-      goalsScored: prof?.goalsScored ?? 0,
+      goalsScored: (prof?.goalsScored ?? 0) + career.goals,
       groupsCount: visibleGroups.length,
       canRate: canRateBase && !alreadyRated,
       alreadyRated,
@@ -230,6 +232,7 @@ export default async function peopleRoutes(app: FastifyInstance, deps: Deps): Pr
         placeName: g.placeName ?? "",
       })),
       social: await personSocial(db, targetId, viewerId),
+      career,
     };
   }
 

@@ -17,6 +17,7 @@ import { body, IdParam, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
 import { hideDemo, notDemo } from "../../lib/settings.ts";
 import { retryTx } from "../../lib/tx.ts";
+import { emitNotification } from "../../lib/events.ts";
 import { ClipAccess, finishedGame, leagueMatchExists, toClipDTOs, type ClipRow, type Viewer } from "./service.ts";
 
 type Target = { gameId: string | null; groupId: string | null; leagueMatchId: string | null };
@@ -69,7 +70,20 @@ async function recountLikes(tx: DbOrTx, clipId: string): Promise<ClipRow> {
     .where(and(eq(clipLikes.clipId, clipId), c.createdBy ? ne(clipLikes.userId, c.createdBy) : undefined));
   const status = c.status === "pending" && Number(others) >= CLIP_PUBLIC_LIKES ? "public" : c.status;
   const [u] = await tx.update(clips).set({ likesCount: Number(n), status }).where(eq(clips.id, clipId)).returning();
+  if (c.status === "pending" && status === "public") await notifyClipPublic(tx, u!, null);
   return u!;
+}
+
+const clipUrl = (c: ClipRow) => (c.gameId ? `/play/games/${c.gameId}` : c.leagueMatchId ? `/play/league/matches/${c.leagueMatchId}` : "/discover");
+
+/** Tells the author their clip went public (by likes, or approved by someone else). */
+export async function notifyClipPublic(tx: DbOrTx, c: ClipRow, approverId: string | null): Promise<void> {
+  if (!c.createdBy || c.createdBy === approverId) return;
+  await emitNotification(tx, {
+    kind: "clip.public", userIds: [c.createdBy],
+    titleKey: approverId ? "notify:clip.approvedTitle" : "notify:clip.publicTitle", bodyKey: "notify:clip.body",
+    vars: { title: c.title }, url: clipUrl(c), gameId: c.gameId, groupIds: c.groupId ? [c.groupId] : [],
+  });
 }
 
 export default async function clipRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
@@ -178,8 +192,14 @@ export default async function clipRoutes(app: FastifyInstance, deps: Deps): Prom
       set.status = b.status;
       if (b.status === "public") Object.assign(set, { approvedBy: me.id, approvedAt: new Date() });
     }
-    const [u] = Object.keys(set).length ? await db.update(clips).set(set).where(eq(clips.id, id)).returning() : [c];
-    return one(u!, access);
+    const u = !Object.keys(set).length
+      ? c
+      : await db.transaction(async (tx) => {
+          const [row] = await tx.update(clips).set(set).where(eq(clips.id, id)).returning();
+          if (c.status !== "public" && row!.status === "public") await notifyClipPublic(tx, row!, me.id);
+          return row!;
+        });
+    return one(u, access);
   });
 
   app.delete("/clips/:id", { config: writeLimit }, async (req) => {

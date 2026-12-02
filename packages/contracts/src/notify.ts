@@ -34,3 +34,13 @@ export const PlayChangedPayload = z.object({
     .default(null),
 });
 export type PlayChangedPayload = z.infer<typeof PlayChangedPayload>;
+
+// ── notification centre ─────────────────────────────────────────────────────
+export const NotificationsQuery = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(30),
+  /** cursor: ISO createdAt of the last item of the previous page */
+  before: z.string().datetime().optional(),
+  unread: z.enum(["1", "true"]).optional(),
+});
+export type NotificationDTO = NotificationPayload & { readAt: string | null };
+export type NotificationsPage = { items: NotificationDTO[]; unread: number; nextBefore: string | null };

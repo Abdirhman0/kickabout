@@ -56,7 +56,8 @@
       "team": "Takım",
       "user": "Kişi",
       "match": "Karşılaşma",
-      "clip": "Video"
+      "clip": "Video",
+      "message": "Sohbet mesajı"
     }
   },
   "clips": {

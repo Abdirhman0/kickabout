@@ -13,6 +13,7 @@ import type { Deps } from "../../lib/deps.ts";
 import { body, params, query, writeLimit } from "../../lib/http.ts";
 import { requireUser } from "../../lib/session.ts";
 import { retryTx } from "../../lib/tx.ts";
+import { emitNotification } from "../../lib/events.ts";
 import { avatarSeed, userRefs } from "../groups/service.ts";
 import { ClipAccess, finishedGame, followCounts, followDenied, personSocial, toClipDTOs } from "./service.ts";
 
@@ -61,7 +62,16 @@ export default async function followRoutes(app: FastifyInstance, deps: Deps): Pr
     if (denied === "self") throw err("VALIDATION", "You cannot follow yourself");
     if (denied === "blocked") throw err("BLOCKED", "You cannot follow this player");
     if (denied === "privacy") throw err("FOLLOW_NOT_ALLOWED", "This player only accepts followers they have played with");
-    await db.insert(userFollows).values({ followerId: me.id, followeeId: userId }).onConflictDoNothing();
+    await db.transaction(async (tx) => {
+      const added = await tx.insert(userFollows).values({ followerId: me.id, followeeId: userId }).onConflictDoNothing().returning({ id: userFollows.followeeId });
+      // one "new follower" notification per pair per day (follow → unfollow → follow does not spam)
+      if (added.length && (await deps.redis.set(`notify:follow:${me.id}:${userId}`, "1", "EX", 86400, "NX")) === "OK") {
+        await emitNotification(tx, {
+          kind: "user.followed", userIds: [userId], titleKey: "notify:follow.title", bodyKey: "notify:follow.body",
+          vars: { name: me.displayName }, url: `/play/players/${me.id}`,
+        });
+      }
+    });
     return state(me.id, userId);
   });
 

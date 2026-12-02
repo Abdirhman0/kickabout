@@ -5,5 +5,37 @@
     "titleReplay": "REPLAY · GOAL · {{home}} {{homeGoals}}–{{awayGoals}} {{away}}",
     "body": "{{minute}}' {{scorer}}{{assist}}",
     "unknownScorer": "Goal"
+  },
+  "bell": "Notifications",
+  "bellUnread_one": "Notifications, {{count}} unread",
+  "bellUnread_other": "Notifications, {{count}} unread",
+  "markAll": "Mark all as read",
+  "markRead": "Mark as read",
+  "unreadOnly": "Unread only",
+  "empty": "Nothing new yet",
+  "emptyText": "Followers, game spots, kick-off reminders and chat messages show up here.",
+  "seeAll": "See all notifications",
+  "loadMore": "Show older",
+  "error": "Notifications could not be loaded.",
+  "retry": "Try again",
+  "settingsLink": "Choose what you hear about",
+  "new": "New",
+  "follow": {
+    "title": "New follower",
+    "body": "{{name}} started following you."
+  },
+  "clip": {
+    "publicTitle": "Your clip is public",
+    "approvedTitle": "Your clip was approved",
+    "body": "“{{title}}” can now be seen by everyone."
+  },
+  "fallback": {
+    "title": "Update",
+    "body": "Something changed. Tap to open."
+  },
+  "chat": {
+    "title": "New messages in {{room}}",
+    "body_one": "{{count}} new message. Tap to read.",
+    "body_other": "{{count}} new messages. Tap to read."
   }
 }

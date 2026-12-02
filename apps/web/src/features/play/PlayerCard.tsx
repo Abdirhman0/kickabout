@@ -74,6 +74,24 @@ export function PlayerCard({ card, compact = false, className }: { card: PlayerC
             </div>
           ))}
         </dl>
+        {/* pickup career: games · goals · assists · man of the match */}
+        {card.career && (
+          <dl className="mt-3 grid w-full grid-cols-4 gap-1 border-t border-line pt-2.5" data-testid="card-career">
+            {(
+              [
+                ["games", card.career.games],
+                ["goals", card.career.goals],
+                ["assists", card.career.assists],
+                ["motm", card.career.motm],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k} className="flex flex-col items-center">
+                <dd className="order-1 font-display text-base font-bold tabular-nums text-ink" dir="ltr">{v}</dd>
+                <dt className="order-2 text-xs text-ink-muted">{t(`stats.short.${k}`)}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </article>
   );

@@ -6,7 +6,7 @@ import {
   AddGroupMemberBody, CreateGroupBody, GroupJoinRequestBody, GroupMemberParams, GroupRequestParams, JoinGroupByCodeBody, NearbyGroupsQuery,
   CoachUserBody, PatchGroupBody, RequestActionBody, SetGroupRoleBody, TransferOwnershipBody, deriveShortCode, err, round3, type GroupSummary,
 } from "@pw/contracts";
-import { games, groupJoinRequests, groupMembers, groups, users } from "@pw/db";
+import { games, groupJoinRequests, groupMembers, groups, shareLinks, users } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
@@ -377,6 +377,8 @@ export default async function groupRoutes(app: FastifyInstance, deps: Deps): Pro
       await requireGroupOrganizer(tx, id, me.id);
       const inviteCode = generateGroupInviteCode();
       await tx.update(groups).set({ inviteCode }).where(eq(groups.id, id));
+      // short links that joined the group stop working too (new ones are made on the next share)
+      await tx.delete(shareLinks).where(and(eq(shareLinks.kind, "group"), eq(shareLinks.targetId, id), eq(shareLinks.grantsJoin, true)));
       await emitPlay(tx, { kind: "group.inviteRegenerated", userIds: await groupMemberIds(tx, [id]), groupIds: [id] });
       return inviteCode;
     });

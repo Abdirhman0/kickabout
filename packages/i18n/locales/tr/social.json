@@ -146,5 +146,26 @@
     "highlightsLead": "Maçlardan ve ligden videolar",
     "classics": "Tarihi anlar",
     "classicsLead": "Ekibin seçtiği klasik videolar"
+  },
+  "chat": {
+    "gameTitle": "Maç sohbeti",
+    "groupTitle": "Grup sohbeti",
+    "placeholder": "Bir mesaj yaz",
+    "send": "Gönder",
+    "empty": "Henüz mesaj yok. Bir merhaba de.",
+    "older": "Daha eski mesajları göster",
+    "deleted": "Mesaj silindi",
+    "someone": "Eski oyuncu",
+    "messageMenu": "Mesaj seçenekleri",
+    "delete": "Mesajı sil",
+    "report": "Mesajı bildir",
+    "reportTitle": "Bu mesajı bildir",
+    "reportText": "Sorunun ne olduğunu yaz. Yöneticiler inceleyecek.",
+    "reason": "Neden",
+    "reported": "Teşekkürler, mesaj bildirildi.",
+    "tooFast": "Çok hızlı mesaj gönderiyorsun. Biraz bekle.",
+    "error": "Olmadı. Tekrar dene.",
+    "loadError": "Sohbet yüklenemedi.",
+    "retry": "Tekrar dene"
   }
 }

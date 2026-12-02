@@ -24,4 +24,4 @@ export type EventEnvelope<T> = {
   payload: T;
 };
 
-export { STREAMS, STREAM_MAXLEN, CHANNELS, QUEUES, EVENT_TYPES } from "./consts.ts";
+export { STREAMS, STREAM_MAXLEN, CHANNELS, QUEUES, EVENT_TYPES, NOTIFY_PREF_BY_KIND, notifyPrefOf, type NotifyPrefKey } from "./consts.ts";

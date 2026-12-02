@@ -96,7 +96,30 @@ export async function sendGameReminders(deps: Deps, now = new Date()): Promise<n
   return sent;
 }
 
+/** ≤ 1 h before kickoff: "starts in 1 hour" to every "in" player once (Redis SET NX games:soon:{id}). Returns users told. */
+export async function sendStartingSoon(deps: Deps, now = new Date()): Promise<number> {
+  const rows = await deps.db
+    .select()
+    .from(games)
+    .where(and(inArray(games.status, ["scheduled", "full"]), gt(games.startsAt, now), lte(games.startsAt, new Date(now.getTime() + 3600e3))));
+  let sent = 0;
+  for (const g of rows) {
+    if ((await deps.redis.set(`games:soon:${g.id}`, "1", "EX", 2 * 86400, "NX")) !== "OK") continue;
+    await deps.db.transaction(async (tx) => {
+      const ins = await playerIdsWith(tx, g.id, ["in"]);
+      if (!ins.length) return;
+      await emitPlay(tx, {
+        kind: "game.startingSoon", userIds: ins, gameId: g.id, groupIds: g.groupId ? [g.groupId] : [],
+        notify: notifyOf("game.startingSoon", ins, gameVars(g), gameUrl(g.id)),
+      });
+      sent += ins.length;
+    });
+  }
+  return sent;
+}
+
 export const gamesJobs: Job[] = [
+  { name: "games.startingSoon", everyMs: 60_000, run: async (deps) => void (await sendStartingSoon(deps)) },
   {
     name: "games.lifecycle",
     everyMs: 60_000,

@@ -19,3 +19,6 @@ export * from "./extras.ts";
 export * from "./cups.ts";
 export * from "./admin.ts";
 export * from "./social.ts";
+export * from "./chat.ts";
+export * from "./share.ts";
+export * from "./group-league.ts";
