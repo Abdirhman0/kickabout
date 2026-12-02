@@ -130,7 +130,14 @@ describe("admin", () => {
     const c2 = await registerUser(h.app);
     const res = await org.c.post(`/api/groups/${g.id}/coaches`, { userId: c2.me.id });
     expect(res.statusCode).toBe(201);
-    expect(res.json().members.find((m: { userId: string }) => m.userId === c2.me.id)).toMatchObject({ role: "co_organizer", isCoach: true });
+    // an organizer makes them a co-organizer of this group only — never a global coach account (admin-only)
+    expect(res.json().members.find((m: { userId: string }) => m.userId === c2.me.id)).toMatchObject({ role: "co_organizer" });
+    const [c2Row] = await h.db.select({ role: users.role }).from(users).where(eq(users.id, c2.me.id));
+    expect(c2Row!.role).toBe("player");
+    // and an organizer can't self-promote to a coach account through their own group
+    await org.c.post(`/api/groups/${g.id}/coaches`, { userId: org.me.id });
+    const [orgRow] = await h.db.select({ role: users.role }).from(users).where(eq(users.id, org.me.id));
+    expect(orgRow!.role).not.toBe("coach");
     const stranger = await registerUser(h.app);
     expect((await stranger.c.post(`/api/groups/${g.id}/coaches`, { userId: stranger.me.id })).statusCode).toBe(403);
   });
@@ -173,7 +180,7 @@ describe("admin", () => {
     const real = await registerUser(h.app);
     await real.c.patch("/api/me", { home: KUWAIT, homeLabel: "Salmiya" });
     const realGroup = (await real.c.post("/api/groups", { name: "Real FC" })).json();
-    // a demo world: demo user + group + game + pitch + place, and a demo admin that must survive
+    // a demo world: demo user + group + game + pitch + place, and a demo admin (removed too: its password is public)
     const demo = await registerUser(h.app, { displayName: "Demo Dan" });
     await h.db.update(users).set({ isDemo: true }).where(eq(users.id, demo.me.id));
     const demoAdmin = await registerUser(h.app);
@@ -210,7 +217,7 @@ describe("admin", () => {
     expect(res.json().remaining.total).toBe(0);
     const alive = async (id: string) => (await h.db.select({ id: users.id }).from(users).where(eq(users.id, id))).length === 1;
     expect(await alive(demo.me.id)).toBe(false);
-    expect(await alive(demoAdmin.me.id)).toBe(true);
+    expect(await alive(demoAdmin.me.id)).toBe(false);
     expect(await alive(real.me.id)).toBe(true);
     expect(await alive(a.me.id)).toBe(true);
     expect((await h.db.select().from(groups).where(eq(groups.id, realGroup.id))).length).toBe(1);

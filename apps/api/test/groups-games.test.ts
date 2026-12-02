@@ -186,7 +186,13 @@ describe("games: custom pin, nearby, requests", () => {
 
   it("organizer adds and removes players; GAME_FULL; organizer cannot be removed", async () => {
     const g = (await org.c.post("/api/games", beachGame({ maxPlayers: 2 }))).json() as GameDetail;
-    const [a, b, c] = await Promise.all([person("Add Me"), person("Also Me"), person("Waiting Wael")]);
+    const [a, b, c] = await Promise.all([person("Add Me", { availableAsGuest: true }), person("Also Me", { availableAsGuest: true }), person("Waiting Wael")]);
+    // a stranger (no shared group, not open to games) can't be forced in — invite them instead; nor can someone who blocked you
+    const stranger = await person("Stranger Saad");
+    expect((await org.c.post(`/api/games/${g.id}/players`, { userId: stranger.id })).json().error.code).toBe("FORBIDDEN");
+    const blocker = await person("Blocker Badr", { availableAsGuest: true });
+    expect((await blocker.c.post(`/api/people/${org.id}/block`)).statusCode).toBeLessThan(300);
+    expect((await org.c.post(`/api/games/${g.id}/players`, { userId: blocker.id })).json().error.code).toBe("BLOCKED");
     const add = await org.c.post(`/api/games/${g.id}/players`, { userId: a!.id, position: "GK" });
     expect(add.statusCode).toBe(201);
     expect((add.json() as GameDetail).counts.in).toBe(2);

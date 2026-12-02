@@ -19,6 +19,21 @@ export const IdParam = z.object({ id: z.string().uuid() });
 export const writeLimit = { rateLimit: { max: 60, timeWindow: "1 minute" } };
 /** Route config: auth 10/min/IP. */
 export const authLimit = { rateLimit: { max: 10, timeWindow: "1 minute", keyGenerator: (req: FastifyRequest) => req.ip } };
+/**
+ * Login: 10/min per account email (after the body is parsed), so rotating or spoofed client IPs
+ * (X-Forwarded-For) can't brute-force one account. Falls back to the IP when no email is given.
+ */
+export const loginLimit = {
+  rateLimit: {
+    max: 10,
+    timeWindow: "1 minute",
+    hook: "preHandler" as const,
+    keyGenerator: (req: FastifyRequest) => {
+      const email = (req.body as { email?: unknown } | undefined)?.email;
+      return typeof email === "string" && email.trim() ? `login:${email.trim().toLowerCase()}` : `ip:${req.ip}`;
+    },
+  },
+};
 
 function pgCode(e: unknown): string | undefined {
   const c = (e as { cause?: { code?: string }; code?: string } | null) ?? null;

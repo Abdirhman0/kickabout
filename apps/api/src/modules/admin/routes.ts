@@ -23,9 +23,10 @@ import { z } from "zod";
 const admin = (req: FastifyRequest) => requireRole(req, "admin");
 const escLike = (s: string) => `%${s.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
 const UserGroupParams = z.object({ id: z.string().uuid(), groupId: z.string().uuid() });
-
 /** Demo users that may be removed: never admins, never the acting admin. */
-const removableDemoUser = (me: string) => and(eq(users.isDemo, true), ne(users.role, "admin"), ne(users.id, me));
+// Demo accounts go, demo admins included (their password is the public demo one) — except the admin doing it, so
+// at least one admin always remains.
+const removableDemoUser = (me: string) => and(eq(users.isDemo, true), ne(users.id, me));
 
 export async function demoCounts(db: DbOrTx, me: string): Promise<DemoCountsDTO> {
   const n = async (q: Promise<{ n: number }[]>) => Number((await q)[0]?.n ?? 0);
@@ -175,7 +176,7 @@ export default async function adminRoutes(app: FastifyInstance, deps: Deps): Pro
     const { groupId } = body(req, CoachGroupBody);
     await retryTx(db, async (tx) => {
       const g = await liveGroup(tx, groupId, true);
-      if (await assignCoach(tx, g, id)) await emitPlay(tx, { kind: "group.promoted", userIds: await groupMemberIds(tx, [groupId]), groupIds: [groupId] });
+      if (await assignCoach(tx, g, id, true)) await emitPlay(tx, { kind: "group.promoted", userIds: await groupMemberIds(tx, [groupId]), groupIds: [groupId] });
     });
     return reply.code(201).send({ ok: true });
   });

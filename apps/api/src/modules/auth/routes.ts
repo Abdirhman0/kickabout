@@ -7,7 +7,7 @@ import {
   sessions, users, amSlotApplications,
 } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
-import { authLimit, body, writeLimit } from "../../lib/http.ts";
+import { authLimit, loginLimit, body, writeLimit } from "../../lib/http.ts";
 import { clearSessionCookie, createSession, requireUser } from "../../lib/session.ts";
 
 const ARGON = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const; // OWASP argon2id baseline
@@ -63,7 +63,7 @@ export default async function authRoutes(app: FastifyInstance, deps: Deps): Prom
     return reply.code(201).send(await loadMe(deps, u!.id));
   });
 
-  app.post("/auth/login", { config: authLimit }, async (req, reply) => {
+  app.post("/auth/login", { config: loginLimit }, async (req, reply) => {
     const b = body(req, LoginBody);
     const [u] = await deps.db.select({ id: users.id, passwordHash: users.passwordHash }).from(users).where(eq(users.email, b.email)).limit(1);
     // constant-ish time: always run a verify

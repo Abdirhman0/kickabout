@@ -8,7 +8,7 @@ import {
   deriveShortCode, err, hashSeed, localDateOf, round3, round4, splitTeams, type GamePlace, type GamePlayerStatus, type GameSummary,
   type PositionHint, type SplitTeamsDTO,
 } from "@pw/contracts";
-import { gamePlayers, games, groupMembers, groups, pitches, pitchReservations, places, users, type DbOrTx } from "@pw/db";
+import { gamePlayers, games, groupMembers, groups, pitches, pitchReservations, places, userBlocks, users, type DbOrTx } from "@pw/db";
 import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
 import { IdParam, body, params, query, writeLimit } from "../../lib/http.ts";
@@ -107,6 +107,31 @@ async function emitSideEffects(tx: DbOrTx, g: GameRow, actor: string, becameFull
 }
 
 const groupIdsOf = (g: GameRow) => [g.groupId, g.opponentGroupId].filter((x): x is string => !!x);
+
+
+/** A block in either direction between two users. */
+async function blockedEitherWay(tx: DbOrTx, a: string, b: string): Promise<boolean> {
+  const rows = await tx
+    .select({ x: userBlocks.blockerId })
+    .from(userBlocks)
+    .where(or(and(eq(userBlocks.blockerId, a), eq(userBlocks.blockedId, b)), and(eq(userBlocks.blockerId, b), eq(userBlocks.blockedId, a))))
+    .limit(1);
+  return rows.length > 0;
+}
+
+/**
+ * Who an organizer may put straight into a game: themselves, or someone not blocked either way who shares a group
+ * with them or is open to games (available as guest). Stops strangers being forced into "played together".
+ */
+async function assertCanAdd(tx: DbOrTx, managerId: string, targetId: string): Promise<void> {
+  if (targetId === managerId) return;
+  if (await blockedEitherWay(tx, managerId, targetId)) throw err("BLOCKED", "You can't add this person");
+  const [ok] = await tx.execute<{ ok: boolean }>(sql`select (
+      exists(select 1 from users where id = ${targetId} and available_as_guest)
+      or exists(select 1 from group_members a join group_members b on a.group_id = b.group_id where a.user_id = ${managerId} and b.user_id = ${targetId})
+    ) as ok`);
+  if (!ok?.ok) throw err("FORBIDDEN", "Invite them instead — they can join from the invite");
+}
 
 export default async function gameRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   const { db } = deps;
@@ -398,6 +423,7 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
       assertOpen(g);
       const [u] = await tx.select({ id: users.id }).from(users).where(eq(users.id, b.userId));
       if (!u) throw err("NOT_FOUND", "User not found");
+      await assertCanAdd(tx, me.id, b.userId);
       const row = await playerRow(tx, id, b.userId);
       if (row?.status === "in") throw err("ALREADY_MEMBER", "Already in this game");
       if ((await countIn(tx, id)) >= g.maxPlayers) throw err("GAME_FULL", "The game is full — raise the maximum or remove someone first");
@@ -448,7 +474,7 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
       const skipped: string[] = [];
       for (const u of new Set(userIds)) {
         const row = await playerRow(tx, id, u);
-        if (!existing.has(u) || (row && ACTIVE_STATUSES.includes(row.status))) {
+        if (!existing.has(u) || (row && ACTIVE_STATUSES.includes(row.status)) || (await blockedEitherWay(tx, me.id, u))) {
           skipped.push(u);
           continue;
         }

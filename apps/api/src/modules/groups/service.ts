@@ -114,14 +114,15 @@ export async function addGroupMember(tx: DbOrTx, g: GroupRow, userId: string, ro
 }
 
 /**
- * Coach assignment: the user becomes a co-organizer of the group (a coach manages the groups they belong to) and a
- * plain player account is upgraded to the coach role. Owner/admin accounts keep their role. Returns false when the
+ * Coach assignment: the user becomes a co-organizer of the group. Only the admin path (`promoteAccount`) upgrades a
+ * plain player account to the coach role. Owner/admin accounts keep their role. Returns false when the
  * user already managed the group.
  */
-export async function assignCoach(tx: DbOrTx, g: GroupRow, userId: string): Promise<boolean> {
+export async function assignCoach(tx: DbOrTx, g: GroupRow, userId: string, promoteAccount = false): Promise<boolean> {
   const [u] = await tx.select({ id: users.id, role: users.role }).from(users).where(eq(users.id, userId));
   if (!u) throw err("NOT_FOUND", "User not found");
-  if (u.role === "player") await tx.update(users).set({ role: "coach" }).where(eq(users.id, userId));
+  // only an admin may change an account's role: a coach account manages every group it belongs to
+  if (promoteAccount && u.role === "player") await tx.update(users).set({ role: "coach" }).where(eq(users.id, userId));
   const current = await groupRoleOf(tx, g.id, userId);
   if (current === "organizer" || current === "co_organizer") return false;
   if (current === "player") await tx.update(groupMembers).set({ role: "co_organizer" }).where(and(eq(groupMembers.groupId, g.id), eq(groupMembers.userId, userId)));
