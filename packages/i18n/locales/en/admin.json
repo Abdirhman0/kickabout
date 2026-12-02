@@ -105,6 +105,20 @@
     "confirmText": "This cannot be undone. Games are removed, groups are closed and their upcoming games cancelled.",
     "invalid": "That does not look like a link or id."
   },
+  "liveDemo": {
+    "title": "Live demo",
+    "text": "Replay a past match day as if it were live. Matches shows it with a REPLAY badge for everyone.",
+    "day": "Match day",
+    "speed": "Speed",
+    "start": "Start live demo",
+    "stop": "Stop live demo",
+    "running": "Live demo running",
+    "none": "No match days to replay.",
+    "started_one": "Live demo started with {{count}} match",
+    "started_other": "Live demo started with {{count}} matches",
+    "stopped": "Live demo stopped",
+    "failed": "Could not do that. Try again."
+  },
   "demo": {
     "title": "Demo content",
     "text": "The sample players, groups, games, pitches and places that make the app feel alive.",
@@ -122,8 +136,8 @@
     "none": "There is no demo content left.",
     "delete": "Delete all demo content",
     "deleteTitle": "Delete all demo content?",
-    "deleteText_one": "{{count}} demo row will be deleted for good. Real accounts and admin accounts are never touched.",
-    "deleteText_other": "{{count}} demo rows will be deleted for good. Real accounts and admin accounts are never touched.",
+    "deleteText_one": "{{count}} demo row will be deleted for good. Real accounts and your own account are never touched.",
+    "deleteText_other": "{{count}} demo rows will be deleted for good. Real accounts and your own account are never touched.",
     "typeToConfirm": "Type DELETE to confirm",
     "deleted_one": "Deleted {{count}} demo row",
     "deleted_other": "Deleted {{count}} demo rows"

@@ -105,6 +105,20 @@
     "confirmText": "Bu işlem geri alınamaz. Maçlar kaldırılır, gruplar kapatılır ve yaklaşan maçları iptal edilir.",
     "invalid": "Bu bir bağlantı veya kimlik gibi görünmüyor."
   },
+  "liveDemo": {
+    "title": "Canlı demo",
+    "text": "Geçmiş bir maç gününü canlıymış gibi yeniden oynatın. Maçlar sayfası herkese REPLAY etiketiyle gösterir.",
+    "day": "Maç günü",
+    "speed": "Hız",
+    "start": "Canlı demoyu başlat",
+    "stop": "Canlı demoyu durdur",
+    "running": "Canlı demo çalışıyor",
+    "none": "Yeniden oynatılacak maç günü yok.",
+    "started_one": "Canlı demo {{count}} maçla başladı",
+    "started_other": "Canlı demo {{count}} maçla başladı",
+    "stopped": "Canlı demo durduruldu",
+    "failed": "Yapılamadı. Tekrar deneyin."
+  },
   "demo": {
     "title": "Demo içerik",
     "text": "Uygulamayı canlı gösteren örnek oyuncular, gruplar, maçlar, sahalar ve mekânlar.",
@@ -122,8 +136,8 @@
     "none": "Hiç demo içerik kalmadı.",
     "delete": "Tüm demo içeriği sil",
     "deleteTitle": "Tüm demo içerik silinsin mi?",
-    "deleteText_one": "{{count}} demo kaydı kalıcı olarak silinecek. Gerçek hesaplara ve yönetici hesaplarına asla dokunulmaz.",
-    "deleteText_other": "{{count}} demo kaydı kalıcı olarak silinecek. Gerçek hesaplara ve yönetici hesaplarına asla dokunulmaz.",
+    "deleteText_one": "{{count}} demo kaydı kalıcı olarak silinecek. Gerçek hesaplara ve kendi hesabınıza asla dokunulmaz.",
+    "deleteText_other": "{{count}} demo kaydı kalıcı olarak silinecek. Gerçek hesaplara ve kendi hesabınıza asla dokunulmaz.",
     "typeToConfirm": "Onaylamak için DELETE yaz",
     "deleted_one": "{{count}} demo kaydı silindi",
     "deleted_other": "{{count}} demo kaydı silindi"

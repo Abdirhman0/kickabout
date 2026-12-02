@@ -8,6 +8,7 @@ import { Avatar, Badge, Button, buttonClass, Card, Dialog, EmptyState, ErrorStat
 import { useMe } from "../../lib/auth.ts";
 import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ClipsQueueSection } from "./ClipsQueue.tsx";
+import { LiveDemoSection } from "./LiveDemo.tsx";
 import {
   PAGE_SIZE, adminApi, useAdminAction, useAdminGroups, useAdminUsers, useAppSettings, useDemoCounts, useReports, useUserGroups,
 } from "./api.ts";
@@ -42,6 +43,7 @@ export function AdminPage() {
       <ReportsSection />
       <ClipsQueueSection />
       <ContentSection />
+      <LiveDemoSection />
       <DemoSection />
     </div>
   );

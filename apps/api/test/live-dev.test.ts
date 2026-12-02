@@ -109,11 +109,21 @@ describe("dev routes", () => {
     expect((await admin.c.post("/api/dev/replay", { kind: "recorded", date: "2026-01-01", speed: 6 })).statusCode).toBe(404);
   });
 
-  it("disabled when DEV_TOOLS is off", async () => {
+  it("DEV_TOOLS off: fetch/showcase blocked, live demo (replay) still works for admins only", async () => {
     h.deps.config.devTools = false;
-    const r = await admin.c.get("/api/dev/budget");
+    const r = await admin.c.post("/api/dev/fetch", { kind: "scores", params: {} });
     expect(r.statusCode).toBe(403);
     expect(r.json().error.code).toBe("DEV_TOOLS_DISABLED");
+    expect((await admin.c.get("/api/dev/budget")).statusCode).toBe(200);
+    expect((await player.c.get("/api/dev/replay/sources")).statusCode).toBe(403);
+    const run = await admin.c.post("/api/dev/replay", { kind: "historical", date: "2016-02-06", speed: 60 });
+    expect(run.statusCode).toBe(201);
+    expect((await admin.c.del(`/api/dev/replay/${run.json().runId}`)).statusCode).toBe(204);
     h.deps.config.devTools = true;
+  });
+
+  it("media proxy only serves public prefixes", async () => {
+    expect((await player.c.get("/api/media/uploads/secret.png")).statusCode).toBe(404);
+    expect((await player.c.get("/api/media/logos/../uploads/x.png")).statusCode).toBe(404);
   });
 });

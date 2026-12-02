@@ -116,6 +116,9 @@ export const storage = {
   },
   /** Public (anonymous-read prefixes: logos/, graph/) URL as seen by browsers. */
   publicUrl(key: string): string {
+    // Private buckets (Railway) can't serve anonymous reads: route through the API's /media proxy instead.
+    const proxy = env.str("MEDIA_PROXY_BASE", process.env.RAILWAY_ENVIRONMENT_NAME ? "/api/media" : "");
+    if (proxy) return `${proxy.replace(/\/$/, "")}/${key}`;
     const c = s3Config();
     return `${c.publicEndpoint.replace(/\/$/, "")}/${c.bucket}/${key}`;
   },

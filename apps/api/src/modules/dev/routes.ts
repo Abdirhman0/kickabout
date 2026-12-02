@@ -16,7 +16,7 @@ import { requireRole } from "../../lib/session.ts";
 const CALLS: Record<FetchKind, number> = { live: 2, scores: 1, details: 1, reference: 1 };
 type FetchKind = "live" | "scores" | "details" | "reference";
 
-/** Dev Panel routes (§8.4) — only when DEV_TOOLS=true AND the user is an admin. */
+/** Dev Panel routes (§8.4): fetch/showcase need DEV_TOOLS=true AND admin; replay (live demo) needs admin only. */
 export default async function devRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   const ledger = new Ledger(deps.db, budgetConfigFromEnv());
   const providerCfg = providerConfigFromEnv();
@@ -31,6 +31,8 @@ export default async function devRoutes(app: FastifyInstance, deps: Deps): Promi
     if (!deps.config.devTools) throw err("DEV_TOOLS_DISABLED", "Dev tools are disabled");
     return requireRole(req, "admin");
   };
+  /** Replays (the live demo) and their status: admins only, even with DEV_TOOLS off — replays use no provider calls. */
+  const adminOnly = (req: FastifyRequest) => requireRole(req, "admin");
   const enqueue = async (job: IngestManualJob) => (await q().add(job.kind, job)).id ?? null;
   const speedOk = (s: number) => {
     if (!(REPLAY_SPEEDS as readonly number[]).includes(s)) throw err("VALIDATION", `speed must be one of ${REPLAY_SPEEDS.join(", ")}`);
@@ -38,7 +40,7 @@ export default async function devRoutes(app: FastifyInstance, deps: Deps): Promi
   };
 
   app.get("/dev/budget", async (req) => {
-    guard(req);
+    adminOnly(req);
     return buildBudgetStatus(deps.db, deps.redis, ledger, configured);
   });
 
@@ -92,7 +94,7 @@ export default async function devRoutes(app: FastifyInstance, deps: Deps): Promi
   }
 
   app.get("/dev/replay/sources", async (req): Promise<ReplaySources> => {
-    guard(req);
+    adminOnly(req);
     const rec = await deps.db
       .select({ date: sql<string>`to_char(${ingestSnapshots.fetchedAt} at time zone 'UTC', 'YYYY-MM-DD')`, n: sql<number>`count(*)::int` })
       .from(ingestSnapshots)
@@ -103,7 +105,7 @@ export default async function devRoutes(app: FastifyInstance, deps: Deps): Promi
   });
 
   app.post("/dev/replay", { config: writeLimit }, async (req, reply) => {
-    const u = guard(req);
+    const u = adminOnly(req);
     const b = body(req, ReplayBody);
     speedOk(b.speed);
     if (b.kind === "historical") {
@@ -121,14 +123,14 @@ export default async function devRoutes(app: FastifyInstance, deps: Deps): Promi
   });
 
   app.post("/dev/replay/historical", { config: writeLimit }, async (req, reply) => {
-    const u = guard(req);
+    const u = adminOnly(req);
     const b = body(req, HistoricalReplayBody);
     const r = await historical(b.date, speedOk(b.speed), b.fixtureIds, u.id);
     return reply.code(r.status).send(r.body);
   });
 
   app.delete("/dev/replay/:id", { config: writeLimit }, async (req, reply) => {
-    guard(req);
+    adminOnly(req);
     const { id } = params(req, IdParam);
     if (!(await stopReplayRun(deps.db, id))) throw err("NOT_FOUND", "No running replay with this id");
     return reply.code(204).send();
