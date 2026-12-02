@@ -1,6 +1,6 @@
 // Real (non-demo) accounts + demo coaches. Runs after seedDemo; never touched by the demo reset.
 import { hash } from "@node-rs/argon2";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { groupMembers, groups, notificationPrefs, users } from "../schema/index.ts";
 import type { Db } from "../client.ts";
 
@@ -12,17 +12,19 @@ const ARGON = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const; // sa
  * Created once; on later runs the role is kept at admin and the password is reset only if ADMIN_RESET_PASSWORD=true.
  */
 export async function ensureOperatorAdmin(db: Db, env = process.env): Promise<string | null> {
-  const email = env.ADMIN_EMAIL?.trim();
+  const email = env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = env.ADMIN_PASSWORD;
-  if (!email || !password) return null;
-  if (password.length < 12) throw new Error("ADMIN_PASSWORD must be at least 12 characters");
-  const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
+  if (!email) return null;
+  // an existing account (any letter case) is promoted with ADMIN_EMAIL alone; a password is only needed to create one
+  const [existing] = await db.select({ id: users.id }).from(users).where(sql`lower(${users.email}) = ${email}`);
   if (existing) {
     const patch: Partial<typeof users.$inferInsert> = { role: "admin", isDemo: false };
-    if (env.ADMIN_RESET_PASSWORD === "true") patch.passwordHash = await hash(password, ARGON);
+    if (password && password.length >= 12 && env.ADMIN_RESET_PASSWORD === "true") patch.passwordHash = await hash(password, ARGON);
     await db.update(users).set(patch).where(eq(users.id, existing.id));
     return existing.id;
   }
+  if (!password) return null; // no account yet and no password to create one with
+  if (password.length < 12) throw new Error("ADMIN_PASSWORD must be at least 12 characters");
   const [u] = await db
     .insert(users)
     .values({ email, passwordHash: await hash(password, ARGON), displayName: env.ADMIN_NAME?.trim() || "Admin", role: "admin", locale: "en", isDemo: false })
