@@ -434,6 +434,14 @@
     "gameStartingSoon": {
       "title": "Maça 1 saat kaldı",
       "body": "{{game}} · {{when}}, {{place}}. Orada görüşürüz."
+    },
+    "gamePlayersNeeded": {
+      "title": "Yakında oyuncu aranıyor",
+      "body": "{{game}} · {{when}}, {{place}} için oyuncu gerekiyor ({{need}}). Katılmak için dokun."
+    },
+    "gameRsvp": {
+      "title": "Bu hafta var mısın?",
+      "body": "{{game}} · {{when}}, {{place}}. Organizatöre söyle: varım ya da yokum."
     }
   },
   "v2": {
@@ -1164,6 +1172,61 @@
       "result": "Sonuç kaydedildi",
       "finished": "Lig bitti",
       "deleted": "Lig silindi"
+    }
+  },
+  "gd": {
+    "need": {
+      "strip": "Oyuncu aranıyor",
+      "badge": "Oyuncu aranıyor",
+      "needed": "Gereken: {{n}}",
+      "imIn": "Varım",
+      "post": "Oyuncu iste",
+      "postTitle": "Yakındaki oyunculara sor",
+      "postHint": "Misafir olarak oynamaya açık en fazla 30 yakın oyuncu bir bildirim alır. İlan başlama saatinde biter.",
+      "positions": "Mevkiler",
+      "anyPosition": "Herhangi bir mevki",
+      "count": "Kaç kişi",
+      "note": "Not",
+      "notePlaceholder": "ör. kaleci lazım",
+      "send": "Yayınla",
+      "close": "İlanı kapat",
+      "posted": "Yayınlandı. Bildirim giden oyuncu: {{n}}",
+      "closed": "İlan kapatıldı",
+      "open": "Açık ilan · gereken: {{n}} · bildirim: {{alerted}}"
+    },
+    "live": {
+      "title": "Canlı skor",
+      "live": "Canlı",
+      "start": "Canlı skoru başlat",
+      "startHint": "Maç sırasında skoru tut. Bitirdiğinde goller ve asistler oyuncu istatistiklerine eklenir.",
+      "sideA": "A Takımı",
+      "sideB": "B Takımı",
+      "goal": "Gol",
+      "goalFor": "{{side}} golü",
+      "scorer": "Golü atan",
+      "assist": "Asist (isteğe bağlı)",
+      "unknown": "Emin değilim",
+      "none": "Asist yok",
+      "add": "Golü ekle",
+      "cancel": "Vazgeç",
+      "undo": "Son golü geri al",
+      "finish": "Bitir",
+      "finalScore": "Maç sonucu",
+      "noGoals": "Henüz gol yok",
+      "saved": "Kaydedildi. Goller ve asistler oyuncu kartlarında.",
+      "assistBy": "asist: {{name}}",
+      "ownGoal": "Gol"
+    },
+    "rsvp": {
+      "title": "Bu hafta var mısın?",
+      "body": "Geçen hafta oynadın. Organizatöre erkenden haber ver.",
+      "in": "Varım",
+      "out": "Gelemem",
+      "saidIn": "Var olduğunu söyledin.",
+      "saidOut": "Gelemeyeceğini söyledin.",
+      "change": "Değiştir",
+      "countsTitle": "Bu haftanın yanıtları",
+      "counts": "{{in}} var · {{out}} yok · {{none}} yanıtsız"
     }
   }
 }

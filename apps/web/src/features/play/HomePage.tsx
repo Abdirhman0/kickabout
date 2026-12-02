@@ -12,6 +12,7 @@ import { ExtrasZone } from "./extras-slot.tsx";
 import { groupApi, useAction, useGamesNearby, useGroupsNearby, useMyGames, usePlayLive, type GameFilters } from "./games-api.ts";
 import { PlayMap, type MapPin } from "./LazyMap.tsx";
 import { AddPlaceDialog, PlaceSheet, usePlaces } from "./places.tsx";
+import { PlayersNeededStrip } from "./GameDay.tsx";
 import { GameCard, GameCardSkeleton, GroupCard, GroupCardSkeleton, Section, Stagger } from "./ui.tsx";
 
 const FORMATS: GameFormat[] = ["F5", "F6", "F7", "F8", "F11"];
@@ -280,6 +281,8 @@ export function PlayHomePage() {
                   {t("v2.filters.freeSpots")}
                 </Chip>
               </div>
+
+              <PlayersNeededStrip />
 
               {next && (
                 <Section title={t("v2.home.next")} id="sec-next">

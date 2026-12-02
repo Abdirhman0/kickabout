@@ -7,6 +7,8 @@ import type { Deps } from "../../lib/deps.ts";
 import { emitPlay } from "../../lib/events.ts";
 import type { Job } from "../index.ts";
 import { groupMemberIds, notifyOf } from "../groups/service.ts";
+import { finishStaleLive } from "./live-score.ts";
+import { sendWeeklyRsvps } from "./rsvp.ts";
 import { gameAudience, gameUrl, gameVars, playerIdsWith, type GameRow } from "./service.ts";
 
 /** scheduled/full games whose end has passed → done. Returns count. */
@@ -126,7 +128,9 @@ export const gamesJobs: Job[] = [
     run: async (deps) => {
       await markGamesDone(deps);
       await createNextOccurrences(deps);
+      await finishStaleLive(deps.db);
     },
   },
   { name: "games.reminder", everyMs: 60_000, run: async (deps) => void (await sendGameReminders(deps)) },
+  { name: "games.rsvp", everyMs: 60_000, run: async (deps) => void (await sendWeeklyRsvps(deps)) },
 ];

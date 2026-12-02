@@ -1,10 +1,10 @@
 // Game helpers (v2 Phase B): summaries/detail DTOs, join rules, waitlist promotion, audiences.
 import { globalRole } from "../../lib/roles.ts";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, sql } from "drizzle-orm";
 import {
-  err, localDateOf, localTimeOf, roundDistanceKm, type GameDetail, type GamePlayerDTO, type GamePlayerStatus, type GameSummary,
+  err, localDateOf, localTimeOf, roundDistanceKm, type GameDetail, type GameNeedDTO, type GameRsvpDTO, type GamePlayerDTO, type GamePlayerStatus, type GameSummary,
 } from "@pw/contracts";
-import { gamePlayers, games, groupMembers, pitchReservations, users, type DbOrTx } from "@pw/db";
+import { gameNeeds, gamePlayers, gameRsvps, games, groupMembers, pitchReservations, users, type DbOrTx } from "@pw/db";
 import { fieldsWithPitch, pointSql, stripField, stripPitch } from "../play/common.ts";
 import { avatarSeed, groupOrganizerIds, groupRefs, userRefs, viewerHome } from "../groups/service.ts";
 
@@ -146,6 +146,7 @@ export async function loadGameSummaries(db: DbOrTx, ids: string[], viewerId: str
   const gRefs = await groupRefs(db, rows.flatMap((r) => [r.g.groupId, r.g.opponentGroupId]));
   const uRefs = await userRefs(db, rows.map((r) => r.g.organizerUserId));
   const byId = new Map(rows.map((r) => [r.g.id, r]));
+  const needs = await openNeeds(db, ids, now);
   return ids.flatMap((id) => {
     const r = byId.get(id);
     if (!r) return [];
@@ -193,6 +194,7 @@ export async function loadGameSummaries(db: DbOrTx, ids: string[], viewerId: str
       myStatus,
       canManage: manager,
       joinMode,
+      need: g.status === "cancelled" || g.status === "done" ? null : needs.get(g.id) ?? null,
     }];
   });
 }
@@ -242,5 +244,37 @@ export async function gameDetail(db: DbOrTx, id: string, viewerId: string, origi
     reservation,
     split: { saved: players.some((p) => p.status === "in" && p.side !== null), seed: g.splitSeed },
     seriesId: g.seriesId,
+    rsvp: await rsvpOf(db, g.id, viewerId, manager),
   };
+}
+
+export const needDTO = (n: typeof gameNeeds.$inferSelect): GameNeedDTO => ({
+  id: n.id, positions: n.positions, count: n.count, note: n.note, expiresAt: n.expiresAt.toISOString(), createdAt: n.createdAt.toISOString(), notified: n.notified,
+});
+
+/** Open, unexpired "need a player" posts by game id. */
+export async function openNeeds(db: DbOrTx, gameIds: string[], now = new Date()): Promise<Map<string, GameNeedDTO>> {
+  const out = new Map<string, GameNeedDTO>();
+  if (!gameIds.length) return out;
+  const rows = await db.select().from(gameNeeds).where(and(inArray(gameNeeds.gameId, gameIds), eq(gameNeeds.status, "open"), gt(gameNeeds.expiresAt, now)));
+  for (const r of rows) out.set(r.gameId, needDTO(r));
+  return out;
+}
+
+/** Weekly RSVP: counts for managers, the viewer's own answer when they were asked. Null when nobody was asked. */
+export async function rsvpOf(db: DbOrTx, gameId: string, viewerId: string, manager: boolean): Promise<GameRsvpDTO | null> {
+  const rows = await db
+    .select({ userId: gameRsvps.userId, answer: gameRsvps.answer, status: gamePlayers.status })
+    .from(gameRsvps)
+    .leftJoin(gamePlayers, and(eq(gamePlayers.gameId, gameRsvps.gameId), eq(gamePlayers.userId, gameRsvps.userId)))
+    .where(eq(gameRsvps.gameId, gameId));
+  if (!rows.length) return null;
+  // "in" = currently in, waitlisted or asked to join (whatever they answered); "out" = said out and not in
+  const isIn = (r: (typeof rows)[number]) => r.status === "in" || r.status === "waitlist" || r.status === "requested";
+  const mineRow = rows.find((r) => r.userId === viewerId);
+  const mine: GameRsvpDTO["mine"] = !mineRow ? null : isIn(mineRow) ? "in" : mineRow.answer === "out" ? "out" : "pending";
+  if (!manager && !mine) return null;
+  const nIn = rows.filter(isIn).length;
+  const nOut = rows.filter((r) => !isIn(r) && r.answer === "out").length;
+  return { counts: manager ? { asked: rows.length, in: nIn, out: nOut, noReply: rows.length - nIn - nOut } : null, mine };
 }

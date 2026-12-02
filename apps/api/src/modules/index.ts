@@ -15,6 +15,9 @@ import groups from "./groups/routes.ts";
 import cups from "./cups/routes.ts";
 import matchRatings from "./games/match-ratings.ts";
 import gameStats from "./games/stats.ts";
+import gameNeeds from "./games/needs.ts";
+import liveScore from "./games/live-score.ts";
+import rsvp from "./games/rsvp.ts";
 import groupLeague from "./groups/league.ts";
 import games from "./games/routes.ts";
 import people from "./games/people.ts";
@@ -31,5 +34,5 @@ export type Module = (app: FastifyInstance, deps: Deps) => Promise<void>;
 export type Job = { name: string; everyMs: number; run: (deps: Deps) => Promise<void> };
 
 /** Each workstream owns its module folder; this list is the only shared touch point. */
-export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups, matchRatings, gameStats, groupLeague, places, follows, clips, notificationRoutes, chat, share, admin];
+export const modules: Module[] = [auth, live, dev, reference, search, discover, sim, play, owner, groups, games, people, extras, cups, matchRatings, gameStats, gameNeeds, liveScore, rsvp, groupLeague, places, follows, clips, notificationRoutes, chat, share, admin];
 export const jobs: Job[] = [...playJobs, ...gamesJobs, ...chatJobs];

@@ -12,6 +12,7 @@ import { useDocumentTitle } from "../../shell/Page.tsx";
 import { ExtrasZone } from "./extras-slot.tsx";
 import { GameRatings } from "./GameRatings.tsx";
 import { GameStats } from "./GameStats.tsx";
+import { LiveScore, NeedNotice, NeedOrganizerCard, RsvpCard, RsvpCounts } from "./GameDay.tsx";
 import { ShareButton, useShareLink } from "./share.tsx";
 import { ClipsSection } from "../social/clips.tsx";
 import { ChatPanel } from "../chat/ChatPanel.tsx";
@@ -26,7 +27,7 @@ function usePlaceholder(id: string): GameDetail | undefined {
   return useMemo(() => {
     for (const [, data] of qc.getQueriesData<GameSummary[]>({ queryKey: ["play", "games"] })) {
       const g = Array.isArray(data) ? data.find((x) => x.id === id) : undefined;
-      if (g) return { ...g, note: "", createdAt: g.startsAt, players: [], requests: [], reservation: null, split: { saved: false, seed: null }, seriesId: null };
+      if (g) return { ...g, note: "", createdAt: g.startsAt, players: [], requests: [], reservation: null, split: { saved: false, seed: null }, seriesId: null, rsvp: null };
     }
     return undefined;
   }, [qc, id]);
@@ -99,6 +100,7 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
             <Badge>{g.format === "any" ? t("v2.format.any") : t(`format.${g.format}`)}</Badge>
             <Badge tone={g.cost ? "neutral" : "success"}>{g.cost ? t("v2.game.costEach", { price: costText(g.cost, "") }) : t("v2.free")}</Badge>
             {g.recurrence && <Badge tone="info">{t("v2.game.weekly")}</Badge>}
+            {g.need && <Badge tone="action">{t("gd.need.badge")}</Badge>}
             {g.status === "cancelled" && <Badge tone="danger">{t("v2.status.cancelled")}</Badge>}
           </div>
           <h1 className="text-3xl font-semibold leading-tight tracking-[-0.015em] text-ink desk:text-4xl" data-testid="game-title">
@@ -148,6 +150,8 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-6">
+          <RsvpCard g={g} />
+          <NeedNotice g={g} />
           <Card className="p-5">
             <ProgressMeter value={g.counts.in} max={g.counts.max} unit={t("v2.meter.in")} label={t("v2.meter.label", { n: g.counts.in, max: g.counts.max })} />
             <p className="mt-2 text-sm text-ink-muted" data-testid="counts-line">
@@ -155,9 +159,11 @@ function Game({ g, loadingDetail }: { g: GameDetail; loadingDetail: boolean }) {
               {g.counts.waitlist > 0 && <span className="ms-2">{t("v2.game.waitlistCount", { count: g.counts.waitlist })}</span>}
               {g.counts.in < g.counts.min && !closed && <span className="ms-2">{t("v2.game.needMin", { count: g.counts.min - g.counts.in })}</span>}
             </p>
+            <RsvpCounts g={g} />
             <div className="mt-4">{me ? <JoinBlock g={g} meId={me.id} /> : <LoginToJoin id={g.id} />}</div>
           </Card>
 
+          {me && !loadingDetail && <LiveScore g={g} />}
           {me && !loadingDetail && (g.myStatus === "in" || g.myStatus === "waitlist" || g.canManage) && <ChatPanel kind="game" id={g.id} />}
           <GameRatings gameId={g.id} />
           {finished && !loadingDetail && (
@@ -529,6 +535,7 @@ function OrganizerPanel({ g }: { g: GameDetail }) {
         )}
         {invited.length > 0 && <p className="mt-2 text-sm text-ink-muted">{t("v2.org.invitedCount", { count: invited.length })}</p>}
       </Card>
+      <NeedOrganizerCard g={g} />
       {!closed && (
         <Card className="p-4">
           <h3 className="mb-2 text-base font-semibold text-ink">{t("v2.org.add")}</h3>

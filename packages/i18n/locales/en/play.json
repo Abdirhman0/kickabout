@@ -434,6 +434,14 @@
     "gameStartingSoon": {
       "title": "Kick-off in 1 hour",
       "body": "{{game}} · {{when}} at {{place}}. See you there."
+    },
+    "gamePlayersNeeded": {
+      "title": "Players needed nearby",
+      "body": "{{game}} · {{when}} at {{place}} needs players ({{need}}). Tap to join."
+    },
+    "gameRsvp": {
+      "title": "Are you in this week?",
+      "body": "{{game}} · {{when}} at {{place}}. Tell the organizer: in or out."
     }
   },
   "v2": {
@@ -1164,6 +1172,61 @@
       "result": "Result saved",
       "finished": "League finished",
       "deleted": "League deleted"
+    }
+  },
+  "gd": {
+    "need": {
+      "strip": "Players needed",
+      "badge": "Players needed",
+      "needed": "Needed: {{n}}",
+      "imIn": "I'm in",
+      "post": "Ask for players",
+      "postTitle": "Ask nearby players",
+      "postHint": "Up to 30 nearby players who are available as guests get one alert. The post ends at kickoff.",
+      "positions": "Positions",
+      "anyPosition": "Any position",
+      "count": "How many",
+      "note": "Note",
+      "notePlaceholder": "e.g. we need a keeper",
+      "send": "Post",
+      "close": "Close post",
+      "posted": "Posted. Players alerted: {{n}}",
+      "closed": "Post closed",
+      "open": "Open post · needed: {{n}} · alerted: {{alerted}}"
+    },
+    "live": {
+      "title": "Live score",
+      "live": "Live",
+      "start": "Start live score",
+      "startHint": "Keep the score during the game. When you finish, goals and assists go to player stats.",
+      "sideA": "Team A",
+      "sideB": "Team B",
+      "goal": "Goal",
+      "goalFor": "Goal for {{side}}",
+      "scorer": "Scorer",
+      "assist": "Assist (optional)",
+      "unknown": "Not sure",
+      "none": "No assist",
+      "add": "Add goal",
+      "cancel": "Cancel",
+      "undo": "Undo last goal",
+      "finish": "Finish",
+      "finalScore": "Final score",
+      "noGoals": "No goals yet",
+      "saved": "Saved. Goals and assists are on player cards.",
+      "assistBy": "assist: {{name}}",
+      "ownGoal": "Goal"
+    },
+    "rsvp": {
+      "title": "Are you in this week?",
+      "body": "You played last week. Let the organizer know early.",
+      "in": "I'm in",
+      "out": "Can't make it",
+      "saidIn": "You said you're in.",
+      "saidOut": "You said you can't make it.",
+      "change": "Change",
+      "countsTitle": "This week's replies",
+      "counts": "{{in}} in · {{out}} out · {{none}} no reply"
     }
   }
 }

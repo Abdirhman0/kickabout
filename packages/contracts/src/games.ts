@@ -178,6 +178,8 @@ export type GameSummary = {
   canManage: boolean;
   /** what POST /games/:id/join would do for the viewer right now */
   joinMode: "instant" | "waitlist" | "request" | "closed";
+  /** open "need a player" post (until kickoff), else null */
+  need: GameNeedDTO | null;
 };
 export type GamePlayerDTO = UserRef & {
   status: GamePlayerStatus;
@@ -196,6 +198,8 @@ export type GameDetail = GameSummary & {
   reservation: { id: string; status: string } | null;
   split: { saved: boolean; seed: number | null };
   seriesId: string | null;
+  /** weekly RSVP: counts for organizers, `mine` for an asked regular; null when nobody was asked */
+  rsvp: GameRsvpDTO | null;
 };
 export type SplitTeamsDTO = {
   seed: number;
@@ -231,6 +235,8 @@ export const GAMES_NOTIFY = {
   "game.teams": "gameTeams",
   "game.reminder": "gameReminder",
   "game.startingSoon": "gameStartingSoon",
+  "game.playersNeeded": "gamePlayersNeeded",
+  "game.rsvp": "gameRsvp",
 } as const;
 export type GamesNotifyKind = keyof typeof GAMES_NOTIFY;
 export const gamesNotifyKeys = (kind: GamesNotifyKind) => ({
@@ -386,6 +392,50 @@ export type GameStatsDTO = {
   /** man of the match: highest final match rating (null when nobody was rated) */
   motm: string[];
   pending: number;
+};
+
+// ── need a player ───────────────────────────────────────────────────────────
+/** Most nearby guests alerted per post; managers may post again only after closing (one open post per game). */
+export const NEED_MAX_RECIPIENTS = 30;
+/** Need posts per manager per hour (across games). */
+export const NEED_POSTS_PER_HOUR = 5;
+export const PostNeedBody = z.object({
+  positions: z.array(PositionHint).max(4).default([]),
+  count: z.number().int().min(1).max(10).default(1),
+  note: z.string().trim().max(200).default(""),
+});
+export type PostNeedBody = z.input<typeof PostNeedBody>;
+export type GameNeedDTO = { id: string; positions: PositionHint[]; count: number; note: string; expiresAt: string; createdAt: string; notified: number };
+export type NeededGameDTO = GameSummary & { need: GameNeedDTO };
+
+// ── live score ──────────────────────────────────────────────────────────────
+/** Live scoring is open from kickoff until this long after the scheduled end. */
+export const LIVE_GRACE_MIN = 30;
+export const LiveGoalBody = z
+  .object({ side: GameSide, scorerUserId: uuid.nullable().default(null), assistUserId: uuid.nullable().default(null) })
+  .refine((b) => !b.assistUserId || b.assistUserId !== b.scorerUserId, { message: "Scorer and assist must differ", path: ["assistUserId"] });
+export type LiveGoalBody = z.input<typeof LiveGoalBody>;
+export type LiveEventDTO = { id: string; side: GameSide; scorer: UserRef | null; assist: UserRef | null; createdAt: string };
+export type GameLiveDTO = {
+  gameId: string;
+  status: "idle" | "live" | "finished";
+  /** inside the live window (kickoff → end + LIVE_GRACE_MIN) and not cancelled */
+  window: boolean;
+  canManage: boolean;
+  score: { A: number; B: number };
+  events: LiveEventDTO[]; // newest first
+  players: (UserRef & { side: GameSide | null })[]; // players who are in (scorer / assist pickers)
+};
+
+// ── weekly RSVP ─────────────────────────────────────────────────────────────
+/** Regulars of a weekly series are asked this long before kickoff. */
+export const RSVP_LEAD_HOURS = 48;
+export const RsvpBody = z.object({ answer: z.enum(["in", "out"]) });
+export type GameRsvpDTO = {
+  /** organizers only (else null): asked regulars by answer — in = currently in or waitlisted */
+  counts: { asked: number; in: number; out: number; noReply: number } | null;
+  /** the viewer was asked: their answer, "pending" while unanswered; null when not asked */
+  mine: "in" | "out" | "pending" | null;
 };
 
 export function toCardPosition(positions: PositionHint[]): CardPosition {

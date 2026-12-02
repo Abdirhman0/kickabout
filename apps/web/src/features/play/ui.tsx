@@ -117,6 +117,7 @@ export function GameCard({ g, highlight }: { g: GameSummary; highlight?: boolean
           <Badge>{t(`v2.level.${g.level}`)}</Badge>
           {g.format !== "any" && <Badge>{t(`format.${g.format}`)}</Badge>}
           <Badge tone={g.cost ? "neutral" : "success"}>{costText(g.cost, t("v2.free"))}</Badge>
+          {g.need && g.status !== "cancelled" && <Badge tone="action">{t("gd.need.badge")}</Badge>}
           {g.status === "cancelled" ? (
             <Badge tone="danger">{t("v2.status.cancelled")}</Badge>
           ) : mine ? (

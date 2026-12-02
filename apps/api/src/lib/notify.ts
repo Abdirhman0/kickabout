@@ -8,6 +8,7 @@ const COLUMN = {
   gameSpots: notificationPrefs.gameSpots,
   gameStarting: notificationPrefs.gameStarting,
   chat: notificationPrefs.chat,
+  weeklyRsvp: notificationPrefs.weeklyRsvp,
 } as const satisfies Record<NotifyPrefKey, unknown>;
 
 /**

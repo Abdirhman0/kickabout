@@ -108,6 +108,45 @@ async function emitSideEffects(tx: DbOrTx, g: GameRow, actor: string, becameFull
 
 const groupIdsOf = (g: GameRow) => [g.groupId, g.opponentGroupId].filter((x): x is string => !!x);
 
+/** Join (or request / waitlist) as `userId` under the normal rules. Locks the game row; call inside a transaction. */
+export async function joinGameTx(tx: DbOrTx, id: string, userId: string, b: { position?: PositionHint; selfLevel?: number | null; message?: string }): Promise<GamePlayerStatus> {
+  const g = await loadGame(tx, id, true); // row lock: concurrent joins for the last spot serialize here
+  assertOpen(g);
+  const row = await playerRow(tx, id, userId);
+  if (row && (row.status === "in" || row.status === "waitlist" || row.status === "requested")) return row.status;
+  const side = await groupSideOf(tx, g, userId);
+  const manager = await canManageGame(tx, g, userId);
+  const approval = needsApproval(g, { inGroup: !!side, invited: row?.status === "invited", removed: row?.status === "removed", manager });
+  const next: GamePlayerStatus = approval ? "requested" : (await countIn(tx, id)) < g.maxPlayers ? "in" : "waitlist";
+  await upsertPlayer(tx, id, userId, {
+    status: next, side: g.type === "vs_group" && next !== "requested" ? side : null, position: b.position ?? row?.position ?? "ANY",
+    selfLevel: b.selfLevel ?? row?.selfLevel ?? null, message: b.message, addedBy: row?.status === "invited" ? row.addedBy : null,
+  });
+  const becameFull = await refreshFull(tx, g);
+  const managers = await gameManagerIds(tx, g);
+  await emitPlay(tx, {
+    kind: next === "requested" ? "game.requested" : "game.joined", userIds: await gameAudience(tx, g, [userId]), gameId: id, groupIds: groupIdsOf(g),
+    notify: next === "requested" ? notifyOf("game.joinRequest", managers, { ...gameVars(g), name: await myName(tx, userId) }, gameUrl(id)) : null,
+  });
+  await emitSideEffects(tx, g, userId, becameFull, []);
+  return next;
+}
+
+/** Leave (or decline an invite) as `userId`; promotes the waitlist. Locks the game row; call inside a transaction. */
+export async function leaveGameTx(tx: DbOrTx, id: string, userId: string): Promise<GamePlayerStatus> {
+  const g = await loadGame(tx, id, true);
+  assertOpen(g);
+  const row = await playerRow(tx, id, userId);
+  if (!row || !ACTIVE_STATUSES.includes(row.status)) throw err("NOT_FOUND", "You are not in this game");
+  const next: GamePlayerStatus = row.status === "invited" ? "declined" : "left";
+  await upsertPlayer(tx, id, userId, { status: next, side: null });
+  const promoted = row.status === "in" ? await promoteWaitlist(tx, g) : [];
+  await refreshFull(tx, g);
+  await emitPlay(tx, { kind: "game.left", userIds: await gameAudience(tx, g, [userId]), gameId: id, groupIds: groupIdsOf(g) });
+  await emitSideEffects(tx, g, userId, false, promoted);
+  return next;
+}
+
 export default async function gameRoutes(app: FastifyInstance, deps: Deps): Promise<void> {
   const { db } = deps;
 
@@ -319,47 +358,14 @@ export default async function gameRoutes(app: FastifyInstance, deps: Deps): Prom
     const me = requireUser(req);
     const { id } = params(req, IdParam);
     const b = body(req, JoinGameBody);
-    const status = await retryTx(db, async (tx) => {
-      const g = await loadGame(tx, id, true); // row lock: concurrent joins for the last spot serialize here
-      assertOpen(g);
-      const row = await playerRow(tx, id, me.id);
-      if (row && (row.status === "in" || row.status === "waitlist" || row.status === "requested")) return row.status;
-      const side = await groupSideOf(tx, g, me.id);
-      const manager = await canManageGame(tx, g, me.id);
-      const approval = needsApproval(g, { inGroup: !!side, invited: row?.status === "invited", removed: row?.status === "removed", manager });
-      const next: GamePlayerStatus = approval ? "requested" : (await countIn(tx, id)) < g.maxPlayers ? "in" : "waitlist";
-      await upsertPlayer(tx, id, me.id, {
-        status: next, side: g.type === "vs_group" && next !== "requested" ? side : null, position: b.position ?? row?.position ?? "ANY",
-        selfLevel: b.selfLevel ?? row?.selfLevel ?? null, message: b.message, addedBy: row?.status === "invited" ? row.addedBy : null,
-      });
-      const becameFull = await refreshFull(tx, g);
-      const managers = await gameManagerIds(tx, g);
-      await emitPlay(tx, {
-        kind: next === "requested" ? "game.requested" : "game.joined", userIds: await gameAudience(tx, g, [me.id]), gameId: id, groupIds: groupIdsOf(g),
-        notify: next === "requested" ? notifyOf("game.joinRequest", managers, { ...gameVars(g), name: await myName(tx, me.id) }, gameUrl(id)) : null,
-      });
-      await emitSideEffects(tx, g, me.id, becameFull, []);
-      return next;
-    });
+    const status = await retryTx(db, (tx) => joinGameTx(tx, id, me.id, b));
     return { status, game: await gameDetail(db, id, me.id) };
   });
 
   app.post("/games/:id/leave", { config: writeLimit }, async (req) => {
     const me = requireUser(req);
     const { id } = params(req, IdParam);
-    const status = await retryTx(db, async (tx) => {
-      const g = await loadGame(tx, id, true);
-      assertOpen(g);
-      const row = await playerRow(tx, id, me.id);
-      if (!row || !ACTIVE_STATUSES.includes(row.status)) throw err("NOT_FOUND", "You are not in this game");
-      const next: GamePlayerStatus = row.status === "invited" ? "declined" : "left";
-      await upsertPlayer(tx, id, me.id, { status: next, side: null });
-      const promoted = row.status === "in" ? await promoteWaitlist(tx, g) : [];
-      await refreshFull(tx, g);
-      await emitPlay(tx, { kind: "game.left", userIds: await gameAudience(tx, g, [me.id]), gameId: id, groupIds: groupIdsOf(g) });
-      await emitSideEffects(tx, g, me.id, false, promoted);
-      return next;
-    });
+    const status = await retryTx(db, (tx) => leaveGameTx(tx, id, me.id));
     return { status, game: await gameDetail(db, id, me.id) };
   });
 
