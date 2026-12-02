@@ -371,7 +371,7 @@ export function YouPage() {
           <Toggle checked={me.prefs.goals} onChange={(v) => update.mutate({ prefs: { goals: v } })} label={t("settings.goals")} />
           <Toggle checked={me.prefs.kickoff} onChange={(v) => update.mutate({ prefs: { kickoff: v } })} label={t("settings.kickoff")} />
           <Toggle checked={me.prefs.playUpdates} onChange={(v) => update.mutate({ prefs: { playUpdates: v } })} label={t("settings.playUpdates")} />
-          {(["follows", "clips", "gameSpots", "gameStarting", "chat"] as const).map((k) => (
+          {(["follows", "clips", "gameSpots", "gameStarting", "weeklyRsvp", "chat"] as const).map((k) => (
             <Toggle key={k} checked={me.prefs[k]} onChange={(v) => update.mutate({ prefs: { [k]: v } })} label={t(`settings.${k}`)} />
           ))}
           <Link to="/you/notifications" className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline-offset-4 hover:underline" data-testid="open-notifications">

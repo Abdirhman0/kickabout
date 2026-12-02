@@ -68,6 +68,7 @@ export const notificationPrefs = pgTable("notification_prefs", {
   clips: boolean("clips").notNull().default(true),
   gameSpots: boolean("game_spots").notNull().default(true),
   gameStarting: boolean("game_starting").notNull().default(true),
+  weeklyRsvp: boolean("weekly_rsvp").notNull().default(true),
   chat: boolean("chat").notNull().default(true),
 });
 

@@ -43,6 +43,7 @@ export const Me = z.object({
     gameSpots: z.boolean(),
     gameStarting: z.boolean(),
     chat: z.boolean(),
+    weeklyRsvp: z.boolean(),
   }),
   isDemo: z.boolean(),
 });
@@ -68,6 +69,7 @@ export const PatchMeBody = z
         gameSpots: z.boolean(),
         gameStarting: z.boolean(),
         chat: z.boolean(),
+        weeklyRsvp: z.boolean(),
       })
       .partial(),
   })

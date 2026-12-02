@@ -59,6 +59,7 @@ export const NOTIFY_PREF_BY_KIND = {
   "game.requestApproved": "gameSpots",
   "game.startingSoon": "gameStarting",
   "chat.messages": "chat",
-} as const satisfies Record<string, "follows" | "clips" | "gameSpots" | "gameStarting" | "chat">;
+  "game.rsvp": "weeklyRsvp",
+} as const satisfies Record<string, "follows" | "clips" | "gameSpots" | "gameStarting" | "chat" | "weeklyRsvp">;
 export type NotifyPrefKey = (typeof NOTIFY_PREF_BY_KIND)[keyof typeof NOTIFY_PREF_BY_KIND];
 export const notifyPrefOf = (kind: string): NotifyPrefKey | null => (NOTIFY_PREF_BY_KIND as Record<string, NotifyPrefKey>)[kind] ?? null;

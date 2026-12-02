@@ -78,6 +78,13 @@
       "when": 1796144826247,
       "tag": "0010_notifications_chat_stats_invites_leagues",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796246597271,
+      "tag": "0011_gameday_needs_live_rsvp",
+      "breakpoints": true
     }
   ]
 }
